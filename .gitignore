@@ -38,3 +38,4 @@ results/live_smoke.json
 
 # macOS
 .DS_Store
+results/live_matrix.json

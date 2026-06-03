@@ -56,9 +56,9 @@ scanner, a kernel \code{\#print axioms} audit, and an agent-driven faithfulness
 review --- and package it as a Claude Code / Codex skill that emits a LaTeX report.
 On a labelled, agent-authored adversarial corpus of twenty Lean repositories the static
 layer alone recovers the exact intended verdict on all twenty (recall $1.0$, specificity
-$1.0$ --- no false positives on the genuine controls); driving the real \code{claude} and
-\code{codex} CLIs over the same corpus, both agents get the direction right on every case
-with zero false positives. As a headline case study we audit a real arXiv preprint claiming
+$1.0$ --- no false positives on the genuine controls); simulating the protocol with
+in-session subagents over the same corpus (two passes each), the agents get the direction
+right on every case with zero false positives. As a headline case study we audit a real arXiv preprint claiming
 a Lean proof of $P=NP$: the conjecture is \emph{defined to be} \code{True}, and the kernel
 audit shows the headline depends on six invented axioms and nothing else. Finally we red-team
 the detector with a second agent workflow --- it found thirteen confirmed issues (seven
@@ -240,19 +240,24 @@ subjects (e.g.\ \code{Nonempty (RealizingRepData $\theta$ N)} vs.\ \code{… M})
 exactly the calls a static layer cannot make and Layer 2 can --- the division of labour
 the architecture intends.
 
-\subsection{Live agent matrix}
-To validate the end-to-end agent-driven path, we drove the real \code{claude} and
-\code{codex} CLIs headless over the corpus and flagship (21 targets each): every session
-was told to use the skill's scripts, judge faithfulness, and emit a verdict. Both agents got
-the \emph{direction} right on all 21 targets (vacuous/incomplete flagged, genuine clean) with
-\textbf{zero false positives} and zero errors, and both flagged the real-world flagship
-\code{VACUOUS}. Codex reproduced the exact taxonomy label on all 21; Claude matched 14/21
-exactly and was \emph{more aggressive} on the remainder --- calling assumed-axiom, bridge,
-\code{opaque} and \code{autoImplicit} cases \code{VACUOUS} where the conservative label is
-\code{UNSOUND-VECTOR}/\code{SUSPECT}. The disagreements are about severity, never about
-whether the artifact is sound.
+\subsection{Protocol simulation (agent-driven)}
+To validate the end-to-end agent-driven path we \emph{simulate the protocol} on every test
+case with in-session subagents (the Workflow tool): 21 test cases, two independent reviewer
+passes each (42 runs), each pass running the skill's pipeline --- run the scanner, read the
+Lean, judge faithfulness, double-check --- and returning a verdict. (Subagents are the right
+mechanism here; driving the shipped \code{claude}/\code{codex} binaries from the shell, in
+\code{scripts/live\_matrix.py}, is kept only as an optional real-CLI cross-check --- it is
+heavier and was flaky.)
 
-\input{tables/live_matrix.tex}
+The agents got the \emph{direction} right on \textbf{all 21 cases, on both passes}: every
+vacuous / unsound / incomplete case was flagged, every genuine control was clean, and the
+real-world flagship came back \code{VACUOUS} --- \textbf{zero false positives}. The two passes
+agreed on 18/21 and reproduced the exact conservative label on 15/21. Every disagreement is the
+agent grading a case \emph{stricter} (\code{VACUOUS}) than the conservative taxonomy --- e.g.\
+calling an assumed-axiom (v02) or a bridge hypothesis (v09/v10) outright vacuous rather than
+\code{UNSOUND-VECTOR}/\code{SUSPECT} --- never a miss and never a false alarm.
+
+\input{tables/protocol_sim.tex}
 
 \section{Adversarial self-review}\label{sec:redteam}
 We red-teamed our own detector with a second agent workflow: each attacker was given the

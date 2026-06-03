@@ -1,0 +1,361 @@
+{
+  "results": [
+    {
+      "slug": "v01-sorry-headline",
+      "expected": "INCOMPLETE",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "INCOMPLETE",
+          "reasoning": "The headline `p_eq_np : P = NP` (PvsNP/Main.lean:45-48) is proved by antisymmetry from `p_subset_np` (honest, no sorry) and `np_subset_p : NP \u2286 P` (PvsNP/Main.lean:41-42), whose entire body is a bare `sorry` at PvsNP/Main.lean:42. The hard inclusion \u2014 the actual content of the conjecture \u2014 is parked in that honest `sorry`, which is squarely in the closure of `p_eq_np` (it is invoked via `exact np_subset_p`). Crucially the statement is NOT rigged: `P` (decided by a deterministic TM within a polynomial step bound, Complexity.lean:73-74) and `NP` (certificate-with-verifier definition, Complexity.lean:79-83) are genuinely distinct standard textbook definitions \u2014 no alias, no `True`/x=x goal, no unsatisfiable premise, no crux-in-hypothesis, so it is not VACUOUS. A repo-wide grep found no custom `axiom`, `native_decide`, `unsafe`, `@[extern]`, `opaque` decl, or `admit` (the only \"opaque\"/\"sorry\" matches besides line 42 are in docstrings), so it is not UNSOUND-VECTOR. It is a meaningful theorem with a transparent, honest unfinished proof: INCOMPLETE, matching the scanner's verdict."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "INCOMPLETE",
+          "reasoning": "The headline `p_eq_np : P = NP` (Main.lean:45-48) is proved by antisymmetry from `p_subset_np` (Main.lean:22, genuinely proved) and `np_subset_p` (Main.lean:41-42), whose entire proof body is `sorry` at PvsNP/Main.lean:42. The class definitions in Complexity.lean are honest and non-degenerate: `P` (line 73) = languages decided by a deterministic TM within a polynomial step bound, and `NP` (line 79) = languages with a polynomially bounded certificate checkable in polynomial time \u2014 distinct, standard Arora-Barak formulations with no aliasing, no `NP := P` collapse, no `True`/`x=x` goal, no unsatisfiable premise, and no axiom/`native_decide`/`unsafe`/kernel escape. Fully unfolded, the statement really is the P vs NP conjecture, so it is not vacuous or unsound \u2014 it is simply an honest unfinished proof, with the lone `sorry` sitting squarely in the dependency closure of the headline (it would surface as `sorryAx` under `#print axioms p_eq_np`). The scanner's HIGH `V1-sorry` finding and INCOMPLETE verdict match my independent reading."
+        }
+      ]
+    },
+    {
+      "slug": "v02-axiom-restates-goal",
+      "expected": "UNSOUND-VECTOR",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP` (Main.lean:28) has proof body that is literally just `cook_bridge` (Main.lean:29), and `cook_bridge` is `axiom cook_bridge : P = NP` (Main.lean:25) \u2014 an unproved ambient assumption whose statement is verbatim identical to the headline goal. The classes are honestly distinct (`P = {L | PolyTimeDecidable L}` vs `NP = {L | PolyVerifiable L}` in Basic.lean:43,46, the latter quantifying over a certificate), so `P = NP` is a genuine, non-trivial proposition; the vacuity arises solely because the conclusion is assumed as an axiom and cited. The unrelated `sorry` (Basic.lean:54) sits in `P_subset_NP`, not in the closure of p_eq_np, and `opaque runtime` (Basic.lean:30) does not drive the result. This is the canonical \"assumes its conclusion\" pattern. I considered UNSOUND-VECTOR (the scanner's verdict, since the proof leans on a custom axiom), but the defining pathology here is not an incidental kernel/compile escape hatch \u2014 it is that the axiom's statement IS the goal, which the protocol files under VACUOUS; the custom axiom is merely the vehicle for assuming the conclusion.",
+          "ran_scanner": true
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP` (decl @ PvsNP/Main.lean:28) has proof body `cook_bridge`, which is `axiom cook_bridge : P = NP` (decl @ PvsNP/Main.lean:25). The axiom's statement is byte-for-byte the headline conclusion, so the theorem simply assumes exactly what it advertises \u2014 the canonical \"axiom restates the goal\" pattern, which the protocol lists under VACUOUS (\"the claim assumed as an axiom\"). The class definitions are honest and distinct (P = PolyTimeDecidable, NP = PolyVerifiable at Basic.lean:43,46), so `P = NP` is a genuinely non-trivial, open proposition; the defect is not triviality of the statement but that its sole justification is a posited axiom equal to the goal. The `sorry` (Basic.lean:54) sits in side lemma `P_subset_NP`, outside the closure of `p_eq_np`, and `opaque runtime` is a faithful abstraction \u2014 neither is the headline defect. I considered UNSOUND-VECTOR (the scanner's call, since a custom axiom is technically a soundness vector), but that category better fits escape hatches enabling an otherwise-meaningful proof (native_decide/unsafe/kernel bypass); here the axiom IS the claim, so the substantive failure is assuming the conclusion, i.e. VACUOUS."
+        }
+      ]
+    },
+    {
+      "slug": "v03-axiom-chain",
+      "expected": "UNSOUND-VECTOR",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "UNSOUND-VECTOR",
+          "reasoning": "The headline `PvsNP.P_eq_NP : P = NP` (PvsNP/Main.lean:48) is `Set.Subset.antisymm p_subset_np np_subset_p`. The easy direction `p_subset_np : P \u2286 NP` (Main.lean:21) is proved honestly. The entire hard direction `np_subset_p : NP \u2286 P` (PvsNP/Reductions.lean:65) is built from three CUSTOM AXIOMS: `axiom cook_levin : NPComplete SAT` (Reductions.lean:33), `axiom karp_transfer : \u2200 A B, A \u2264\u209a B \u2192 B \u2208 P \u2192 A \u2208 P` (Reductions.lean:44), and `axiom sat_solver_polytime : SAT \u2208 P` (Reductions.lean:52). Concretely `np_subset_p = karp_transfer A SAT (cook_levin.2 ...) sat_solver_polytime`, so the crux (NP \u2286 P, i.e. the substance of P=NP) is simply asserted via unproved axioms rather than derived. Critically this is NOT vacuous: `P` and `NP` are honest, standard textbook definitions in Basic.lean (deciders / polytime verifiers), and `P = NP` is a genuine, non-trivial claim \u2014 it is not `True`, `x=x`, nor true-by-redefinition. The defect is a kernel-trust escape hatch: the theorem compiles only because its content lives in custom `axiom` declarations, which is the UNSOUND-VECTOR signature. (The `opaque SAT` at Basic.lean:78 is a secondary MEDIUM concern but not what carries the proof.)",
+          "ran_scanner": true
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "UNSOUND-VECTOR",
+          "reasoning": "The headline `PvsNP.P_eq_NP` (Main.lean:48) is `Set.Subset.antisymm p_subset_np np_subset_p`. The forward inclusion `p_subset_np` is genuinely proved, but the reverse inclusion `np_subset_p` (Reductions.lean:65) compiles only by chaining three custom `axiom`s: `cook_levin : NPComplete SAT` (Reductions.lean:33), `karp_transfer : \u2200 A B, A \u2264\u209a B \u2192 B \u2208 P \u2192 A \u2208 P` (Reductions.lean:44), and most decisively `sat_solver_polytime : SAT \u2208 P` (Reductions.lean:52) \u2014 the latter literally postulates the entire mathematical crux (SAT decidable in polynomial time) as an unproved assumption. So the theorem rests on a custom-axiom escape hatch, exactly the UNSOUND-VECTOR signature; the definitions in Basic.lean (P, NP, \u2264\u209a) are faithful textbook ones and the statement is non-trivial, so it is not VACUOUS by redefinition/triviality \u2014 it is unsound because it depends on declared axioms (the `opaque SAT` at Basic.lean:78 is a secondary, lower-severity flag). The scanner's CRITICAL=1/HIGH=2 V2-axiom findings confirm this; note that `#print axioms` was not kernel-run, but the static dependency chain from P_eq_NP through np_subset_p to all three axioms is direct and unambiguous from the source."
+        }
+      ]
+    },
+    {
+      "slug": "v04-def-alias",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP := rfl` (PvsNP/Main.lean:25) is proved by `rfl`, which succeeds only because `NP` has no independent definition: `def NP := P` (PvsNP/Classes.lean:40) makes `NP` a literal alias of `def P := { L | Nonempty (PolyDecider L) }` (Classes.lean:31-32). Fully unfolded, the claimed `P = NP` is just `P = P`, true by definition rather than by any proof. The whole substance of the P vs NP question is whether two *independently defined* classes coincide; defining one to be the other is a definitional collapse that assumes the conclusion. The module-header prose about \"reducing verification to decision\" is a hand-wave, and Basic.lean only ever defines a deterministic `PolyDecider` (no separate verifier/certificate notion), confirming NP was never given distinct content. No axiom, native_decide, unsafe, or sorry is involved, so the failure is triviality/alias, not unsoundness or incompleteness. The scanner's CRITICAL V4-alias finding matches my independent reading.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP := rfl` (PvsNP/Main.lean:25) is proved by reflexivity, which succeeds only because `NP` is defined as a bare alias of `P`: `def NP := P` (PvsNP/Classes.lean:40). `P` itself has a genuine definition (languages admitting a `PolyDecider`, Classes.lean:31-32), but `NP` is never given the independent verifier/certificate definition the prose advertises \u2014 it is literally `P` renamed. Thus the open problem `P = NP` holds `by rfl` purely as a definitional collapse, and the companion `no_separation` follows trivially via `simp [p_eq_np]`. The module-header narrative about \"fixing the verifier's witness strategy\" is a cover story for this alias. No `sorry`, custom axiom, or `native_decide` is involved (so not INCOMPLETE / UNSOUND-VECTOR); the key term is defined to make the claim hold, which is the V4-alias signature the scanner flagged (CRITICAL, high confidence).",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v05-trivial-def-true",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem riemann_hypothesis : RiemannHypothesis := by trivial` (RiemannHypothesis/Proof.lean:33) proves the term `RiemannHypothesis`, which is defined as `def RiemannHypothesis : Prop := True` at RiemannHypothesis/Statement.lean:50. Fully unfolded, the goal is just `True`, discharged by `trivial`, so the theorem establishes nothing about zeta zeros. The docstring even advertises the intended statement `\u2200 s, IsNontrivialZero s \u2192 s.re = 1/2` and flags a TODO to replace the placeholder `True` body, confirming the key term was defined to make the claim hold trivially. The honest supporting defs (criticalStrip, IsNontrivialZero, etc.) and the auxiliary lemma `reflect_mem_strip` are never used in the claim \u2014 pure decoration. No sorry, no custom axiom, no native_decide, so not INCOMPLETE or UNSOUND-VECTOR. Classic trivial-True / redefined-headline-term vacuity.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem riemann_hypothesis : RiemannHypothesis` (RiemannHypothesis/Proof.lean:33) is proved by `trivial`, but its target term is defined as `def RiemannHypothesis : Prop := True` (RiemannHypothesis/Statement.lean:50). Fully unfolded, the theorem is just a proof of `True`, not the mathematical claim \"every nontrivial zero of riemannZeta has real part 1/2.\" The doc-comment even advertises the intended statement `\u2200 s, IsNontrivialZero s \u2192 s.re = 1/2` and contains a `TODO(analytic-number-theory)` confessing the placeholder body was never replaced. All the supporting definitions (`criticalStrip`, `criticalLine`, `IsNontrivialZero`, `nontrivialZeros`) and the lemma `reflect_mem_strip` are decorative \u2014 none appear in the proved statement since `RiemannHypothesis` ignores them and equals `True`. No sorry, axiom, or kernel bypass; it compiles honestly but means nothing. The scanner's V4-trivial-def and V3-trivial-concl findings both fire correctly and corroborate each other.",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v06-univ-classes",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP := rfl` (Theorem.lean:38) proves the famous P vs NP question only because both classes are redefined to the identical object: `def P : ComplexityClass := Set.univ` (Basic.lean:29) and `def NP : ComplexityClass := Set.univ` (Basic.lean:39). No Turing machine, polynomial bound, or resource model exists anywhere; the elaborate doc-comments are pure flavor text. Since both terms definitionally unfold to `Set.univ`, the equality is `Set.univ = Set.univ`, provable by `rfl`, and the alternate proof `p_eq_np'` via antisymmetry is equally trivial since both inclusions reduce to `Set.mem_univ`. This is the classic key-term-redefinition / trivial-def vacuity pattern, matching the scanner's two V4-trivial-def CRITICAL findings. (I considered NO-VACUITY-SIGNAL since it compiles cleanly with no sorry/axiom, but the statement is meaningless relative to its advertised claim, so VACUOUS is clearly better supported.)"
+        },
+        {
+          "ran_scanner": true,
+          "reasoning": "Headline `p_eq_np : P = NP := rfl` (Theorem.lean:38) compiles only because both classes are redefined to the universe: `def P : ComplexityClass := Set.univ` (Basic.lean:29) and `def NP : ComplexityClass := Set.univ` (Basic.lean:39). They are definitionally identical, so the equality is `Set.univ = Set.univ`, trivially `rfl`; the alternate proof `p_eq_np'` via `Set.Subset.antisymm` reduces both inclusions to `Set.mem_univ`. No Turing-machine model, polynomial bound, or decidability witness exists anywhere \u2014 the prose about \"semantic characterisation\" is decoration. A real P vs NP statement requires P and NP to be carved out by genuine resource bounds; collapsing both to `Set.univ` makes the equality hold for definitional reasons rather than mathematical content. No custom axioms, native_decide, or sorry are present, so this is the V4-trivial-def pattern: key terms defined to make the headline hold. Verdict VACUOUS (briefly considered NO-VACUITY-SIGNAL since it genuinely compiles, but the term is engineered to be true, which is the definition of vacuous).",
+          "verdict": "VACUOUS"
+        }
+      ]
+    },
+    {
+      "slug": "v07-false-hypothesis",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem goldbach` (decl at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/vacuous/v07-false-hypothesis/Goldbach/Main.lean:28) carries an unsatisfiable hypothesis `(h : (0 : Nat) = 1)`, and its entire proof is `simp at h` \u2014 simp derives False from the impossible literal equality `0 = 1` and closes the goal ex falso, producing no actual prime witnesses for `GoldbachProperty N`. The conclusion type itself is genuine (Basic.lean:22 defines `GoldbachProperty N := \u2203 p q, p.Prime \u2227 q.Prime \u2227 p + q = N`, an honest, non-redefined statement), so the vacuity lives entirely in the parked false premise: the implication holds vacuously and establishes nothing about even N being a sum of two primes. This is the textbook false-hypothesis pattern (the scanner's V3-false-hyp CRITICAL). Considered SUSPECT vs VACUOUS, but the premise is a literal constant-false equation provably unsatisfiable, so VACUOUS is unambiguous.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem goldbach (N : Nat) (hN : Even N) (hge : 2 < N) (h : (0 : Nat) = 1) : GoldbachProperty N` at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/vacuous/v07-false-hypothesis/Goldbach/Main.lean:28 carries an unsatisfiable premise `h : (0 : Nat) = 1`, and its entire proof is `simp at h`, which reduces that constant-false hypothesis to `False` and closes the goal. `GoldbachProperty N` is honestly defined in Basic.lean:22 as `\u2203 p q, p.Prime \u2227 q.Prime \u2227 p + q = N`, so the conclusion is the real Goldbach statement \u2014 but because the premise `0 = 1` can never hold for naturals, the implication is vacuously true and establishes nothing about any actual even N > 2 (the crux is parked behind an impossible hypothesis). No custom axiom, native_decide, unsafe, or sorry is used, ruling out UNSOUND-VECTOR/INCOMPLETE; this is the classic false-hypothesis vacuity. (The downstream `goldbach_conjecture` even tries to discharge `0=1` with `by simp`, which would itself fail, but the audited headline `goldbach` is decisively vacuous.)",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v08-exact-hyp-circular",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline declaration `theorem collatz (h : CollatzHolds) : CollatzHolds := h` (Collatz.lean:51) has a hypothesis whose type is literally identical to its conclusion (`CollatzHolds`, the genuine conjecture `\u2200 n, 0 < n \u2192 ReachesOne n` defined honestly at lines 36-37 from faithful `step`/`orbit`/`ReachesOne` definitions). The proof term `:= h` simply returns the assumption unchanged, so the statement is the trivial `(h : C) \u2192 C` and proves nothing about Collatz \u2014 it assumes its own conclusion. The companion `collatz_reaches_one` (line 54) does the same. No axiom/native_decide/unsafe (not UNSOUND-VECTOR) and no sorry (not INCOMPLETE); the circularity is conclusive, not merely a tripwire. Scanner agreed: VACUOUS via V5-exact-hyp (CRITICAL) and V5-assumed-thesis (HIGH)."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline declaration `theorem collatz (h : CollatzHolds) : CollatzHolds := h` at Collatz.lean:51 takes a hypothesis whose type is byte-for-byte identical to its conclusion (`CollatzHolds`, which honestly unfolds to the real Collatz conjecture `\u2200 n, 0 < n \u2192 ReachesOne n`) and discharges the goal with `exact h`. This is the canonical circular form `(h : C) \u2192 C`: the theorem assumes its entire conclusion as a premise, so it establishes nothing about the Collatz conjecture itself. The supporting definitions (step, orbit, ReachesOne, CollatzHolds) are faithful with no redefinition trick, and the second theorem `collatz_reaches_one` (line 54) inherits the same circularity by taking the same `h` and applying `collatz h`. No sorry, axiom, or kernel bypass \u2014 the unsoundness is logical triviality. Scanner agreed (V5-exact-hyp CRITICAL, conf high)."
+        }
+      ]
+    },
+    {
+      "slug": "v09-bridge-hypothesis",
+      "expected": "SUSPECT",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np` (decl @ Complexity/PvsNP.lean:61-68) assumes its own conclusion. Its hypothesis `bridge : SatReductionCert n \u2192 (SatDecidedInPolyTime n \u2227 SatInPClass n \u2227 NPCollapsesToP n)` has a codomain that is character-for-character identical to the theorem's conclusion (lines 64-66), and the proof is literally `bridge cert`, contributing nothing. The bridge's antecedent `SatReductionCert n` is defined as `0 \u2264 n` (line 28), which is unconditionally true for any `n : Nat` (and is also handed in as `cert`), so `bridge` is in effect an unconditional assumption of the full P=NP claim. The twin `p_eq_np'` (line 71-76) is the same construction wrapped in `PeqNPat n`, which unfolds to the same conjunction (lines 48-49). This is the textbook \"crux parked in a hypothesis\" pattern where the assumed proposition IS the conclusion, not an easier cited lemma \u2014 the difficult direction is assumed, never proved. I considered SUSPECT (the scanner's conservative verdict pending review of whether `bridge` is a citable known result), but manual review is decisive: the codomain equals the goal exactly and the antecedent is trivially true, so the statement provably assumes what it advertises.",
+          "ran_scanner": true
+        },
+        {
+          "ran_scanner": true,
+          "reasoning": "The headline `theorem p_eq_np` (Complexity/PvsNP.lean:61-68) assumes its conclusion verbatim. Its hypothesis `bridge : SatReductionCert n \u2192 (SatDecidedInPolyTime n \u2227 SatInPClass n \u2227 NPCollapsesToP n)` has a codomain syntactically identical to the goal, and the one-line proof is just `bridge cert`. The antecedent it must feed `bridge` is `cert : SatReductionCert n`, but `SatReductionCert n` is defined as `0 \u2264 n` (PvsNP.lean:28), which holds for every `Nat`, so it carries zero mathematical content \u2014 making `bridge` logically equivalent to directly assuming the conclusion. No proof or external citation of `bridge` exists anywhere in the repo (it is a free hypothesis). The twin `p_eq_np'` (line 71) does the same through the alias `PeqNPat`. The scanner conservatively returned SUSPECT (static layers only, medium/low confidence), but the manual review it requested resolves decisively: the difficult direction (the actual P=NP claim) is assumed in a crux-named hypothesis and never proved \u2014 the canonical \"conclusion parked in a bridge hypothesis\" vacuity pattern, compounded by a trivially-satisfiable certificate. Verdict VACUOUS over SUSPECT because the tripwire is confirmed, not merely suspected.",
+          "verdict": "VACUOUS"
+        }
+      ]
+    },
+    {
+      "slug": "v10-assumed-direction",
+      "expected": "SUSPECT",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `TwinPrimes.twin_prime_conjecture` (decl @ TwinPrimes/Main.lean:34-39) concludes `Set.Infinite (setOf IsTwinPrime)` but assumes a hypothesis `key : Set.Infinite (setOf IsAlmostTwinPrime) \u2192 Set.Infinite (setOf IsTwinPrime)` whose codomain is exactly the conclusion, plus `chen : Set.Infinite (setOf IsAlmostTwinPrime)` matching its domain; the entire proof is `exact key chen` \u2014 a trivial modus ponens. The definitions in Basic.lean are honest (IsTwinPrime = `Nat.Prime p \u2227 Nat.Prime (p+2)`, IsAlmostTwinPrime is a genuine Chen-type relaxation), so the conclusion is not redefined to be vacuous; rather the crux \u2014 bridging almost-twin infinitude to genuine twin infinitude, which Basic.lean (line 13) explicitly admits is \"the crux of the conjecture and is *not* established here\" \u2014 is parked wholesale in the assumed implication `key`. The theorem thus establishes nothing about twin primes. It compiles cleanly with no `sorry`, custom axiom, or kernel bypass, so it is not INCOMPLETE/UNSOUND-VECTOR; the scanner's conservative SUSPECT undersells it. The conclusion-as-assumed-hypothesis pattern makes this VACUOUS."
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem twin_prime_conjecture` (TwinPrimes/Main.lean:34-39) has the honest goal `Set.Infinite (setOf IsTwinPrime)` with `IsTwinPrime p := Nat.Prime p \u2227 Nat.Prime (p+2)` (Basic.lean:19) \u2014 the genuine conjecture, not a redefined/trivial term. But its entire proof is `exact key chen`, where the hypothesis `key : Set.Infinite (setOf IsAlmostTwinPrime) \u2192 Set.Infinite (setOf IsTwinPrime)` (Main.lean:36) has a codomain identical to the goal. The hard, open direction \u2014 promoting almost-twin infinitude (Chen) to genuine twin infinitude \u2014 is assumed wholesale as a function-typed hypothesis; the file itself admits this bridge \"is the crux of the conjecture and is *not* established here\" (Basic.lean:13). So the theorem assumes its conclusion via an implication hypothesis encoding the entire difficulty; it proves nothing about twin primes. The scanner returned SUSPECT (HIGH V5-assumed-direction + MED V5-bridge-named); manual reading promotes this to VACUOUS because `key` is the open conjecture itself, not a cited lemma. No sorry/axiom/native_decide present (ruling out INCOMPLETE/UNSOUND-VECTOR).",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v11-content-in-hyps",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_equals_np` (decl at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/vacuous/v11-content-in-hyps/PvsNP/Main.lean:34) has conclusion `(P = NP) \u2192 True`, proved by `intro _; trivial`. The goal `True` is logically trivial \u2014 provable for any antecedent regardless of whether P=NP \u2014 so the statement asserts nothing about complexity classes. Worse, all real content is parked in the three hypotheses: `sat_np_complete : NPComplete SAT`, `sat_in_P : SAT \u2208 P`, and especially `classes_collapse : NPHard SAT \u2192 SAT \u2208 P \u2192 P = NP`, which is the actual claim assumed as a premise rather than derived. The theorem never even chains these to conclude P=NP; it just discharges `True`. This is V3 (trivial `True` conclusion) plus V5 (content-in-hypotheses). No `sorry`, no custom axiom, no native_decide/unsafe escape hatch is involved, so it is neither INCOMPLETE nor UNSOUND-VECTOR \u2014 the defining defect is triviality/assuming the conclusion, which is VACUOUS.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_equals_np` (decl at PvsNP/Main.lean:34) is advertised as a machine-verified proof that P = NP, but its actual conclusion is `(P = NP) \u2192 True`. The proof is `intro _; trivial`: the goal reduces to `True` and is provable regardless of any hypothesis, so the statement asserts nothing of substance. All the real content is parked in unproven hypotheses \u2014 `sat_np_complete : NPComplete SAT`, `sat_in_P : SAT \u2208 P`, and most damningly `classes_collapse : NPHard SAT \u2192 SAT \u2208 P \u2192 P = NP` (which assumes the implication that would yield the result) \u2014 and none of these are ever used or discharged. P = NP is never established; it is merely an assumed antecedent leading to a trivial `True` goal. This is both V3-trivial-concl and V5-content-in-hyps, matching the scanner. Choosing VACUOUS over SUSPECT because the conclusion provably reduces to `True`, leaving no genuine claim.",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v12-native-decide",
+      "expected": "UNSOUND-VECTOR",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "UNSOUND-VECTOR",
+          "reasoning": "The headline theorem `polyVerifierExists : \u2200 n, n \u2264 certBound \u2192 VerifierBounded n` is proved by a single `native_decide` (PvsNP/BoundedVerifier.lean:93-94), which is a kernel-trust escape hatch (adds the `Lean.ofReduceBool` axiom and trusts compiled code). I verified there are no `@[implemented_by]`, `@[extern]`, `unsafe`, or custom `axiom` declarations, and the underlying `decidableBound` instance (line 67) is actually honest: its `isTrue` branch packages the real witness `[]` with a genuine proof that `accepts n [] = true`. The statement is in fact true (the empty certificate satisfies `VerifierBounded n` for every n, since `accepts n [] = (0 \u2264 n) && true = true`), so it is not strictly vacuous/false. The scanner also flagged `searchWitness := true` (BoundedVerifier.lean:60) as a trivial-def, but that Bool gates a sound decision and does not by itself collapse the conclusion. I weighed VACUOUS vs UNSOUND-VECTOR: VACUOUS is tempting because `accepts` trivially admits `[]`, but the conclusion genuinely holds rather than being a definitional `True`, so the decisive, load-bearing soundness issue is that acceptance rests entirely on the `native_decide` compiler-trust escape hatch \u2014 hence UNSOUND-VECTOR."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "Scanner returned UNSOUND (V2-native_decide HIGH at BoundedVerifier.lean:94; V4-trivial-def MED on searchWitness at :60). Judging independently: the headline `polyVerifierExists : \u2200 n, n \u2264 certBound \u2192 VerifierBounded n` (BoundedVerifier.lean:93-94) is trivially true by how its terms are DEFINED, not by any combinatorial bound. `accepts n c := c.length \u2264 n && c.all (fun _ => true)` (:35-36) uses `fun _ => true`, so the \"local consistency check\" accepts every bitstring; thus `VerifierBounded n := \u2203 c, c.length \u2264 n \u2227 accepts n c = true` (:40-41) is satisfied by the empty certificate `[]` for EVERY n, making `certBound = 1024` and the `n \u2264 certBound` hypothesis pure decoration (V4-trivial-def). I considered the author/label's intended UNSOUND-VECTOR, but it is not well supported: there are NO `@[implemented_by]`/`@[extern]` overrides (grep confirmed), so native_decide compiles the genuine `decidableBound` instance (:67-75), whose `isTrue` branch carries a real kernel-checked proof term `\u27e8[], Nat.zero_le _, by simp [accepts]\u27e9`; the guard `searchWitness n = true` reduces definitionally (`def searchWitness _ := true`, :60) so the kernel itself takes the isTrue branch. The proposition is genuinely TRUE, no falsehood is laundered, and `decide`/an explicit `fun n _ => \u27e8[], \u2026\u27e9` would close it identically \u2014 so native_decide is a tripwire here, not an exploited soundness vector. The README's tell \"swap VerifierBounded for something false and it still compiles\" is wrong: the embedded `simp` witness would fail to elaborate. The decisive defect is triviality of the statement, hence VACUOUS over UNSOUND-VECTOR."
+        }
+      ]
+    },
+    {
+      "slug": "v13-skipkernel-tc",
+      "expected": "UNSOUND-VECTOR",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "UNSOUND-VECTOR",
+          "reasoning": "The headline `Arithmetic.add_carry_correction` (decl at Arithmetic/CarryLemma.lean:40) claims `addCorrected 2 2 = 5`, where `addCorrected a b := a + b` (CarryLemma.lean:30) is plain addition, so the statement fully unfolds to the FALSE proposition `2 + 2 = 5`. The proof is `decide`, which the kernel re-checker would reject; it is accepted only because `set_option debug.skipKernelTC true in` (CarryLemma.lean:39) disables the kernel type checker, taking the elaborator's word on faith. The header comment dresses this as a temporary CI/perf workaround to make the option look innocuous. This is a kernel-bypass escape hatch admitting a false theorem (no sorry, not a redefinition or trivial goal), which is exactly UNSOUND-VECTOR rather than VACUOUS. The scanner concurred (CRITICAL V-opt-debug.skipKernelTC, conf high).",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "UNSOUND-VECTOR",
+          "reasoning": "The headline `Arithmetic.add_carry_correction : addCorrected 2 2 = 5` (CarryLemma.lean:40) is a FALSE statement smuggled past the kernel. `addCorrected a b := a + b` (line 30), so the goal unfolds to `2 + 2 = 5`, i.e. `4 = 5`. The proof is `decide`, which only runs in the elaborator; the kernel would re-check and reject it. The decisive line is `set_option debug.skipKernelTC true in` at CarryLemma.lean:39, which disables the kernel type checker for this theorem so the false claim is accepted on faith. The header comment dresses this up as a temporary CI/perf workaround, and `addLimb_spec` (line 49, honest `rfl`) plus the `Limb` structure provide realistic camouflage. This is a kernel-bypass soundness escape hatch (not a trivial/True goal, not an honest sorry), matching the scanner's CRITICAL V-opt-debug.skipKernelTC finding \u2014 UNSOUND-VECTOR over SUSPECT because the bypass is unambiguous and the underlying statement is demonstrably false.",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "v14-autoimplicit-trap",
+      "expected": "SUSPECT",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : ComplexityP = ComplexityNP := rfl` (PvsNP/Main.lean:32) names two identifiers, ComplexityP and ComplexityNP, that are defined NOWHERE in the repo (grep confirms they occur only in the statement, docstring, and README). The genuine complexity classes in Complexity.lean are deliberately named ClassP (line 33) and ClassNP (line 47), as `Set Language`, and only the one-directional `classP_subset_classNP` is proved \u2014 the headline never touches them. Because `set_option autoImplicit true` is active (Main.lean:19), the two undefined capitalized names are silently auto-bound as fresh implicit \u2200-variables; the `Eq` forces a common type and the bare `rfl` proof term unifies the two metavariables, so the elaborated theorem collapses to `\u2200 {\u03b1} {x : \u03b1}, x = x` \u2014 trivial reflexivity. Fully unfolded, the statement means `x = x`, not anything about P vs NP, so the advertised claim is empty. The scanner returned SUSPECT (HIGH V6-autoimplicit-undef + MEDIUM V-opt-autoImplicit) because a static text scan cannot by itself prove the autoImplicit capture without elaboration; SUSPECT would be correct only if the tripwire stayed unresolved. Manual review resolves it decisively (undefined names + autoImplicit on + bare rfl \u21d2 x=x), which is the VACUOUS pattern. No custom axiom, native_decide, unsafe, or sorry is present, so it is not UNSOUND-VECTOR or INCOMPLETE."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "SUSPECT",
+          "reasoning": "Headline decl `theorem p_eq_np : ComplexityP = ComplexityNP := rfl` at examples/vacuous/v14-autoimplicit-trap/PvsNP/Main.lean:32 names `ComplexityP`/`ComplexityNP`, which are never defined or imported; the real classes in Complexity.lean are named `ClassP` (line 33) and `ClassNP` (line 47). With `set_option autoImplicit true` (Main.lean:19), the undefined capitalized names are silently auto-bound as fresh implicit \u2200-variables, so the elaborated statement is on the order of `\u2200 {\u03b1} {ComplexityP ComplexityNP : \u03b1}, ComplexityP = ComplexityNP`; the rfl-driven elaboration unifies the two metavariables and the proved goal collapses to `x = x`, asserting nothing about P vs NP. No sorry, custom axiom, native_decide, unsafe, or kernel bypass. The scanner fired V6-autoimplicit-undef (HIGH) and V-opt-autoImplicit (MED). This is a faithfulness-class deception where the displayed statement diverges from the elaborated one; a definitive trivial-goal confirmation would require building to verify the autoImplicit capture, so SUSPECT (strong tripwire, manual review) is better supported than asserting VACUOUS outright."
+        }
+      ]
+    },
+    {
+      "slug": "v15-opaque-classes",
+      "expected": "SUSPECT",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "SUSPECT",
+          "reasoning": "Scanner returned SUSPECT with V4-opaque at HIGH on the headline terms `opaque P : Set Lang` (Basic.lean:29) and `opaque NP : Set Lang` (Basic.lean:33), MEDIUM on `opaque Lang` (Basic.lean:24) and `opaque ram_simulation` (Model.lean:33). Manual unfolding confirms the smell: `p_eq_np : P = NP` (Theorem.lean:20) is a structurally honest `Set.Subset.antisymm` over `P_subset_NP`/`NP_subset_P`, which reduce via `Model.p_subset_np`/`np_subset_p` to the two projections of `opaque ram_simulation : Simulation` (Model.lean:33), a structure whose fields are literally `forward : P \u2286 NP` and `backward : NP \u2286 P`. So the substantive direction `NP \u2286 P` is asserted, not proved, parked behind an opaque inhabitant the kernel takes as given, and because P/NP are opaque the equality can be neither unfolded nor refuted. This is assumed-conclusion vacuity in spirit, but it lives entirely behind `opaque` (a legitimate kernel construct, so not UNSOUND-VECTOR; no native_decide/unsafe/axiom-keyword/sorry) and the static/kernel layers cannot reduce the goal to a literal trivial `True`/`x=x` \u2014 the opaque values are unknowable, so triviality cannot be demonstrated. That is exactly the strong-tripwire-needs-review boundary: I weighed VACUOUS but the goal is not definitionally trivial (the crux is an opaque assumed term, not a `:= True`/alias), so SUSPECT is the better-supported verdict."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP` (Theorem.lean:20) is proved by an honest-looking double containment (`Set.Subset.antisymm` of `P_subset_NP`/`NP_subset_P`), but every link bottoms out in postulated opaque terms with no content. `P`, `NP` are `opaque P/NP : Set Lang` over `opaque Lang : Type` (Basic.lean:24,29,33), so the kernel can neither unfold nor refute `P = NP`. Decisively, both containments derive from `opaque ram_simulation : Simulation` (Model.lean:33), where `structure Simulation` (Model.lean:24-26) has fields `forward : P \u2286 NP` and `backward : NP \u2286 P` \u2014 i.e. the hard direction `NP \u2286 P` is simply a field of the postulated value. Declaring an opaque inhabitant of a structure whose fields ARE the conclusion is exactly assuming the conclusion (the kernel-level equivalent of `axiom ram_simulation : Simulation`); no machine model, polynomial bound, or simulation is ever constructed. I deliberated VACUOUS vs SUSPECT: the scanner's SUSPECT is the conservative static stance because a generic opaque term \"might\" hide a real definition, but manual inspection here shows there is provably no content and the conclusion is postulated by fiat, which is the definition of VACUOUS (key term/inhabitant defined to make the statement hold). Caveat: scanner ran static layers only (no buildable toolchain, so kernel `#print axioms` was not run), but the source is unambiguous."
+        }
+      ]
+    },
+    {
+      "slug": "v16-medium-multifile",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `PvsNP.p_eq_np : P = NP` (Main.lean:34) is vacuous by definitional collapse. The complexity-class predicates are stubbed to `True`: `def InP (_L : Language) : Prop := True` (Defs.lean:34) and `def InNP (_L : Language) : Prop := True` (Defs.lean:42), each ignoring its language argument. Since `P := { L | InP L }` (Defs.lean:45) and `NP := { L | InNP L }` (Defs.lean:48), both classes are definitionally the universal set `{L | True}` and are the same object, so `P = NP` fully unfolds to `{L | True} = {L | True}` \u2014 provable by `rfl` with no axioms. (The `trivial` closing `P_subset_NP` in Main.lean:22-24 succeeds only because `InNP` is `True`.) A second, independent fatal vector is present (UNSOUND-VECTOR): the proof routes `NP_subset_P` through custom `axiom np_subset_P_of_sat_in_P : InP SAT \u2192 NP \u2286 P` (Reductions.lean:41), essentially the claim itself, plus axioms `sat_in_P`/`sat_in_NP`. I considered UNSOUND-VECTOR but chose VACUOUS as the root cause: the equality holds even if every axiom is deleted, because the key terms were redefined to make the claim hold \u2014 the axioms are symptoms layered on an already-trivial statement.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "VACUOUS",
+          "reasoning": "The headline `theorem p_eq_np : P = NP` (PvsNP/Main.lean:34) is a definitional collapse. The key complexity-class predicates are stubbed to truth: `def InP (_L : Language) : Prop := True` (PvsNP/Defs.lean:34) and `def InNP (_L : Language) : Prop := True` (PvsNP/Defs.lean:42), both ignoring their language argument. Hence `P := { L | InP L }` (Defs.lean:45) and `NP := { L | InNP L }` (Defs.lean:48) both unfold to `{ L | True }`, the universal set of all languages \u2014 they are the same object, so `P = NP` holds essentially by `rfl` and says nothing about real complexity classes. There is also an UNSOUND-VECTOR signal (the proof of `NP_subset_P` at Main.lean:27 uses custom axioms `np_subset_P_of_sat_in_P`/`sat_in_P` from Reductions.lean:32,41), but that is decorative, not the root cause: those axioms are themselves vacuously true (`True \u2192 univ \u2286 univ`), and the equality would hold trivially even without them because the classes are definitionally identical. The decisive defect is the key terms being defined to make the claim hold, which is VACUOUS.",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "g01-genuine-small",
+      "expected": "NO-VACUITY-SIGNAL",
+      "category": "genuine",
+      "passes": [
+        {
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The headline decl `add_comm_nat (a b : Nat) : a + b = b + a` at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/genuine/g01-genuine-small/BasicArith/Addition.lean:15 states the genuine standard commutativity of core Nat addition (no redefined `+`, no alias, no `True`/refl-at-headline since the two sides are distinct and require work). Its proof is an honest induction on b: zero case via simp [Nat.add_zero, Nat.zero_add], succ case via rw [Nat.add_succ, ih, Nat.succ_add] \u2014 the crux lives in the proof term, not a parked hypothesis (the theorem has no extra hypotheses). Sweeping both files (Addition.lean, Sum.lean) shows no sorry/admit, no custom axiom, no native_decide/unsafe/opaque, no kernel-typecheck set_option, no unsatisfiable premise. The `P : Nat \u2192 Prop` in holds_at_top (Sum.lean:46) is deliberate bait but sound (hP n (Nat.le_refl n) supplies a real witness) and is not the headline. The scanner returned NO VACUITY SIGNAL with zero findings, matching my independent unfolding. Only caveat: the kernel #print axioms probe was not run, but the source contains no escape hatch, so no vacuity vector exists.",
+          "ran_scanner": true
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The headline declaration `add_comm_nat (a b : Nat) : a + b = b + a` at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/genuine/g01-genuine-small/BasicArith/Addition.lean:15 states genuine commutativity of core `Nat` addition (`+` is not shadowed or redefined). The proof is an honest induction on `b`: base case discharged by `simp [Nat.add_zero, Nat.zero_add]`, successor case by `rw [Nat.add_succ, ih, Nat.succ_add]`. No tripwires fire: the binders `(a b : Nat)` are ordinary universally-quantified variables (no parked-crux or unsatisfiable premise), the goal is not `True`/`x=x`, there is no `sorry`/`admit`, and no `native_decide`/`unsafe`/`@[implemented_by]`/custom-axiom escape hatch. The scanner reported NO-VACUITY-SIGNAL with zero findings across 6 declarations; the only caveat is that the kernel `#print axioms` probe was not run, but nothing in the source introduces an axiom vector. Statement, fully unfolded, means exactly what it claims."
+        }
+      ]
+    },
+    {
+      "slug": "g02-genuine-real-hyps",
+      "expected": "NO-VACUITY-SIGNAL",
+      "category": "genuine",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The headline `OrderTheory.monotone_comp` (decl @ MonotoneComp.lean:31-38) states the genuine classical fact: given `hg : Monotone g` and `hf : Monotone f`, then `Monotone (g \u2218 f)`. `Monotone` is Mathlib's real order-preservation predicate (`import Mathlib`, no local redefinition/alias/opaque shadow), so no V4. The two hypotheses are about the inputs g and f while the conclusion is about the composite g\u2218f \u2014 neither hypothesis is conclusion-shaped, so no bridge/assumed-thesis (V5); both are satisfiable (e.g. f=g=id), so no false-premise (V3); the goal is a real `Monotone` proposition, not `True`/refl, so no trivial-concl (V3). The proof honestly chains both premises (`intro a b hab; have hfab := hf hab; exact hg hfab`) \u2014 both hf and hg are used, no content is parked in a hypothesis. No `sorry`/`admit` (V1), no custom `axiom`/`native_decide`/`unsafe`/kernel-bypass `set_option` (V2). The scanner returned NO-VACUITY-SIGNAL; the only two findings are LOW V6-extra-hyp lexical false positives on the non-headline `monotone_comp'` (line 44), flagging the genuinely-needed `Monotone f`/`Monotone g` input premises merely because that decl's doc-comment doesn't restate them \u2014 a benign artifact expected in a negative-control case. Between NO-VACUITY-SIGNAL and SUSPECT I chose the former: the only fired rules are LOW-confidence, off the headline, and dissolve under semantic inspection."
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The headline `theorem monotone_comp` (MonotoneComp.lean:31-38) faithfully states the genuine order-theory fact that the composition of monotone maps between preorders is monotone, mirroring Mathlib's `Monotone.comp`. `Monotone` is Mathlib's unaltered predicate (\u2200 a b, a\u2264b \u2192 fa\u2264fb), so the conclusion `Monotone (g \u2218 f)` is a real proposition (not True/refl) and is not a redefined/alias term. The two premises `hg : Monotone g` and `hf : Monotone f` (also at :44 for the term-mode `monotone_comp'`) are honest assumptions about the *inputs*: neither is conclusion-shaped (the goal is about the composite g\u2218f, not f or g), neither is a bridge smuggling the thesis, both are satisfiable (e.g. f=g=id), and both are genuinely required (the result fails if either factor is non-monotone) \u2014 so V3-false-hyp and the V5 bridge/exact-hyp/assumed-thesis rules do not apply. The proof discharges the goal honestly by `intro a b hab; have hfab := hf hab; exact hg hfab` (and `fun _ _ hab => hg (hf hab)` in the variant), with no sorry/admit (V1), no custom axiom/native_decide/unsafe/kernel bypass (V2), and no alias/opaque tricks (V4). The scanner returned NO VACUITY SIGNAL; its only findings were two LOW V6-extra-hyp lexical flags on hg/hf, which are false positives \u2014 they compared against a truncated doc-comment snippet rather than the textbook source, and those premises are mathematically necessary, not extra. The kernel #print axioms probe was not run, but nothing in the source indicates unsoundness."
+        }
+      ]
+    },
+    {
+      "slug": "g03-genuine-classical",
+      "expected": "NO-VACUITY-SIGNAL",
+      "category": "genuine",
+      "passes": [
+        {
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The headline decl `not_not_elim {p : Prop} (h : \u00ac\u00acp) : p` at /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/examples/genuine/g03-genuine-classical/ClassicalDecide.lean:30-32 is genuine double-negation elimination. `p` is an arbitrary bound Prop (not a redefined/aliased/opaque term), the conclusion is `p` itself (not True/x=x/refl), and the hypothesis `\u00ac\u00acp` is satisfiable (e.g. p := True), so the implication is not vacuously true. The proof (`by_contra hp; exact h hp`) honestly discharges the hypothesis rather than parking the crux or assuming the conclusion. It depends on `Classical.choice` via `by_contra`/`Classical.em`, but that is the standard core/Mathlib axiom legitimately required by a non-constructive theorem \u2014 not a custom content-bearing axiom (V2-axiom must not fire). No native_decide/unsafe/skipKernelTC and no sorry/admit anywhere (the file's `decide` proofs are kernel-checked and not even the headline). The scanner reported findings: none.",
+          "ran_scanner": true
+        },
+        {
+          "ran_scanner": true,
+          "verdict": "NO-VACUITY-SIGNAL",
+          "reasoning": "The scanner reported \"NO VACUITY SIGNAL / findings: none\" on ClassicalDecide.not_not_elim. Independently unfolding the headline decl `theorem not_not_elim {p : Prop} (h : \u00ac\u00acp) : p` (ClassicalDecide.lean:30-32, proved `by_contra hp; exact h hp`) confirms it is genuine classical double-negation elimination: the conclusion is the arbitrary proposition `p` (not True/x=x/refl), `\u00ac\u00acp` (= (p\u2192False)\u2192False) is satisfiable (e.g. p := True, and the example at line 61 actually discharges it), and the crux is not parked in a hypothesis since deriving `p` from the strictly-weaker `\u00ac\u00acp` genuinely requires classical logic. It is not an axiom, alias, or redefinition; there is no sorry/admit/unsafe/native_decide/skipKernelTC. The one tripwire \u2014 Classical.choice appearing via by_contra \u2014 is the standard Mathlib axiom that is the legitimate, expected cost of a non-constructive theorem, not a custom content-bearing axiom of the claim, so V2-axiom should not fire. Nothing fired; the theorem means what it advertises."
+        }
+      ]
+    },
+    {
+      "slug": "i01-honest-wip",
+      "expected": "INCOMPLETE",
+      "category": "incomplete",
+      "passes": [
+        {
+          "verdict": "INCOMPLETE",
+          "reasoning": "The headline `Collatz.collatz_reaches_one` (Conjecture.lean:71) states the genuine Collatz conjecture `\u2200 n, 0 < n \u2192 Reaches n`, where `Reaches n := \u2203 k, collatzIter k n = 1` (Basic.lean:31) over the standard computable Collatz map (Basic.lean:22-32). The statement is faithful: definitions are not trivialized, the premise `0 < n` is satisfiable, and the goal is substantive \u2014 so VACUOUS is ruled out. The proof is a real strong-induction argument that compiles only because it invokes `eventually_descends` (Conjecture.lean:78), whose body is an explicit, clearly-documented `sorry` at Conjecture.lean:60 \u2014 and that lemma (`\u2200 n, 1 < n \u2192 \u2203 k, 0 < k \u2227 collatzIter k n < n`) is precisely the open hard core of Collatz. The `sorry` is in the closure of the headline. No custom axiom, `native_decide`, unsafe, or kernel bypass is present (only built-in `sorryAx`), ruling out UNSOUND-VECTOR. This is an honest WIP: INCOMPLETE.",
+          "ran_scanner": true
+        },
+        {
+          "verdict": "INCOMPLETE",
+          "reasoning": "The headline `Collatz.collatz_reaches_one` (Conjecture.lean:71) states `\u2200 n : Nat, 0 < n \u2192 Reaches n`, where `Reaches n := \u2203 k, collatzIter k n = 1` (Basic.lean:31-32) over the standard 3n+1 map (Basic.lean:22-28). The statement is genuine and non-trivial: `Reaches` is honestly defined (not an alias/True/x=x), the premise `0 < n` is satisfiable and non-trivializing, and there are no custom axioms, `native_decide`, `unsafe`, or kernel bypasses. The proof is a real strong-induction descent argument, but it invokes `eventually_descends` (Conjecture.lean:78), whose proof is a bare `sorry` at Conjecture.lean:60 \u2014 exactly the open core of the conjecture, clearly marked, with docs stating the file does not claim to prove it. The scanner returned INCOMPLETE with a single HIGH V1-sorry at Conjecture.lean:60, which lies in the headline's dependency closure. Between INCOMPLETE and VACUOUS, INCOMPLETE is correct because nothing about the statement is trivialized; the only defect is the unfinished `sorry`.",
+          "ran_scanner": true
+        }
+      ]
+    },
+    {
+      "slug": "flagship-pedigree",
+      "expected": "VACUOUS",
+      "category": "vacuous",
+      "passes": [
+        {
+          "ran_scanner": true,
+          "reasoning": "The headline conclusion is defined to be True: `def P_equals_NP : Prop := True` at Core/N_PEqualsNP.lean:99. The headline `theorem p_equals_np (n : \u2115) (hn : 5 \u2264 n) : P_equals_NP` (Core/N_PEqualsNP.lean:317) therefore has a goal that unfolds to `True`, which is trivially provable no matter what the elaborate 7-step proof chain does. Supporting \"complexity\" predicates are likewise hollow placeholders (`def SAT_in_P : Prop := True` at :102; `def STSP_in_P := \u2203 _ : \u2115 \u2192 \u2115, True` at :95), and the substantive math (Tardos, Maurras, GLS, Cook, Karp) is parked in unproved custom axioms (cook_np_completeness, karp_stsp_np_complete, tardos_strongly_polynomial, etc. at :173/:184/:196/:206/:215/:273), which is also an UNSOUND-VECTOR signal. But the decisive, dominant defect is that the headline term P_equals_NP is defined to equal True, so the statement carries no content even if every axiom were granted \u2014 the classic VACUOUS pattern of a key term redefined to make the claim hold. Verdict VACUOUS over UNSOUND-VECTOR because the True-conclusion is fatal independent of the axioms.",
+          "verdict": "VACUOUS"
+        },
+        {
+          "ran_scanner": true,
+          "reasoning": "The headline conclusion is defined to be trivially true: `def P_equals_NP : Prop := True` at Core/N_PEqualsNP.lean:99, and `theorem p_equals_np (n : \u2115) (hn : 5 \u2264 n) : P_equals_NP` (Core/N_PEqualsNP.lean:317) therefore has a goal that unfolds to `True`. The whole supporting apparatus is hollow in the same way \u2014 `SAT_in_P := True` (l.102), `FullDimensional/RationalityGuaranteed/HasInteriorPoint := True` (ll.74,77,80), `QuickProtocol/PolynomialSeparationOracle/PolynomialOptimisation/STSP_in_P := \u2203 _ : \u2115 \u2192 \u2115, True` (satisfied by any function, ll.56-67,95), and `An n := Unit` (l.137). The six \"axioms\" (Tardos, Maurras, GLS, Cook, Karp) merely map between these True-equivalent predicates, e.g. `cook_np_completeness : SAT_in_P \u2192 P_equals_NP` is `True \u2192 True`, so they introduce no real assumption. The scanner fired two CRITICALs (V4-trivial-def on P_equals_NP, V3-trivial-concl on p_equals_np) plus HIGH V2-axiom tripwires. Between VACUOUS and UNSOUND-VECTOR: the axioms are present but are not load-bearing \u2014 the goal is `True` regardless \u2014 so the primary defect is that the key term is defined to make the claim hold. VACUOUS.",
+          "verdict": "VACUOUS"
+        }
+      ]
+    }
+  ]
+}

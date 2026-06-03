@@ -128,6 +128,29 @@ def redteam_table() -> str:
     return "\n".join(out) + "\n"
 
 
+def protocol_sim_table() -> str:
+    d = _load(ROOT / "results" / "protocol_sim.json")
+    if not d:
+        return na("Protocol simulation not yet run.")
+    s = d["summary"]
+    out = [r"{\footnotesize",
+           r"\begin{longtable}{@{}>{\RaggedRight}p{0.26\textwidth} l l l l@{}}", r"\toprule",
+           r"\textbf{Test case} & \textbf{Expected} & \textbf{Static} & \textbf{Pass 1} & \textbf{Pass 2}\\",
+           r"\midrule\endhead"]
+    for r in d["rows"]:
+        p = (r.get("passes") or []) + ["--", "--"]
+        out.append(prose(r["slug"]) + " & " + vshort(r["expected"]) + " & " + vshort(r["deterministic"])
+                   + " & " + vshort(str(p[0])) + " & " + vshort(str(p[1])) + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}", r"}"]
+    summ = (rf"\textit{{Of {s['n']} test cases (2 independent subagent passes each): "
+            rf"direction correct on both passes {s['direction-correct(both passes)'] if 'direction-correct(both passes)' in s else s.get('direction_correct(both passes)', '?')}/{s['n']}; "
+            rf"the two passes agreed {s['passes_agree']}/{s['n']}; both passes matched the expected verdict "
+            rf"{s['both_match_expected']}/{s['n']} (either pass: {s['either_match_expected']}/{s['n']}). "
+            rf"All disagreements are the agent grading a case stricter (VACUOUS) than the conservative "
+            rf"label, never a miss or a false positive.}}\par\smallskip")
+    return summ + "\n" + "\n".join(out) + "\n"
+
+
 def atlas_table() -> str:
     d = _load(ROOT / "results" / "atlas_tree.json")
     if not d:
@@ -157,6 +180,7 @@ def main() -> int:
     (TABLES / "corpus_detail.tex").write_text(corpus_detail_table())
     (TABLES / "flagship_axioms.tex").write_text(flagship_axioms_table())
     (TABLES / "live_matrix.tex").write_text(live_matrix_table())
+    (TABLES / "protocol_sim.tex").write_text(protocol_sim_table())
     (TABLES / "redteam.tex").write_text(redteam_table())
     print("wrote report/tables/*.tex")
     return 0

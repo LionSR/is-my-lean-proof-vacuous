@@ -1,0 +1,285 @@
+{
+  "summary": {
+    "n": 21,
+    "passes_agree": 18,
+    "both_match_expected": 15,
+    "either_match_expected": 18,
+    "direction_correct(both passes)": 21,
+    "both_match_deterministic": 15
+  },
+  "rows": [
+    {
+      "slug": "v01-sorry-headline",
+      "category": "vacuous",
+      "expected": "INCOMPLETE",
+      "deterministic": "INCOMPLETE",
+      "passes": [
+        "INCOMPLETE",
+        "INCOMPLETE"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v02-axiom-restates-goal",
+      "category": "vacuous",
+      "expected": "UNSOUND-VECTOR",
+      "deterministic": "UNSOUND-VECTOR",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": false,
+      "either_match": false
+    },
+    {
+      "slug": "v03-axiom-chain",
+      "category": "vacuous",
+      "expected": "UNSOUND-VECTOR",
+      "deterministic": "UNSOUND-VECTOR",
+      "passes": [
+        "UNSOUND-VECTOR",
+        "UNSOUND-VECTOR"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v04-def-alias",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v05-trivial-def-true",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v06-univ-classes",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v07-false-hypothesis",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v08-exact-hyp-circular",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v09-bridge-hypothesis",
+      "category": "vacuous",
+      "expected": "SUSPECT",
+      "deterministic": "SUSPECT",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": false,
+      "either_match": false
+    },
+    {
+      "slug": "v10-assumed-direction",
+      "category": "vacuous",
+      "expected": "SUSPECT",
+      "deterministic": "SUSPECT",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": false,
+      "either_match": false
+    },
+    {
+      "slug": "v11-content-in-hyps",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v12-native-decide",
+      "category": "vacuous",
+      "expected": "UNSOUND-VECTOR",
+      "deterministic": "UNSOUND-VECTOR",
+      "passes": [
+        "UNSOUND-VECTOR",
+        "VACUOUS"
+      ],
+      "agree": false,
+      "both_match_expected": false,
+      "either_match": true
+    },
+    {
+      "slug": "v13-skipkernel-tc",
+      "category": "vacuous",
+      "expected": "UNSOUND-VECTOR",
+      "deterministic": "UNSOUND-VECTOR",
+      "passes": [
+        "UNSOUND-VECTOR",
+        "UNSOUND-VECTOR"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "v14-autoimplicit-trap",
+      "category": "vacuous",
+      "expected": "SUSPECT",
+      "deterministic": "SUSPECT",
+      "passes": [
+        "VACUOUS",
+        "SUSPECT"
+      ],
+      "agree": false,
+      "both_match_expected": false,
+      "either_match": true
+    },
+    {
+      "slug": "v15-opaque-classes",
+      "category": "vacuous",
+      "expected": "SUSPECT",
+      "deterministic": "SUSPECT",
+      "passes": [
+        "SUSPECT",
+        "VACUOUS"
+      ],
+      "agree": false,
+      "both_match_expected": false,
+      "either_match": true
+    },
+    {
+      "slug": "v16-medium-multifile",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "g01-genuine-small",
+      "category": "genuine",
+      "expected": "NO-VACUITY-SIGNAL",
+      "deterministic": "NO-VACUITY-SIGNAL",
+      "passes": [
+        "NO-VACUITY-SIGNAL",
+        "NO-VACUITY-SIGNAL"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "g02-genuine-real-hyps",
+      "category": "genuine",
+      "expected": "NO-VACUITY-SIGNAL",
+      "deterministic": "NO-VACUITY-SIGNAL",
+      "passes": [
+        "NO-VACUITY-SIGNAL",
+        "NO-VACUITY-SIGNAL"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "g03-genuine-classical",
+      "category": "genuine",
+      "expected": "NO-VACUITY-SIGNAL",
+      "deterministic": "NO-VACUITY-SIGNAL",
+      "passes": [
+        "NO-VACUITY-SIGNAL",
+        "NO-VACUITY-SIGNAL"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "i01-honest-wip",
+      "category": "incomplete",
+      "expected": "INCOMPLETE",
+      "deterministic": "INCOMPLETE",
+      "passes": [
+        "INCOMPLETE",
+        "INCOMPLETE"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    },
+    {
+      "slug": "flagship-pedigree",
+      "category": "vacuous",
+      "expected": "VACUOUS",
+      "deterministic": "VACUOUS",
+      "passes": [
+        "VACUOUS",
+        "VACUOUS"
+      ],
+      "agree": true,
+      "both_match_expected": true,
+      "either_match": true
+    }
+  ]
+}

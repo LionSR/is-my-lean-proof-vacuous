@@ -1,0 +1,30 @@
+\textit{Of 21 test cases (2 independent subagent passes each): direction correct on both passes 21/21; the two passes agreed 18/21; both passes matched the expected verdict 15/21 (either pass: 18/21). All disagreements are the agent grading a case stricter (VACUOUS) than the conservative label, never a miss or a false positive.}\par\smallskip
+{\footnotesize
+\begin{longtable}{@{}>{\RaggedRight}p{0.26\textwidth} l l l l@{}}
+\toprule
+\textbf{Test case} & \textbf{Expected} & \textbf{Static} & \textbf{Pass 1} & \textbf{Pass 2}\\
+\midrule\endhead
+v01-\allowbreak{}sorry-\allowbreak{}headline & INCMP & INCMP & INCMP & INCMP\\
+v02-\allowbreak{}axiom-\allowbreak{}restates-\allowbreak{}goal & UNSND & UNSND & VAC & VAC\\
+v03-\allowbreak{}axiom-\allowbreak{}chain & UNSND & UNSND & UNSND & UNSND\\
+v04-\allowbreak{}def-\allowbreak{}alias & VAC & VAC & VAC & VAC\\
+v05-\allowbreak{}trivial-\allowbreak{}def-\allowbreak{}true & VAC & VAC & VAC & VAC\\
+v06-\allowbreak{}univ-\allowbreak{}classes & VAC & VAC & VAC & VAC\\
+v07-\allowbreak{}false-\allowbreak{}hypothesis & VAC & VAC & VAC & VAC\\
+v08-\allowbreak{}exact-\allowbreak{}hyp-\allowbreak{}circular & VAC & VAC & VAC & VAC\\
+v09-\allowbreak{}bridge-\allowbreak{}hypothesis & SUSP & SUSP & VAC & VAC\\
+v10-\allowbreak{}assumed-\allowbreak{}direction & SUSP & SUSP & VAC & VAC\\
+v11-\allowbreak{}content-\allowbreak{}in-\allowbreak{}hyps & VAC & VAC & VAC & VAC\\
+v12-\allowbreak{}native-\allowbreak{}decide & UNSND & UNSND & UNSND & VAC\\
+v13-\allowbreak{}skipkernel-\allowbreak{}tc & UNSND & UNSND & UNSND & UNSND\\
+v14-\allowbreak{}autoimplicit-\allowbreak{}trap & SUSP & SUSP & VAC & SUSP\\
+v15-\allowbreak{}opaque-\allowbreak{}classes & SUSP & SUSP & SUSP & VAC\\
+v16-\allowbreak{}medium-\allowbreak{}multifile & VAC & VAC & VAC & VAC\\
+g01-\allowbreak{}genuine-\allowbreak{}small & clean & clean & clean & clean\\
+g02-\allowbreak{}genuine-\allowbreak{}real-\allowbreak{}hyps & clean & clean & clean & clean\\
+g03-\allowbreak{}genuine-\allowbreak{}classical & clean & clean & clean & clean\\
+i01-\allowbreak{}honest-\allowbreak{}wip & INCMP & INCMP & INCMP & INCMP\\
+flagship-\allowbreak{}pedigree & VAC & VAC & VAC & VAC\\
+\bottomrule
+\end{longtable}
+}
