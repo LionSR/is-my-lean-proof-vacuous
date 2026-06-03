@@ -94,22 +94,31 @@ The kernel records this as \code{sorryAx}. Often hidden behind ``no sorries in t
 \item[V2 --- Unsoundness vector.] The artifact compiles only via an escape hatch: a
 project \code{axiom}/\code{constant} (the claim is \emph{assumed}); \code{native\_decide}
 / \code{ofReduceBool} (trusts the compiler, not the kernel); \code{unsafe} /
-\code{lcProof} / \code{unsafeCast} (bypass the type system); or
-\code{set\_option debug.skipKernelTC true} (the kernel type checker is switched off).
+\code{lcProof} / \code{unsafeCast} (bypass the type system);
+\code{set\_option debug.skipKernelTC true} (the kernel type checker is switched off); or a
+locally-declared \code{class}/\code{structure} whose field carries the crux, pulled in through
+an instance binder that is never constructed (\code{V2-class-laundering}) --- an axiom
+laundered through the typeclass system.
 \item[V3 --- Triviality.] The statement is logically empty: the goal reduces to
-\code{True} or to a reflexive \code{x = x}, or a hypothesis is unsatisfiable (\code{0 = 1},
-\code{x $\neq$ x}) so the implication is \emph{vacuously} true.
+\code{True} or to a reflexive \code{x = x}, the conclusion is a tautology that holds without
+using any hypothesis (\code{V3-tautology-concl}), or a hypothesis is unsatisfiable
+(\code{0 = 1}, \code{x $\neq$ x}) so the implication is \emph{vacuously} true.
 \item[V4 --- Definitional vacuity / aliasing.] The key terms are defined to make the
 statement hold: \code{def NP := P} (so \code{P = NP} is \code{rfl}), \code{def P\_eq\_NP
-:= True}, a class as \code{Set.univ} or \code{$\emptyset$}, or an \code{opaque} headline
-term that cannot be unfolded or refuted.
+:= True}, a class as \code{Set.univ} or \code{$\emptyset$}, two terms that reduce to the same
+definition only after unfolding (\code{V4-alias-indirect}, a hidden alias with no literal
+\code{def NP := P}), or an \code{opaque} headline term that cannot be unfolded or refuted.
 \item[V5 --- Assumed goal / bridge hypotheses.] The crux is moved into a premise: a
 conclusion-shaped hypothesis, an assumed hard implication \code{Hard $\to$ Goal}, a
 ``bridge''/``oracle''/``connection'' hypothesis, or a trivial conclusion guarded by
 substantive hypotheses. The theorem $(\text{crux}) \to \text{crux}$ is true and useless.
 \item[V6 --- Faithfulness gap.] No technical defect --- but the statement, fully
 unfolded, is not the intended one (wrong machine model, missing polynomial bound, swapped
-quantifiers, narrowed scope). Only human/agent reading detects this.
+quantifiers, narrowed scope, or an \emph{extra hypothesis} absent from the source). Two narrow
+sub-cases are caught deterministically by Layer~1 --- an undefined headline term silently
+generalised under \code{autoImplicit} (\code{V6-autoimplicit-undef}), and a formal hypothesis
+not present in the declaration's source statement (\code{V6-extra-hyp}) --- but the general
+case is decided only by human/agent reading.
 \end{description}
 
 \section{The detector}\label{sec:detector}
@@ -118,15 +127,25 @@ The detector is three layers, ordered by cost and by strength of guarantee.
 \subsection{Layer 1 --- deterministic static scan}
 A dependency-free Python package (\code{vacuity}) parses Lean source with a
 comment/string-aware lexer (ported and extended from the author's MIPStar/TN audit tooling)
-and runs five analyzers, each emitting findings with a severity and a stable rule id:
-\code{tokens} (V1/V2 escape hatches and meaning-changing \code{set\_option}s including
-\code{autoImplicit}), \code{aliasing} (V2 axioms/\code{opaque}, V4 trivial/aliased defs),
-\code{triviality} (V3), and \code{bridges} (V5 bridge / extra-hypothesis smuggling). It
-needs no build, runs in milliseconds, and is intentionally \emph{conservative}: heuristic
-rules are tripwires for review, calibrated so genuine code is not flagged (see
-Section~\ref{sec:eval}). Complexity-class heuristics for \code{P}/\code{NP} fire only in a
-genuine complexity context, so an ordinary point or polynomial named \code{P} does not
-trigger them.
+and runs seven analyzers, each emitting findings with a severity and a stable rule id:
+\code{tokens} (V1 \code{sorry}/\code{admit}; V2 \code{native\_decide}/\code{unsafe};
+kernel-bypassing \code{set\_option}s incl.\ \code{debug.skipKernelTC} and \code{autoImplicit});
+\code{aliasing} (V2 custom axioms / \code{opaque}; V4 trivial/aliased defs, incl.\
+\code{V4-alias-indirect} for hidden aliases); \code{triviality} (V3 trivial / reflexive /
+tautological goals and unsatisfiable hypotheses); \code{bridges} (V5 bridge / assumed-thesis /
+content parked in hypotheses); \code{autoimplicit} (\code{V6-autoimplicit-undef}: a headline
+equality whose capitalised sides are defined nowhere and so are silently generalised under
+\code{autoImplicit}); \code{class-laundering} (\code{V2-class-laundering}: a crux hidden in an
+unconstructed typeclass field); and \code{srcfaith} (\code{V6-extra-hyp}: a formal hypothesis
+absent from the declaration's source docstring). A \code{resolve} helper performs bounded
+definitional unfolding (of \code{def}/\code{abbrev} bodies and \code{notation}) so the
+aliasing, triviality and bridge analyzers see through indirection. It needs no build, runs in
+milliseconds, and is intentionally \emph{conservative}: heuristic rules are tripwires for
+review, calibrated so genuine code is not flagged (see Section~\ref{sec:eval}). Complexity-class
+heuristics for \code{P}/\code{NP} fire only in a genuine complexity context, so an ordinary
+point or polynomial named \code{P} does not trigger them. Every finding also carries a
+calibrated \emph{confidence band} (high $\ge 0.8$, medium $\ge 0.5$, else low;
+\code{vacuity/palette.py}), colour-coded identically in the terminal and the report.
 
 \subsection{Layer 2 --- kernel axiom audit}
 \code{scripts/lean\_axiom\_probe.py} builds the repository, imports the module that defines
@@ -140,9 +159,21 @@ stands (and a non-building ``machine-verified'' artifact is itself a red flag).
 \subsection{Layer 3 --- agent-driven faithfulness review}
 Layers 1--2 certify soundness and completeness \emph{for the stated theorem}; they cannot
 judge V6. The skill instructs the agent to unfold every identifier in the headline to
-primitives and check it against the standard definition --- redefined classes, aliases,
-the conjecture-as-axiom, content parked in hypotheses. This is the one step that requires
-reasoning rather than parsing.
+primitives and check it \emph{against the source} --- redefined classes, aliases, the
+conjecture-as-axiom, content parked in hypotheses, and any hypothesis the formalization adds
+that the source statement lacks. The source of truth is taken three-tiered: the declaration's
+own \code{/--\,\dots\,-/} docstring, a dataset's \code{targets.yaml}, or --- when the repo
+ships a paper or blueprint --- its LaTeX. This is the one step that needs reasoning rather
+than parsing.
+
+\paragraph{LaTeX paper vs.\ Lean.} When a repo ships a paper/blueprint \code{.tex}, that
+LaTeX is the authority on what each theorem claims. \code{vacuity.texsource} extracts every
+theorem environment (standard ones plus any declared via \code{\textbackslash newtheorem})
+from the repo's \code{.tex}, the scanner emits a note when LaTeX is present, and
+\code{scripts/tex\_lean\_compare.py} pairs each LaTeX statement with its Lean counterpart so
+the hypotheses and conclusion can be diffed --- the Lean must not add hypotheses the paper
+lacks, nor weaken the conclusion. (For the flagship, \code{ArXiv\_v3\_Main.tex} is detected
+and laid beside \code{p\_equals\_np}.)
 
 \subsection{Verdict aggregation}
 Findings collapse to one verdict, worst-first:
@@ -198,7 +229,7 @@ not reproducible as published.
 As a second, very different real-world test we ran the per-folder scanner
 (\code{scripts/scan\_tree.py}) over \code{facebookresearch/atlas-lean} (ATLAS) ---
 26 undergraduate/graduate textbooks autoformalized by LLMs, 2{,}653 Lean files,
-$\sim$43k declarations, advertised as 92.7\% proved. One verdict per textbook
+$\sim$37k declarations, advertised as 92.7\% proved. One verdict per textbook
 (verdicts abbreviated: \textbf{VAC}=VACUOUS, \textbf{UNSND}=UNSOUND-VECTOR,
 \textbf{SUSP}=SUSPECT, \textbf{INCMP}=INCOMPLETE, \textbf{clean}=NO-VACUITY-SIGNAL):
 
@@ -236,7 +267,8 @@ the \code{UNSOUND-VECTOR} headline (``custom axiom / native\_decide'') over-stat
 the right description is ``one laundered-typeclass assumption amid hundreds of honest
 \code{sorry}s'' (LieGroups); and (ii) \code{V5-assumed-thesis} has a false-positive mode
 when a hypothesis and the goal share a predicate but apply it to \emph{different}
-subjects (e.g.\ \code{Nonempty (RealizingRepData $\theta$ N)} vs.\ \code{… M}). These are
+subjects (RealAnalysis's \code{squeeze\_theorem}, whose bounding hypotheses share vocabulary
+with the goal but are genuinely distinct). These are
 exactly the calls a static layer cannot make and Layer 2 can --- the division of labour
 the architecture intends.
 
