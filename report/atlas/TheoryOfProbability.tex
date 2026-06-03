@@ -35,11 +35,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{ballot\_theorem, birkhoff\_ergodic\_theorem, ProbabilityTheory.bochner\_theorem, central\_limit\_theorem, caratheodory\_extension\_theorem, cramer\_theorem, domain\_of\_attraction\_theorem, dominated\_convergence\_theorem, fubini\_theorem, kolmogorov\_continuity\_theorem, StochasticMatrix.kolmogorov\_cycle\_theorem, kolmogorov\_three\_series\_theorem, monotone\_convergence\_theorem, pi\_lambda\_theorem, prokhorov\_theorem}
 \item \textbf{Scanned:} 111 file(s), 499 declaration(s)
-\item \textbf{Findings:} LOW=4, MEDIUM=11, HIGH=45
+\item \textbf{Findings:} LOW=49, MEDIUM=11, HIGH=45
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
-\par\smallskip The scan also surfaced: 44 finding(s) of unfinished proofs (`sorry`/`admit`); 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 3 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 45 finding(s) of statements that may not mean the intended claim; 44 finding(s) of unfinished proofs (`sorry`/`admit`); 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 3 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -103,10 +103,55 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:86} & `lemma scheffe\_lemma` has a conclusion-shaped hypothesis `hnorm`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:124} & `lemma tendsto\_eLpNorm\_of\_tendsto\_eLpNorm\_sub` has a conclusion-shaped hypothesis `h`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:201} & `theorem L1\_convergence\_imp\_norm\_convergence` has a conclusion-shaped hypothesis `hL1`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Blumenthal01.lean:30} & `germSigmaAlgebraZero\_eq\_iInf`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DominatedConvergence.lean:26} & `dominated\_convergence\_theorem`: hypothesis `h\_lim` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/KolmogorovThreeSeries.lean:206} & `theorem ae\_tendsto\_of\_ae\_eventually\_eq\_and\_ae\_tendsto` assumes the hard implication as hypothesis `hf`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KolmogorovThreeSeries.lean:206} & `ae\_tendsto\_of\_ae\_eventually\_eq\_and\_ae\_tendsto`: hypothesis `hf` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/KolmogorovThreeSeries.lean:331} & `lemma ae\_tendsto\_truncatedRV\_of\_bdd` assumes the hard implication as hypothesis `hY\_tend`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KolmogorovThreeSeries.lean:331} & `ae\_tendsto\_truncatedRV\_of\_bdd`: hypothesis `hY\_tend` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LindebergFeller.lean:65} & `lindeberg\_charFun\_product\_tendsto`: hypothesis `hvar` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LindebergFeller.lean:88} & `lindeberg\_feller\_clt\_triangular`: hypothesis `hvar` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:71} & `comap\_inter\_preimage`: hypothesis `X` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:72} & `comap\_inter\_preimage`: hypothesis `C` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/MarkovChainFDD.lean:92} & `lemma lintegral\_measurable\_extension` assumes the hard implication as hypothesis `hmarkov`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/MarkovChainFDD.lean:148} & `theorem markov\_chain\_fdd\_aux` assumes the hard implication as hypothesis `hmarkov`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:272} & `markov\_chain\_finite\_dimensional\_distributions`: hypothesis `hmarkov` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovPropertyBM.lean:85} & `markov\_property\_condExp`: hypothesis `hg\_int` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MonotoneConvergence.lean:24} & `monotone\_convergence\_theorem`: hypothesis `hf\_lim` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:163} & `sllnSubseq\_spec`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:215} & `ES\_sllnSubseq\_pos`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:255} & `chebyshev\_subseq\_bound`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:303} & `summable\_chebyshev\_subseq`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:368} & `ES\_sllnSubseq\_upper\_bound`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:384} & `ES\_subseq\_ratio\_tendsto\_one`: hypothesis `hES\_top` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PiLambdaSystem.lean:20} & `pi\_lambda\_theorem`: hypothesis `hS` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:174} & `elem\_symm\_poly\_tendsto\_poisson`: hypothesis `hSumTendsto` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:191} & `poisson\_convergence`: hypothesis `hBernoulli` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:193} & `poisson\_convergence`: hypothesis `hMeas` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:195} & `poisson\_convergence`: hypothesis `hSumTendsto` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SkorokhodRepresentation.lean:21} & `skorokhod\_representation`: hypothesis `hconv` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovBM.lean:39} & `strong\_markov\_property\_bm`: hypothesis `hB\_indep` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:31} & `identDistrib\_tail`: hypothesis `hX\_id` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:125} & `strong\_markov\_iid\_identDistrib`: hypothesis `hX\_id` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:272} & `strong\_markov\_iid\_iIndepFun`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:275} & `strong\_markov\_iid\_iIndepFun`: hypothesis `hfX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:395} & `strong\_markov\_iid\_indep\_past`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:398} & `strong\_markov\_iid\_indep\_past`: hypothesis `hfX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:552} & `strong\_markov\_iid`: hypothesis `hX\_id` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:553} & `strong\_markov\_iid`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:556} & `strong\_markov\_iid`: hypothesis `hfX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubmartingaleUIConvergence.lean:26} & `tendsto\_integral\_norm\_zero\_of\_tendsto\_eLpNorm`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubmartingaleUIConvergence.lean:65} & `eLpNorm\_bound\_of\_L1\_tendsto`: hypothesis `hL1` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:21} & `ennreal\_tendsto\_zero\_of\_squeeze`: hypothesis `ha` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:38} & `scheffe\_hn\_tendsto\_ae`: hypothesis `hae` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:85} & `scheffe\_lemma`: hypothesis `hae` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:86} & `scheffe\_lemma`: hypothesis `hnorm` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:124} & `tendsto\_eLpNorm\_of\_tendsto\_eLpNorm\_sub`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:155} & `eLpNorm\_uniformly\_bounded\_of\_tendsto\_eLpNorm\_sub`: hypothesis `hL1` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:200} & `L1\_convergence\_imp\_norm\_convergence`: hypothesis `hg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:201} & `L1\_convergence\_imp\_norm\_convergence`: hypothesis `hL1` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:295} & `ui\_L1\_norm\_convergence\_tfae`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WaldSecondEquation.lean:104} & `wald\_cross\_terms\_zero`: hypothesis `haesm` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

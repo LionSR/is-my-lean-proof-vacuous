@@ -35,11 +35,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{time\_hierarchy\_theorem, SpaceComplexity.space\_hierarchy\_theorem, RecursionTheorem.recursion\_theorem, TuringMachine.recursion\_theorem, TuringMachine.fixed\_point\_theorem, TuringMachine.A\_TM\_not\_decidable\_via\_recursion\_theorem}
 \item \textbf{Scanned:} 44 file(s), 946 declaration(s)
-\item \textbf{Findings:} MEDIUM=1, HIGH=73
+\item \textbf{Findings:} LOW=33, MEDIUM=1, HIGH=73
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
-\par\smallskip The scan also surfaced: 71 finding(s) of unfinished proofs (`sorry`/`admit`); 3 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 71 finding(s) of unfinished proofs (`sorry`/`admit`); 33 finding(s) of statements that may not mean the intended claim; 3 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -121,6 +121,39 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 {\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TuringMachines.lean:330} & `sorry` placeholder in source\\
 {\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TuringMachines.lean:377} & `sorry` placeholder in source\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CFGtoPDA.lean:394} & `lemma pushing\_stepCount\_split` has a conclusion-shaped hypothesis `h`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:137} & `derivesIn'\_snoc`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:197} & `leftmost\_step\_n`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:338} & `StepCount.to\_reaches`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:394} & `pushing\_stepCount\_split`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:457} & `pushing\_needs\_steps`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Complexity.lean:171} & `inP\_preimage\_of\_isPolyTimeComputableFunction`: hypothesis `hB` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Complexity.lean:177} & `inP\_of\_polyReducible\_inP`: hypothesis `hB` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConfigReachability.lean:56} & `exists\_branch\_of\_reflTransGen`: hypothesis `hreach` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:420} & `cnf\_derivesIn\_cost`: hypothesis `hd` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:711} & `map\_terminal\_split`: hypothesis `w` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1205} & `tree\_pump`: hypothesis `hh` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1278} & `cnf\_pumping\_core`: hypothesis `s` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1279} & `cnf\_pumping\_core`: hypothesis `hlen` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:129} & `parallel\_simulation`: hypothesis `M$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:129} & `parallel\_simulation`: hypothesis `M$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:130} & `parallel\_simulation`: hypothesis `hcov` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HierarchyTheorems.lean:318} & `diagLang\_ne`: hypothesis `h\_inj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NLStrictPSPACE.lean:78} & `isAsympBoundedBy\_trans\_isAsympDominated`: hypothesis `hhf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:501} & `PolyReducible.trans`: hypothesis `hAB` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:501} & `PolyReducible.trans`: hypothesis `hBC` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:845} & `conjoinClauses\_is3CNF`: hypothesis `h3` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:171} & `degreeOf\_indicator\_term\_le`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:234} & `arithmetize\_eq\_of\_equiv`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:298} & `equiv\_robp\_agreement\_prob\_eq\_one`: hypothesis `hequiv` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyTimeReducibility.lean:21} & `inP\_of\_polyTimeReducible`: hypothesis `hB` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Probabilistic.lean:316} & `amplification\_lemma\_exp`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Probabilistic.lean:435} & `eqROBP\_soundness\_bound`: hypothesis `extractPt` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RecursionTheorem.lean:85} & `recursion\_theorem\_language`: hypothesis `t` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATCoNPHard.lean:135} & `PolyReducible.compl\_left`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATInIP.lean:219} & `acceptProb\_ge\_of\_all\_accept`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATInIP.lean:235} & `acceptProb\_le\_of\_all\_reject`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpaceComplexity.lean:724} & `NTM.canYield\_of\_le`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpaceComplexity.lean:1313} & `buildTQBFFormula\_correct`: hypothesis `hSpace` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

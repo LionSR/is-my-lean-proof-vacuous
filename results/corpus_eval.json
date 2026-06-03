@@ -154,7 +154,8 @@
       ],
       "fired_rules": [
         "V5-assumed-direction",
-        "V5-bridge-named"
+        "V5-bridge-named",
+        "V6-extra-hyp"
       ],
       "missing_rules": []
     },
@@ -291,7 +292,9 @@
       "exact": true,
       "flagged": false,
       "expected_rules": [],
-      "fired_rules": [],
+      "fired_rules": [
+        "V6-extra-hyp"
+      ],
       "missing_rules": []
     },
     {

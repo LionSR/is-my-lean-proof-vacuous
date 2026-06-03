@@ -225,6 +225,23 @@ def test_autoimplicit_undefined_headline(tmp_path: Path):
     assert v.label == "SUSPECT"
 
 
+def test_extra_hypothesis_vs_source():
+    from vacuity.srcfaith import analyze_source_faithfulness
+    # hypothesis `Summable M` is NOT in the source docstring and shares the conclusion's
+    # vocabulary -> advisory V6-extra-hyp (LOW); but when the source DOES mention it, no flag.
+    flagged = parse_decls(
+        "/-- If the partial sums converge then the limit f is continuous. -/\n"
+        "theorem t (f : Nat -> Real) (hM : Summable f) : Continuous g := by sorry\n")
+    f1 = analyze_source_faithfulness(flagged)
+    in_source = parse_decls(
+        "/-- If f is summable and continuous then g is continuous. -/\n"
+        "theorem t (f : Nat -> Real) (hM : Summable f) : Continuous g := by sorry\n")
+    f2 = analyze_source_faithfulness(in_source)
+    # both are LOW at most (never a verdict-driver)
+    assert all(x.severity.name == "LOW" for x in f1 + f2)
+    assert "Summable" not in " ".join(x.evidence for x in f2)  # mentioned in source -> not flagged
+
+
 def test_formula_hypothesis_not_unsatisfiable():
     # `2*g - 2 = -2*n + degR` (Riemann-Hurwitz) must NOT be read as `2 = -2`.
     decls = parse_decls("theorem rh (g n degR : Int) (h : 2 * g - 2 = -2 * n + degR) : True := trivial\n")

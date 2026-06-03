@@ -35,11 +35,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{ErdosKoRado.erdos\_ko\_rado\_theorem, SetSystems.sperner\_theorem, sidorenko\_conjecture, HardyRamanujan.mertens\_theorem, SimpleGraph.hadwiger\_conjecture, Discrepancy.komlos\_conjecture, ryser\_conjecture, ryser\_brualdi\_stein\_conjecture, mertens\_theorem, SpaceFillingCurve.hilbertCurve\_dyadic\_property, SpaceFillingCurve.hilbertCurve\_surjective, SpaceFillingCurve.hilbertCurve\_dyadic\_bound, SpaceFillingCurve.hilbertCurve\_dist\_holder, SpaceFillingCurve.hilbert\_curve\_holder\_half, SpaceFillingCurve.hilbert\_curve\_exists, TournamentHamiltonCycles.bregman\_theorem}
 \item \textbf{Scanned:} 141 file(s), 1151 declaration(s)
-\item \textbf{Findings:} LOW=2, MEDIUM=41, HIGH=182
+\item \textbf{Findings:} LOW=77, MEDIUM=41, HIGH=182
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{INCOMPLETE}: it contains 182 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
-\par\smallskip The scan also surfaced: 22 finding(s) of logically trivial or vacuously-true statements; 21 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 75 finding(s) of statements that may not mean the intended claim; 22 finding(s) of logically trivial or vacuously-true statements; 21 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -270,8 +270,83 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 182 \code{sorry}/\code{
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GraphContainers.lean:106} & `theorem container\_algorithm\_deterministic` has a conclusion-shaped hypothesis `hfp\_eq`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GraphContainers.lean:319} & `lemma exponent\_tends\_to\_neg\_inf` has a conclusion-shaped hypothesis `hp\_growth`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/TriangleUpperTail.lean:24} & `theorem erdosRenyiTriangleUpperTailProb\_nonneg` concludes a statically-true proposition\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/LLLRandomVariableModel.lean:43} & `indepSet\_of\_disjoint\_support`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/RamseyAlteration.lean:40} & `sum\_indicator\_eq\_monoSet`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/RamseyLowerBound.lean:77} & `card\_constrained`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/RamseyLowerBound.lean:85} & `card\_monoSet`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/TwoColorable.lean:45} & `card\_colorings\_all\_eq`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter10/BregmanMincHelpers.lean:41} & `tree\_identity`: hypothesis `$\tau$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter10/BregmanMincHelpers.lean:42} & `tree\_identity`: hypothesis `hP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/IndependentSets.lean:28} & `exists\_indepSet\_of\_sum\_le`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Sampling.lean:38} & `card\_four\_supersets`: hypothesis `e` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/SumFree.lean:53} & `card\_filter\_mul\_right`: hypothesis `B` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/TetrahedronFree.lean:28} & `card\_five\_supersets`: hypothesis `e` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/TetrahedronFree.lean:114} & `five\_set\_edges\_le\_seven`: hypothesis `hFree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/DominatingSet.lean:30} & `exists\_dominating\_from\_subset`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/CliqueNumber.lean:219} & `clique\_number\_first\_moment\_bound`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/CliqueNumber.lean:229} & `clique\_number\_second\_moment\_bound`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/CliqueNumber.lean:237} & `clique\_number\_two\_point\_concentration`: hypothesis `hf\_low` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/CliqueNumber.lean:238} & `clique\_number\_two\_point\_concentration`: hypothesis `hf\_high` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/HardyRamanujan.lean:44} & `chebyshev\_step`: hypothesis `hVarN` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/HardyRamanujan.lean:84} & `hardy\_ramanujan`: hypothesis `hf\_tendsto` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter4/MethodOfMoments.lean:25} & `theorem method\_of\_moments` assumes the hard implication as hypothesis `hmom`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/MethodOfMoments.lean:25} & `method\_of\_moments`: hypothesis `hmom` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Monotonicity.lean:64} & `condSet\_isUpperSet`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thresholds.lean:51} & `indicator\_exists\_le\_sum`: hypothesis `G` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thresholds.lean:72} & `restricted\_bernoulli\_sum\_le`: hypothesis `H` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thresholds.lean:96} & `first\_moment\_zero\_statement`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thresholds.lean:144} & `second\_moment\_one\_statement`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Triangles.lean:169} & `expectedTriangles\_tendsto\_zero`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Triangles.lean:193} & `triangleThreshold\_below`: hypothesis `hpn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Triangles.lean:267} & `triangle\_variance\_ratio\_tendsto\_zero`: hypothesis `hpn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Triangles.lean:324} & `triangleThreshold\_above`: hypothesis `hpn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Triangles.lean:364} & `triangle\_free\_whp\_gnp`: hypothesis `hpn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/VarianceBound.lean:27} & `variance\_isLittleO\_of\_deltaStar\_isLittleO`: hypothesis `h$\mu$\_tendsto` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/VarianceBound.lean:66} & `positive\_whp\_of\_deltaStar\_isLittleO`: hypothesis `h$\mu$\_tendsto` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/VarianceBound.lean:74} & `positive\_whp\_of\_deltaStar\_isLittleO`: hypothesis `hX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Discrepancy.lean:92} & `one\_sided\_chernoff`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Discrepancy.lean:140} & `card\_filter\_disc\_neg`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Discrepancy.lean:156} & `two\_sided\_chernoff`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/CompactnessArgument.lean:24} & `compactness\_argument`: hypothesis `hclosed` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/DirectedCycles.lean:104} & `consWalk\_length`: hypothesis `hadj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/DirectedCycles.lean:113} & `mem\_consWalk\_support`: hypothesis `hadj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/DirectedCycles.lean:135} & `consWalk\_support\_nodup`: hypothesis `hadj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/DirectedCycles.lean:152} & `consWalk\_tail\_nodup`: hypothesis `hadj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/HypergraphColoring.lean:82} & `hypergraph\_two\_coloring\_of\_LLL\_bound`: hypothesis `hedge\_degree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/HypergraphColoring.lean:123} & `k\_uniform\_hypergraph\_two\_colorable`: hypothesis `hedge\_degree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/HypergraphColoring.lean:159} & `edge\_degree\_bound\_of\_regular`: hypothesis `edges` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/HypergraphColoring2.lean:81} & `hypergraph\_two\_coloring\_6\_2\_4`: hypothesis `hedge\_weight` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/IndependentTransversal.lean:48} & `lll\_independent\_transversal\_equal\_parts`: hypothesis `h\_disjoint` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Chapter6/LopsidedLLL.lean:78} & `lemma avoidSet\_ge\_prod` takes a crux-named hypothesis `hkey`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/LopsidedLLL.lean:102} & `key\_bound`: hypothesis `hlop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/LopsidedLLL.lean:200} & `lopsided\_local\_lemma`: hypothesis `hlop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter6/LovaszLocalLemma.lean:47} & `relative\_product\_bound\_bounded`: hypothesis `hcond` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter9/Martingales.lean:123} & `shamir\_spencer\_chromatic\_four\_concentration`: hypothesis `h\_bounded\_diff` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChernoffVariant.lean:34} & `chernoff\_upper\_tail\_sharp`: hypothesis `hBernoulli` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChernoffVariant.lean:51} & `chernoff\_upper\_tail\_weak`: hypothesis `hBernoulli` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChernoffVariant.lean:68} & `chernoff\_lower\_tail`: hypothesis `hBernoulli` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ErdosKac.lean:63} & `clt\_bernoulli\_sums`: hypothesis `hvar\_div` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ErdosKac.lean:65} & `clt\_bernoulli\_sums`: hypothesis `hZ` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ErdosKac.lean:84} & `method\_of\_moments\_tail\_convergence`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanTSP.lean:65} & `sum\_dist\_succ\_eq\_tourLength`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanTSP.lean:72} & `sum\_dist\_pred\_eq\_tourLength`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanTSP.lean:85} & `sum\_cert\_eq\_four\_mul\_tourLength`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanTSP.lean:93} & `tourLength\_le\_sum\_cert`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanTSP.lean:150} & `sum\_sq\_cert\_le`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GraphContainers.lean:224} & `badEvent\_subset\_container\_union`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GraphContainers.lean:225} & `badEvent\_subset\_container\_union`: hypothesis `hcover` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GraphContainers.lean:319} & `exponent\_tends\_to\_neg\_inf`: hypothesis `hp\_growth` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GraphContainers.lean:363} & `mantel\_in\_random\_graphs`: hypothesis `hp\_growth` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Janson.lean:141} & `triangle\_free\_delta\_over\_mu\_tendsto`: hypothesis `hp\_small` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RandomProjection.lean:172} & `random\_projection\_concentration`: hypothesis `hLevy` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RandomProjection.lean:228} & `nearly\_equidistant\_points`: hypothesis `hJL` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RandomProjection.lean:236} & `nearly\_equidistant\_points`: hypothesis `hSimplex` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TournamentHamilton.lean:145} & `card\_good\_orientations`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TournamentHamiltonPaths.lean:228} & `hamilton\_paths\_to\_cycles`: hypothesis `T` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TriangleUpperTail.lean:52} & `harel\_mousset\_samotij\_upper\_regime`: hypothesis `hp\_lower` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TriangleUpperTail.lean:53} & `harel\_mousset\_samotij\_upper\_regime`: hypothesis `hp\_upper` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TriangleUpperTail.lean:65} & `harel\_mousset\_samotij\_lower\_regime`: hypothesis `hp\_lower` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TriangleUpperTail.lean:66} & `harel\_mousset\_samotij\_lower\_regime`: hypothesis `hp\_upper` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

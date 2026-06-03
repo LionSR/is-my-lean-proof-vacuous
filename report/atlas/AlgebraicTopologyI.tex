@@ -35,11 +35,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{excision\_theorem, CWComplex.wall\_theorem}
 \item \textbf{Scanned:} 60 file(s), 1983 declaration(s)
-\item \textbf{Findings:} LOW=25, MEDIUM=30, HIGH=353
+\item \textbf{Findings:} LOW=95, MEDIUM=30, HIGH=353
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{singularChainsLift\_intertwines\_subdivisionOp\_of} (code/LocalityPrinciple.lean:258).
-\par\smallskip The scan also surfaced: 352 finding(s) of unfinished proofs (`sorry`/`admit`); 53 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 352 finding(s) of unfinished proofs (`sorry`/`admit`); 70 finding(s) of statements that may not mean the intended claim; 53 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -431,14 +431,71 @@ This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundnes
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Section9.lean:318} & `theorem two\_of\_three\_iso` has a conclusion-shaped hypothesis `h`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/SubdivisionSmall.lean:107} & `lemma barySubdivVertex\_nonneg` concludes a statically-true proposition\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/BilinFormClassification.lean:66} & `theorem BilinFormZMod2.case1\_split` assumes the hard implication as hypothesis `ih`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BilinFormClassification.lean:212} & `case2\_split`: hypothesis `hV` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/BilinFormClassification.lean:213} & `theorem case2\_split` assumes the hard implication as hypothesis `ih`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:186} & `diagram\_comm\_component\_pointwise`: hypothesis `hfree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:265} & `diagramLeftMap\_assembly\_bijective`: hypothesis `hfree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:266} & `diagramLeftMap\_assembly\_bijective`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:362} & `productHomology\_free`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:388} & `kunnethTensorTerm\_finite`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:397} & `kunnethTorTerm\_finite`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CohomologyKunneth.lean:407} & `productHomology\_finite`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConeAcyclicity.lean:96} & `punit\_acyclic`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section10.lean:180} & `smallChainFactorization\_comp`: hypothesis `A B` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section10.lean:1887} & `retraction\_of\_fixed\_point\_free`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section15.lean:58} & `CWSubcomplex.compact\_subset\_finite\_subcomplex`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section15.lean:133} & `memp\_shiftRight`: hypothesis `hx` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:132} & `skeleton\_zero\_inter\_openCell\_empty`: hypothesis `j` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:324} & `CWComplex.SkeletonHomology.singularHomology\_skeleton\_succ\_isZero\_of\_isZero`: hypothesis `hk` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:758} & `CWComplex.SkeletonHomology.relativeHomology\_triple\_step`: hypothesis `h\_step` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:761} & `CWComplex.SkeletonHomology.relativeHomology\_triple\_step`: hypothesis `h\_prev` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section16.lean:764} & `theorem CWComplex.SkeletonHomology.relativeHomology\_triple\_step` assumes the hard implication as hypothesis `\_h\_prev\_lo`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:764} & `CWComplex.SkeletonHomology.relativeHomology\_triple\_step`: hypothesis `\_h\_prev\_lo` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:935} & `CWComplex.SkeletonHomology.skelPairHomologyMap\_jointly\_surjective`: hypothesis `x` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section16.lean:1005} & `theorem CWComplex.SkeletonHomology.relativeHomology\_colimit\_passage` assumes the hard implication as hypothesis `h`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section16.lean:1005} & `CWComplex.SkeletonHomology.relativeHomology\_colimit\_passage`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section17.lean:386} & `rpnCharMap\_mapsTo`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:311} & `chain\_complex\_rank\_decomposition\_zero`: hypothesis `hC\_fin` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:419} & `chain\_complex\_rank\_decomposition`: hypothesis `hC\_fin` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:420} & `chain\_complex\_rank\_decomposition`: hypothesis `hC\_zero` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:641} & `kunneth\_alternating\_sum\_rank`: hypothesis `hXY` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:705} & `moore\_space\_skeleton\_SC\_computation`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:724} & `moore\_space\_CW\_construction`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:766} & `wedge\_CW\_construction\_data`: hypothesis `hTop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:786} & `wedge\_realizes\_homology`: hypothesis `hTop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:788} & `wedge\_realizes\_homology`: hypothesis `hPC` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:789} & `wedge\_realizes\_homology`: hypothesis `hZero` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section18.lean:813} & `prescribed\_homology`: hypothesis `G` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section20.lean:233} & `coproduct\_lTensor`: hypothesis `hbij` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section21.lean:28} & `tensor\_right\_exact`: hypothesis `hg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:69} & `iCycles\_tensor\_comp\_d`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:92} & `toCycles\_comp\_cyclesToHomologyTC`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:93} & `toCycles\_comp\_cyclesToHomologyTC`: hypothesis `C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:126} & `homology$\pi$\_comp\_uctAlpha`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:126} & `homology$\pi$\_comp\_uctAlpha`: hypothesis `C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:144} & `uctAlpha\_natural`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:296} & `torIdentification\_natural`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section24.lean:569} & `uctBeta\_natural`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section26.lean:217} & `kunneth\_graded`: hypothesis `hfree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section26.lean:235} & `kunneth\_gradedComm`: hypothesis `hfree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section26.lean:681} & `singularChainZ\_\_comp\_d`: hypothesis `$\sigma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section27.lean:133} & `uct\_iso\_natural\_coeff`: hypothesis `C` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section32.lean:349} & `lemma result\_finset\_biUnion` assumes the hard implication as hypothesis `union\_step`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section32.lean:420} & `theorem orientation\_theorem\_from\_cover` assumes the hard implication as hypothesis `hD\_result`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section32.lean:422} & `theorem orientation\_theorem\_from\_cover` assumes the hard implication as hypothesis `union\_step`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section32.lean:749} & `compact\_finite\_closed\_chart\_cover`: hypothesis `A` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section32.lean:776} & `theorem orientation\_theorem\_abstract` assumes the hard implication as hypothesis `base\_case`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Section32.lean:782} & `theorem orientation\_theorem\_abstract` assumes the hard implication as hypothesis `union\_step`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section34.lean:477} & `cap\_product\_restriction\_commutes\_abstract`: hypothesis `hexcN` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section34.lean:478} & `cap\_product\_restriction\_commutes\_abstract`: hypothesis `hexcQ` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section34.lean:560} & `excisionChainMap\_quasiIsoAt\_ModuleCat`: hypothesis `K U V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section35.lean:157} & `cofinal\_neighborhood\_right\_compact`: hypothesis `hU` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section35.lean:157} & `cofinal\_neighborhood\_right\_compact`: hypothesis `hV` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section35.lean:657} & `CechCohomology.excisionSurjectivityHelper`: hypothesis `q` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section36.lean:336} & `tripleIncl\_comm\_topcat`: hypothesis `K L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section36.lean:346} & `tripleIncl\_comm\_chain`: hypothesis `K L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section36.lean:794} & `localityIncl\_comm\_topcat`: hypothesis `K L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section36.lean:806} & `localityIncl\_comm\_chain`: hypothesis `K L` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:1946} & `theorem cechMV\_exact\_sum\_aux` takes a crux-named hypothesis `hyp`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:1956} & `theorem cechMV\_exact\_inter\_aux` takes a crux-named hypothesis `hyp`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:1966} & `theorem cechMV\_exact\_union\_aux` takes a crux-named hypothesis `hyp`\\
@@ -455,6 +512,19 @@ This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundnes
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:2469} & `theorem mvCapProduct\_comm\_sq1` takes a crux-named hypothesis `hyp`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:2490} & `theorem mvCapProduct\_comm\_sq2` takes a crux-named hypothesis `hyp`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Section36.lean:2511} & `theorem mvCapProduct\_comm\_sq3` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section37.lean:281} & `restrictAlongToLocalHomology\_univ\_eq`: hypothesis `hx` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section37.lean:441} & `compact\_decreasingIntersection\_finiteUnionCharts`: hypothesis `K` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section38.lean:553} & `borsuk\_ulam\_ge2`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section38.lean:607} & `borsuk\_ulam`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section38.lean:1357} & `relativeSingularHomology\_degree\_zero\_subsingleton\_of\_acyclic`: hypothesis `K` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section38.lean:1373} & `cechCohomology\_compact\_euclidean\_top\_degree\_eq\_zero`: hypothesis `K` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section7.lean:204} & `hom\_cast\_apply\_singular`: hypothesis `x` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section7.lean:212} & `cast\_singularChains\_eq\_zero`: hypothesis `x` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Section7.lean:221} & `cast\_boundaryMap\_eq`: hypothesis `y` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubdivisionSmall.lean:113} & `barySubdivVertex\_sum`: hypothesis `$\pi$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubdivisionSmall.lean:127} & `barySubdivMapFn\_mem`: hypothesis `$\pi$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubdivisionSmall.lean:141} & `barySubdivMap\_continuous`: hypothesis `$\pi$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubdivisionSmall.lean:298} & `subdiv\_eventually\_refines\_open\_cover`: hypothesis `` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

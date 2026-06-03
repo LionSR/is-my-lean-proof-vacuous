@@ -35,11 +35,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{kronecker\_theorem, andruskiewitschSchneider\_conjecture}
 \item \textbf{Scanned:} 290 file(s), 3389 declaration(s)
-\item \textbf{Findings:} LOW=8, MEDIUM=21, HIGH=381
+\item \textbf{Findings:} LOW=42, MEDIUM=21, HIGH=381
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{INCOMPLETE}: it contains 381 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
-\par\smallskip The scan also surfaced: 20 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 34 finding(s) of statements that may not mean the intended claim; 20 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -449,14 +449,48 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 381 \code{sorry}/\code{
 {\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Twists.lean:295} & `opaque RepCat` hides its definition from the kernel\\
 {\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Twists.lean:324} & `opaque VecG` hides its definition from the kernel\\
 {\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Twists.lean:452} & `opaque QuasiRepCat` hides its definition from the kernel\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BasedRings.lean:277} & `cocycleCohomologous\_symm`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BasedRings.lean:295} & `cocycleCohomologous\_trans`: hypothesis `h$_1$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BasedRings.lean:295} & `cocycleCohomologous\_trans`: hypothesis `h$_2$$_3$` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Axioms.lean:295} & `theorem HopfAlgebra.pbwFiltration` takes a crux-named hypothesis `hconn`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Axioms.lean:323} & `theorem HopfAlgebra.coradicalFiltration\_compatible\_injective` takes a crux-named hypothesis `hconn`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CartierKostant/Axioms.lean:420} & `SymmetricAlgebra.mulMap\_includeLeft`: hypothesis `w` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CartierKostant/Axioms.lean:425} & `SymmetricAlgebra.mulMap\_includeRight`: hypothesis `w` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CartierKostant/Axioms.lean:430} & `SymmetricAlgebra.mulMap\_coboundary`: hypothesis `w` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Axioms.lean:464} & `theorem HopfAlgebra.milnorMoore\_surjective` takes a crux-named hypothesis `hconn`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Theorems.lean:27} & `theorem HopfAlgebra.milnorMoore\_injective` takes a crux-named hypothesis `hconn`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Theorems.lean:142} & `theorem HopfAlgebra.milnorMoore\_primitives\_generate` takes a crux-named hypothesis `hconn`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Theorems.lean:162} & `theorem HopfAlgebra.milnorMoore` takes a crux-named hypothesis `hconn`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CartierKostant/Theorems.lean:223} & `theorem HopfAlgebra.milnorMoore\_generation` takes a crux-named hypothesis `hconn`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Ch1Theorems.lean:88} & `Thm\_1\_35\_6\_quasi\_hopf\_reconstruction`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComoduleDuals.lean:50} & `lid\_contractLeft\_rTensor\_assoc\_eq\_lid\_rTensor`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComoduleDuals.lean:65} & `dualTensorHom\_lTensor\_comp`: hypothesis `t` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/CoradicalFiltration.lean:983} & `theorem coalgebra\_algebra\_duality\_reduction` assumes the hard implication as hypothesis `hf\_C1`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DeligneTensorProduct.lean:285} & `prop\_1\_46\_2\_v\_exact\_extension`: hypothesis `hF\_le\_first` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DeligneTensorProduct.lean:286} & `prop\_1\_46\_2\_v\_exact\_extension`: hypothesis `hF\_le\_second` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DistinguishedInvertible.lean:242} & `distinguishedIsoUnitOfPivotal`: hypothesis `hDoubleDual` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DualCategory.lean:500} & `exact\_subfunctor\_component\_isIso`: hypothesis `h\_comp\_mono` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DualCategory.lean:1045} & `funC\_action\_preserves\_projective\_over\_dualCat`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DualCategory.lean:1228} & `examples\_2\_10\_8\_2\_14\_5\_associativity`: hypothesis `inst\_dual` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IntegralsCartanMatrix.lean:193} & `theorem\_1\_53\_1`: hypothesis `h\_additive` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IntegralsCartanMatrix.lean:231} & `Theorem\_1\_53\_1`: hypothesis `h\_additive` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IntegralsDefs.lean:465} & `proposition\_1\_52\_5`: hypothesis `hI` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/InternalHom.lean:464} & `moduleIHomRight\_preserves\_mono\_proof`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/InternalHom.lean:485} & `moduleIHomRight\_preserves\_epi\_ax`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModuleFunctorDefs.lean:193} & `moduleCat\_action\_preserves\_epi`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Proposition\_1\_27\_1.lean:84} & `ComoduleExtension.Equiv.symm`: hypothesis `h\_eq` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Proposition\_1\_27\_1.lean:92} & `ComoduleExtension.Equiv.trans`: hypothesis `h$_1$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Proposition\_1\_27\_1.lean:92} & `ComoduleExtension.Equiv.trans`: hypothesis `h$_2$$_3$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Proposition\_1\_45\_15.lean:27} & `proposition\_1\_45\_15`: hypothesis `hPF` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Proposition\_2\_14\_14.lean:23} & `CategoryTheory.proposition\_2\_14\_14\_basic\_identity`: hypothesis `inst\_dual` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QuasiTensorFunctor.lean:325} & `endFiberFunctor\_isHopfAlgebra`: hypothesis `hEnd` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QuasiTensorFunctor.lean:339} & `endFiberFunctor\_finiteDimensional`: hypothesis `hEnd` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SkewPrimitiveCategorical.lean:195} & `ComoduleExtension.Equiv.symm`: hypothesis `h\_eq` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SkewPrimitiveCategorical.lean:203} & `ComoduleExtension.Equiv.trans`: hypothesis `h$_1$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SkewPrimitiveCategorical.lean:203} & `ComoduleExtension.Equiv.trans`: hypothesis `h$_2$$_3$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SweedlerHopfInstance.lean:164} & `counitLM\_mul`: hypothesis `a b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SweedlerHopfInstance.lean:302} & `comulLM\_mul`: hypothesis `a b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Theorem\_1\_53\_1.lean:44} & `cartan\_matrix\_degenerate\_of\_dim\_vanishes`: hypothesis `hd\_kernel` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

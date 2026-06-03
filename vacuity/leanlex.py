@@ -383,6 +383,7 @@ class Decl:
     file: str
     line: int
     raw_header: str           # everything from the keyword up to ':=' or decl end
+    doc: str = ""             # the `/-- … -/` docstring immediately preceding the decl
 
     @property
     def has_value(self) -> bool:
@@ -488,9 +489,24 @@ def _find_header_end(text: str, start: int, limit: int) -> tuple[int, str]:
     return limit, "decl"
 
 
+_DOC_RE = re.compile(r"/--(.*?)-/", re.DOTALL)
+_GAP_OK_RE = re.compile(r"^(?:\s|@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)*$")
+
+
+def _preceding_doc(text: str, doc_spans: list[tuple[int, int, str]], decl_start: int) -> str:
+    """The `/-- … -/` docstring immediately preceding ``decl_start`` (only whitespace/
+    attributes/modifiers may intervene), else ""."""
+    best = ""
+    for (s, e, body) in doc_spans:
+        if e <= decl_start and _GAP_OK_RE.match(text[e:decl_start]):
+            best = body.strip()
+    return best
+
+
 def parse_decls(text: str, *, file: str = "<memory>") -> list[Decl]:
     """Parse top-level declarations from Lean source text."""
     masked = mask_attributes(mask_noncode(text))
+    doc_spans = [(m.start(), m.end(), m.group(1)) for m in _DOC_RE.finditer(text)]
     out: list[Decl] = []
     matches = list(_DECL_RE.finditer(masked))
     for mi, m in enumerate(matches):
@@ -544,6 +560,7 @@ def parse_decls(text: str, *, file: str = "<memory>") -> list[Decl]:
             file=file,
             line=line_number(text, m.start()),
             raw_header=raw_header,
+            doc=_preceding_doc(text, doc_spans, m.start()),
         ))
     return out
 

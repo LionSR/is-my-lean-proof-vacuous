@@ -35,11 +35,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{hilbert\_basis\_theorem, hilberts\_nullstellensatz, liouville\_theorem, FLT.mazur\_isogeny\_theorem, FLT.taylor\_wiles\_modularity\_theorem, FLT.fermats\_last\_theorem\_cor\_25\_9, serre\_modularity\_conjecture, hilbertClassPoly\_monic, hilbertClassPoly\_natDegree, hilbertClassPoly\_coeff\_rational, hilbertClassPoly\_int\_coeffs, hilbertClassPoly\_eval\_eq\_zero, hilbertClassPoly\_isRoot, hilbertClassPoly\_isRoot\_iff, hilbertClassPoly\_irreducible\_and\_abelian\_galois, FLT.modularity\_theorem, ParityConjecture.parityConjecture, baker\_theorem, Hasse.hasse\_theorem, fermat\_little\_theorem, DeuringLifting.deuring\_lifting\_theorem, RingClassField.hilbertClassPoly\_monic, RingClassField.hilbertClassPoly\_natDegree, RingClassField.hilbertClassPoly\_ne\_zero, RingClassField.hilbertClassPoly\_lifts\_int, uniformization\_theorem}
 \item \textbf{Scanned:} 75 file(s), 2881 declaration(s)
-\item \textbf{Findings:} LOW=2, MEDIUM=21, HIGH=503
+\item \textbf{Findings:} LOW=106, MEDIUM=21, HIGH=503
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
-\par\smallskip The scan also surfaced: 501 finding(s) of unfinished proofs (`sorry`/`admit`); 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 6 finding(s) of logically trivial or vacuously-true statements; 3 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 501 finding(s) of unfinished proofs (`sorry`/`admit`); 104 finding(s) of statements that may not mean the intended claim; 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 6 finding(s) of logically trivial or vacuously-true statements; 3 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -571,8 +571,112 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/TorsionEndomorphism.lean:329} & `theorem EllipticCurve.torsion\_prime\_char\_ordinary` has a conclusion-shaped hypothesis `hord`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/TorsionEndomorphism.lean:526} & `theorem Isogeny.dual\_exists\_of\_comp` has a conclusion-shaped hypothesis `h$\beta$\_dual`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/TorsionEndomorphism.lean:529} & `theorem Isogeny.dual\_exists\_of\_comp` has a conclusion-shaped hypothesis `h$\gamma$\_dual`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CMTorsor.lean:891} & `isProper\_mul\_unit\_iff`: hypothesis `I` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/ComplexAnalysis.lean:282} & `lemma telescoping\_sum` takes a crux-named hypothesis `hconnect`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:309} & `theorem\_14\_13`: hypothesis `hF` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:311} & `theorem\_14\_13`: hypothesis `h$\gamma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:313} & `theorem\_14\_13`: hypothesis `hint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:429} & `theorem\_14\_16`: hypothesis `h$\gamma$\_in\_` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:433} & `theorem\_14\_16`: hypothesis `hf\_holo\_off\_poles` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:434} & `theorem\_14\_16`: hypothesis `hf\_holo\_on\_curve` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:447} & `theorem\_14\_16\_circle`: hypothesis `hf\_holo\_off\_poles` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:460} & `residue\_g\_f'\_over\_f`: hypothesis `hord` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:512} & `theorem\_14\_17`: hypothesis `h$\gamma$\_in\_` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:517} & `theorem\_14\_17`: hypothesis `hf\_holo\_off\_zp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexAnalysis.lean:519} & `theorem\_14\_17`: hypothesis `hf\_no\_zp\_on\_curve` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexMultiplication.lean:63} & `IsEquivalent.symm`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexMultiplication.lean:70} & `IsEquivalent.trans`: hypothesis `h$_1$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexMultiplication.lean:70} & `IsEquivalent.trans`: hypothesis `h$_2$$_3$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ComplexMultiplication.lean:639} & `isEquivalent\_of\_isHomothetic\_properIdeal`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DivisionPolynomials.lean:408} & `mul\_eq\_divisionPoly\_coords`: hypothesis `hP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DivisionPolynomials.lean:449} & `smul\_eq\_divisionPoly\_cases`: hypothesis `hP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DivisionPolynomials.lean:1372} & `quotient\_curve\_exists`: hypothesis `E` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DivisionPolynomials.lean:1406} & `Isogeny.exists\_separable\_of\_finite\_subgroup`: hypothesis `E` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DivisionPolynomials.lean:1688} & `nsmul\_eq\_divisionPoly`: hypothesis `hP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:450} & `card\_roots\_affine\_le\_one`: hypothesis `ab` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:470} & `card\_collision\_pair\_le\_one`: hypothesis `f g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:576} & `shoup\_bound\_le`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:598} & `shoup\_bound`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:778} & `dlp\_success\_le\_collision\_prob`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:779} & `dlp\_success\_le\_collision\_prob`: hypothesis `successSet` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:788} & `shoup\_theorem\_9\_7\_prime`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:789} & `shoup\_theorem\_9\_7\_prime`: hypothesis `successSet` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:853} & `zmod\_castHom\_fiber\_le`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:869} & `card\_le\_card\_image\_mul\_div`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:885} & `shoup\_theorem\_9\_7\_general\_N`: hypothesis `successSet` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ECDLP.lean:886} & `shoup\_theorem\_9\_7\_general\_N`: hypothesis `F` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EndomorphismNorm.lean:445} & `EndAlgebra.char\_poly\_dual`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FermatsLastTheorem.lean:348} & `wiles\_three\_five\_trick`: hypothesis `E` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FiniteFieldArith.lean:628} & `fq\_mul\_complexity`: hypothesis `hM\_reg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IdealEquivalence.lean:29} & `IsEquivalent.symm`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IdealEquivalence.lean:34} & `IsEquivalent.trans`: hypothesis `h$_1$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IdealEquivalence.lean:34} & `IsEquivalent.trans`: hypothesis `h$_2$$_3$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IntegerFactorization.lean:909} & `theorem\_10\_15`: hypothesis `hcurve\_P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IntegerFactorization.lean:910} & `theorem\_10\_15`: hypothesis `hcurve\_2P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/IsogenyVolcano.lean:816} & `coprime\_of\_orderContains`: hypothesis `hcop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:543} & `disk\_aut\_fixing\_origin\_is\_rotation`: hypothesis `hf\_diff` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:544} & `disk\_aut\_fixing\_origin\_is\_rotation`: hypothesis `hf\_maps` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:546} & `disk\_aut\_fixing\_origin\_is\_rotation`: hypothesis `hg\_diff` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:547} & `disk\_aut\_fixing\_origin\_is\_rotation`: hypothesis `hg\_maps` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:591} & `disk\_aut\_primitive\_root`: hypothesis `hf\_maps` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:594} & `disk\_aut\_primitive\_root`: hypothesis `hg\_maps` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularCurves.lean:691} & `lemma\_18\_2`: hypothesis `$\tau$$_1$ $\tau$$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularForms.lean:1245} & `hecke\_self\_adjoint`: hypothesis `f g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ModularForms.lean:1517} & `eigenform\_normalize`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PointCounting.lean:108} & `lemma\_7\_1`: hypothesis `h$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PointCounting.lean:917} & `computer\_search\_mestre`: hypothesis `hEt\_in\_hasse` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PointCounting.lean:933} & `theorem\_7\_7\_combinatorial`: hypothesis `hEt\_in\_hasse` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PointCounting.lean:1003} & `frobenius\_matrix\_bound`: hypothesis `hp\_prime` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/PrimalityProving.lean:420} & `theorem hasse\_order\_bound\_from\_GK` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RingClassField.lean:307} & `deuring\_lifting\_theorem`: hypothesis `E` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RingClassField.lean:308} & `deuring\_lifting\_theorem`: hypothesis `$\varphi$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RingClassField.lean:686} & `card\_filter\_sq\_add\_eq\_zero\_ZMod2`: hypothesis `c` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RingClassField.lean:692} & `card\_filter\_sq\_sub\_x\_add\_ZMod2`: hypothesis `c` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateModuleTrace.lean:114} & `Matrix.constraint\_from\_two\_char\_polys`: hypothesis `M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateModuleTrace.lean:115} & `Matrix.constraint\_from\_two\_char\_polys`: hypothesis `t d` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateModuleTrace.lean:116} & `Matrix.constraint\_from\_two\_char\_polys`: hypothesis `hrestr` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateModuleTrace.lean:117} & `Matrix.constraint\_from\_two\_char\_polys`: hypothesis `hCH` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:329} & `EllipticCurve.torsion\_prime\_char\_ordinary`: hypothesis `hord` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:446} & `Isogeny.prime\_factor\_aux`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:523} & `Isogeny.dual\_exists\_of\_comp`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:523} & `Isogeny.dual\_exists\_of\_comp`: hypothesis `$\beta$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:523} & `Isogeny.dual\_exists\_of\_comp`: hypothesis `$\gamma$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:526} & `Isogeny.dual\_exists\_of\_comp`: hypothesis `h$\beta$\_dual` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:529} & `Isogeny.dual\_exists\_of\_comp`: hypothesis `h$\gamma$\_dual` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1300} & `Isogeny.exists\_oneMinusAlpha\_add\_dualIsogeny`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1440} & `Isogeny.cauchy\_interpolation\_global\_sign`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1479} & `Isogeny.agree\_on\_torsion\_implies\_pm`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1502} & `Isogeny.sign\_resolution`: hypothesis `hpm` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1504} & `Isogeny.sign\_resolution`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TorsionEndomorphism.lean:1577} & `Isogeny.torsion\_determines\_endomorphism\_aux`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:184} & `weierstrassP\_eq\_implies\_pm`: hypothesis `hz` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:184} & `weierstrassP\_eq\_implies\_pm`: hypothesis `hw` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:310} & `weierstrassP\_eq\_halfperiod\_implies\_diff\_mem`: hypothesis `hz` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:310} & `weierstrassP\_eq\_halfperiod\_implies\_diff\_mem`: hypothesis `hw` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:311} & `weierstrassP\_eq\_halfperiod\_implies\_diff\_mem`: hypothesis `h2w` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:323} & `derivWeierstrassP\_zero\_implies\_halfPeriod`: hypothesis `hz` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Uniformization.lean:352} & `derivWeierstrassPFun\_eq\_zero\_iff`: hypothesis `hz` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:214} & `millerFunction\_divisor`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:301} & `weilPairingVal\_mem\_muN`: hypothesis `T` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:458} & `weilPairingDiv\_add\_div\_left`: hypothesis `hg\_D$_1$\_disjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:459} & `weilPairingDiv\_add\_div\_left`: hypothesis `hg\_D$_2$\_disjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:470} & `weilPairingDiv\_add\_div\_right`: hypothesis `hg\_D$_1$\_disjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:471} & `weilPairingDiv\_add\_div\_right`: hypothesis `hg\_D$_2$\_disjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:615} & `weilPairing\_compatibility`: hypothesis `hQ\_MN` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:616} & `weilPairing\_compatibility`: hypothesis `hMP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:665} & `weilPairing\_endomorphism`: hypothesis `h$\alpha$P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:666} & `weilPairing\_endomorphism`: hypothesis `h$\alpha$Q` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:841} & `frobenius\_charPoly\_factors\_on\_torsion`: hypothesis `hn\_cop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:843} & `frobenius\_charPoly\_factors\_on\_torsion`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:871} & `torsion\_eigenspace\_decomposition`: hypothesis `hn\_cop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:890} & `nTorsionContainedIn\_implies\_dvd`: hypothesis `hn\_cop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1052} & `corollary\_23\_30\_finite\_field`: hypothesis `hn\_cop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1066} & `corollary\_23\_30\_finite\_field\_cong`: hypothesis `hn\_cop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1111} & `corollary\_23\_31\_mem\_zmultiples\_of\_order\_dvd`: hypothesis `hP\_order` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1123} & `corollary\_23\_31\_order\_eq\_least\_m`: hypothesis `hP\_order` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1137} & `corollary\_23\_31\_weilPairing\_eq\_one\_iff\_mem\_zmultiples`: hypothesis `hP\_order` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1173} & `corollary\_23\_31\_cyclic\_of\_weilPairing\_eq\_one`: hypothesis `hP\_order` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeilPairing.lean:1280} & `corollary\_23\_31\_weilPairing\_eq\_one\_iff\_cyclic`: hypothesis `hP\_order` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

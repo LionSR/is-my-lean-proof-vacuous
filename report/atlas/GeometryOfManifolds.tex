@@ -35,11 +35,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{hodge\_conjugation\_symmetry, betti\_eq\_sum\_hodge, hodge\_orthogonality, HodgeRepresentative.hodge\_unique\_helper, HodgeRepresentative.hodge\_representative\_exists\_unique, HodgeStarMathlib.hodge\_decomposition, hodge\_decomposition\_three\_way, hodge\_decomposition\_orthogonal, hodge\_representative, hodge\_representative\_unique, hodge\_representative\_exists\_unique, kahler\_hodge\_decomposition\_cohomology, corollary4\_kahler\_hodge, hodge\_star\_pq\_type, HodgeMathlib.hodge\_decomposition\_three\_way, HodgeMathlib.hodge\_representative, moser\_theorem, local\_moser\_theorem, hirzebruch\_signature\_theorem, tubularNeighborhoodTheorem}
 \item \textbf{Scanned:} 83 file(s), 1347 declaration(s)
-\item \textbf{Findings:} LOW=6, MEDIUM=23, HIGH=165
+\item \textbf{Findings:} LOW=154, MEDIUM=23, HIGH=165
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{hodge\_conjugation\_symmetry} (code/AdvancedKahler.lean:35), \code{betti\_eq\_sum\_hodge} (code/AdvancedKahler.lean:49), \code{hodge\_decomposition\_orthogonal} (code/HodgeTheory.lean:1772)and 1 more.
-\par\smallskip The scan also surfaced: 161 finding(s) of unfinished proofs (`sorry`/`admit`); 22 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 161 finding(s) of unfinished proofs (`sorry`/`admit`); 148 finding(s) of statements that may not mean the intended claim; 22 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -235,12 +235,160 @@ This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundnes
 {\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/TrivialDFS.lean:16} & `Trivial` is defined as everything (`True`/`univ`)\\
 {\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/TrivialDFS.lean:20} & `TrivialVF` is defined as everything (`True`/`univ`)\\
 {\color{medAmber}\textbf{MEDI}} & \code{V-opt-checkBinderAnnotations} & \code{code/VectorFieldFlow.lean:18} & `set\_option checkBinderAnnotations false`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:535} & `IsExponentiallyClose.to\_cube\_root`: hypothesis `h` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/AdvancedKahler.lean:609} & `theorem spectral\_gap\_from\_curvature\_bound` assumes the hard implication as hypothesis `hcurv\_bound`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/AdvancedKahler.lean:613} & `theorem spectral\_gap\_from\_curvature\_bound` assumes the hard implication as hypothesis `hgeneral\_bound`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:861} & `derive\_correction\_l2\_exp\_bound`: hypothesis `h\_gauss` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:865} & `derive\_correction\_l2\_exp\_bound`: hypothesis `h\_zero` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1014} & `gaussian\_peak\_sections\_exist\_sorry`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1014} & `gaussian\_peak\_sections\_exist\_sorry`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1369} & `correction\_l2\_zero\_edge\_axiom`: hypothesis `\_h\_gauss` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1437} & `donaldson\_prop1\_legacy\_internal`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1492} & `donaldson\_gaussian\_peak\_sections`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1694} & `kahler\_normal\_coordinates\_with\_section`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1694} & `kahler\_normal\_coordinates\_with\_section`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1725} & `peak\_section\_gaussian\_decay`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1725} & `peak\_section\_gaussian\_decay`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1745} & `peak\_section\_delbar\_estimate`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1763} & `peak\_section\_full\_from\_primitives`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1765} & `peak\_section\_full\_from\_primitives`: hypothesis `l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1766} & `peak\_section\_full\_from\_primitives`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1820} & `donaldson\_delbar\_correction\_axiom`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1820} & `donaldson\_delbar\_correction\_axiom`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1823} & `donaldson\_delbar\_correction\_axiom`: hypothesis `l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1824} & `donaldson\_delbar\_correction\_axiom`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1829} & `donaldson\_delbar\_correction\_axiom`: hypothesis `hdelbar\_decay` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1894} & `donaldson\_proposition\_1\_with\_hypotheses`: hypothesis `S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1894} & `donaldson\_proposition\_1\_with\_hypotheses`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1897} & `donaldson\_proposition\_1\_with\_hypotheses`: hypothesis `wdn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1898} & `donaldson\_proposition\_1\_with\_hypotheses`: hypothesis `l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:1899} & `donaldson\_proposition\_1\_with\_hypotheses`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2028} & `donaldson\_proposition\_1\_book`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2031} & `donaldson\_proposition\_1\_book`: hypothesis `wdn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2032} & `donaldson\_proposition\_1\_book`: hypothesis `l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2033} & `donaldson\_proposition\_1\_book`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2152} & `green\_correction\_weighted\_bound`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2155} & `green\_correction\_weighted\_bound`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2175} & `donaldson\_holomorphic\_approximation\_linear`: hypothesis `wdn` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2176} & `donaldson\_holomorphic\_approximation\_linear`: hypothesis `l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2177} & `donaldson\_holomorphic\_approximation\_linear`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdvancedKahler.lean:2184} & `donaldson\_holomorphic\_approximation\_linear`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AlmostComplexManifolds.lean:383} & `compatible\_forms\_convex\_nondeg`: hypothesis `S$_0$ S$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AlmostComplexManifolds.lean:484} & `DFSMorphism.pullback\_zero'`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConnectionsCurvature.lean:295} & `totalChernForm\_decomposition`: hypothesis `curvMatrix` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConnectionsCurvature.lean:298} & `totalChernForm\_decomposition`: hypothesis `hR` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConnectionsCurvature.lean:325} & `totalChernFormWithScalar\_decomposition`: hypothesis `curvMatrix` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConnectionsCurvature.lean:327} & `totalChernFormWithScalar\_decomposition`: hypothesis `hR` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DolbeaultHodgeMathlib.lean:83} & `L2InnerProduct.inner\_eq\_mathlibInner`: hypothesis `$\alpha$ $\beta$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DonaldsonHolomorphicApprox.lean:84} & `donaldson\_holomorphic\_approximation\_exp\_bound`: hypothesis `h\_delbar\_decay` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanDFS.lean:200} & `Euclidean\_toCEuclidean\_toEuclidean'`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/EuclideanDFS.lean:573} & `euclidean\_form\_fd$\alpha$\_generation`: hypothesis `$\beta$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HamiltonianVectorFields.lean:181} & `isSymplecticVF\_iff\_X$\omega$\_closed`: hypothesis `X` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:185} & `harmonic\_iff\_closed\_coclosed`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:381} & `kahler\_two\_box\_bar\_blocker`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:434} & `box\_bar\_eq\_half\_laplacian`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:664} & `laplacian\_preserves\_bidegree`: hypothesis `h\_box\_bar\_pres` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:710} & `dolbeault\_identification`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:809} & `JActsOnForms.laplacian\_commutes\_J`: hypothesis `d\_commutes\_J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:812} & `JActsOnForms.laplacian\_commutes\_J`: hypothesis `dstar\_commutes\_J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:837} & `kahler\_identity\_Lstar\_dstar\_commute`: hypothesis `adjoint\_L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:902} & `kahler\_identities\_all\_four`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:906} & `kahler\_identities\_all\_four`: hypothesis `adjoint\_L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:909} & `kahler\_identities\_all\_four`: hypothesis `identity3\_L\_dstar` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:912} & `kahler\_identities\_all\_four`: hypothesis `identity4\_\_d` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:943} & `laplacian\_J\_invariant`: hypothesis `d\_commutes\_J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:945} & `laplacian\_J\_invariant`: hypothesis `dstar\_commutes\_J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1502} & `green\_operator\_decomposition`: hypothesis `cod` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1522} & `elliptic\_solvability`: hypothesis `h\_adjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1525} & `elliptic\_solvability`: hypothesis `h\_orth\_ker\_star` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1581} & `green\_operator\_image\_orthogonal`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1647} & `corollary2\_green\_operator\_summary`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1687} & `hodge\_decomposition\_three\_way`: hypothesis `h\_green` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1776} & `hodge\_decomposition\_orthogonal`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1857} & `hodge\_representative`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:1860} & `hodge\_representative`: hypothesis `h\_green` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2021} & `kahler\_hodge\_decomposition\_cohomology`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2024} & `kahler\_hodge\_decomposition\_cohomology`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2141} & `corollary4\_kahler\_hodge`: hypothesis `J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2144} & `corollary4\_kahler\_hodge`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2145} & `corollary4\_kahler\_hodge`: hypothesis `dol` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2151} & `corollary4\_kahler\_hodge`: hypothesis `h\_box\_bar\_pres` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2666} & `harmonic\_projection\_pq\_is\_harmonic`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2667} & `harmonic\_projection\_pq\_is\_harmonic`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2689} & `harmonic\_projection\_pq\_decomposition`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2690} & `harmonic\_projection\_pq\_decomposition`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2715} & `harmonic\_projection\_pq\_well\_defined`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2716} & `harmonic\_projection\_pq\_well\_defined`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2794} & `harmonic\_projection\_pq\_of\_harmonic`: hypothesis `dol\_lap` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2795} & `harmonic\_projection\_pq\_of\_harmonic`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2839} & `dolbeault\_cohomology\_iso\_harmonic`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheory.lean:2999} & `JActsOnForms.laplacian\_C\_eq\_laplacian`: hypothesis `hJD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:201} & `hodge\_decomposition\_three\_way`: hypothesis `h\_green` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:220} & `hodge\_representative`: hypothesis `ip` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:221} & `hodge\_representative`: hypothesis `h\_green` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:277} & `elliptic\_kernel\_finite\_dim`: hypothesis `L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:287} & `elliptic\_cokernel\_finite\_dim`: hypothesis `L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:298} & `elliptic\_regularity\_unique`: hypothesis `L` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:302} & `elliptic\_regularity\_unique`: hypothesis `L\_star` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:303} & `elliptic\_regularity\_unique`: hypothesis `h\_adjoint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:305} & `elliptic\_regularity\_unique`: hypothesis `$\tau$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HodgeTheoryMathlib.lean:306} & `elliptic\_regularity\_unique`: hypothesis `h\_orth\_ker\_star` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KahlerManifolds.lean:175} & `nijenhuis\_dual\_eq\_dForm\_20\_re\_raw`: hypothesis `htype` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KahlerManifolds.lean:257} & `nijenhuis\_dual\_eq\_dForm\_20\_im\_raw`: hypothesis `htype` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:502} & `pullback\_vanishes\_on\_verticals`: hypothesis `hV\_ker` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:525} & `eta\_nondegen\_on\_verticals`: hypothesis `h\_compat` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/LefschetzPencils.lean:530} & `theorem eta\_nondegen\_on\_verticals` assumes the hard implication as hypothesis `h\_restrictV\_inj`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:530} & `eta\_nondegen\_on\_verticals`: hypothesis `h\_restrictV\_inj` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/LefschetzPencils.lean:565} & `theorem horizontal\_nondegen\_for\_large\_k` assumes the hard implication as hypothesis `hdf\_nondegen\_H`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/LefschetzPencils.lean:570} & `theorem horizontal\_nondegen\_for\_large\_k` assumes the hard implication as hypothesis `h\_perturb\_stable`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:657} & `extract\_vertical\_eta\_eq`: hypothesis `hV\_beta` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:1200} & `symplectic\_sum\_exists`: hypothesis `$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LefschetzPencils.lean:1201} & `symplectic\_sum\_exists`: hypothesis `$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:175} & `IsIsotopic.toIsDeformationEquivalent`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:329} & `interpolated\_form\_nondegenerate`: hypothesis `hnd$_0$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:330} & `interpolated\_form\_nondegenerate`: hypothesis `hnd$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:343} & `interpolated\_form\_contraction\_surjective`: hypothesis `hnd$_0$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:344} & `interpolated\_form\_contraction\_surjective`: hypothesis `hnd$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:358} & `local\_moser\_interior\_product\_solvable`: hypothesis `hnd$_0$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MoserDarboux.lean:359} & `local\_moser\_interior\_product\_solvable`: hypothesis `hnd$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NijenhuisGoals.lean:56} & `nijenhuis\_expr\_vanishes\_on\_pullback`: hypothesis `h\_holo` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NijenhuisGoals.lean:58} & `nijenhuis\_expr\_vanishes\_on\_pullback`: hypothesis `h\_flat` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SWModuliGoal62.lean:147} & `sw\_moduli\_dimension\_formula`: hypothesis `hdim\_eq\_index` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SymplecticFibrations.lean:77} & `IsLefschetzFibration.toLefschetzFibration`: hypothesis `hfib` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SymplecticFibrations.lean:94} & `IsSymplecticFibration.toSymplecticFibration`: hypothesis `hfib` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:127} & `cohomology\_isomorphism\_surjectivity`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:128} & `cohomology\_isomorphism\_surjectivity`: hypothesis `$\pi$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:286} & `relative\_poincare\_lemma`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:322} & `relative\_poincare\_lemma\_from\_primitives`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:323} & `relative\_poincare\_lemma\_from\_primitives`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:388} & `relative\_poincare\_lemma\_of\_retract`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:423} & `cohomology\_isomorphism\_injectivity\_of\_retract`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:459} & `cohomology\_isomorphism`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:838} & `local\_moser\_diffeomorphism\_core`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:843} & `local\_moser\_diffeomorphism\_core`: hypothesis `\_hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:846} & `local\_moser\_diffeomorphism\_core`: hypothesis `h\_pb\_agree` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/WeinsteinNeighborhood.lean:850} & `theorem local\_moser\_diffeomorphism\_core` assumes the hard implication as hypothesis `h\_ode\_flow`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:850} & `local\_moser\_diffeomorphism\_core`: hypothesis `h\_ode\_flow` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:924} & `moserFlowNeighborhoodRestriction`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:926} & `moserFlowNeighborhoodRestriction`: hypothesis `$\varphi$\_M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:927} & `moserFlowNeighborhoodRestriction`: hypothesis `$\varphi$\_M\_inv` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:959} & `ode\_flow\_exists`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:961} & `ode\_flow\_exists`: hypothesis `v` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:981} & `pullbackAgreement\_of\_contractionAgreement`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1014} & `local\_moser\_theorem4\_book`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1019} & `local\_moser\_theorem4\_book`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1186} & `moserTransport`: hypothesis `hagree` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1308} & `weinstein\_lagrangian\_neighborhood\_core\_from\_data`: hypothesis `S\_M` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1448} & `weinstein\_lagrangian\_neighborhood\_book3`: hypothesis `i` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1626} & `evt\_ge\_two\_critical\_points`: hypothesis `hsmooth` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1720} & `expMap\_exists\_Mathlib`: hypothesis `IX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1762} & `ift\_localDiffeo\_Mathlib`: hypothesis `hi` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1764} & `ift\_localDiffeo\_Mathlib`: hypothesis `U$_0$\_pre` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1766} & `ift\_localDiffeo\_Mathlib`: hypothesis `hU$_0$\_zero` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1767} & `ift\_localDiffeo\_Mathlib`: hypothesis `hexp\_zero` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1769} & `ift\_localDiffeo\_Mathlib`: hypothesis `hexp\_smooth` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1771} & `ift\_localDiffeo\_Mathlib`: hypothesis `hexp\_local\_inj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WeinsteinNeighborhood.lean:1809} & `tubularNeighborhoodTheorem`: hypothesis `hi` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

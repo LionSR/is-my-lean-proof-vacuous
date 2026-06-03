@@ -35,11 +35,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{BaireCategory.baire\_category\_theorem, HahnBanach.hahn\_banach\_theorem, HilbertSpace.parseval\_identity\_hilbertBasis, HilbertSpace.separable\_hilbert\_isomorphic\_ell2, HilbertSpace.separable\_of\_countable\_hilbertBasis, MeasureTheory.riemann\_lebesgue\_agree, MeasureTheory.dominated\_convergence\_theorem, OpenMapping.open\_mapping\_theorem}
 \item \textbf{Scanned:} 15 file(s), 113 declaration(s)
-\item \textbf{Findings:} MEDIUM=5, HIGH=3
+\item \textbf{Findings:} LOW=20, MEDIUM=5, HIGH=3
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{INCOMPLETE}: it contains 3 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
-\par\smallskip The scan also surfaced: 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 20 finding(s) of statements that may not mean the intended claim; 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -55,6 +55,26 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 3 \code{sorry}/\code{ad
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HilbertSpace.lean:116} & `theorem inner\_tendsto\_of\_tendsto` has a conclusion-shaped hypothesis `hy`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Integration.lean:87} & `theorem monotone\_convergence\_lintegral\_tendsto` has a conclusion-shaped hypothesis `h\_lim`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LpSpaces.lean:215} & `theorem continuous\_vanishing\_endpoints\_dense\_in\_Lp` has a conclusion-shaped hypothesis `hf`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:373} & `fourier\_integral\_convolution`: hypothesis `x` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:402} & `cesaroMean\_eq\_fejer\_convolution`: hypothesis `x` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:492} & `cesaroMean\_uniform\_bound`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:494} & `cesaroMean\_uniform\_bound`: hypothesis `h$\delta$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HilbertSpace.lean:115} & `inner\_tendsto\_of\_tendsto`: hypothesis `hx` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HilbertSpace.lean:116} & `inner\_tendsto\_of\_tendsto`: hypothesis `hy` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration.lean:87} & `monotone\_convergence\_lintegral\_tendsto`: hypothesis `h\_lim` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration.lean:152} & `dominated\_convergence\_theorem`: hypothesis `h\_lim` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LpSpaces.lean:215} & `continuous\_vanishing\_endpoints\_dense\_in\_Lp`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:666} & `greens\_operator\_eigendecomposition`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:668} & `greens\_operator\_eigendecomposition`: hypothesis `hA\_sa` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:774} & `sturm\_liouville\_existence`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:774} & `sturm\_liouville\_existence`: hypothesis `hV` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:775} & `sturm\_liouville\_existence`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:788} & `sturm\_liouville\_uniqueness`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:788} & `sturm\_liouville\_uniqueness`: hypothesis `hV` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:789} & `sturm\_liouville\_uniqueness`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:883} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:883} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `hV` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:884} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `f` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

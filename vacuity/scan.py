@@ -13,6 +13,7 @@ from .findings import Finding, Severity, Verdict, aggregate
 from .headline import claim_identifiers, complexity_context, find_headline_decls, qualified_name
 from .leanlex import Decl, mask_noncode, parse_decls, read_lean_files
 from .resolve import collect_def_bodies, collect_notation
+from .srcfaith import analyze_source_faithfulness
 from .tokens import scan_tokens
 from .triviality import _conclusion_after_arrows, analyze_triviality
 
@@ -173,6 +174,7 @@ def scan_repo(
                                     headline_names=headline_names, def_bodies=def_bodies))
     findings.extend(autoimplicit_findings(headline_decls, all_decls, file_texts))
     findings.extend(class_laundering_findings(headline_decls, all_decls, file_texts))
+    findings.extend(analyze_source_faithfulness(all_decls))
 
     notes: list[str] = []
     if axiom_audit is not None:

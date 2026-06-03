@@ -35,11 +35,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{ABCSumProduct.abc\_sum\_product\_theorem, BeckTheorem.beck\_theorem, ContinuumBeck.continuum\_beck\_theorem, FreimanRuzsa.freiman\_ruzsa\_theorem, ProjectionTheory.gsw\_theorem, HamSandwich.ham\_sandwich\_theorem, Oppenheim.oppenheim\_conjecture, ProjectionSmoothing.fourier\_slice\_theorem}
 \item \textbf{Scanned:} 116 file(s), 722 declaration(s)
-\item \textbf{Findings:} MEDIUM=16, HIGH=107
+\item \textbf{Findings:} LOW=62, MEDIUM=16, HIGH=107
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{INCOMPLETE}: it contains 107 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
-\par\smallskip The scan also surfaced: 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 7 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 62 finding(s) of statements that may not mean the intended claim; 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 7 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -170,6 +170,68 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 107 \code{sorry}/\code{
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Submultiplicative.lean:117} & `theorem R\_AD\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/SubmultiplicativeProjective.lean:87} & `theorem R\_AD\_proj\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SzemerediTrotter.lean:468} & `lemma proj\_bound\_of\_st\_ineq` has a conclusion-shaped hypothesis `hST`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BSGVar.lean:24} & `bsg\_var`: hypothesis `A B` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BorsukUlam.lean:30} & `borsuk\_ulam`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BorsukUlam.lean:31} & `borsuk\_ulam`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierBoundFF.lean:88} & `fourier\_numerical`: hypothesis `hvar` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDictionary.lean:57} & `fourier\_projection\_dictionary`: hypothesis `h$\mu$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDictionary.lean:59} & `fourier\_projection\_dictionary`: hypothesis `hf\_int` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDiscrete.lean:27} & `dft\_discreteProjection`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FurstenbergCorollary.lean:56} & `furstenberg\_corollary`: hypothesis `hS\_bound` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HamSandwich.lean:119} & `hyperplane\_measure\_zero`: hypothesis `v` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HamSandwich.lean:176} & `continuousAt\_volume\_halfspace`: hypothesis `$\theta$$_0$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `B` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `X` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `A` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `B` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `X` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/L2BoundLineSum.lean:21} & `norm\_sq\_lineSumFn\_le`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:54} & `sum\_lineSumFn`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:70} & `orthogonal\_const\_highFreq`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:87} & `norm\_sq\_const\_eq`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:98} & `cross\_term\_eq`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:145} & `cross\_term\_nonpos`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:158} & `norm\_sq\_highFreq\_le`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:230} & `main\_lemma\_2F`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:132} & `bounded\_overlap\_fourier\_pointwise`: hypothesis `h\_support` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:148} & `bounded\_overlap\_fourier`: hypothesis `h\_support` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:176} & `littlewood\_paley\_square\_function`: hypothesis `h\_support` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:270} & `per\_scale\_l2\_bound`: hypothesis `h\_fourier` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:408} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_int` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:409} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_sq\_int` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:410} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_freq` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:447} & `angular\_fourier\_disjoint\_support`: hypothesis `h$\varphi$\_freq` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:559} & `tube\_freq\_loc\_vanishing`: hypothesis `h$\varphi$\_disjoint\_support` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:339} & `plancherel\_bandlimited\_tube\_bound`: hypothesis `hInt` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:355} & `freqLocalized\_tube\_l2\_bound`: hypothesis `hsmooth` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:440} & `l2NormSq\_sum\_eq\_sum\_interaction`: hypothesis `hint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:710} & `interaction\_integrable`: hypothesis `h$\varphi$\_integrable` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:754} & `l2\_orthogonality\_counting`: hypothesis `hint` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/OrthogonalityLines.lean:195} & `innerProduct\_highFreq\_eq`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/OrthogonalityLines.lean:251} & `orthogonality\_lines`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ParsevalFF.lean:59} & `parseval`: hypothesis `e` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolynomialHamSandwich.lean:89} & `signedVol\_map\_continuous`: hypothesis `basis` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:53} & `plancherel\_Rd`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:63} & `polar\_coord\_integration`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:77} & `fubini\_fourier\_integrand`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:114} & `polar\_fourier\_slice\_identity`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:134} & `plancherel\_polar\_fourier\_slice\_homogeneous`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:169} & `fubini\_projection\_norm`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:184} & `projection\_l1\_le\_f\_l1`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:217} & `projection\_linfty\_le\_f\_l1`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:236} & `projection\_norm\_integrable`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:244} & `projection\_fourier\_l2\_le\_l1\_sq`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:274} & `fourier\_slice\_low\_freq\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:359} & `sobolev\_split\_integrability`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:368} & `sobolev\_split\_integral\_add`: hypothesis `hh` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:506} & `plancherel\_polar\_fourier\_slice\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:555} & `cauchy\_schwarz\_compact\_support`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:626} & `avg\_sobolev\_norm\_projection\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:662} & `smoothing\_by\_projection`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:467} & `proj\_bound\_of\_st\_ineq`: hypothesis `h2S` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:468} & `proj\_bound\_of\_st\_ineq`: hypothesis `hST` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:539} & `fiber\_lines\_st\_bound`: hypothesis `D` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

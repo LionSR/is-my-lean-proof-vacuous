@@ -35,11 +35,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{fermatPoly\_isHomogeneous, pderiv\_fermatPoly, fermat\_no\_nontrivial\_singular, bertini\_theorem, BezoutIntersection.bezout\_theorem, bezout\_theorem, CurveCovering.riemann\_hurwitz\_genus, CurveCovering.via\_riemann\_hurwitz, CurveCoveringDirect.riemann\_hurwitz\_genus, CechCohomologyCurves.riemann\_roch, hilbertBasisTheorem\_mv, hilbertBasisTheorem\_field, GBExistence.split\_riemann\_roch, hilbert\_fun\_eq\_choose, hilbert\_fun\_is\_polynomial, hilbert\_polynomial\_degree, hilbert\_polynomial\_leading\_coeff, hilbert\_fun\_mono, GBGeometric.pid\_structure\_theorem, GBGeometric.split\_bundle\_riemann\_roch, GRR.grothendieck\_riemann\_roch, GRR.hirzebruch\_riemann\_roch, hilbert\_function\_eventually\_polynomial, Lec24.SmoothCompleteCurveWithSheaves.riemann\_roch, Lec24.SmoothCompleteCurveWithSheaves.riemann\_form, Theorem2\_3\_HilbertBasis\_PolynomialRing, prop2\_hilbert\_basis\_theorem, Lec5BezoutPascal.pascal\_hexagon\_theorem, pascal\_theorem, QCohProjective.hilbert\_function\_via\_Od, RRApplicationsAudit.audit\_riemann\_inequality, RiemannFormRR.riemann\_roch\_field, riemann\_hurwitz\_formula, riemann\_hurwitz\_ramification\_eq, riemann\_hurwitz\_genus\_bound, riemann\_hurwitz\_with\_arithmeticGenus, riemann\_hurwitz\_hyperelliptic, riemann\_hurwitz\_hyperelliptic\_ramification, RiemannHurwitzAssembly.CurveCovering.riemann\_hurwitz\_genus, RiemannHurwitzAssembly.CurveCovering.riemann\_hurwitz\_genus\_explicit, RiemannHurwitzAssembly.riemann\_hurwitz\_theorem, RiemannHurwitzAssembly.riemann\_hurwitz\_from\_A1, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_form, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_solve, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_lower\_bound\_cover, RiemannHurwitzDegree.riemann\_hurwitz\_P1\_genus\_form, RiemannHurwitzDegree.riemann\_hurwitz\_P1\_genus\_solve, RiemannHurwitzDegree.riemann\_hurwitz\_simple\_genus, RiemannHurwitzDegree.riemann\_hurwitz\_parity, riemann\_hurwitz\_degree\_formula, RiemannHurwitzFormula.riemann\_hurwitz\_canonical\_decomp, RiemannHurwitzFormula.riemann\_hurwitz\_degree\_corollary, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_from\_data, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_lower\_bound, RiemannHurwitzFormula.riemann\_hurwitz\_ramification\_determines\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_P1\_target, RiemannHurwitzFormula.riemann\_hurwitz\_P1\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_arithmetic\_genus\_constraint, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_growth, RiemannHurwitzFormula.riemann\_hurwitz\_isomorphism\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_etale\_genus, riemann\_hurwitz\_sheaf\_iso, riemann\_hurwitz\_P1, RiemannRoch.riemann\_roch\_P1, RiemannRoch.riemann\_roch\_serre\_form, RiemannRochApplications.riemann\_inequality\_from\_SD, RiemannRochCurves.riemann\_roch\_curves\_thm, RiemannRochGeneral.riemann\_roch\_rank\_one\_identity, RiemannRochRiemannForm.riemann\_form\_general, RiemannRochRiemannForm.riemann\_form\_general\_alt, RiemannRochRiemannForm.riemann\_form\_line\_bundle, RiemannRochRiemannForm.riemann\_inequality\_line\_bundle, RiemannRochRiemannForm.riemann\_inequality\_general, RiemannRochRiemannForm.riemann\_roch\_exact\_when\_h1\_zero, RiemannRochRiemannForm.riemann\_roch\_P1\_max\_identity, RiemannRochRiemannForm.riemann\_form\_P1\_verify, RiemannRochRiemannForm.riemann\_inequality\_P1\_nonneg, RiemannRochRiemannForm.riemann\_form\_mkCurve, RiemannRochRiemannForm.riemann\_form\_genus0, RiemannRochRiemannForm.riemann\_form\_genus1, RiemannRochRiemannForm.riemann\_form\_genus2, SerreDualityCurves.serre\_duality\_theorem, SerreDualityCurves.riemann\_roch\_serre\_form\_general, SerreDualityCurves.riemann\_inequality\_from\_RR, riemann\_roch\_line\_bundle\_p1, SerreDualityTate.riemann\_roch\_serre, SerreDualityTate.P1\_riemann\_roch}
 \item \textbf{Scanned:} 355 file(s), 3818 declaration(s)
-\item \textbf{Findings:} LOW=1, MEDIUM=36, HIGH=303
+\item \textbf{Findings:} LOW=174, MEDIUM=36, HIGH=303
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{V2-native\_decide} (code/PluckerGr24.lean:153).
-\par\smallskip The scan also surfaced: 300 finding(s) of unfinished proofs (`sorry`/`admit`); 18 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 11 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 300 finding(s) of unfinished proofs (`sorry`/`admit`); 173 finding(s) of statements that may not mean the intended claim; 18 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 11 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -386,7 +386,180 @@ This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundnes
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RiemannHurwitzFormula.lean:71} & `theorem DVR\_ramification\_contribution\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RiemannHurwitzFormula.lean:100} & `theorem ramificationDivisorDegreeAt\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SmoothnessJacobianCriterion.lean:164} & `theorem corollary23\_jacobian\_hypersurface\_SJC` has a conclusion-shaped hypothesis `hdim`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdjunctionSheaf.lean:118} & `conormal\_surj\_mvpoly\_quotient`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdjunctionSheaf.lean:185} & `conormal\_basechange\_finrank`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AdjunctionSheaf.lean:214} & `conormal\_rank\_bridge`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/AlgebraicEquivalence.lean:129} & `factorization\_through\_normalization`: hypothesis `hFin` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ArithmeticGeometricGenus.lean:52} & `cor29\_arithmetic\_eq\_geometric\_genus`: hypothesis `hSD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ArithmeticGeometricGenus.lean:62} & `cor29\_arith\_genus\_eq\_ddGenus`: hypothesis `hSD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BertiniDegree.lean:152} & `isSingularZero\_iff`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BertiniGeometric.lean:52} & `bertini\_smooth\_section\_exists`: hypothesis `X` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:71} & `totalIntersectionNumber\_eq\_sup`: hypothesis `f g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:94} & `intersection\_additivity`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:96} & `intersection\_additivity`: hypothesis `f$_1$ f$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:125} & `intersection\_depends\_only\_on\_degree`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:127} & `intersection\_depends\_only\_on\_degree`: hypothesis `p q` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:149} & `divisor\_degree\_of\_intersection`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutIntersection.lean:151} & `divisor\_degree\_of\_intersection`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutLight.lean:37} & `resultant\_degree\_formula`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutLight.lean:38} & `resultant\_degree\_formula`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:22} & `finrank\_quotient\_polynomial\_eq\_natDegree`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:78} & `finrank\_quotient\_coprime\_product`: hypothesis `f g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:104} & `finrank\_quotient\_algebraMap`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:104} & `finrank\_quotient\_algebraMap`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:149} & `bezout\_algebraic`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:151} & `bezout\_algebraic`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:152} & `bezout\_algebraic`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:176} & `bezout\_bivariate\_norm`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:178} & `bezout\_bivariate\_norm`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:187} & `bezout\_bivariate\_base`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:189} & `bezout\_bivariate\_base`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:190} & `bezout\_bivariate\_base`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:204} & `bezout\_algebraic\_irreducible`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:205} & `bezout\_algebraic\_irreducible`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:206} & `bezout\_algebraic\_irreducible`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:220} & `bezout\_bivariate\_product`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:221} & `bezout\_bivariate\_product`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:222} & `bezout\_bivariate\_product`: hypothesis `hp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:233} & `bezout\_bivariate\_norm\_irreducible`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:234} & `bezout\_bivariate\_norm\_irreducible`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:245} & `bezout\_full`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:246} & `bezout\_full`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:249} & `bezout\_full`: hypothesis `hnorm` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:264} & `bezout\_norm\_degree\_base`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:265} & `bezout\_norm\_degree\_base`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BezoutTheorem.lean:276} & `conic\_conic\_intersection\_dim`: hypothesis `hne` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BlowupAtPoint.lean:179} & `properTransform\_contains\_preimage\_away`: hypothesis `Z C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BlowupDefinition.lean:179} & `properTransform\_contains\_preimage\_away`: hypothesis `Z C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BlowupDefinition.lean:186} & `properTransform\_top`: hypothesis `C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BlowupProperties.lean:33} & `properTransform\_eq\_closure`: hypothesis `Z C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BlowupProperties.lean:46} & `exceptionalLocus\_eq\_preimage`: hypothesis `C` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CanonicalDivisorDecomposition.lean:38} & `globalRamification\_eq`: hypothesis `hmax` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CatenaryVarieties.lean:82} & `catenary\_chain\_dim\_top`: hypothesis `hmax` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyFiberDimension.lean:98} & `noether\_normalization\_descent`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyFiberDimension.lean:112} & `lemma33\_factorization`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyFiberDimension.lean:229} & `chevalley\_thm21\_2\_part2`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyFiberDimension.lean:253} & `chevalley\_thm21\_2\_part3`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyImage.lean:68} & `chevalley\_algebraic\_core`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyImage.lean:83} & `chevalley\_algebraic\_core\_primes`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ChevalleyImage.lean:99} & `chevalley\_image\_contains\_dense\_open`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CoherentSheaves.lean:66} & `kernel\_qc\_of\_qc`: hypothesis `F G` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CoherentSheaves.lean:97} & `kernel\_ft\_of\_ft\_locallyNoetherian`: hypothesis `F G` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CoherentSheavesCurves.lean:373} & `degTorsionFree\_simple\_ext`: hypothesis `N` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CoherentSheavesCurves.lean:449} & `lemma34\_degTorsionFree`: hypothesis `N` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ColimitSheafNoetherian.lean:25} & `presheaf\_colimit\_isSheaf\_of\_noetherian`: hypothesis `E` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CotangentExactSequence.lean:45} & `conormalExactSeq\_rightExact`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CotangentExactSequence.lean:57} & `conormalExactSeq\_shortExact\_of\_formallySmooth`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CotangentExactSequence.lean:72} & `conormalExactSeq\_splitInjection`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CotangentExactSequence.lean:84} & `conormalExactSeq\_finrank`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CotangentExactSequence.lean:102} & `conormalSequence\_shortExact\_of\_smooth`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CurveGenusGeometric.lean:38} & `cor29\_arithmetic\_eq\_geometric\_genus`: hypothesis `hSD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CurveGenusGeometric.lean:81} & `genus\_zero\_iff\_rational`: hypothesis `hSD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CurveGenusGeometric.lean:91} & `genus\_one\_elliptic`: hypothesis `hSD` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DimensionTheory.lean:130} & `ringKrullDim\_quotient\_minimalPrime\_le\_quotient\_span`: hypothesis `hP` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DimensionTheory.lean:229} & `hypersurface\_dim\_eq`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DirectLimitSections.lean:46} & `noetherian\_filtered\_colimit\_presheaf\_isSheaf`: hypothesis `c` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FiberCardLeDegreeAssembly.lean:33} & `lec6\_lemma13\_fiber\_card\_le\_degree`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FiberDegreeBound.lean:51} & `lec6\_fiber\_card\_le\_degree\_general`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FiniteMorphismDimension.lean:44} & `exists\_lift\_chain`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:29} & `chart\_zero`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:45} & `chart\_injective`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:70} & `tangentSpaceIso\_apply`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:95} & `complementChangeIso\_factors`: hypothesis `h$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:95} & `complementChangeIso\_factors`: hypothesis `h$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangent.lean:119} & `tangent\_finrank\_explicit`: hypothesis `hd` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:22} & `grassmannianChart\_zero`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:38} & `grassmannianChart\_injective`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:63} & `proposition\_37\_tangent\_space`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:68} & `proposition\_37\_cotangent\_space`: hypothesis `hc` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:80} & `proposition\_37\_complement\_independence`: hypothesis `h$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/GrassmannianTangentProp37.lean:80} & `proposition\_37\_complement\_independence`: hypothesis `h$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KahlerDifferentials.lean:86} & `kaehlerDifferential\_polynomial\_D`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KahlerDifferentials.lean:173} & `proposition33\_part2\_conormal\_rank`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec12CoherentSubsheaf.lean:29} & `subsheaf\_coherent\_of\_noetherian`: hypothesis `hM` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec14QCohProjective.lean:149} & `sections\_commute\_with\_filtered\_colimits`: hypothesis `U` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec14QCohProjective.lean:321} & `tildeProj\_full\_on\_quotient`: hypothesis `M N` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:141} & `bezout\_thm`: hypothesis `g` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:144} & `bezout\_thm`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:145} & `bezout\_thm`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:167} & `prop24\_principal\_divisor\_degree\_zero`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:182} & `prop24\_degree\_formula`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:193} & `prop24\_affine\_formula`: hypothesis `p q` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:206} & `prop25\_principal\_divisor\_degree\_zero\_curve`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:218} & `prop25\_fiber\_dimension\_eq\_rank`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:230} & `prop25\_fiber\_dimension\_constant`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec15PicardDivisorClass.lean:243} & `prop25\_fiber\_dimension\_formula`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec18KahlerSmoothness.lean:271} & `Corollary23\_hypersurface\_criterion`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec18KahlerSmoothness.lean:315} & `smooth\_point\_cotangent\_generators\_exist`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec18KahlerSmoothness.lean:341} & `locally\_irreducible\_containment\_gives\_local\_generators`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec18KahlerSmoothness.lean:342} & `locally\_irreducible\_containment\_gives\_local\_generators`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec18KahlerSmoothness.lean:398} & `Proposition31\_smooth\_point\_characterization`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec19JacobianCriterion.lean:31} & `corollary23\_jacobian\_hypersurface`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianCotangent.lean:52} & `prop37\_cotangent\_dim\_explicit`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianCotangent.lean:66} & `prop37\_tangent\_dim\_explicit`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:147} & `tautologicalSubspace\_eq`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:166} & `tautological\_rank\_constant`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:171} & `grassmannian\_quotient\_finrank`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:181} & `grassmannian\_submodule\_finrank`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:205} & `prop37\_grassmannian\_tangent\_dim`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec20GrassmannianTangent.lean:218} & `prop37\_grassmannian\_cotangent\_dim`: hypothesis `V` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec21Chevalley.lean:69} & `chevalley\_thm21\_2\_part2`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec21Chevalley.lean:83} & `chevalley\_thm21\_2\_part3`: hypothesis `hf` may be extra w.r.t. the source\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Lec24GrothendieckBirkhoff.lean:94} & `theorem inductive\_splitting\_step` assumes the hard implication as hypothesis `IH`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec24RiemannRochSerre.lean:254} & `classOf\_in\_range`: hypothesis `torsion\_decomp` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec24RiemannRochSerre.lean:256} & `classOf\_in\_range`: hypothesis `rank\_reduction` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec5DimensionResults.lean:48} & `exists\_lift\_chain`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec6FunctionFields.lean:99} & `lec6\_fiber\_card\_le\_degree`: hypothesis `` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec8IntersectionCodim.lean:33} & `intersection\_dim\_bound\_nat`: hypothesis `I J` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lec8IntersectionCodim.lean:34} & `intersection\_dim\_bound\_nat`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lemma34DegreeAdditivity.lean:39} & `degTorsionFree\_simple\_ext`: hypothesis `N` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Lemma34DegreeAdditivity.lean:50} & `intermediate\_submodule\_exists`: hypothesis `N` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LinearChangeVariables.lean:109} & `sum\_r\_mul\_ne`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LinearChangeVariables.lean:121} & `degreeOf\_zero\_nagata`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LinearChangeVariables.lean:220} & `MvPolynomial.linear\_change\_of\_variables\_monic`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PascalCurves.lean:123} & `dim\_one\_proper\_closed\_finite`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PascalTheorem.lean:79} & `bezout\_pascal\_configuration`: hypothesis `A B C A' B' C'` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:29} & `fiber\_dimension\_eq\_rank`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:46} & `fiber\_dimension\_constant`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:86} & `fiber\_dimension\_eq\_rank\_mul\_natDegree`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:110} & `fiber\_dimension\_linear\_constant`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:120} & `fiber\_dimension\_eq\_of\_natDegree\_eq`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:140} & `principalDivisorDeg\_eq\_rank\_mul\_degDiff`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:157} & `principal\_divisor\_deg\_zero\_of\_natDegree\_eq`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:172} & `principal\_divisor\_deg\_zero`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:187} & `principal\_divisor\_deg\_zero\_linear`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:198} & `principalDivisorDeg\_affine\_eq`: hypothesis `p q` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:213} & `proposition\_25\_fiber\_dimension\_formula`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PrincipalDivisorDegree.lean:227} & `proposition\_25\_principal\_divisor\_deg\_zero`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:32} & `withbot\_enat\_codim\_bound`: hypothesis `h` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:82} & `projective\_intersection\_nonempty\_of\_dim\_condition`: hypothesis `hconeX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:84} & `projective\_intersection\_nonempty\_of\_dim\_condition`: hypothesis `hconeY` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:87} & `projective\_intersection\_nonempty\_of\_dim\_condition`: hypothesis `hserre` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:147} & `goal76\_projective\_codim\_bound`: hypothesis `hconeX` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:149} & `goal76\_projective\_codim\_bound`: hypothesis `hconeY` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectiveIntersectionNonempty.lean:151} & `goal76\_projective\_codim\_bound`: hypothesis `hserre` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Prop24DegreePicard.lean:41} & `fiber\_dimension\_formula`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Prop24DegreePicard.lean:58} & `prop24\_degree\_principal\_divisor\_eq\_zero`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Prop24DegreePicard.lean:81} & `fiber\_dimension\_constant`: hypothesis `b` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Prop31SmoothLocalGenerators.lean:109} & `proposition31\_converse\_aux`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Prop31SmoothLocalGenerators.lean:124} & `proposition31\_smooth\_iff\_local\_generators`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QCohLocalization.lean:27} & `localization\_preserves\_injective`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QCohLocalization.lean:34} & `localization\_preserves\_surjective`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QCohProjective.lean:159} & `tilde\_proj\_exact`: hypothesis `hex` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/QCohProjective.lean:188} & `surjective\_mapQ`: hypothesis `hf` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RadicalIdealCorrespondence.lean:163} & `radical\_eq\_sInf\_primes`: hypothesis `I` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ResidueSumZero.lean:190} & `residue\_sum\_zero`: hypothesis `hS` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RiemannHurwitz.lean:165} & `dedekind\_lying\_over`: hypothesis `p` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RiemannHurwitzSheafIso.lean:38} & `not\_dvd\_pow\_ramificationIdx\_of\_tame`: hypothesis `htame` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RiemannHurwitzSheafIso.lean:51} & `differentIdeal\_count\_eq\_ramificationIdx\_sub\_one`: hypothesis `htame` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RiemannHurwitzSheafIso.lean:69} & `differentIdeal\_exact\_pow`: hypothesis `htame` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SerreDualityTate.lean:357} & `residue\_implies\_annihilator\_inclusion`: hypothesis `V$_1$'` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SheafTensorExact.lean:78} & `locally\_free\_tensor\_short\_exact`: hypothesis `hinj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SheafTensorExact.lean:80} & `locally\_free\_tensor\_short\_exact`: hypothesis `hsurj` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SmoothnessJacobianCriterion.lean:161} & `corollary23\_jacobian\_hypersurface\_SJC`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateCechInfra.lean:126} & `residue\_pairing\_gives\_annihilator\_inclusion`: hypothesis `V$_1$'` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateCechInfra.lean:135} & `annihilator\_equalities\_give\_duality`: hypothesis `V$_1$' V$_2$'` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/TateResidueOrthogonality.lean:178} & `tate\_orthogonality\_complete`: hypothesis `V$_1$' V$_2$'` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

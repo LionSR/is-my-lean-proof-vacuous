@@ -35,11 +35,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{CentralLimitTheorem.central\_limit\_theorem, FourierOrthonormalBasis.fourier\_hilbertBasis}
 \item \textbf{Scanned:} 11 file(s), 351 declaration(s)
-\item \textbf{Findings:} MEDIUM=15, HIGH=13
+\item \textbf{Findings:} LOW=9, MEDIUM=15, HIGH=13
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
-\par\smallskip The scan also surfaced: 8 finding(s) of logically trivial or vacuously-true statements; 7 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 9 finding(s) of statements that may not mean the intended claim; 8 finding(s) of logically trivial or vacuously-true statements; 7 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -75,6 +75,15 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{a
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:367} & `lemma periodicL1Norm\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:407} & `lemma fejerKernel\_nonneg\_aux` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierSeries.lean:793} & `lemma fubini\_conv\_eq` has a conclusion-shaped hypothesis `hint`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2369} & `sum\_independent\_gaussians`: hypothesis `hgauss` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2550} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hm\_atTop` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2552} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hm\_ratio` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2554} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hY` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2576} & `increment\_tendstoInDistribution\_gaussianReal`: hypothesis `hY` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2800} & `brownian\_fdd\_convergence\_discrete`: hypothesis `hZ` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2892} & `brownian\_fdd\_convergence`: hypothesis `hZ` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:3901} & `hasSum\_cos\_div\_sq`: hypothesis `h$\theta$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:4359} & `gradient\_submean\_bound`: hypothesis `hC\_star` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

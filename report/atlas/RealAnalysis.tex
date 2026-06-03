@@ -35,11 +35,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{ContinuousFunctions.extreme\_value\_theorem, ContinuousFunctions.intermediate\_value\_theorem, fermats\_theorem, mean\_value\_theorem, taylor\_theorem, Integration.riemannSum\_eq\_zero\_of\_n\_eq\_zero, Integration.riemann\_lebesgue, Integration.riemannSum\_eq\_fiber, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_mul, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul\_of\_commonRefinement, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul, Integration.riemannSum\_cauchySeq\_of\_mesh\_tendsto, Integration.riemannSum\_sub\_tendsto\_zero, Integration.riemann\_integral\_convergence, RealNumbers.real\_numbers\_theorem, Sequences.squeeze\_theorem}
 \item \textbf{Scanned:} 32 file(s), 127 declaration(s)
-\item \textbf{Findings:} MEDIUM=3, HIGH=3
+\item \textbf{Findings:} LOW=11, MEDIUM=3, HIGH=3
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
-\par\smallskip The scan also surfaced: 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of unfinished proofs (`sorry`/`admit`); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 11 finding(s) of statements that may not mean the intended claim; 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of unfinished proofs (`sorry`/`admit`); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -53,6 +53,17 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 {\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Integration/ModulusContinuity.lean:96} & `lemma Partition.succ\_sub\_castSucc\_nonneg` concludes a statically-true proposition\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Sequences/Subsequences.lean:29} & `theorem subseq\_tendsto` has a conclusion-shaped hypothesis `hx`\\
 {\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Series/ConvergenceTests.lean:116} & `theorem alternating\_series\_test` has a conclusion-shaped hypothesis `hlim`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/Basic.lean:38} & `weierstrass\_m\_test`: hypothesis `hMsum` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/InterchangeLimits.lean:22} & `uniform\_limit\_derivative`: hypothesis `hderiv` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/InterchangeLimits.lean:25} & `uniform\_limit\_derivative`: hypothesis `hfg` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/WeierstrassApprox.lean:17} & `weierstrass\_approximation`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/FTC.lean:113} & `change\_of\_variables`: hypothesis `h$\varphi$\_pos` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/ModulusContinuity.lean:562} & `riemannSum\_sub\_tendsto\_zero`: hypothesis `hmesh$_1$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/ModulusContinuity.lean:563} & `riemannSum\_sub\_tendsto\_zero`: hypothesis `hmesh$_2$` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Basic.lean:32} & `squeeze\_theorem`: hypothesis `ha` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Basic.lean:33} & `squeeze\_theorem`: hypothesis `hb` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Subsequences.lean:29} & `subseq\_tendsto`: hypothesis `hx` may be extra w.r.t. the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Series/ConvergenceTests.lean:116} & `alternating\_series\_test`: hypothesis `hlim` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 
