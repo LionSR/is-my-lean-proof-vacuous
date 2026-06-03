@@ -50,13 +50,15 @@ preprints exploits exactly this gap: they compile, and they are \emph{vacuous}. 
 give a taxonomy of vacuity, build a three-layer detector --- a dependency-free static
 scanner, a kernel \code{\#print axioms} audit, and an agent-driven faithfulness
 review --- and package it as a Claude Code / Codex skill that emits a LaTeX report.
-On a labelled adversarial corpus the static layer alone recovers the intended verdict
-on the large majority of cases with no false positives on genuine controls; the kernel
-layer is decisive where a build is available. As a headline case study we audit a real
-arXiv preprint claiming a Lean proof of $P=NP$: the conjecture is \emph{defined to be}
-\code{True}, and the kernel audit shows the headline depends on six invented axioms and
-nothing else. We adversarially red-team our own detector and record the patterns it can
-and cannot catch.
+On a labelled, agent-authored adversarial corpus of twenty Lean repositories the static
+layer alone recovers the exact intended verdict on all twenty (recall $1.0$, specificity
+$1.0$ --- no false positives on the genuine controls); driving the real \code{claude} and
+\code{codex} CLIs over the same corpus, both agents get the direction right on every case
+with zero false positives. As a headline case study we audit a real arXiv preprint claiming
+a Lean proof of $P=NP$: the conjecture is \emph{defined to be} \code{True}, and the kernel
+audit shows the headline depends on six invented axioms and nothing else. Finally we red-team
+the detector with a second agent workflow --- it found thirteen confirmed issues (seven
+evasions, four false positives, two bugs), all of which we then patched.
 \end{abstract}
 
 \section{Motivation: a green check is not a theorem}
@@ -190,16 +192,36 @@ not reproducible as published.
 
 \subsection{Live agent matrix}
 To validate the end-to-end agent-driven path, we drove the real \code{claude} and
-\code{codex} CLIs headless over the corpus and flagship: each was told to use the skill's
-scripts, judge faithfulness, and emit a verdict. Agreement with ground truth and with the
-deterministic scanner:
+\code{codex} CLIs headless over the corpus and flagship (21 targets each): every session
+was told to use the skill's scripts, judge faithfulness, and emit a verdict. Both agents got
+the \emph{direction} right on all 21 targets (vacuous/incomplete flagged, genuine clean) with
+\textbf{zero false positives} and zero errors, and both flagged the real-world flagship
+\code{VACUOUS}. Codex reproduced the exact taxonomy label on all 21; Claude matched 14/21
+exactly and was \emph{more aggressive} on the remainder --- calling assumed-axiom, bridge,
+\code{opaque} and \code{autoImplicit} cases \code{VACUOUS} where the conservative label is
+\code{UNSOUND-VECTOR}/\code{SUSPECT}. The disagreements are about severity, never about
+whether the artifact is sound.
 
 \input{tables/live_matrix.tex}
 
 \section{Adversarial self-review}\label{sec:redteam}
-We red-teamed our own detector: agents were given its source and tasked to craft (a)
-genuinely vacuous proofs that evade every static layer, and (b) genuinely sound proofs that
-the heuristics wrongly flag. Confirmed outcomes:
+We red-teamed our own detector with a second agent workflow: each attacker was given the
+detector's source and tasked to craft, and then \emph{confirm by running the scanner}, (a) a
+genuinely vacuous proof that evades every static layer, (b) a genuinely sound proof the
+heuristics wrongly flag, or (c) a concrete code bug. It found \textbf{13 confirmed issues}:
+seven evasions, four false positives, and two bugs --- including a real design flaw (the
+``headline'' flag meant ``shares a token with the claim'', wrongly escalating harmless helper
+lemmas and flipping genuine repositories to \code{VACUOUS}).
+
+We then patched all thirteen (see commit history) and re-ran: every false positive is now
+clean, every bug fixed, and \textbf{all seven evasions are caught when the headline theorem is
+identified} (the normal audit mode); in pure auto-detect six of seven are caught and the
+seventh --- a tautology behind a non-famous theorem name --- is surfaced at \code{MEDIUM}. The
+corpus held at 20/20 throughout. The deepest fixes added bounded \emph{definitional unfolding}
+(indirect aliases, \code{notation}, def-applied conclusions), proposition-vs-data codomain
+typing, exact-statement bridge matching, and typeclass-laundering detection. The two evasions
+that resist pure static analysis (a constant-false ground term, a rigged \code{Decidable}
+instance) are exactly where the kernel audit and the Layer-2 reading are the intended backstop.
 
 \input{tables/redteam.tex}
 

@@ -30,8 +30,11 @@ report/**/_minted*/
 report/**/*.bbl
 report/**/*.blg
 
-# Results scratch (keep curated ones explicitly with git add -f)
+# Results scratch (keep the curated result JSONs; drop logs + raw intermediates)
 results/*.tmp.json
+results/*.log
+results/_codex_last.txt
+results/live_smoke.json
 
 # macOS
 .DS_Store
