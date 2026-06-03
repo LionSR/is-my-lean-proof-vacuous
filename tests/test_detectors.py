@@ -225,6 +225,30 @@ def test_autoimplicit_undefined_headline(tmp_path: Path):
     assert v.label == "SUSPECT"
 
 
+def test_formula_hypothesis_not_unsatisfiable():
+    # `2*g - 2 = -2*n + degR` (Riemann-Hurwitz) must NOT be read as `2 = -2`.
+    decls = parse_decls("theorem rh (g n degR : Int) (h : 2 * g - 2 = -2 * n + degR) : True := trivial\n")
+    f = analyze_triviality(decls, set())
+    assert "V3-false-hyp" not in {x.rule for x in f}
+
+
+def test_sorry_stubs_not_aliased():
+    from vacuity.aliasing import analyze_declarations
+    src = ("def rootNumber : Int := by sorry\n"
+           "def hilbertClassPoly : Int := by sorry\n")
+    decls = parse_decls(src)
+    f = analyze_declarations(decls, {"rootNumber", "hilbertClassPoly"}, complexity_context=True,
+                            def_bodies={"rootNumber": "by sorry", "hilbertClassPoly": "by sorry"})
+    assert "V4-alias-indirect" not in {x.rule for x in f}  # both sorry -> incomplete, not aliased
+
+
+def test_witness_extraction_not_aliased():
+    from vacuity.aliasing import analyze_declarations
+    decls = parse_decls("def hilbertCurve := hilbertCurve_property.choose\n")
+    f = analyze_declarations(decls, {"hilbertCurve"}, complexity_context=True)
+    assert "V4-alias" not in {x.rule for x in f}  # `.choose` is a projection, not an alias
+
+
 def test_autoimplicit_defined_headline_not_flagged(tmp_path: Path):
     # both sides ARE defined -> the autoImplicit-undef rule must not fire
     (tmp_path / "M.lean").write_text(

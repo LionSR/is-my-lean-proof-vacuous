@@ -1,0 +1,984 @@
+{
+  "root": "examples/external/atlas-lean/Atlas",
+  "summary": {
+    "UNSOUND-VECTOR": 7,
+    "SUSPECT": 4,
+    "INCOMPLETE": 15
+  },
+  "folders": [
+    {
+      "folder": "LieGroups",
+      "files": 107,
+      "decls": 2856,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 17,
+        "MEDIUM": 85,
+        "HIGH": 415
+      },
+      "score": 512,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 74,
+        "V5-assumed-direction": 11,
+        "V4-opaque": 8,
+        "V5-bridge-named": 7,
+        "V3-tautology-concl": 3,
+        "V5-exact-hyp": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Admissible.lean:81",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Admissible.lean:90",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Admissible.lean:98",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "AlgebraicGeometryI",
+      "files": 355,
+      "decls": 3818,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 36,
+        "HIGH": 303
+      },
+      "score": 231,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 17,
+        "V3-tautology-concl": 11,
+        "V4-opaque": 8,
+        "V4-alias-indirect": 1,
+        "V4-trivial-def": 1,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AbelJacobi.lean:24",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AdjunctionSheaf.lean:337",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AdjunctionSheaf.lean:348",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "NumberTheoryI",
+      "files": 155,
+      "decls": 3386,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 44,
+        "HIGH": 177
+      },
+      "score": 207,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 28,
+        "V3-tautology-concl": 8,
+        "V4-opaque": 2,
+        "V5-assumed-direction": 2,
+        "V4-trivial-def": 1,
+        "V3-refl-concl": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Adeles.lean:756",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Adeles.lean:1071",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Adeles.lean:1266",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "AlgebraicTopologyI",
+      "files": 60,
+      "decls": 1983,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 25,
+        "MEDIUM": 30,
+        "HIGH": 353
+      },
+      "score": 170,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 28,
+        "V5-bridge-named": 16,
+        "V5-assumed-direction": 9,
+        "V3-tautology-concl": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CohomologyKunneth.lean:69",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CohomologyKunneth.lean:197",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CohomologyKunneth.lean:274",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "ArithmeticGeometry",
+      "files": 129,
+      "decls": 2524,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 25,
+        "HIGH": 198
+      },
+      "score": 151,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 11,
+        "V3-tautology-concl": 8,
+        "V5-assumed-direction": 7,
+        "V4-alias-indirect": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AbelianVarieties.lean:20",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AbelianVarieties.lean:34",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AdelePlusFDim.lean:62",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "GeometryOfManifolds",
+      "files": 83,
+      "decls": 1347,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 6,
+        "MEDIUM": 23,
+        "HIGH": 165
+      },
+      "score": 116,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 16,
+        "V5-assumed-direction": 6,
+        "V4-opaque": 3,
+        "V4-trivial-def": 2,
+        "V3-tautology-concl": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V2-class-laundering",
+          "sev": "HIGH",
+          "loc": "code/AdvancedKahler.lean:35",
+          "title": "`hodge_conjugation_symmetry` rests on an unconstructed typeclass `HasHodgeNumbers`"
+        },
+        {
+          "rule": "V2-class-laundering",
+          "sev": "HIGH",
+          "loc": "code/AdvancedKahler.lean:49",
+          "title": "`betti_eq_sum_hodge` rests on an unconstructed typeclass `HasHodgeNumbers`"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AdvancedKahler.lean:597",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "CombinatorialOptimization",
+      "files": 36,
+      "decls": 324,
+      "verdict": "UNSOUND-VECTOR",
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 4,
+        "HIGH": 16
+      },
+      "score": 21,
+      "top_vacuity_rules": {
+        "V3-tautology-concl": 3,
+        "V5-assumed-thesis": 1,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Flow/FlowDecomposition.lean:697",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Flow/FlowDecomposition.lean:703",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Flow/LargeAugPath.lean:229",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "EllipticCurves",
+      "files": 75,
+      "decls": 2881,
+      "verdict": "SUSPECT",
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 21,
+        "HIGH": 503
+      },
+      "score": 157,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 11,
+        "V3-tautology-concl": 6,
+        "V4-opaque": 4,
+        "V5-bridge-named": 2,
+        "V4-trivial-def": 1,
+        "V4-alias-weak": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AlgebraicGeometry.lean:427",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CMFieldOfDefinition.lean:44",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CMTorsor.lean:218",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "TheoryOfProbability",
+      "files": 111,
+      "decls": 499,
+      "verdict": "SUSPECT",
+      "counts": {
+        "LOW": 4,
+        "MEDIUM": 11,
+        "HIGH": 45
+      },
+      "score": 84,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 9,
+        "V5-assumed-direction": 4,
+        "V3-tautology-concl": 3
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BackwardsMartingales.lean:141",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BallotTheorem.lean:72",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BerryEsseen.lean:54",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "RealAnalysis",
+      "files": 32,
+      "decls": 127,
+      "verdict": "SUSPECT",
+      "counts": {
+        "MEDIUM": 3,
+        "HIGH": 3
+      },
+      "score": 65,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 4,
+        "V3-tautology-concl": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/RealNumbers/Basic.lean:27",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V5-assumed-thesis",
+          "sev": "HIGH",
+          "loc": "code/Sequences/Basic.lean:32",
+          "title": "`theorem squeeze_theorem` has a conclusion-shaped hypothesis `ha`"
+        },
+        {
+          "rule": "V5-assumed-thesis",
+          "sev": "HIGH",
+          "loc": "code/Sequences/Basic.lean:33",
+          "title": "`theorem squeeze_theorem` has a conclusion-shaped hypothesis `hb`"
+        }
+      ]
+    },
+    {
+      "folder": "TheoryOfComputation",
+      "files": 44,
+      "decls": 946,
+      "verdict": "SUSPECT",
+      "counts": {
+        "MEDIUM": 1,
+        "HIGH": 73
+      },
+      "score": 55,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 3
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BPP.lean:177",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CFLInterRegular.lean:17",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Clique.lean:343",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "HighDimensionalStatistics",
+      "files": 134,
+      "decls": 1520,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 27,
+        "MEDIUM": 78,
+        "HIGH": 45
+      },
+      "score": 417,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 48,
+        "V5-assumed-direction": 27,
+        "V3-tautology-concl": 25,
+        "V4-opaque": 4,
+        "V4-trivial-def": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Chapter1/Lemma_1_5.lean:619",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Chapter1/Problem_1_1.lean:31",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Chapter1/Problem_1_3.lean:26",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "Buildings",
+      "files": 331,
+      "decls": 3038,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 30,
+        "MEDIUM": 63,
+        "HIGH": 100
+      },
+      "score": 336,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 53,
+        "V5-bridge-named": 14,
+        "V3-tautology-concl": 9,
+        "V5-assumed-direction": 8
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AffineCoxeter/AffineCoxeterHypProof.lean:37",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AffineCoxeter/AffineCoxeterHypProof.lean:44",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AffineCoxeter/AffineWeylBook.lean:446",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "DifferentialAnalysis",
+      "files": 107,
+      "decls": 1508,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 11,
+        "MEDIUM": 43,
+        "HIGH": 130
+      },
+      "score": 226,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 28,
+        "V3-tautology-concl": 15,
+        "V5-assumed-direction": 8,
+        "V5-bridge-named": 3
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CkBanachFix.lean:246",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CkBanachFix.lean:256",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CkBanachFix.lean:267",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "ProbabilisticMethodsInCombinatorics",
+      "files": 141,
+      "decls": 1151,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 41,
+        "HIGH": 182
+      },
+      "score": 207,
+      "top_vacuity_rules": {
+        "V3-tautology-concl": 22,
+        "V5-assumed-thesis": 19,
+        "V5-assumed-direction": 1,
+        "V5-bridge-named": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AlgorithmicLLL.lean:118",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Chapter1/BollobasTwoFamilies.lean:46",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Chapter1/ListChromatic.lean:325",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "IntroductionToPartialDifferentialEquations",
+      "files": 46,
+      "decls": 1423,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 5,
+        "MEDIUM": 38,
+        "HIGH": 170
+      },
+      "score": 195,
+      "top_vacuity_rules": {
+        "V4-opaque": 15,
+        "V3-tautology-concl": 14,
+        "V5-assumed-thesis": 9,
+        "V5-assumed-direction": 5
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CM1/NormsDivergence.lean:61",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CM11/Wave1D.lean:1160",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/CM11/Wave1D.lean:1185",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "TensorCategories",
+      "files": 290,
+      "decls": 3389,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 8,
+        "MEDIUM": 21,
+        "HIGH": 381
+      },
+      "score": 108,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 12,
+        "V5-bridge-named": 7,
+        "V4-opaque": 4,
+        "V3-trivial-concl": 2,
+        "V3-tautology-concl": 2,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AlgebrasInCategoriesDefs.lean:117",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AlgebrasInCategoriesDefs.lean:118",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AlgebrasInCategoriesDefs.lean:119",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "AnAlgorithmistsToolkit",
+      "files": 39,
+      "decls": 607,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 10,
+        "MEDIUM": 16,
+        "HIGH": 43
+      },
+      "score": 90,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 12,
+        "V5-bridge-named": 6,
+        "V3-tautology-concl": 4,
+        "V5-assumed-direction": 4
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrunnMinkowski.lean:105",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrunnMinkowski.lean:363",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrunnMinkowskiInequality.lean:25",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "BooleanFunctions",
+      "files": 98,
+      "decls": 649,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 17,
+        "HIGH": 52
+      },
+      "score": 86,
+      "top_vacuity_rules": {
+        "V3-tautology-concl": 10,
+        "V4-opaque": 4,
+        "V5-assumed-thesis": 3,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Borel.lean:178",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BorelCoordSymmetrization.lean:82",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BorelCoordSymmetrization.lean:90",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "ProjectionTheory",
+      "files": 116,
+      "decls": 722,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "MEDIUM": 16,
+        "HIGH": 107
+      },
+      "score": 80,
+      "top_vacuity_rules": {
+        "V3-tautology-concl": 7,
+        "V5-assumed-thesis": 7,
+        "V4-alias-indirect": 1,
+        "V5-exact-hyp": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/ABCSumProduct.lean:55",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BKT2Robust.lean:30",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BKTTheorem.lean:32",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "FourierAnalysis",
+      "files": 11,
+      "decls": 351,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "MEDIUM": 15,
+        "HIGH": 13
+      },
+      "score": 75,
+      "top_vacuity_rules": {
+        "V3-tautology-concl": 8,
+        "V5-assumed-thesis": 7
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrownianMotion.lean:959",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrownianMotion.lean:1246",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/BrownianMotion.lean:1326",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "DifferentialGeometry",
+      "files": 21,
+      "decls": 578,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 7,
+        "MEDIUM": 10,
+        "HIGH": 106
+      },
+      "score": 57,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 9,
+        "V5-bridge-named": 7,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/ClosedCurves.lean:55",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/ClosedCurves.lean:59",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/ClosedCurves.lean:66",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "AlgebraicCombinatorics",
+      "files": 32,
+      "decls": 687,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 8,
+        "HIGH": 2
+      },
+      "score": 42,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 6,
+        "V3-tautology-concl": 2,
+        "V5-assumed-direction": 2
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/PartitionCycles.lean:50",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/WalkTypeCount.lean:289",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V3-tautology-concl",
+          "sev": "MEDIUM",
+          "loc": "code/BooleanUpDown.lean:122",
+          "title": "`lemma UD_form_nonneg` concludes a statically-true proposition"
+        }
+      ]
+    },
+    {
+      "folder": "IntroductionToFunctionalAnalysis",
+      "files": 15,
+      "decls": 113,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "MEDIUM": 5,
+        "HIGH": 3
+      },
+      "score": 25,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 4,
+        "V3-tautology-concl": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/LpSpaces.lean:219",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/SpectralTheory.lean:217",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/SpectralTheory.lean:780",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "ComplexVariables",
+      "files": 25,
+      "decls": 258,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 3,
+        "HIGH": 4
+      },
+      "score": 16,
+      "top_vacuity_rules": {
+        "V5-assumed-thesis": 2,
+        "V3-tautology-concl": 1,
+        "V5-assumed-direction": 1
+      },
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Lecture14.lean:144",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Lecture14.lean:411",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Lecture16.lean:819",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    },
+    {
+      "folder": "AlgebraNotes",
+      "files": 60,
+      "decls": 277,
+      "verdict": "INCOMPLETE",
+      "counts": {
+        "HIGH": 13
+      },
+      "score": 0,
+      "top_vacuity_rules": {},
+      "top_findings": [
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/AbelianGroups.lean:32",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Characters.lean:350",
+          "title": "`sorry` placeholder in source"
+        },
+        {
+          "rule": "V1-sorry",
+          "sev": "HIGH",
+          "loc": "code/Characters.lean:613",
+          "title": "`sorry` placeholder in source"
+        }
+      ]
+    }
+  ]
+}

@@ -75,6 +75,21 @@ def _states_goal(axiom_type: str, axiom_name: str, claim_idents: set[str]) -> bo
     return has_pnp or len(hit) >= 2
 
 
+def _is_contentful_body(nf: str) -> bool:
+    """A normal form is contentful if it is not a sorry/trivial/opaque placeholder."""
+    s = nf.strip()
+    if not s or len(s) < 3:
+        return False
+    if re.search(r"\b(sorry|admit|sorryAx)\b", s):
+        return False
+    low = s.lstrip("(").strip()
+    if low in _TRIVIAL_TRUE or low in _TRIVIAL_UNIV or low in _TRIVIAL_EMPTY:
+        return False
+    if re.match(r"^(by\s+sorry|by\s+admit|Classical\.(choice|arbitrary)|default|0|1)\b", low):
+        return False
+    return True
+
+
 def _indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies) -> list[Finding]:
     """Two headline-ident defs that reduce to the same normal form are an alias.
 
@@ -91,7 +106,13 @@ def _indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies
         core = _value_core(d.value_text)
         if _IDENT_RE.match(core):
             continue  # bare-ident aliases are handled by V4-alias
-        norms[d.name] = (d, resolve_core(core, def_bodies))
+        nf = resolve_core(core, def_bodies)
+        # Two `:= by sorry` (or trivial/opaque) stubs share a normal form but are
+        # UNFINISHED, not aliased — that is incompleteness (V1-sorry), not vacuity.
+        # Require a contentful normal form before claiming a definitional collapse.
+        if not _is_contentful_body(nf):
+            continue
+        norms[d.name] = (d, nf)
     out, names, seen = [], list(norms), set()
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
@@ -99,15 +120,20 @@ def _indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies
             d2, n2 = norms[names[j]]
             if n1 and n1 == n2 and (names[i], names[j]) not in seen:
                 seen.add((names[i], names[j]))
+                # Collapsing two *claim* classes (P=NP-style) is CRITICAL vacuity;
+                # two ordinary helpers sharing a normal form is just duplicate code
+                # (a MEDIUM smell), not a vacuous proof.
+                sev = Severity.CRITICAL if complexity_context else Severity.MEDIUM
                 out.append(Finding(
-                    rule="V4-alias-indirect", severity=Severity.CRITICAL, category="aliasing",
+                    rule="V4-alias-indirect", severity=sev, category="aliasing",
                     title=f"`{d1.name}` and `{d2.name}` are definitionally identical",
                     detail=(f"`{d1.name}` and `{d2.name}` both reduce to `{n1[:80]}` after unfolding "
-                            "local definitions; the two classes are the same object, so any claim "
-                            "relating them holds by `rfl`."),
+                            "local definitions"
+                            + ("; the two claim classes are the same object, so any claim relating them holds by `rfl`."
+                               if complexity_context else " (duplicate definition — a code smell, not necessarily vacuity).")),
                     file=d2.file, line=d2.line, decl=d2.name,
                     evidence=f"{d1.name} ≡ {d2.name} ≡ {n1[:60]}",
-                    suggestion="Distinct classes must have genuinely different definitions; an indirect alias is a definitional collapse.",
+                    suggestion="Distinct claim terms must have genuinely different definitions; an indirect alias is a definitional collapse.",
                 ))
     return out
 
@@ -182,8 +208,12 @@ def analyze_declarations(
                     file=d.file, line=d.line, decl=d.name, evidence=f"{d.kind} {d.name} := {d.value_text[:80]}",
                     suggestion="A real complexity class is neither all languages nor none; check the definition tracks a polynomial bound on a real machine model.",
                 ))
-            # alias: `def NP := P` where RHS is a bare identifier naming another def
-            elif _IDENT_RE.match(core) and core != d.name and core.split(".")[-1] != base_name:
+            # alias: `def NP := P` where RHS is a bare identifier naming another def.
+            # A dotted RHS that is NOT a known local definition is a projection /
+            # field access / library call (`foo.choose`, `Units.mk0 …`), not a
+            # definitional alias — skip it.
+            elif (_IDENT_RE.match(core) and core != d.name and core.split(".")[-1] != base_name
+                  and ("." not in core or core in (def_bodies or {}))):
                 rhs_base = core.split(".")[-1]
                 both_headline = headline and _is_headline_ident(core, claim_idents, complexity_context)
                 if both_headline:

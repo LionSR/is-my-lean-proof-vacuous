@@ -76,7 +76,13 @@ def _conclusion_after_arrows(text: str) -> str:
 
 
 def _num_value(tok: str) -> int | None:
-    m = re.match(r"^\(?\s*(-?\d+)", tok.strip())
+    """Return the value only if ``tok`` is a *pure* numeric literal.
+
+    Crucially NOT for expressions that merely start with a number: ``2 * g - 2`` is
+    not the literal ``2`` (this guards against flagging the Riemann--Hurwitz formula
+    ``2*g - 2 = -2*n + degR`` as an unsatisfiable ``2 = -2``).
+    """
+    m = re.fullmatch(r"\(?\s*(-?\d+)\s*(?::\s*[^)]+)?\)?", tok.strip())
     return int(m.group(1)) if m else None
 
 
