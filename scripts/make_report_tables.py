@@ -116,8 +116,29 @@ def redteam_table() -> str:
     return "\n".join(out) + "\n"
 
 
+def atlas_table() -> str:
+    d = _load(ROOT / "results" / "atlas_tree.json")
+    if not d:
+        return na("ATLAS tree scan not available.")
+    order = {"VACUOUS": 0, "UNSOUND-VECTOR": 1, "SUSPECT": 2, "INCOMPLETE": 3, "NO-VACUITY-SIGNAL": 4}
+    rows = sorted(d["folders"], key=lambda r: (order.get(r["verdict"], 9), -r.get("score", 0)))
+    out = [r"\begin{longtable}{@{}l l r p{0.38\textwidth}@{}}", r"\toprule",
+           r"\textbf{Textbook} & \textbf{Verdict} & \textbf{decls} & \textbf{vacuity-class drivers (V3/V4/V5/V6)}\\",
+           r"\midrule\endhead"]
+    for r in rows:
+        rules = r.get("top_vacuity_rules", {})
+        drivers = ", ".join(f"{k}:{v}" for k, v in list(rules.items())[:4]) or "--"
+        out.append(latex_escape(r["folder"]) + " & " + latex_escape(r["verdict"]) + " & "
+                   + str(r["decls"]) + " & " + latex_escape(drivers) + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}"]
+    summ = ", ".join(f"{k}: {v}" for k, v in d.get("summary", {}).items())
+    return (r"\textit{Verdict summary: " + latex_escape(summ) + r".}\par\smallskip" + "\n"
+            + "\n".join(out) + "\n")
+
+
 def main() -> int:
     TABLES.mkdir(parents=True, exist_ok=True)
+    (TABLES / "atlas.tex").write_text(atlas_table())
     (TABLES / "corpus_summary.tex").write_text(corpus_summary_table())
     (TABLES / "corpus_detail.tex").write_text(corpus_detail_table())
     (TABLES / "flagship_axioms.tex").write_text(flagship_axioms_table())

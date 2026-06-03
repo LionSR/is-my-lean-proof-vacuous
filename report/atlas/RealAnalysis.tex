@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / RealAnalysis}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{medAmber!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{medAmber} VERDICT: SUSPECT}\\[2pt]
+Strong vacuity tripwires fired; manual review of the headline statement is required.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Strong vacuity tripwires fired; the statement needs human review.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{ContinuousFunctions.extreme\_value\_theorem, ContinuousFunctions.intermediate\_value\_theorem, fermats\_theorem, mean\_value\_theorem, taylor\_theorem, Integration.riemannSum\_eq\_zero\_of\_n\_eq\_zero, Integration.riemann\_lebesgue, Integration.riemannSum\_eq\_fiber, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_mul, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul\_of\_commonRefinement, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul, Integration.riemannSum\_cauchySeq\_of\_mesh\_tendsto, Integration.riemannSum\_sub\_tendsto\_zero, Integration.riemann\_integral\_convergence, RealNumbers.real\_numbers\_theorem, Sequences.squeeze\_theorem}
+\item \textbf{Scanned:} 32 file(s), 127 declaration(s)
+\item \textbf{Findings:} MEDIUM=3, HIGH=3
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RealNumbers/Basic.lean:27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/Sequences/Basic.lean:32} & `theorem squeeze\_theorem` has a conclusion-shaped hypothesis `ha`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/Sequences/Basic.lean:33} & `theorem squeeze\_theorem` has a conclusion-shaped hypothesis `hb`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Integration/ModulusContinuity.lean:96} & `lemma Partition.succ\_sub\_castSucc\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Sequences/Subsequences.lean:29} & `theorem subseq\_tendsto` has a conclusion-shaped hypothesis `hx`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Series/ConvergenceTests.lean:116} & `theorem alternating\_series\_test` has a conclusion-shaped hypothesis `hlim`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RealNumbers/Basic.lean:27}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RealNumbers/Basic.lean:27.}
+\\{\small\textit{evidence:} \code{Nonempty (F +*o $\mathbb{R}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/Sequences/Basic.lean:32}\\
+`theorem squeeze\_theorem` has a conclusion-shaped hypothesis `ha`\\
+{\small Hypothesis `ha` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
+\\{\small\textit{evidence:} \code{(ha : Filter.Tendsto a Filter.atTop (nhds L))}}
+\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/Sequences/Basic.lean:33}\\
+`theorem squeeze\_theorem` has a conclusion-shaped hypothesis `hb`\\
+{\small Hypothesis `hb` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
+\\{\small\textit{evidence:} \code{(hb : Filter.Tendsto b Filter.atTop (nhds L))}}
+\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

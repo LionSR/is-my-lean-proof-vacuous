@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / FourierAnalysis}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{CentralLimitTheorem.central\_limit\_theorem, FourierOrthonormalBasis.fourier\_hilbertBasis}
+\item \textbf{Scanned:} 11 file(s), 351 declaration(s)
+\item \textbf{Findings:} MEDIUM=15, HIGH=13
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:959} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1246} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1326} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1356} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1667} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:2558} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:2868} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:3356} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:3618} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4059} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4149} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4235} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FourierIntegrals.lean:43} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1027} & `lemma R\_beta\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1085} & `lemma rhs\_integrand\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1096} & `lemma rhs\_full\_integrand\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1106} & `lemma rhs\_integral\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1117} & `lemma weightedGradientIntegral\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:2733} & `theorem indep\_marginal\_tendstoInDistribution\_product` has a conclusion-shaped hypothesis `hmarg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:2865} & `theorem slutsky\_deterministic\_perturbation` has a conclusion-shaped hypothesis `hX`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:3673} & `theorem tendsto\_integral\_prod\_of\_L2\_limit` has a conclusion-shaped hypothesis `hS\_lim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:3675} & `theorem tendsto\_integral\_prod\_of\_L2\_limit` has a conclusion-shaped hypothesis `hT\_lim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FiniteMeasures.lean:172} & `theorem schwartz\_weak\_convergence\_of\_fourierTransform\_tendsto` has a conclusion-shaped hypothesis `hconv`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierIntegrals.lean:71} & `lemma fejerKernelBase\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierIntegrals.lean:453} & `theorem fourier\_schwartz\_approx\_tendsto` has a conclusion-shaped hypothesis `hfj`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:367} & `lemma periodicL1Norm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:407} & `lemma fejerKernel\_nonneg\_aux` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierSeries.lean:793} & `lemma fubini\_conv\_eq` has a conclusion-shaped hypothesis `hint`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:959}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:959.}
+\\{\small\textit{evidence:} \code{Integrable (weightedGradientIntegral a $\beta$) P := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1246}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:1246.}
+\\{\small\textit{evidence:} \code{(P.prod (volume.restrict (Ioc 0 (2 * Real.pi)))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1326}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:1326.}
+\\{\small\textit{evidence:} \code{(P.prod (volume.restrict (Ioc 0 1))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1356}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:1356.}
+\\{\small\textit{evidence:} \code{12 * ($\sum$' j : $\mathbb{N}$, z \textasciicircum{} (2 * j)) \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1667}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:1667.}
+\\{\small\textit{evidence:} \code{12 * ($\sum$' j : $\mathbb{N}$, z \textasciicircum{} (2 * j)) \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:2558}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:2558.}
+\\{\small\textit{evidence:} \code{atTop Y (fun \_ => P) P' := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:2868}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:2868.}
+\\{\small\textit{evidence:} \code{TendstoInDistribution Y atTop Z (fun \_ => P) P' := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:3356}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:3356.}
+\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P, Summable (fun k => wienerBasisCoeff s k * a k $\omega$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:3618}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:3618.}
+\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P, Summable (fun k => $\alpha$ k * a k $\omega$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4059}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:4059.}
+\\{\small\textit{evidence:} \code{powerSeriesDeriv a (r * Complex.exp (t * Complex.I)) $\omega$ \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4149}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:4149.}
+\\{\small\textit{evidence:} \code{$\sum$' k : $\mathbb{N}$, (a (k + 1) $\omega$ : $\mathbb{C}$) \textasciicircum{} 2 $\leq$ 4 * Real.sqrt ((|C| + 1) / (2 * Real.pi)) + 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4235}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BrownianMotion.lean:4235.}
+\\{\small\textit{evidence:} \code{max 1 (|C\_star| + 1) / 2 * (1 - z) \textasciicircum{} min (($\beta$ - 1) / 4) 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FourierIntegrals.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FourierIntegrals.lean:43.}
+\\{\small\textit{evidence:} \code{([>] (0 : $\mathbb{R}$)) ( 0) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

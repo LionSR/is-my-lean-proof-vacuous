@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / AlgebraNotes}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{CharacterTheory.mainTheorem, CommutativeAlgebra.hilbert\_nullstellensatz\_base, CommutativeAlgebra.hilbert\_nullstellensatz\_weak\_ker, CommutativeAlgebra.hilbert\_nullstellensatz\_weak, Factorization.fermat\_last\_theorem, Lagrange.lagrange\_theorem, NoetherianRings.hilbert\_basis\_theorem, SpectralTheorem.spectral\_theorem, SylowTheorems.cauchy\_theorem}
+\item \textbf{Scanned:} 60 file(s), 277 declaration(s)
+\item \textbf{Findings:} HIGH=13
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AbelianGroups.lean:32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:350} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:613} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:996} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DehnInvariant.lean:50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Factorization.lean:266} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/JordanForm.lean:94} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QuadraticFields.lean:36} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QuadraticFields.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:448} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:459} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:980} & `sorry` placeholder in source\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AbelianGroups.lean:32}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AbelianGroups.lean:32.}
+\\{\small\textit{evidence:} \code{Nonempty (( i : , ZMod (p i \textasciicircum{} e i)) + ( i : Fin k, ZMod (d i))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:350}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Characters.lean:350.}
+\\{\small\textit{evidence:} \code{f = 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:613}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Characters.lean:613.}
+\\{\small\textit{evidence:} \code{(Representation.directSum ( := (i : ) $\times$ Fin (d i)) (fun p => $\rho$ p.1))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:996}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Characters.lean:996.}
+\\{\small\textit{evidence:} \code{(wedderburnIrrep k G e i).IsIrreducible := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DehnInvariant.lean:50}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/DehnInvariant.lean:50.}
+\\{\small\textit{evidence:} \code{theorem arccos\_one\_third\_div\_pi\_irrational : Irrational (arccos (1 / 3) / $\pi$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Factorization.lean:266}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Factorization.lean:266.}
+\\{\small\textit{evidence:} \code{a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/JordanForm.lean:94}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/JordanForm.lean:94.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QuadraticFields.lean:36}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QuadraticFields.lean:36.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QuadraticFields.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QuadraticFields.lean:40.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SimpleGroups.lean:49.}
+\\{\small\textit{evidence:} \code{($\exists$ S : Submodule $\mathbb{R}$ (Matrix (Fin m) (Fin m) $\mathbb{R}$), (S : Set \_) = lieAlgebraSet m G) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:448}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SimpleGroups.lean:448.}
+\\{\small\textit{evidence:} \code{theorem longitude\_iso : Function.Bijective longitudeMap := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:459}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SimpleGroups.lean:459.}
+\\{\small\textit{evidence:} \code{$\forall$ t : $\mathbb{R}$, |t| $\leq$ 2 $\to$ $\exists$ Q $\in$ N, Matrix.trace (Q : Matrix (Fin 2) (Fin 2) $\mathbb{C}$) = t := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:980}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SimpleGroups.lean:980.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / CombinatorialOptimization}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{highOrange!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{highOrange} VERDICT: UNSOUND-VECTOR}\\[2pt]
+The proof relies on a soundness escape hatch (custom axiom / native\_decide / unsafe / kernel bypass).\vspace{3pt}}}
+
+\smallskip\noindent\textit{The proof compiles only via a soundness escape hatch.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{SimpleGraph.hall\_marriage\_theorem, SimpleGraph.konig\_theorem, SimpleGraph.tutte\_theorem}
+\item \textbf{Scanned:} 36 file(s), 324 declaration(s)
+\item \textbf{Findings:} LOW=1, MEDIUM=4, HIGH=16
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Flow/FlowDecomposition.lean:697} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Flow/FlowDecomposition.lean:703} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Flow/LargeAugPath.lean:229} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Flow/Menger.lean:235} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Flow/Menger.lean:241} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LP/Farkas.lean:14} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/Berge.lean:685} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/BlossomShrinking.lean:288} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/BlossomShrinking.lean:318} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/BlossomShrinking.lean:553} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/HopcroftKarp.lean:122} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Matching/ShortestAugPathPhase.lean:62} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Polyhedra/BipartiteMatchingPolytope.lean:82} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Polyhedra/BipartiteMatchingPolytope.lean:87} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{code/Polyhedra/EdmondsPolytope.lean:297} & custom `axiom edmonds\_polytope\_perturbation\_local` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Polyhedra/PMDecomposition.lean:37} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Flow/BottleneckEdge.lean:291} & `theorem dist\_on\_shortest\_path` has a conclusion-shaped hypothesis `hfin\_u`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Flow/LargeAugPath.lean:44} & `lemma diffFlowFun\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Flow/MaxFlowMinCut.lean:31} & `lemma resCap'\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Flow/ResidualGraph.lean:23} & `lemma resCap\_nonneg` concludes a statically-true proposition\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Matching/EdmondsProgress.lean:37} & `lemma walk\_level\_induction` assumes the hard implication as hypothesis `hsat`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Flow/FlowDecomposition.lean:697}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Flow/FlowDecomposition.lean:697.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Flow/FlowDecomposition.lean:703}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Flow/FlowDecomposition.lean:703.}
+\\{\small\textit{evidence:} \code{sorry)}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Flow/LargeAugPath.lean:229}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Flow/LargeAugPath.lean:229.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Flow/Menger.lean:235}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Flow/Menger.lean:235.}
+\\{\small\textit{evidence:} \code{$\forall$ u v : V, fl.f u v = 0 $\vee$ fl.f u v = 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Flow/Menger.lean:241}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Flow/Menger.lean:241.}
+\\{\small\textit{evidence:} \code{Nonempty (EdgeDisjointPaths G k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LP/Farkas.lean:14}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LP/Farkas.lean:14.}
+\\{\small\textit{evidence:} \code{IsClosed \{b : Fin m $\to$ $\mathbb{R}$ | $\exists$ x : Fin n $\to$ $\mathbb{R}$, ($\forall$ j, 0 $\leq$ x j) $\wedge$ A * x = b\} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/Berge.lean:685}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/Berge.lean:685.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/BlossomShrinking.lean:288}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/BlossomShrinking.lean:288.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/BlossomShrinking.lean:318}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/BlossomShrinking.lean:318.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/BlossomShrinking.lean:553}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/BlossomShrinking.lean:553.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/HopcroftKarp.lean:122}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/HopcroftKarp.lean:122.}
+\\{\small\textit{evidence:} \code{M'.edgeSet.ncard $\leq$ M.edgeSet.ncard + Fintype.card V / ( + 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Matching/ShortestAugPathPhase.lean:62}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Matching/ShortestAugPathPhase.lean:62.}
+\\{\small\textit{evidence:} \code{($\forall$ j : Fin n, $\forall$ i, List.Disjoint (Rs j).support ((paths.path i).support)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Polyhedra/BipartiteMatchingPolytope.lean:82}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Polyhedra/BipartiteMatchingPolytope.lean:82.}
+\\{\small\textit{evidence:} \code{Set.extremePoints $\mathbb{R}$ (matchingLPRelaxation G) $\subseteq$ matchingIndicators G := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Polyhedra/BipartiteMatchingPolytope.lean:87}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Polyhedra/BipartiteMatchingPolytope.lean:87.}
+\\{\small\textit{evidence:} \code{matchingLPRelaxation G $\subseteq$ (convexHull $\mathbb{R}$) (Set.extremePoints $\mathbb{R}$ (matchingLPRelaxation G)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{code/Polyhedra/EdmondsPolytope.lean:297}\\
+custom `axiom edmonds\_polytope\_perturbation\_local` introduces an unproved assumption\\
+{\small `axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$),
+      0 < t $\wedge$ t < 1 $\wedge$
+      y $\in$ edmondsPolytope G $\wedge$
+      z $\in$ edmondsPolytope G $\wedge$
+      ($\forall$ e, x e = t * y e + (1 - t) * z e) $\wedge$
+` is an ambient assumption, not a theorem.}
+\\{\small\textit{evidence:} \code{axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$),
+      0 < t $\wedge$ t < 1 $\wedge$
+      y $\in$ edmondsPolytope G $\wedge$
+      z $\in$ edmondsPolytope G $\wedge$
+     }}
+\\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Polyhedra/PMDecomposition.lean:37}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Polyhedra/PMDecomposition.lean:37.}
+\\{\small\textit{evidence:} \code{(Finset.univ.filter (fun e : G.edgeSet => x e $\neq$ 0 $\wedge$ x e $\neq$ 1)).card := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

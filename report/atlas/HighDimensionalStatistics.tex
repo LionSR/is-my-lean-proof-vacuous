@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / HighDimensionalStatistics}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{(none auto-detected)}
+\item \textbf{Scanned:} 134 file(s), 1520 declaration(s)
+\item \textbf{Findings:} LOW=27, MEDIUM=78, HIGH=45
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Lemma\_1\_5.lean:619} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_1.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_3.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_5.lean:71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_5.lean:84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_6.lean:52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter10/Schwartz\_Repr.lean:102} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter10/Schwartz\_Repr.lean:119} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter11/AdvancedResults.lean:131} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter11/AdvancedResults.lean:191} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter12/MicrolocalAnalysis.lean:152} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter16/Props.lean:61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter16/Props.lean:71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_15.lean:345} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_18.lean:481} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_18.lean:511} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:427} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:747} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:967} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Problem\_3\_4.lean:256} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:39} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:724} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:1073} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:275} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:334} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:527} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Hoffman\_Wielandt.lean:27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Holder\_Schatten.lean:153} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Weyl.lean:41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Cor\_4\_9.lean:455} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Cor\_4\_9.lean:466} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_10.lean:1111} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_10.lean:1327} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_4.lean:173} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:268} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:283} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:1220} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:47} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:76} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:92} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:29} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:39} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/BuildVerification.lean:23} & `Rigollet.buildOk` is defined as everything (`True`/`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Ch1\_Bernstein\_Section.lean:99} & `theorem theorem\_1\_19\_tail` has a conclusion-shaped hypothesis `hsg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:55} & `lemma event\_containment\_net` has a conclusion-shaped hypothesis `hN\_net`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:59} & `lemma event\_containment\_net` has a conclusion-shaped hypothesis `h$\theta$\_exists`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:80} & `theorem theorem\_1\_19\_tail\_bound` has a conclusion-shaped hypothesis `hsg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:67} & `opaque schwartzConvolution` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:108} & `opaque distribProduct` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:139} & `opaque distribProductSc` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:144} & `opaque distribConvolutionSc` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Def\_2\_12.lean:30} & `lemma l1norm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Def\_2\_12.lean:42} & `lemma sqL2norm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Lemma\_2\_17.lean:56} & `lemma psd\_restricted'` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Prop\_2\_1.lean:51} & `lemma dotProduct\_self\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_14.lean:625} & `theorem thm\_2\_14\_probabilistic` has a conclusion-shaped hypothesis `hBIC`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_14\_Bridge.lean:111} & `theorem theorem\_1\_19\_tail\_bound\_vec` has a conclusion-shaped hypothesis `hsg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:24} & `theorem theorem\_2\_15\_lasso\_slow\_rate` has a conclusion-shaped hypothesis `hY`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:94} & `theorem theorem\_2\_15\_lasso\_slow\_rate\_mse` has a conclusion-shaped hypothesis `hY`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:120} & `lemma union\_bound\_subgaussian\_cols` has a conclusion-shaped hypothesis `hSubG`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:212} & `theorem theorem\_2\_15\_probabilistic` has a conclusion-shaped hypothesis `hLasso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:39} & `lemma eq\_2\_18\_lasso\_basic\_inequality` has a conclusion-shaped hypothesis `hLasso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:472} & `theorem tail\_integration\_lasso\_mse` has a conclusion-shaped hypothesis `hLasso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:501} & `theorem lasso\_l1\_parametric\_tail\_bound` has a conclusion-shaped hypothesis `\_hLasso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:530} & `theorem tail\_integration\_lasso\_l1` has a conclusion-shaped hypothesis `hLasso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:336} & `theorem exists\_onb\_pointwise\_bound\_with\_integrability` has a conclusion-shaped hypothesis `hsubG`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:402} & `theorem sup\_out\_onb\_expectation\_bound` has a conclusion-shaped hypothesis `hfund`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:562} & `theorem subG\_zero\_sigma\_integral\_le\_zero` has a conclusion-shaped hypothesis `hfund`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:979} & `theorem subG\_chi\_squared\_tail\_bound\_from\_thm\_1\_19` has a conclusion-shaped hypothesis `hfund`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:1090} & `theorem subG\_squared\_norm\_high\_prob\_bound` has a conclusion-shaped hypothesis `hfund`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:45} & `theorem constrained\_fundamental\_inequality` has a conclusion-shaped hypothesis `hLS`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:90} & `theorem thm\_2\_4\_deterministic\_bound` has a conclusion-shaped hypothesis `hLS`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:615} & `theorem thm\_2\_4\_l1\_ball\_expectation` has a conclusion-shaped hypothesis `hmeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:620} & `theorem thm\_2\_4\_l1\_ball\_expectation` has a conclusion-shaped hypothesis `hint\_mse`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_6.lean:31} & `theorem cor\_2\_8\_mse\_bound` has a conclusion-shaped hypothesis `hbound`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:504} & `theorem L2normSq\_aliasing\_bound` has a conclusion-shaped hypothesis `hSobolev`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:633} & `theorem L2normSq\_truncation\_sobolev\_bridge` has a conclusion-shaped hypothesis `hSobolev`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1417} & `theorem cor\_3\_16\_expectation\_from\_tail` has a conclusion-shaped hypothesis `hMeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1624} & `theorem cor\_3\_16\_expectation` has a conclusion-shaped hypothesis `hMeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1664} & `theorem cor\_3\_16` has a conclusion-shaped hypothesis `hMeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_7.lean:215} & `theorem maurey\_three\_case\_bound` has a conclusion-shaped hypothesis `hR\_lower`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Def\_3\_10.lean:28} & `theorem sobolevCoeff\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Lemma\_3\_14.lean:499} & `lemma Q\_nonneg\_of\_sobolev` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Remark\_3\_1.lean:45} & `theorem MSE\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_11.lean:340} & `theorem fourier\_deriv\_identity` has a conclusion-shaped hypothesis `hIBP`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_15.lean:1188} & `theorem thm\_3\_15\_expectation\_from\_tail` has a conclusion-shaped hypothesis `hMeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_15.lean:1278} & `theorem thm\_3\_15` has a conclusion-shaped hypothesis `hMeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Thm\_3\_3.lean:98} & `lemma dotProduct\_self\_nonneg'` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_4.lean:32} & `lemma bic\_expansion` has a conclusion-shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_4.lean:361} & `theorem subG\_peeling\_dot\_bound` has a conclusion-shaped hypothesis `hBIC`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Thm\_3\_5.lean:33} & `lemma sqNorm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_5.lean:588} & `theorem theorem\_3\_5\_lasso\_sparse\_oracle` has a conclusion-shaped hypothesis `hChain`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_5.lean:765} & `theorem tau\_to\_mse\_conversion\_split` has a conclusion-shaped hypothesis `\_hStageB\_split`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Background\_Holder\_Schatten.lean:96} & `lemma extended$\sigma$val\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Def\_4\_7.lean:74} & `theorem principalAngle\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Remark\_4\_5.lean:20} & `theorem frobeniusNormSq\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Remark\_4\_5.lean:45} & `theorem nuclearNorm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:122} & `lemma sparsePCARate\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:127} & `lemma matOpNorm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:189} & `lemma euclideanNorm\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:193} & `lemma signInvariantDist\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:2201} & `lemma sparsePCARate\_textbook\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:171} & `lemma svt\_frobenius\_eq\_sv\_sum` has a conclusion-shaped hypothesis `hstar\_basis`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:264} & `theorem theorem\_4\_3\_frobenius` has a conclusion-shaped hypothesis `hstar\_basis`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:297} & `theorem theorem\_4\_3` has a conclusion-shaped hypothesis `hstar\_basis`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_4.lean:23} & `theorem frobeniusNormSq\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_6.lean:1276} & `lemma whitening\_matrix\_construction` has a conclusion-shaped hypothesis `hSubG`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_15.lean:192} & `theorem gsm\_sqDist\_bddAbove` has a conclusion-shaped hypothesis `hP`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_16.lean:148} & `lemma tendsto\_sqDist\_of\_tendsto` has a conclusion-shaped hypothesis `hY`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_16.lean:830} & `lemma gsm\_oracle\_inequality\_with\_width` has a conclusion-shaped hypothesis `hW\_bound`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Def\_5\_5.lean:37} & `theorem prop\_5\_6\_gibbs\_real` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/InfoTheory.lean:154} & `lemma bhattacharyyaCoeff\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/InfoTheory.lean:2563} & `theorem sqDist\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2593} & `theorem markov\_bridge\_strong` has a conclusion-shaped hypothesis `hint`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2595} & `theorem markov\_bridge\_strong` has a conclusion-shaped hypothesis `hmeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2631} & `theorem markov\_bridge` has a conclusion-shaped hypothesis `hint`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2633} & `theorem markov\_bridge` has a conclusion-shaped hypothesis `hmeas`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Lemma\_5\_3\_5\_4\_5\_8.lean:220} & `lemma tvDist\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Problem\_5\_1.lean:18} & `theorem problem\_5\_1a` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Problem\_5\_5.lean:26} & `theorem sobolevMinimaxRisk\_nonneg` concludes a statically-true proposition\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter1/Lemma\_1\_10.lean:385} & `theorem lemma\_1\_10` assumes the hard implication as hypothesis `hX\_tail`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_8.lean:31} & `theorem cor\_2\_8\_mse\_prob` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_9.lean:142} & `theorem layer\_cake\_expected\_mse\_from\_tail\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_9.lean:246} & `theorem cor\_2\_9\_expected\_mse\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:335} & `theorem lasso\_supnorm\_mse\_tail\_bound` assumes the hard implication as hypothesis `\_hLasso`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:363} & `theorem layer\_cake\_lasso\_expected\_mse` assumes the hard implication as hypothesis `hLasso`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:481} & `theorem thm\_2\_15\_expected\_mse` assumes the hard implication as hypothesis `hLasso`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:521} & `theorem theorem\_2\_15` assumes the hard implication as hypothesis `hLasso`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:475} & `theorem tail\_integration\_lasso\_mse` assumes the hard implication as hypothesis `hDet`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:503} & `theorem lasso\_l1\_parametric\_tail\_bound` assumes the hard implication as hypothesis `\_hDet`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:533} & `theorem tail\_integration\_lasso\_l1` assumes the hard implication as hypothesis `hDet`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:44} & `theorem thm\_2\_2\_fundamental\_inequality` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:339} & `theorem exists\_onb\_pointwise\_bound\_with\_integrability` assumes the hard implication as hypothesis `hsubG\_int`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:614} & `theorem subG\_expected\_squared\_norm\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:671} & `theorem thm\_2\_2\_ls\_expected\_mse` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:879} & `theorem onb\_projected\_noise\_tail\_bound` assumes the hard implication as hypothesis `hsubG`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:1135} & `theorem thm\_2\_2\_ls\_high\_prob\_mse` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:1188} & `theorem thm\_2\_2\_ridge\_risk\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_4.lean:467} & `theorem thm\_2\_4\_l1\_ball\_tail` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_4.lean:609} & `theorem thm\_2\_4\_l1\_ball\_expectation` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:153} & `theorem exp\_dotProduct\_integrable\_of\_subG` assumes the hard implication as hypothesis `hsubG`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:591} & `theorem sparse\_ls\_tail\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:752} & `theorem sparse\_ls\_high\_prob\_bound` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:822} & `theorem thm\_2\_6\_sparse\_ls\_high\_prob` assumes the hard implication as hypothesis `hLS`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter3/Cor\_3\_7.lean:207} & `theorem maurey\_three\_case\_bound` assumes the hard implication as hypothesis `h\_l0`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter5/InfoTheory.lean:1788} & `theorem gaussian\_family\_withDensity` assumes the hard implication as hypothesis `hDensity`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter5/InfoTheory.lean:1863} & `theorem gaussian\_family\_rnDeriv\_ae` assumes the hard implication as hypothesis `hDensity`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Lemma\_1\_5.lean:619}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Lemma\_1\_5.lean:619.}
+\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ => Real.exp (s * X $\omega$)) $\mu$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_1.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Problem\_1\_1.lean:31.}
+\\{\small\textit{evidence:} \code{(t / (lambda * a))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_3.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Problem\_1\_3.lean:26.}
+\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ =>  (i : \{n : $\mathbb{N}$ // 2 $\leq$ n\}), X i.val $\omega$) $\mu$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_5.lean:71}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Problem\_1\_5.lean:71.}
+\\{\small\textit{evidence:} \code{4 * $\sigma$ * (n : $\mathbb{R}$) \textasciicircum{} (1 / q) * Real.sqrt q := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_5.lean:84}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Problem\_1\_5.lean:84.}
+\\{\small\textit{evidence:} \code{4 * Real.exp 1 * $\sigma$ * Real.sqrt (Real.log n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_6.lean:52}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter1/Problem\_1\_6.lean:52.}
+\\{\small\textit{evidence:} \code{ENNReal.ofReal (1 - $\delta$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter10/Schwartz\_Repr.lean:102}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter10/Schwartz\_Repr.lean:102.}
+\\{\small\textit{evidence:} \code{u = $\sum$ p $\in$ S, monomialMulTD p.1 (multiDerivTD p.2 (v p)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter10/Schwartz\_Repr.lean:119}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter10/Schwartz\_Repr.lean:119.}
+\\{\small\textit{evidence:} \code{v) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter11/AdvancedResults.lean:131}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter11/AdvancedResults.lean:131.}
+\\{\small\textit{evidence:} \code{(u f : '(E, $\mathbb{C}$)) (hu : HasCompactDistribSupport u) : '(E, $\mathbb{C}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter11/AdvancedResults.lean:191}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter11/AdvancedResults.lean:191.}
+\\{\small\textit{evidence:} \code{SingularSupport (Rn n) F $\subseteq$ \{0\} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter12/MicrolocalAnalysis.lean:152}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter12/MicrolocalAnalysis.lean:152.}
+\\{\small\textit{evidence:} \code{ConvolutionWFscCondition n u v := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter16/Props.lean:61}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter16/Props.lean:61.}
+\\{\small\textit{evidence:} \code{(spectrum $\mathbb{C}$ A $\subseteq$ Complex.ofReal '' Icc m M) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter16/Props.lean:71}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter16/Props.lean:71.}
+\\{\small\textit{evidence:} \code{sSup ((fun t => |Polynomial.eval t p|) '' Icc m M) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_15.lean:345}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter2/Thm\_2\_15.lean:345.}
+\\{\small\textit{evidence:} \code{ENNReal.ofReal $\delta$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_18.lean:481}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter2/Thm\_2\_18.lean:481.}
+\\{\small\textit{evidence:} \code{C * k * $\sigma$ \textasciicircum{} 2 * Real.log (2 * d) / n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_18.lean:511}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter2/Thm\_2\_18.lean:511.}
+\\{\small\textit{evidence:} \code{ENNReal.ofReal $\delta$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:427}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:427.}
+\\{\small\textit{evidence:} \code{f x = $\sum$' j, $\theta$ (j + 1) * trigBasis (j + 1) x := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:747}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:747.}
+\\{\small\textit{evidence:} \code{1024 * $\sigma$ \textasciicircum{} 2 * Real.log (1 / $\delta$)) / $\alpha$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:967}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:967.}
+\\{\small\textit{evidence:} \code{$\geq$ ENNReal.ofReal (1 - $\delta$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Problem\_3\_4.lean:256}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Problem\_3\_4.lean:256.}
+\\{\small\textit{evidence:} \code{if j = j' $\wedge$ k = k' then 1 else 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:39}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:39.}
+\\{\small\textit{evidence:} \code{HasDerivAt (iteratedDeriv k f) (iteratedDeriv (k + 1) f x) x := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:724}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:724.}
+\\{\small\textit{evidence:} \code{Filter.atTop (nhds 0) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:1073}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:1073.}
+\\{\small\textit{evidence:} \code{Filter.atTop (nhds 0) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:275}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:275.}
+\\{\small\textit{evidence:} \code{$\sum$ j : Fin M, (Z j $\omega$) \textasciicircum{} 2\} $\leq$ ENNReal.ofReal $\delta$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:334}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:334.}
+\\{\small\textit{evidence:} \code{Real.exp (C$_0$ * ($\sigma$ \textasciicircum{} 2 / (n : $\mathbb{R}$)) * s \textasciicircum{} 2 / 2) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:527}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:527.}
+\\{\small\textit{evidence:} \code{f x = $\sum$' j, $\theta$star j * trigBasis (j + 1) x := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Hoffman\_Wielandt.lean:27}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Background\_Hoffman\_Wielandt.lean:27.}
+\\{\small\textit{evidence:} \code{A - B \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Holder\_Schatten.lean:153}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Background\_Holder\_Schatten.lean:153.}
+\\{\small\textit{evidence:} \code{$\sum$ j : Fin (min d T), extended$\sigma$val S\_A j * extended$\sigma$val S\_B j := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Weyl.lean:41}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Background\_Weyl.lean:41.}
+\\{\small\textit{evidence:} \code{(toEuclideanLin B).singularValues k + matrixOpNorm (A - B) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Cor\_4\_9.lean:455}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Cor\_4\_9.lean:455.}
+\\{\small\textit{evidence:} \code{matrixOpNorm (M * A * M) > t) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Cor\_4\_9.lean:466}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Cor\_4\_9.lean:466.}
+\\{\small\textit{evidence:} \code{IsSubGaussianVec $\mu$ (fun $\omega$ => applyMatrix M (X $\omega$)) 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_10.lean:1111}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_10.lean:1111.}
+\\{\small\textit{evidence:} \code{(Thm\_4\_10\_Bridges.matOpNorm (d := m) covMatSub) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_10.lean:1327}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_10.lean:1327.}
+\\{\small\textit{evidence:} \code{|dotProduct w ((empiricalCov X omega - covMat).mulVec w)| > matOpNorm covMat * t := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_4.lean:173}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_4.lean:173.}
+\\{\small\textit{evidence:} \code{matrixOpNorm A \textasciicircum{} 2 * (B.rank : $\mathbb{R}$) * frobeniusNormSq B := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:268}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:268.}
+\\{\small\textit{evidence:} \code{ENNReal.ofReal (Real.exp (16 \textasciicircum{} 2 * $\sigma$sq \textasciicircum{} 2 * s \textasciicircum{} 2 / 2)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:283}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:283.}
+\\{\small\textit{evidence:} \code{Real.exp (16 \textasciicircum{} 2 * $\sigma$sq \textasciicircum{} 2 * s \textasciicircum{} 2 / 2) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:1220}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:1220.}
+\\{\small\textit{evidence:} \code{ENNReal.ofReal (Real.exp (dotProduct w (covMat.mulVec w) * s \textasciicircum{} 2 / 2))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:47}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:47.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:61}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:61.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:76}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:76.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:92}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:92.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:23}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:23.}
+\\{\small\textit{evidence:} \code{noncomputable def sobolevMinimaxRisk (d : $\mathbb{N}$) ($\beta$ Q $\sigma$ : $\mathbb{R}$) (n : $\mathbb{N}$) : $\mathbb{R}$ := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:29}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:29.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:39}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:39.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\par\smallskip\noindent\textit{Note: No headline theorem auto-detected; pass --theorem NAME to focus the verdict. Findings below cover all declarations.}
+\end{document}

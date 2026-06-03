@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / AlgebraicCombinatorics}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{(none auto-detected)}
+\item \textbf{Scanned:} 32 file(s), 687 declaration(s)
+\item \textbf{Findings:} LOW=2, MEDIUM=8, HIGH=2
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PartitionCycles.lean:50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/WalkTypeCount.lean:289} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BooleanUpDown.lean:122} & `lemma UD\_form\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CirculantHadamard.lean:925} & `lemma sum\_zmod\_split\_halves` has a conclusion-shaped hypothesis `hlo`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CirculantHadamard.lean:926} & `lemma sum\_zmod\_split\_halves` has a conclusion-shaped hypothesis `hhi`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HasseWalkFormula.lean:321} & `theorem HasseWalkFormula.hasseWalkCount\_succ\_eq\_finset\_sum\_DU` has a conclusion-shaped hypothesis `ih`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/HasseWalks.lean:392} & `lemma expandBlocks\_partial\_nonneg\_aux` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/InvariantPreserve.lean:98} & `theorem linearMap\_preserves\_invariant` has a conclusion-shaped hypothesis `hv`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/InvariantPreserve.lean:107} & `theorem raisingOp\_mem\_invariantSubspace` has a conclusion-shaped hypothesis `hv`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/InvariantPreserve.lean:153} & `theorem raisingOp\_mem\_invariantSubspace\_graded` has a conclusion-shaped hypothesis `hv\_inv`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/HasseWalkFormula.lean:666} & `theorem HasseWalkFormula.upWalkCount\_succ\_eq\_finset\_sum` assumes the hard implication as hypothesis `ih`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/YoungEigenvalues.lean:188} & `lemma DU\_eigenspace\_dim\_from\_commutation` assumes the hard implication as hypothesis `hDpUp\_eig`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PartitionCycles.lean:50}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PartitionCycles.lean:50.}
+\\{\small\textit{evidence:} \code{(2 : $\mathbb{Z}$) * (partitionCycleCount n m : $\mathbb{Z}$) = closedWalkTraceSum n m := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/WalkTypeCount.lean:289}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/WalkTypeCount.lean:289.}
+\\{\small\textit{evidence:} \code{Finite (HasseWalks.HasseWalk steps start target) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\par\smallskip\noindent\textit{Note: No headline theorem auto-detected; pass --theorem NAME to focus the verdict. Findings below cover all declarations.}
+\end{document}

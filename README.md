@@ -83,6 +83,9 @@ python3 -m vacuity.cli scan path/to/repo --json-out results/static.json
 # focus a headline / scope to part of a large codebase
 python3 -m vacuity.cli scan path/to/repo --theorem p_equals_np --include Core --exclude Backup
 
+# a monorepo with many sub-projects? one verdict per sub-folder
+python3 scripts/scan_tree.py path/to/Atlas --json-out results/tree.json
+
 # 2. kernel axiom audit (builds the repo; best-effort)
 python3 scripts/lean_axiom_probe.py path/to/repo --auto --json-out results/axioms.json
 
@@ -109,6 +112,19 @@ Machine-Verified Proof of P = NP"*):
 
 See [`report/`](report/) for the full write-up and the example corpus in
 [`examples/`](examples/).
+
+### …and on a real autoformalized library
+
+Pointed at Meta's [ATLAS](https://github.com/facebookresearch/atlas-lean) (26
+LLM-autoformalized textbooks, 2,653 files) with `scripts/scan_tree.py` — one verdict
+per textbook. The honest result: **no fraudulent fake-claims**; 15/26 textbooks are
+`INCOMPLETE` (honest `sorry`, matching the project's 92.7%-proved figure); 7 carry real
+soundness vectors the percentage hides — locally invented `axiom`s, `native_decide`
+(compiler-trust), and *assumed typeclasses* (a `class` whose field is the crux, projected
+out with no instance ever built). Running at that scale is also what surfaced — and let us
+fix — three of our own false positives (a Riemann–Hurwitz hypothesis misread as `2 = -2`,
+two `:= by sorry` stubs called "identical", a `.choose` witness extraction flagged as an
+alias). Per-textbook reports are in [`report/atlas/`](report/atlas/).
 
 ## Layout
 

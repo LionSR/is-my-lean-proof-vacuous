@@ -1,0 +1,1922 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / AlgebraicGeometryI}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{highOrange!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{highOrange} VERDICT: UNSOUND-VECTOR}\\[2pt]
+The proof relies on a soundness escape hatch (custom axiom / native\_decide / unsafe / kernel bypass).\vspace{3pt}}}
+
+\smallskip\noindent\textit{The proof compiles only via a soundness escape hatch.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{fermatPoly\_isHomogeneous, pderiv\_fermatPoly, fermat\_no\_nontrivial\_singular, bertini\_theorem, BezoutIntersection.bezout\_theorem, bezout\_theorem, CurveCovering.riemann\_hurwitz\_genus, CurveCovering.via\_riemann\_hurwitz, CurveCoveringDirect.riemann\_hurwitz\_genus, CechCohomologyCurves.riemann\_roch, hilbertBasisTheorem\_mv, hilbertBasisTheorem\_field, GBExistence.split\_riemann\_roch, hilbert\_fun\_eq\_choose, hilbert\_fun\_is\_polynomial, hilbert\_polynomial\_degree, hilbert\_polynomial\_leading\_coeff, hilbert\_fun\_mono, GBGeometric.pid\_structure\_theorem, GBGeometric.split\_bundle\_riemann\_roch, GRR.grothendieck\_riemann\_roch, GRR.hirzebruch\_riemann\_roch, hilbert\_function\_eventually\_polynomial, Lec24.SmoothCompleteCurveWithSheaves.riemann\_roch, Lec24.SmoothCompleteCurveWithSheaves.riemann\_form, Theorem2\_3\_HilbertBasis\_PolynomialRing, prop2\_hilbert\_basis\_theorem, Lec5BezoutPascal.pascal\_hexagon\_theorem, pascal\_theorem, QCohProjective.hilbert\_function\_via\_Od, RRApplicationsAudit.audit\_riemann\_inequality, RiemannFormRR.riemann\_roch\_field, riemann\_hurwitz\_formula, riemann\_hurwitz\_ramification\_eq, riemann\_hurwitz\_genus\_bound, riemann\_hurwitz\_with\_arithmeticGenus, riemann\_hurwitz\_hyperelliptic, riemann\_hurwitz\_hyperelliptic\_ramification, RiemannHurwitzAssembly.CurveCovering.riemann\_hurwitz\_genus, RiemannHurwitzAssembly.CurveCovering.riemann\_hurwitz\_genus\_explicit, RiemannHurwitzAssembly.riemann\_hurwitz\_theorem, RiemannHurwitzAssembly.riemann\_hurwitz\_from\_A1, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_form, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_solve, RiemannHurwitzDegree.riemann\_hurwitz\_genus\_lower\_bound\_cover, RiemannHurwitzDegree.riemann\_hurwitz\_P1\_genus\_form, RiemannHurwitzDegree.riemann\_hurwitz\_P1\_genus\_solve, RiemannHurwitzDegree.riemann\_hurwitz\_simple\_genus, RiemannHurwitzDegree.riemann\_hurwitz\_parity, riemann\_hurwitz\_degree\_formula, RiemannHurwitzFormula.riemann\_hurwitz\_canonical\_decomp, RiemannHurwitzFormula.riemann\_hurwitz\_degree\_corollary, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_from\_data, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_lower\_bound, RiemannHurwitzFormula.riemann\_hurwitz\_ramification\_determines\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_P1\_target, RiemannHurwitzFormula.riemann\_hurwitz\_P1\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_arithmetic\_genus\_constraint, RiemannHurwitzFormula.riemann\_hurwitz\_genus\_growth, RiemannHurwitzFormula.riemann\_hurwitz\_isomorphism\_genus, RiemannHurwitzFormula.riemann\_hurwitz\_etale\_genus, riemann\_hurwitz\_sheaf\_iso, riemann\_hurwitz\_P1, RiemannRoch.riemann\_roch\_P1, RiemannRoch.riemann\_roch\_serre\_form, RiemannRochApplications.riemann\_inequality\_from\_SD, RiemannRochCurves.riemann\_roch\_curves\_thm, RiemannRochGeneral.riemann\_roch\_rank\_one\_identity, RiemannRochRiemannForm.riemann\_form\_general, RiemannRochRiemannForm.riemann\_form\_general\_alt, RiemannRochRiemannForm.riemann\_form\_line\_bundle, RiemannRochRiemannForm.riemann\_inequality\_line\_bundle, RiemannRochRiemannForm.riemann\_inequality\_general, RiemannRochRiemannForm.riemann\_roch\_exact\_when\_h1\_zero, RiemannRochRiemannForm.riemann\_roch\_P1\_max\_identity, RiemannRochRiemannForm.riemann\_form\_P1\_verify, RiemannRochRiemannForm.riemann\_inequality\_P1\_nonneg, RiemannRochRiemannForm.riemann\_form\_mkCurve, RiemannRochRiemannForm.riemann\_form\_genus0, RiemannRochRiemannForm.riemann\_form\_genus1, RiemannRochRiemannForm.riemann\_form\_genus2, SerreDualityCurves.serre\_duality\_theorem, SerreDualityCurves.riemann\_roch\_serre\_form\_general, SerreDualityCurves.riemann\_inequality\_from\_RR, riemann\_roch\_line\_bundle\_p1, SerreDualityTate.riemann\_roch\_serre, SerreDualityTate.P1\_riemann\_roch}
+\item \textbf{Scanned:} 355 file(s), 3818 declaration(s)
+\item \textbf{Findings:} LOW=1, MEDIUM=36, HIGH=303
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AbelJacobi.lean:24} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjunctionSheaf.lean:337} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjunctionSheaf.lean:348} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjunctionSheaf.lean:356} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjunctionSheaf.lean:391} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjustedResolutions.lean:77} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AdjustedResolutions.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineMorphismEquiv.lean:70} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardCohomology.lean:50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardCohomology.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardCohomology.lean:90} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardHigher.lean:48} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardHigher.lean:54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffinePushforwardHigher.lean:65} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AlgebraicEquivalence.lean:122} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AlgebraicEquivalence.lean:131} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniDimensionCount.lean:81} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniGeometric.lean:45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniGeometric.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniVeronese.lean:241} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniVeronese.lean:248} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniVeronese.lean:259} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniVeronese.lean:265} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BertiniVeronese.lean:274} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutGenus.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutIntersection.lean:66} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutLight.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutLight.lean:63} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutMultiplicitySum.lean:140} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BezoutMultiplicitySum.lean:157} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BlowupDefinition.lean:235} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BlowupDefinition.lean:284} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CalabiYauHypersurface.lean:37} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CalabiYauHypersurface.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CanonicalBundleProjective.lean:190} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CanonicalBundleProjective.lean:200} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CanonicalSheafCurves.lean:38} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CanonicalSheafCurves.lean:55} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CatenaryVarieties.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CatenaryVarieties.lean:60} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CechCohomologyCurves.lean:85} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChevalleyFiberDimension.lean:105} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChevalleyFiberDimension.lean:222} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChevalleyFiberDimension.lean:245} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChevalleyFiberDimension.lean:258} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowHelperBlowupProjective.lean:42} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowHelperBlowupProjective.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowLemmaHelper.lean:57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowLemmaHelper.lean:62} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:203} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:207} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:212} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:221} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:227} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChowsLemma.lean:234} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:24} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:35} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentLineBundlesProj.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:72} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:91} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:125} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:132} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheaves.lean:151} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheavesCurves.lean:358} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheavesCurves.lean:366} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheavesCurves.lean:375} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoherentSheavesCurves.lean:390} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CohomologyPicard.lean:38} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ColimitSheafNoetherian.lean:28} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Cor21Genus1Group.lean:45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CotangentExactSequence.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CotangentSpaceDef.lean:38} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CurvesNormalization.lean:86} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DegreeFormula.lean:125} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DimensionTheory.lean:51} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DimensionTheory.lean:142} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/EffaceableUniversal.lean:187} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/EllipticGroupStructure.lean:28} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FiberDegreeBound.lean:53} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FilteredColimitSheafAssembly.lean:42} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GAGA.lean:19} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GradedRingQuotient.lean:58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GrassmannianProjective.lean:125} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GrassmannianProjective.lean:129} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GrassmannianProjective.lean:161} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GrassmannianProjective.lean:255} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GrothendieckRiemannRoch.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HilbertFunctionGrowth.lean:70} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HilbertFunctionGrowth.lean:105} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HypercohomologyDef.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HypercohomologyDef.lean:84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HypercohomologyDef.lean:97} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HypercohomologyDef.lean:105} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HypercohomologyDef.lean:113} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IntersectionMultSingular.lean:59} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IntersectionMultSingular.lean:71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IntersectionMultSingularPoint.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/K0GeneratorsOverlay.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KahlerDifferentials.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec10SheavesP1.lean:133} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec10SheavesP1.lean:137} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec10SheavesP1.lean:142} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec10SheavesP1.lean:153} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec10SheavesP1.lean:161} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec11HigherDirectImages.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec12CoherentFiberSemicont.lean:179} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:38} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:100} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:103} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:106} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:112} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:131} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:138} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:154} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:165} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:169} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:194} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:217} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:241} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:247} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:255} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:261} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:267} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:276} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:294} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:302} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:313} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:330} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:338} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec14QCohProjective.lean:346} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:86} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:104} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:184} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:192} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:201} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:210} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17AbelJacobi.lean:243} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17JacobianNormalization.lean:65} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec17JacobianNormalization.lean:93} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:113} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:126} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:175} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:189} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:295} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:308} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:323} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:334} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:352} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec18KahlerSmoothness.lean:371} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec19CanonicalBundle.lean:44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec19CanonicalBundle.lean:51} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec19Prop32SmoothCompletion.lean:23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec20EulerSequence.lean:69} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec20EulerSequence.lean:83} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec20TangentCone.lean:243} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec20TangentCone.lean:276} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec21Chevalley.lean:62} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec21Chevalley.lean:88} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec21NormalExtension.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22BertiniProper.lean:50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22BertiniProper.lean:58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22GenericSmoothness.lean:60} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22GenericSmoothness.lean:76} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22GenericSmoothness.lean:84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec22GenericSmoothness.lean:96} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec23DerivedFunctors.lean:85} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec23DerivedFunctors.lean:207} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec23DerivedFunctors.lean:221} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:35} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:39} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:65} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:76} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:82} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:88} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24GrothendieckBirkhoff.lean:145} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24RiemannRochSerre.lean:73} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec24RiemannRochSerre.lean:316} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec4Grassmannian.lean:143} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec5BezoutPascal.lean:146} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec5BezoutPascal.lean:159} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec5BezoutPascal.lean:245} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec5BezoutPascal.lean:253} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec5BezoutPascal.lean:306} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec6FunctionFields.lean:101} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec7Products.lean:160} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec7SeparatedCriterion.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:69} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:73} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:79} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:95} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8CompleteVarieties.lean:102} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8IntersectionCodim.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lec8IntersectionCodim.lean:38} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma29Completeness.lean:44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma29Completeness.lean:52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma34DegreeAdditivity.lean:22} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma34DegreeAdditivity.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma34DegreeAdditivity.lean:41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lemma34DegreeAdditivity.lean:58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LinearChangeVariables.lean:225} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:82} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:86} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:90} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:116} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocallyFactorialDivisors.lean:324} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NoetherNormalization.lean:128} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NoetherianColimit.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NoetherianColimitSections.lean:32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NoetherianTopological.lean:71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PascalCurves.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PascalTheorem.lean:96} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-native\_decide} & \code{code/PluckerGr24.lean:153} & `native\_decide` trusts the compiler\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PowerSeriesUFD.lean:39} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PowerSeriesUFD.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PowerSeriesUFD.lean:57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveIntersection.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:76} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:82} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:93} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:96} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:102} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:106} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:116} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:123} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:131} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:139} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:145} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:183} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectiveQCohProperties.lean:189} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop19PushforwardEmbedding.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop19PushforwardEmbedding.lean:100} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop23WeilCartier.lean:30} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop23WeilCartier.lean:34} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop23WeilCartier.lean:49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop27FiniteMap.lean:47} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop27FiniteMap.lean:61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop30SmoothLocusDense.lean:32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop31SmoothLocalGenerators.lean:75} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop31SmoothLocalGenerators.lean:119} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop34BlowupProperties.lean:196} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop34BlowupProperties.lean:209} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop34BlowupProperties.lean:217} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PushforwardDirectLimit.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PushforwardDirectLimit.lean:47} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PushforwardDirectLimit.lean:52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PushforwardQCoh.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohAffineEquivalence.lean:87} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohAffineEquivalence.lean:130} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohLocalization.lean:72} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohSheaves.lean:46} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohSheaves.lean:54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QCohSheaves.lean:75} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ResidueSumZero.lean:176} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ResidueSumZero.lean:191} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/RiemannHurwitzFormula.lean:215} & `theorem riemann\_hurwitz\_ramification\_determines\_genus` has a conclusion-shaped hypothesis `h\_decomp`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/RiemannHurwitzFormula.lean:342} & `theorem riemann\_hurwitz\_arithmetic\_genus\_constraint` has a conclusion-shaped hypothesis `h\_formula`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RiemannHurwitzSheaf.lean:34} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RiemannHurwitzSheaf.lean:46} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RiemannHurwitzSheaf.lean:63} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RiemannHurwitzSheaf.lean:67} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RiemannHurwitzSheafIso.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatedHausdorff.lean:30} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatedHausdorff.lean:42} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatedHausdorff.lean:53} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatedHausdorffClassical.lean:29} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatedHausdorffClassical.lean:36} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SeparatednessCriterion.lean:113} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:22} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:51} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:55} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreCoherentSheavesProjVar.lean:89} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreDualityStatement.lean:50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreDualityTate.lean:149} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SerreDualityTate.lean:154} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothLocalStructure.lean:29} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothLocalStructure.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothLocalStructure.lean:45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothLocallyFree.lean:24} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothLocallyFree.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SmoothnessJacobianCriterion.lean:80} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TangentConeExceptionalLocus.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TangentConeExceptionalLocus.lean:122} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TorsionSheaves.lean:98} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwistingSheaves.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwistingSheaves.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwistingSheaves.lean:53} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/AlgGeoStructuralAudit.lean:28} & `example ` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/AlgebraicEquivalence.lean:44} & `isPrincipal` is defined as everything (`True`/`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/BertiniDimensionCount.lean:75} & `opaque SmoothSubvariety.isSmoothSection` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/BertiniGeometric.lean:21} & `opaque IsSmoothSubvariety` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/BertiniGeometric.lean:25} & `opaque IsZariskiDenseOpen` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BezoutIntersection.lean:63} & `theorem artinian\_local\_global\_decomposition` has a conclusion-shaped hypothesis `hS`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BezoutIntersection.lean:64} & `theorem artinian\_local\_global\_decomposition` has a conclusion-shaped hypothesis `hS'`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/CanonicalBundleProjective.lean:179} & `opaque cotangentSheafGM` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/CanonicalBundleProjective.lean:183} & `opaque canonicalBundleGM` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/CanonicalDivisorDecomposition.lean:48} & `theorem globalRamification\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/CanonicalDivisorDecomposition.lean:105} & `theorem CurveCovering.deg\_R\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-alias-indirect} & \code{code/CanonicalDivisorDecomposition.lean:381} & `CurveCovering.deg\_R` and `CurveCoveringDirect.deg\_R` are definitionally identical\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/CanonicalDivisorDecomposition.lean:385} & `theorem CurveCoveringDirect.deg\_R\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CechCohomologyIdentification.lean:48} & `theorem serre\_duality\_unconditional\_from\_setup` has a conclusion-shaped hypothesis `hRR\_E`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CechCohomologyIdentification.lean:49} & `theorem serre\_duality\_unconditional\_from\_setup` has a conclusion-shaped hypothesis `hRR\_EK`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CurveGenusGeometric.lean:59} & `theorem euler\_char\_structure\_sheaf` has a conclusion-shaped hypothesis `h\_h1`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/CurveGenusGeometric.lean:72} & `theorem geometricGenus\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Lec15PicardDivisorClass.lean:75} & `theorem lD\_dim\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Lec15PicardDivisorClass.lean:264} & `theorem completeLinearSystem\_nonempty\_of\_lD\_pos` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Lec18KahlerSmoothness.lean:333} & `theorem smooth\_complete\_intersection\_is\_domain` has a conclusion-shaped hypothesis `hreg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Lec19JacobianCriterion.lean:34} & `theorem corollary23\_jacobian\_hypersurface` has a conclusion-shaped hypothesis `hdim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Lec22BertiniProper.lean:19} & `opaque IsSmoothSubvariety` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Lec22BertiniProper.lean:29} & `opaque IsNonemptyZariskiOpen` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Lec22BertiniProper.lean:34} & `opaque IsProperZariskiClosed` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/LinearEquivDivisors.lean:200} & `theorem completeLinearSystemDim\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:32} & `lemma withbot\_enat\_codim\_bound` has a conclusion-shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:82} & `theorem projective\_intersection\_nonempty\_of\_dim\_condition` has a conclusion-shaped hypothesis `hconeX`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:84} & `theorem projective\_intersection\_nonempty\_of\_dim\_condition` has a conclusion-shaped hypothesis `hconeY`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:87} & `theorem projective\_intersection\_nonempty\_of\_dim\_condition` has a conclusion-shaped hypothesis `hserre`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:147} & `theorem goal76\_projective\_codim\_bound` has a conclusion-shaped hypothesis `hconeX`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectiveIntersectionNonempty.lean:149} & `theorem goal76\_projective\_codim\_bound` has a conclusion-shaped hypothesis `hconeY`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Prop31SmoothLocalGenerators.lean:85} & `theorem proposition31\_forward` has a conclusion-shaped hypothesis `hdim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RiemannHurwitz.lean:222} & `theorem totalRamificationAt\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RiemannHurwitzFormula.lean:71} & `theorem DVR\_ramification\_contribution\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RiemannHurwitzFormula.lean:100} & `theorem ramificationDivisorDegreeAt\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SmoothnessJacobianCriterion.lean:164} & `theorem corollary23\_jacobian\_hypersurface\_SJC` has a conclusion-shaped hypothesis `hdim`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Lec24GrothendieckBirkhoff.lean:94} & `theorem inductive\_splitting\_step` assumes the hard implication as hypothesis `IH`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AbelJacobi.lean:24}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AbelJacobi.lean:24.}
+\\{\small\textit{evidence:} \code{Function.Surjective (Point.toClass : W.Point $\to$ Additive (ClassGroup W.CoordinateRing)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjunctionSheaf.lean:337}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjunctionSheaf.lean:337.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjunctionSheaf.lean:348}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjunctionSheaf.lean:348.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjunctionSheaf.lean:356}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjunctionSheaf.lean:356.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjunctionSheaf.lean:391}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjunctionSheaf.lean:391.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjustedResolutions.lean:77}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjustedResolutions.lean:77.}
+\\{\small\textit{evidence:} \code{(F.rightDerived n).obj M) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AdjustedResolutions.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AdjustedResolutions.lean:89.}
+\\{\small\textit{evidence:} \code{(F.rightDerived n).obj M) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineMorphismEquiv.lean:70}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineMorphismEquiv.lean:70.}
+\\{\small\textit{evidence:} \code{AffineSchemeOver Y  (QCohAlg Y) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardCohomology.lean:50}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardCohomology.lean:50.}
+\\{\small\textit{evidence:} \code{(Scheme.Modules.pushforward f).PreservesHomology := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardCohomology.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardCohomology.lean:78.}
+\\{\small\textit{evidence:} \code{Scheme.Modules.pushforward f  Scheme.Modules.globalSectionsFunctor Y := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardCohomology.lean:90}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardCohomology.lean:90.}
+\\{\small\textit{evidence:} \code{((Scheme.Modules.globalSectionsFunctor Y).rightDerived n).obj ((Scheme.Modules.pushforward f).obj F) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardHigher.lean:48}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardHigher.lean:48.}
+\\{\small\textit{evidence:} \code{(Scheme.Modules.pushforward f).PreservesHomology := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardHigher.lean:54}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardHigher.lean:54.}
+\\{\small\textit{evidence:} \code{Scheme.Modules.pushforward f  globalSectionsFunctor Y := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffinePushforwardHigher.lean:65}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffinePushforwardHigher.lean:65.}
+\\{\small\textit{evidence:} \code{((globalSectionsFunctor Y).rightDerived n).obj ((Scheme.Modules.pushforward f).obj F) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AlgebraicEquivalence.lean:122}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AlgebraicEquivalence.lean:122.}
+\\{\small\textit{evidence:} \code{IsFinite norMap.morphism := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AlgebraicEquivalence.lean:131}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AlgebraicEquivalence.lean:131.}
+\\{\small\textit{evidence:} \code{IsIso g $\wedge$ g  norMap.morphism = f.morphism := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniDimensionCount.lean:81}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniDimensionCount.lean:81.}
+\\{\small\textit{evidence:} \code{$\exists$ H : X.HyperplaneIndex, X.isSmoothSection H := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniGeometric.lean:45}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniGeometric.lean:45.}
+\\{\small\textit{evidence:} \code{$\forall$ H $\in$ U, IsSmoothSubvariety k V (d - 1) (X $\cap$ projectiveHyperplane k V H) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniGeometric.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniGeometric.lean:56.}
+\\{\small\textit{evidence:} \code{IsSmoothSubvariety k V (d - 1) (X $\cap$ projectiveHyperplane k V H) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniVeronese.lean:241}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniVeronese.lean:241.}
+\\{\small\textit{evidence:} \code{IsSmooth\_intersection\_variety H.val X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniVeronese.lean:248}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniVeronese.lean:248.}
+\\{\small\textit{evidence:} \code{SmoothProjectiveVariety k (BertiniVeronese.veroneseMonomialCount n d - 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniVeronese.lean:259}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniVeronese.lean:259.}
+\\{\small\textit{evidence:} \code{IsSmooth\_intersection\_variety f.val X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniVeronese.lean:265}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniVeronese.lean:265.}
+\\{\small\textit{evidence:} \code{SmoothProjectiveVariety k (BertiniVeronese.veroneseMonomialCount n d - 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BertiniVeronese.lean:274}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BertiniVeronese.lean:274.}
+\\{\small\textit{evidence:} \code{IsSmooth\_hypersurface f.val) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutGenus.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutGenus.lean:49.}
+\\{\small\textit{evidence:} \code{Nonempty ( + (Fin (2 * X.genus) $\to$ $\mathbb{Z}$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutIntersection.lean:66}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutIntersection.lean:66.}
+\\{\small\textit{evidence:} \code{S.sum (fun p => localIntersectionMultiplicity k f g p.1 p.2) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutLight.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutLight.lean:43.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutLight.lean:63}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutLight.lean:63.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutMultiplicitySum.lean:140}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutMultiplicitySum.lean:140.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BezoutMultiplicitySum.lean:157}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BezoutMultiplicitySum.lean:157.}
+\\{\small\textit{evidence:} \code{Module.finrank k (homogQuotPiece k (Ideal.span \{f\}  Ideal.span \{g\}) n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BlowupDefinition.lean:235}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BlowupDefinition.lean:235.}
+\\{\small\textit{evidence:} \code{Algebra.FiniteType (Blowup.reesGrading I 0) (reesAlgebra I) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BlowupDefinition.lean:284}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BlowupDefinition.lean:284.}
+\\{\small\textit{evidence:} \code{AlgebraicGeometry.IsOpenImmersion f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CalabiYauHypersurface.lean:37}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CalabiYauHypersurface.lean:37.}
+\\{\small\textit{evidence:} \code{((genus\_plane\_curve d : $\mathbb{N}$) : $\mathbb{Z}$) = ((d : $\mathbb{Z}$) - 1) * ((d : $\mathbb{Z}$) - 2) / 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CalabiYauHypersurface.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CalabiYauHypersurface.lean:43.}
+\\{\small\textit{evidence:} \code{2 * g - 2 = d * (d - 3) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CanonicalBundleProjective.lean:190}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CanonicalBundleProjective.lean:190.}
+\\{\small\textit{evidence:} \code{S.right = structureSheafData k n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CanonicalBundleProjective.lean:200}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CanonicalBundleProjective.lean:200.}
+\\{\small\textit{evidence:} \code{(serreTwist k n (-(n + 1 : $\mathbb{Z}$))) d) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CanonicalSheafCurves.lean:38}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CanonicalSheafCurves.lean:38.}
+\\{\small\textit{evidence:} \code{theorem curveWitness\_of\_nat : $\forall$ (g : $\mathbb{N}$), CurveWitness (g : $\mathbb{Z}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CanonicalSheafCurves.lean:55}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CanonicalSheafCurves.lean:55.}
+\\{\small\textit{evidence:} \code{C.$\chi$ (1, C.degK) = C.g - 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CatenaryVarieties.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CatenaryVarieties.lean:33.}
+\\{\small\textit{evidence:} \code{IsCatenary (PrimeSpectrum R) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CatenaryVarieties.lean:60}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CatenaryVarieties.lean:60.}
+\\{\small\textit{evidence:} \code{$\forall$ i : Fin (n + 1), topologicalKrullDim (Z i) = ((i : $\mathbb{N}$) : WithBot $\mathbb{N}$$\infty$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CechCohomologyCurves.lean:85}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CechCohomologyCurves.lean:85.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChevalleyFiberDimension.lean:105}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChevalleyFiberDimension.lean:105.}
+\\{\small\textit{evidence:} \code{Set.range (PrimeSpectrum.comap (algebraMap B A)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChevalleyFiberDimension.lean:222}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChevalleyFiberDimension.lean:222.}
+\\{\small\textit{evidence:} \code{(d : $\mathbb{N}$) : IsClosed (fiberDimGe (B := B) (A := A) (d : WithBot $\mathbb{N}$$\infty$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChevalleyFiberDimension.lean:245}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChevalleyFiberDimension.lean:245.}
+\\{\small\textit{evidence:} \code{fiberKrullDim (A := A) q + ringKrullDim B $\geq$ ringKrullDim A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChevalleyFiberDimension.lean:258}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChevalleyFiberDimension.lean:258.}
+\\{\small\textit{evidence:} \code{fiberKrullDim (A := A) q + ringKrullDim B = ringKrullDim A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowHelperBlowupProjective.lean:42}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowHelperBlowupProjective.lean:42.}
+\\{\small\textit{evidence:} \code{$\exists$ ( : U  Y), IsOpenImmersion  $\wedge$ Dense (Set.range .base) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowHelperBlowupProjective.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowHelperBlowupProjective.lean:49.}
+\\{\small\textit{evidence:} \code{$\exists$ (X' : Scheme.\{u\}), IsProjectiveScheme X' $\wedge$ IsBirational X X' := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowLemmaHelper.lean:57}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowLemmaHelper.lean:57.}
+\\{\small\textit{evidence:} \code{Nonempty (AffineCoverData X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowLemmaHelper.lean:62}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowLemmaHelper.lean:62.}
+\\{\small\textit{evidence:} \code{[IsProper f] : Nonempty (AffineCoverData X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:203}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:203.}
+\\{\small\textit{evidence:} \code{$\exists$ ( : U  Y), IsOpenImmersion  $\wedge$ Dense (Set.range .base) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:207}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:207.}
+\\{\small\textit{evidence:} \code{(hi : IsClosedImmersion i) (hY : IsProjectiveScheme Y) : IsProjectiveScheme X := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:212}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:212.}
+\\{\small\textit{evidence:} \code{$\exists$ (P : Scheme.\{u\}), IsProjectiveScheme P := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:221}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:221.}
+\\{\small\textit{evidence:} \code{Dense (Set.range incl.base) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:227}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:227.}
+\\{\small\textit{evidence:} \code{$\exists$ (X\_tilde : Scheme.\{u\}), IsBirational X X\_tilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChowsLemma.lean:234}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChowsLemma.lean:234.}
+\\{\small\textit{evidence:} \code{(g : X\_tilde  Y), IsClosedImmersion g $\wedge$ IsBirational X X\_tilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:24}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:24.}
+\\{\small\textit{evidence:} \code{noncomputable def IsCoherent \{Y : Scheme.\{u\}\} ( : Y.Modules) : Prop := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:27}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:27.}
+\\{\small\textit{evidence:} \code{noncomputable def twistingSheafProj (d : $\mathbb{Z}$) : (Proj ).Modules := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:32}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:32.}
+\\{\small\textit{evidence:} \code{[AddSubgroupClass $\sigma$ A] ( : $\mathbb{N}$ $\to$ $\sigma$) [GradedRing ] : Type u := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:35}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:35.}
+\\{\small\textit{evidence:} \code{noncomputable def tildeSheaf (M : FGGradedModule ) : (Proj ).Modules := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:41}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:41.}
+\\{\small\textit{evidence:} \code{$\exists$ (M : FGGradedModule ), Nonempty (tildeSheaf  M  ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentLineBundlesProj.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentLineBundlesProj.lean:49.}
+\\{\small\textit{evidence:} \code{Epi $\varphi$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:72}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:72.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:78.}
+\\{\small\textit{evidence:} \code{(Opens.grothendieckTopology (X : TopCat)).CoversTop U := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:91}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:91.}
+\\{\small\textit{evidence:} \code{((kernel $\varphi$ : SheafOfModules.\{u\} X.ringCatSheaf).over U).IsFinitePresentation := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:125}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:125.}
+\\{\small\textit{evidence:} \code{($\varphi$ : F  G) : (cokernel $\varphi$ : SheafOfModules.\{u\} X.ringCatSheaf).IsQuasicoherent := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:132}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:132.}
+\\{\small\textit{evidence:} \code{($\varphi$ : F  G) : (cokernel $\varphi$ : SheafOfModules.\{u\} X.ringCatSheaf).IsFiniteType := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheaves.lean:151}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheaves.lean:151.}
+\\{\small\textit{evidence:} \code{(hexact : i  p = 0) : IsCoherentSheaf F := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheavesCurves.lean:358}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheavesCurves.lean:358.}
+\\{\small\textit{evidence:} \code{[NoZeroSMulDivisors R M] : $\mathbb{Z}$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheavesCurves.lean:366}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheavesCurves.lean:366.}
+\\{\small\textit{evidence:} \code{degTorsionFree R M$_1$ = degTorsionFree R M$_2$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheavesCurves.lean:375}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheavesCurves.lean:375.}
+\\{\small\textit{evidence:} \code{degTorsionFree R M' = degTorsionFree R N + 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoherentSheavesCurves.lean:390}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoherentSheavesCurves.lean:390.}
+\\{\small\textit{evidence:} \code{Module.IsTorsion R (M'  N') := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CohomologyPicard.lean:38}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CohomologyPicard.lean:38.}
+\\{\small\textit{evidence:} \code{IsZero (((Scheme.Modules.globalSectionsFunctor X).rightDerived i).obj F) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ColimitSheafNoetherian.lean:28}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ColimitSheafNoetherian.lean:28.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Cor21Genus1Group.lean:45}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Cor21Genus1Group.lean:45.}
+\\{\small\textit{evidence:} \code{Function.Surjective (Point.toClass : W.Point $\to$+ Additive (ClassGroup W.CoordinateRing)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CotangentExactSequence.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CotangentExactSequence.lean:89.}
+\\{\small\textit{evidence:} \code{(Ideal.Cotangent (RingHom.ker (algebraMap A B))) = m := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CotangentSpaceDef.lean:38}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CotangentSpaceDef.lean:38.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CurvesNormalization.lean:86}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CurvesNormalization.lean:86.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DegreeFormula.lean:125}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/DegreeFormula.lean:125.}
+\\{\small\textit{evidence:} \code{degRamificationDivisor (B := B) S := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DimensionTheory.lean:51}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/DimensionTheory.lean:51.}
+\\{\small\textit{evidence:} \code{P.height = ringKrullDim A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DimensionTheory.lean:142}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/DimensionTheory.lean:142.}
+\\{\small\textit{evidence:} \code{ringKrullDim (MvPolynomial (Fin n) k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/EffaceableUniversal.lean:187}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/EffaceableUniversal.lean:187.}
+\\{\small\textit{evidence:} \code{($\eta$ n).app S.X$_3$  G.$\delta$ n S hS = F.$\delta$ n S hS  ($\eta$ (n + 1)).app S.X$_1$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/EllipticGroupStructure.lean:28}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/EllipticGroupStructure.lean:28.}
+\\{\small\textit{evidence:} \code{Function.Surjective (Point.toClass : W.Point $\to$+ Additive (ClassGroup W.CoordinateRing)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FiberDegreeBound.lean:53}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FiberDegreeBound.lean:53.}
+\\{\small\textit{evidence:} \code{Module.finrank (FractionRing B) (FractionRing A) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FilteredColimitSheafAssembly.lean:42}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FilteredColimitSheafAssembly.lean:42.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GAGA.lean:19}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GAGA.lean:19.}
+\\{\small\textit{evidence:} \code{Nonempty ( + (Fin (2 * g) $\to$ $\mathbb{Z}$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GradedRingQuotient.lean:58}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GradedRingQuotient.lean:58.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GrassmannianProjective.lean:125}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GrassmannianProjective.lean:125.}
+\\{\small\textit{evidence:} \code{Function.Injective (pluckerMap K V k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GrassmannianProjective.lean:129}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GrassmannianProjective.lean:129.}
+\\{\small\textit{evidence:} \code{Set.range (pluckerMap K V k) = DecomposableProjective K V k := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GrassmannianProjective.lean:161}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GrassmannianProjective.lean:161.}
+\\{\small\textit{evidence:} \code{IsZariskiClosedByQuadratics K V k (DecomposableProjective K V k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GrassmannianProjective.lean:255}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GrassmannianProjective.lean:255.}
+\\{\small\textit{evidence:} \code{$\omega$ =  K v$_1$ *  K v$_2$ +  K v$_3$ *  K v$_4$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GrothendieckRiemannRoch.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GrothendieckRiemannRoch.lean:49.}
+\\{\small\textit{evidence:} \code{f.chow\_pushforward (f.chern\_character\_X $\alpha$ * f.todd\_class\_relative) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HilbertFunctionGrowth.lean:70}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HilbertFunctionGrowth.lean:70.}
+\\{\small\textit{evidence:} \code{($\forall$ n, dimFun f n $\leq$ C * polyDimFun d n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HilbertFunctionGrowth.lean:105}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HilbertFunctionGrowth.lean:105.}
+\\{\small\textit{evidence:} \code{P.natDegree = d := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HypercohomologyDef.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HypercohomologyDef.lean:56.}
+\\{\small\textit{evidence:} \code{(HomologicalComplex.quasiIso C (ComplexShape.up $\mathbb{Z}$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HypercohomologyDef.lean:84}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HypercohomologyDef.lean:84.}
+\\{\small\textit{evidence:} \code{(F.rightDerived n).obj X := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HypercohomologyDef.lean:97}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HypercohomologyDef.lean:97.}
+\\{\small\textit{evidence:} \code{hypercohomology C D F ((p : $\mathbb{Z}$) + q) K := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HypercohomologyDef.lean:105}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HypercohomologyDef.lean:105.}
+\\{\small\textit{evidence:} \code{(hypercohomologyFunctor C D F ((p : $\mathbb{Z}$) + q)).map f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HypercohomologyDef.lean:113}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HypercohomologyDef.lean:113.}
+\\{\small\textit{evidence:} \code{hypercohomology C D F n K  (naiveHypercohomologyFunctor C D F n).obj K := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IntersectionMultSingular.lean:59}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/IntersectionMultSingular.lean:59.}
+\\{\small\textit{evidence:} \code{intersectionMultiplicity k f g p $\geq$ 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IntersectionMultSingular.lean:71}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/IntersectionMultSingular.lean:71.}
+\\{\small\textit{evidence:} \code{intersectionMultiplicity k f g p $\geq$ 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IntersectionMultSingularPoint.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/IntersectionMultSingularPoint.lean:43.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/K0GeneratorsOverlay.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/K0GeneratorsOverlay.lean:56.}
+\\{\small\textit{evidence:} \code{Function.Surjective (rankDegToK0 X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KahlerDifferentials.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/KahlerDifferentials.lean:178.}
+\\{\small\textit{evidence:} \code{(Ideal.Cotangent (RingHom.ker (algebraMap A B))) = m := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec10SheavesP1.lean:133}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec10SheavesP1.lean:133.}
+\\{\small\textit{evidence:} \code{$\forall$ (E : h.LocallyFreeSheaf), h.rank E = 1 $\to$ $\exists$ d : $\mathbb{Z}$, h.iso E (h.twistingSheaf d) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec10SheavesP1.lean:137}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec10SheavesP1.lean:137.}
+\\{\small\textit{evidence:} \code{$\forall$ (E : h.LocallyFreeSheaf), h.iso E (h.directSum (Fin 1) (fun \_ => E)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec10SheavesP1.lean:142}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec10SheavesP1.lean:142.}
+\\{\small\textit{evidence:} \code{h.iso E (h.directSum (Fin 0) f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec10SheavesP1.lean:153}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec10SheavesP1.lean:153.}
+\\{\small\textit{evidence:} \code{h.iso E (h.directSum (Fin (n + 2)) (fun i => h.twistingSheaf (d i))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec10SheavesP1.lean:161}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec10SheavesP1.lean:161.}
+\\{\small\textit{evidence:} \code{Multiset.ofList (List.ofFn d) = Multiset.ofList (List.ofFn d') := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec11HigherDirectImages.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec11HigherDirectImages.lean:33.}
+\\{\small\textit{evidence:} \code{PreservesFilteredColimits (TopCat.Sheaf.sectionsFunctor C U) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec12CoherentFiberSemicont.lean:179}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec12CoherentFiberSemicont.lean:179.}
+\\{\small\textit{evidence:} \code{Module.Free R M := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:38}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:38.}
+\\{\small\textit{evidence:} \code{noncomputable def IsCoherentSheaf : \{X : Scheme.\{u\}\} $\to$ X.Modules $\to$ Prop := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:100}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:100.}
+\\{\small\textit{evidence:} \code{[AddSubgroupClass $\sigma$ A] ( : $\mathbb{N}$ $\to$ $\sigma$) [GradedRing ] (d : $\mathbb{Z}$) : GrMod  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:103}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:103.}
+\\{\small\textit{evidence:} \code{noncomputable def directSumCopies (M : GrMod ) (k : $\mathbb{N}$) : GrMod  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:106}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:106.}
+\\{\small\textit{evidence:} \code{noncomputable def kernelGrMod (M N : GrMod ) (f : M.carrier $\to$[A] N.carrier) : GrMod  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:112}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:112.}
+\\{\small\textit{evidence:} \code{ShortExact (kernelGrMod M N f) M N := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:131}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:131.}
+\\{\small\textit{evidence:} \code{(Proj ).Modules := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:138}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:138.}
+\\{\small\textit{evidence:} \code{(tildeProj  M  tildeProj  N) := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:154}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:154.}
+\\{\small\textit{evidence:} \code{colimit sectionsF) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:165}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:165.}
+\\{\small\textit{evidence:} \code{(tildeProj\_map  $\langle$ses.g$\rangle$) w).ShortExact := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:169}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:169.}
+\\{\small\textit{evidence:} \code{noncomputable def gradedModuleOfSheaf ( : (Proj ).Modules) : GrMod  := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:178.}
+\\{\small\textit{evidence:} \code{tildeProj  (gradedModuleOfSheaf  )   := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:194}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:194.}
+\\{\small\textit{evidence:} \code{$\exists$ (M : GrMod ), M.IsFinitelyGenerated $\wedge$ Nonempty (tildeProj  M  ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:217}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:217.}
+\\{\small\textit{evidence:} \code{Function.Surjective f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:241}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:241.}
+\\{\small\textit{evidence:} \code{[AddSubgroupClass $\sigma$ A] ( : $\mathbb{N}$ $\to$ $\sigma$) [GradedRing ] : Type (u + 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:247}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:247.}
+\\{\small\textit{evidence:} \code{Category.\{u\} (SerreQuotGrModLocNilp A $\sigma$ ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:255}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:255.}
+\\{\small\textit{evidence:} \code{GrMod   SerreQuotGrModLocNilp A $\sigma$  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:261}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:261.}
+\\{\small\textit{evidence:} \code{[AddSubgroupClass $\sigma$ A] ( : $\mathbb{N}$ $\to$ $\sigma$) [GradedRing ] : Type (u + 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:267}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:267.}
+\\{\small\textit{evidence:} \code{Category.\{u\} (SerreQuotGrModFGFinDim A $\sigma$ ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:276}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:276.}
+\\{\small\textit{evidence:} \code{SerreQuotGrModFGFinDim A $\sigma$  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:294}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:294.}
+\\{\small\textit{evidence:} \code{IsZero (tildeProj  M) $\leftrightarrow$ M.IsLocallyNilpotent := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:302}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:302.}
+\\{\small\textit{evidence:} \code{IsZero (tildeProj  M) $\leftrightarrow$ M.IsFiniteDimensional := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:313}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:313.}
+\\{\small\textit{evidence:} \code{a \textasciicircum{} d  (f.toLinearMap x) = 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:330}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:330.}
+\\{\small\textit{evidence:} \code{tildeProj\_map  f = tildeProj\_map    $\varphi$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:338}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:338.}
+\\{\small\textit{evidence:} \code{SerreQuotGrModLocNilp A $\sigma$   QCohCat  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec14QCohProjective.lean:346}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec14QCohProjective.lean:346.}
+\\{\small\textit{evidence:} \code{SerreQuotGrModFGFinDim A $\sigma$   CohCat  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:78.}
+\\{\small\textit{evidence:} \code{noncomputable def periodLatticeOf (X : SmoothCompactComplexCurve) : PeriodLatticeData := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:86}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:86.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:104}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:104.}
+\\{\small\textit{evidence:} \code{AJmap  JacX.structureMorphism = X.structureMorphism := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:184}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:184.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:192}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:192.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:201}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:201.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:210}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:210.}
+\\{\small\textit{evidence:} \code{W.Point $\to$ Additive (ClassGroup W.CoordinateRing)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17AbelJacobi.lean:243}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17AbelJacobi.lean:243.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17JacobianNormalization.lean:65}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17JacobianNormalization.lean:65.}
+\\{\small\textit{evidence:} \code{SmoothOfRelativeDimension X.genus JacX.structureMorphism := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec17JacobianNormalization.lean:93}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec17JacobianNormalization.lean:93.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:113}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:113.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:126}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:126.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:175}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:175.}
+\\{\small\textit{evidence:} \code{m $\leq$ n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:189}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:189.}
+\\{\small\textit{evidence:} \code{n - (jacobianMatrix f x).rank := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:295}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:295.}
+\\{\small\textit{evidence:} \code{IsRegularLocalRing (localRingAtPoint I x hI) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:308}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:308.}
+\\{\small\textit{evidence:} \code{ringKrullDim (localRingAtPoint (Ideal.span (Set.range f)) x hI) = (n - m : $\mathbb{N}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:323}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:323.}
+\\{\small\textit{evidence:} \code{MvPolynomial.eval x (MvPolynomial.pderiv j (f i)))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:334}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:334.}
+\\{\small\textit{evidence:} \code{IsDomain (localRingAtPoint (Ideal.span (Set.range f)) x hI) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:352}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:352.}
+\\{\small\textit{evidence:} \code{$\forall$ g $\in$ I, u * g $\in$ Ideal.span (Set.range f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec18KahlerSmoothness.lean:371}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec18KahlerSmoothness.lean:371.}
+\\{\small\textit{evidence:} \code{ringKrullDim (localRingAtPoint (Ideal.span (Set.range f)) x hJ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec19CanonicalBundle.lean:44}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec19CanonicalBundle.lean:44.}
+\\{\small\textit{evidence:} \code{GradedPicardGroup (Fin (n + 1)) k := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec19CanonicalBundle.lean:51}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec19CanonicalBundle.lean:51.}
+\\{\small\textit{evidence:} \code{(canonicalSheafInPicard n k) = -(n + 1 : $\mathbb{Z}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec19Prop32SmoothCompletion.lean:23}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec19Prop32SmoothCompletion.lean:23.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec20EulerSequence.lean:69}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec20EulerSequence.lean:69.}
+\\{\small\textit{evidence:} \code{exact sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec20EulerSequence.lean:83}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec20EulerSequence.lean:83.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec20TangentCone.lean:243}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec20TangentCone.lean:243.}
+\\{\small\textit{evidence:} \code{SymmetricAlgebra (IsLocalRing.ResidueField R) (IsLocalRing.CotangentSpace R)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec20TangentCone.lean:276}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec20TangentCone.lean:276.}
+\\{\small\textit{evidence:} \code{Function.Surjective f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec21Chevalley.lean:62}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec21Chevalley.lean:62.}
+\\{\small\textit{evidence:} \code{(d : $\mathbb{N}$) : IsClosed (fiberDimGe (B := B) (A := A) (d : WithBot $\mathbb{N}$$\infty$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec21Chevalley.lean:88}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec21Chevalley.lean:88.}
+\\{\small\textit{evidence:} \code{fiberKrullDim (A := A) q + ringKrullDim B = ringKrullDim A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec21NormalExtension.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec21NormalExtension.lean:40.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22BertiniProper.lean:50}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22BertiniProper.lean:50.}
+\\{\small\textit{evidence:} \code{$\neg$ IsSmoothSubvariety k V (X $\cap$ projectiveHyperplane k V H)\} $\subseteq$ W := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22BertiniProper.lean:58}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22BertiniProper.lean:58.}
+\\{\small\textit{evidence:} \code{IsNonemptyZariskiOpen k V W := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22GenericSmoothness.lean:60}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22GenericSmoothness.lean:60.}
+\\{\small\textit{evidence:} \code{TopologicalSpace (MvPolynomial (Fin (n + 1)) k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22GenericSmoothness.lean:76}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22GenericSmoothness.lean:76.}
+\\{\small\textit{evidence:} \code{IsGenericProperty k N 1 (fun  => IsSmooth\_Intersection k N  Y) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22GenericSmoothness.lean:84}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22GenericSmoothness.lean:84.}
+\\{\small\textit{evidence:} \code{SmoothProjVariety k (veroneseTargetDim n d) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec22GenericSmoothness.lean:96}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec22GenericSmoothness.lean:96.}
+\\{\small\textit{evidence:} \code{IsGenericProperty k n d (fun f => IsSmooth\_Intersection k n f X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec23DerivedFunctors.lean:85}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec23DerivedFunctors.lean:85.}
+\\{\small\textit{evidence:} \code{IsUniversalDeltaFunctor T := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec23DerivedFunctors.lean:207}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec23DerivedFunctors.lean:207.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec23DerivedFunctors.lean:221}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec23DerivedFunctors.lean:221.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:31.}
+\\{\small\textit{evidence:} \code{noncomputable def serreTwist (k : Type*) [Field k] (d : $\mathbb{Z}$) : (P1 k).Modules := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:35}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:35.}
+\\{\small\textit{evidence:} \code{def IsLocallyFreeOfRank (X : Scheme) (E : X.Modules) (r : $\mathbb{N}$) : Prop := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:39}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:39.}
+\\{\small\textit{evidence:} \code{def IsNormalized (k : Type*) [Field k] (E : (P1 k).Modules) : Prop := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:52}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:52.}
+\\{\small\textit{evidence:} \code{Nonempty (E   fun i => serreTwist k (d' i))) := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:65}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:65.}
+\\{\small\textit{evidence:} \code{Nonempty (E   fun i => serreTwist k (d\_full i))) := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:76}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:76.}
+\\{\small\textit{evidence:} \code{$\forall$ i, d i $\leq$ 0 := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:82}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:82.}
+\\{\small\textit{evidence:} \code{$\exists$ (d : Fin 0 $\to$ $\mathbb{Z}$), Nonempty (E   fun i => serreTwist k (d i)) := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:88}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:88.}
+\\{\small\textit{evidence:} \code{$\exists$ (d : Fin 1 $\to$ $\mathbb{Z}$), Nonempty (E   fun i => serreTwist k (d i)) := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24GrothendieckBirkhoff.lean:145}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24GrothendieckBirkhoff.lean:145.}
+\\{\small\textit{evidence:} \code{Multiset.ofList (List.ofFn d) = Multiset.ofList (List.ofFn d') := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24RiemannRochSerre.lean:73}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24RiemannRochSerre.lean:73.}
+\\{\small\textit{evidence:} \code{($\forall$ d : $\mathbb{Z}$, E.h1\_twist d = (splitBundle E.rank degrees).h1\_twist d) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec24RiemannRochSerre.lean:316}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec24RiemannRochSerre.lean:316.}
+\\{\small\textit{evidence:} \code{Function.Surjective (rankDegToK0 X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec4Grassmannian.lean:143}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec4Grassmannian.lean:143.}
+\\{\small\textit{evidence:} \code{$\omega$ =  K v$_1$ *  K v$_2$ +  K v$_3$ *  K v$_4$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec5BezoutPascal.lean:146}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec5BezoutPascal.lean:146.}
+\\{\small\textit{evidence:} \code{$\exists$ S : Finset (P2 k), S = C$_1$.intersectionPoints k C$_2$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec5BezoutPascal.lean:159}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec5BezoutPascal.lean:159.}
+\\{\small\textit{evidence:} \code{(S.sum mult = C$_1$.deg * C$_2$.deg) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec5BezoutPascal.lean:245}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec5BezoutPascal.lean:245.}
+\\{\small\textit{evidence:} \code{q  f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec5BezoutPascal.lean:253}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec5BezoutPascal.lean:253.}
+\\{\small\textit{evidence:} \code{L.IsHomogeneous (n - m) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec5BezoutPascal.lean:306}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec5BezoutPascal.lean:306.}
+\\{\small\textit{evidence:} \code{$\neg$ P2.liesOn k P$_3$ H.conic.poly := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec6FunctionFields.lean:101}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec6FunctionFields.lean:101.}
+\\{\small\textit{evidence:} \code{Module.finrank (FractionRing B) (FractionRing A) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec7Products.lean:160}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec7Products.lean:160.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec7SeparatedCriterion.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec7SeparatedCriterion.lean:49.}
+\\{\small\textit{evidence:} \code{($\forall$ (U V : X.Opens), IsAffineOpen U $\to$ IsAffineOpen V $\to$ SectionsGenerate X U V) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:69}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:69.}
+\\{\small\textit{evidence:} \code{$\exists$ ( : U  Y), IsOpenImmersion  $\wedge$ Dense (Set.range .base) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:73}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:73.}
+\\{\small\textit{evidence:} \code{(hi : IsClosedImmersion i) (hY : IsProjective Y) : IsProjective X := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:79}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:79.}
+\\{\small\textit{evidence:} \code{$\exists$ (P : Scheme.\{u\}), IsProjective P := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:89.}
+\\{\small\textit{evidence:} \code{Dense (Set.range incl.base) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:95}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:95.}
+\\{\small\textit{evidence:} \code{$\exists$ (X\_tilde : Scheme.\{u\}), IsBirational X X\_tilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8CompleteVarieties.lean:102}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8CompleteVarieties.lean:102.}
+\\{\small\textit{evidence:} \code{(g : X\_tilde  Y), IsClosedImmersion g $\wedge$ IsBirational X X\_tilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8IntersectionCodim.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8IntersectionCodim.lean:26.}
+\\{\small\textit{evidence:} \code{Q.height.toNat + dimNat (MvPolynomial (Fin n) k  Q) = n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lec8IntersectionCodim.lean:38}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lec8IntersectionCodim.lean:38.}
+\\{\small\textit{evidence:} \code{dimNat (MvPolynomial (Fin n) k  P) + n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma29Completeness.lean:44}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma29Completeness.lean:44.}
+\\{\small\textit{evidence:} \code{SatisfiesDVRCriterion X $\leftrightarrow$ IsProper (X  S) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma29Completeness.lean:52}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma29Completeness.lean:52.}
+\\{\small\textit{evidence:} \code{LocallyQuasiFinite f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma34DegreeAdditivity.lean:22}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma34DegreeAdditivity.lean:22.}
+\\{\small\textit{evidence:} \code{[NoZeroSMulDivisors R M] : $\mathbb{Z}$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma34DegreeAdditivity.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma34DegreeAdditivity.lean:31.}
+\\{\small\textit{evidence:} \code{degTorsionFree R M$_1$ = degTorsionFree R M$_2$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma34DegreeAdditivity.lean:41}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma34DegreeAdditivity.lean:41.}
+\\{\small\textit{evidence:} \code{degTorsionFree R M' = degTorsionFree R N + 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lemma34DegreeAdditivity.lean:58}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Lemma34DegreeAdditivity.lean:58.}
+\\{\small\textit{evidence:} \code{Module.IsTorsion R (M'  N') := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LinearChangeVariables.lean:225}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LinearChangeVariables.lean:225.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:78.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:82}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:82.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:86}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:86.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:90}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:90.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:116}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:116.}
+\\{\small\textit{evidence:} \code{IsLocallyFactorial R := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocallyFactorialDivisors.lean:324}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LocallyFactorialDivisors.lean:324.}
+\\{\small\textit{evidence:} \code{Submodule.IsPrincipal (I.map (algebraMap R (Localization.AtPrime P))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NoetherNormalization.lean:128}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/NoetherNormalization.lean:128.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NoetherianColimit.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/NoetherianColimit.lean:43.}
+\\{\small\textit{evidence:} \code{TopCat.Presheaf.IsSheaf c.pt := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NoetherianColimitSections.lean:32}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/NoetherianColimitSections.lean:32.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NoetherianTopological.lean:71}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/NoetherianTopological.lean:71.}
+\\{\small\textit{evidence:} \code{IsRingCatenary A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PascalCurves.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PascalCurves.lean:178.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PascalTheorem.lean:96}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PascalTheorem.lean:96.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V2-native\_decide}} \code{code/PluckerGr24.lean:153}\\
+`native\_decide` trusts the compiler\\
+{\small `native\_decide` occurs at code/PluckerGr24.lean:153.}
+\\{\small\textit{evidence:} \code{fin\_cases i <;> native\_decide}}
+\\{\small$\hookrightarrow$ `native\_decide` adds the `Lean.ofReduceBool` axiom and trusts compiled code; a wrong @[implemented\_by]/@[extern] can make it prove falsehoods. Verify the decidability instance is the real one.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PowerSeriesUFD.lean:39}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PowerSeriesUFD.lean:39.}
+\\{\small\textit{evidence:} \code{UniqueFactorizationMonoid R := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PowerSeriesUFD.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PowerSeriesUFD.lean:43.}
+\\{\small\textit{evidence:} \code{IsRegularLocalRing (MvPowerSeries (Fin n) k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PowerSeriesUFD.lean:57}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PowerSeriesUFD.lean:57.}
+\\{\small\textit{evidence:} \code{UniqueFactorizationMonoid A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveIntersection.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveIntersection.lean:26.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:76}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:76.}
+\\{\small\textit{evidence:} \code{[AddSubgroupClass $\sigma$ A] ( : $\mathbb{N}$ $\to$ $\sigma$) [GradedRing ] (d : $\mathbb{Z}$) : ZGradedModule  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:82}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:82.}
+\\{\small\textit{evidence:} \code{(M : ZGradedModule ) (k : $\mathbb{N}$) : ZGradedModule  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:89.}
+\\{\small\textit{evidence:} \code{noncomputable def CoherentSheafPred : \{X : Scheme.\{u\}\} $\to$ X.Modules $\to$ Prop := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:93}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:93.}
+\\{\small\textit{evidence:} \code{noncomputable def tildeProjFunctor (M : ZGradedModule ) : (Proj ).Modules := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:96}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:96.}
+\\{\small\textit{evidence:} \code{noncomputable def twistingSheaf (d : $\mathbb{Z}$) : (Proj ).Modules := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:102}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:102.}
+\\{\small\textit{evidence:} \code{( fun (\_ : Fin k) => twistingSheaf  (-(d : $\mathbb{Z}$))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:106}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:106.}
+\\{\small\textit{evidence:} \code{noncomputable def gradedModuleOfSheaf ( : (Proj ).Modules) : ZGradedModule  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:116}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:116.}
+\\{\small\textit{evidence:} \code{(ShortComplex.mk f g w).ShortExact := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:123}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:123.}
+\\{\small\textit{evidence:} \code{$\exists$ (M : ZGradedModule ), Nonempty (tildeProjFunctor  M  ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:131}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:131.}
+\\{\small\textit{evidence:} \code{Nonempty (tildeProjFunctor  M  ) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:139}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:139.}
+\\{\small\textit{evidence:} \code{Function.Surjective f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:145}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:145.}
+\\{\small\textit{evidence:} \code{$\exists$ ($\varphi$ : tildeProjFunctor  M  tildeProjFunctor  N), Epi $\varphi$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:183}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:183.}
+\\{\small\textit{evidence:} \code{IsZero (tildeProjFunctor  M) $\leftrightarrow$ M.IsLocNilpotent := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectiveQCohProperties.lean:189}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ProjectiveQCohProperties.lean:189.}
+\\{\small\textit{evidence:} \code{IsZero (tildeProjFunctor  M) $\leftrightarrow$ M.IsFinDim := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop19PushforwardEmbedding.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop19PushforwardEmbedding.lean:89.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop19PushforwardEmbedding.lean:100}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop19PushforwardEmbedding.lean:100.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop23WeilCartier.lean:30}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop23WeilCartier.lean:30.}
+\\{\small\textit{evidence:} \code{UniqueFactorizationMonoid R := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop23WeilCartier.lean:34}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop23WeilCartier.lean:34.}
+\\{\small\textit{evidence:} \code{(n : $\mathbb{N}$) : IsRegularLocalRing (MvPowerSeries (Fin n) k) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop23WeilCartier.lean:49}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop23WeilCartier.lean:49.}
+\\{\small\textit{evidence:} \code{UniqueFactorizationMonoid A := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop27FiniteMap.lean:47}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop27FiniteMap.lean:47.}
+\\{\small\textit{evidence:} \code{IsIso f.toNormalization := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop27FiniteMap.lean:61}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop27FiniteMap.lean:61.}
+\\{\small\textit{evidence:} \code{IsFinite f.fromNormalization := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop30SmoothLocusDense.lean:32}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop30SmoothLocusDense.lean:32.}
+\\{\small\textit{evidence:} \code{IsOpen (Scheme.smoothLocus' X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop31SmoothLocalGenerators.lean:75}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop31SmoothLocalGenerators.lean:75.}
+\\{\small\textit{evidence:} \code{n - (jacobianMatrix\_P31 f x).rank := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop31SmoothLocalGenerators.lean:119}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop31SmoothLocalGenerators.lean:119.}
+\\{\small\textit{evidence:} \code{(Ideal.span (Set.range f) = I) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop34BlowupProperties.lean:196}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop34BlowupProperties.lean:196.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop34BlowupProperties.lean:209}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop34BlowupProperties.lean:209.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop34BlowupProperties.lean:217}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Prop34BlowupProperties.lean:217.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PushforwardDirectLimit.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PushforwardDirectLimit.lean:40.}
+\\{\small\textit{evidence:} \code{((Scheme.Modules.pullback (basicOpenInclusion f)).obj (tilde M)))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PushforwardDirectLimit.lean:47}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PushforwardDirectLimit.lean:47.}
+\\{\small\textit{evidence:} \code{localizedModuleCat M f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PushforwardDirectLimit.lean:52}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PushforwardDirectLimit.lean:52.}
+\\{\small\textit{evidence:} \code{(F : (Spec R).Modules) [F.IsQuasicoherent] : IsIso F.fromTilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PushforwardQCoh.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PushforwardQCoh.lean:26.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohAffineEquivalence.lean:87}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohAffineEquivalence.lean:87.}
+\\{\small\textit{evidence:} \code{(tilde.functor R).essImage  := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohAffineEquivalence.lean:130}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohAffineEquivalence.lean:130.}
+\\{\small\textit{evidence:} \code{((Scheme.Modules.pushforward f).obj ).IsQuasicoherent := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohLocalization.lean:72}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohLocalization.lean:72.}
+\\{\small\textit{evidence:} \code{(tilde.functor R).essImage F := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohSheaves.lean:46}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohSheaves.lean:46.}
+\\{\small\textit{evidence:} \code{((Scheme.Modules.pullback (basicOpenInclusion f)).obj (tilde M)))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohSheaves.lean:54}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohSheaves.lean:54.}
+\\{\small\textit{evidence:} \code{localizedModuleCat M f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QCohSheaves.lean:75}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/QCohSheaves.lean:75.}
+\\{\small\textit{evidence:} \code{(F : (Spec R).Modules) [F.IsQuasicoherent] : IsIso F.fromTilde := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ResidueSumZero.lean:176}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ResidueSumZero.lean:176.}
+\\{\small\textit{evidence:} \code{( : HeightOneSpectrum C.A) : [C.Kk] $\to$[k] LaurentSeries k := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ResidueSumZero.lean:191}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ResidueSumZero.lean:191.}
+\\{\small\textit{evidence:} \code{$\sum$  $\in$ S, residueAtPoint C  $\omega$ = 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/RiemannHurwitzFormula.lean:215}\\
+`theorem riemann\_hurwitz\_ramification\_determines\_genus` has a conclusion-shaped hypothesis `h\_decomp`\\
+{\small Hypothesis `h\_decomp` shares 4/4 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
+\\{\small\textit{evidence:} \code{(h\_decomp : f.deg\_KX = f.degree * f.deg\_KY + f.deg\_R)}}
+\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/RiemannHurwitzFormula.lean:342}\\
+`theorem riemann\_hurwitz\_arithmetic\_genus\_constraint` has a conclusion-shaped hypothesis `h\_formula`\\
+{\small Hypothesis `h\_formula` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
+\\{\small\textit{evidence:} \code{(h\_formula : 2 * (g\_X : $\mathbb{Z}$) - 2 = n * (2 * (g\_Y : $\mathbb{Z}$) - 2) + deg\_R)}}
+\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannHurwitzSheaf.lean:34}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RiemannHurwitzSheaf.lean:34.}
+\\{\small\textit{evidence:} \code{Algebra.IsSeparable K L := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannHurwitzSheaf.lean:46}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RiemannHurwitzSheaf.lean:46.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannHurwitzSheaf.lean:63}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RiemannHurwitzSheaf.lean:63.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannHurwitzSheaf.lean:67}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RiemannHurwitzSheaf.lean:67.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannHurwitzSheafIso.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/RiemannHurwitzSheafIso.lean:43.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatedHausdorff.lean:30}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatedHausdorff.lean:30.}
+\\{\small\textit{evidence:} \code{TopologicalSpace (complexPoints X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatedHausdorff.lean:42}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatedHausdorff.lean:42.}
+\\{\small\textit{evidence:} \code{(Set.diagonal (complexPoints X)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatedHausdorff.lean:53}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatedHausdorff.lean:53.}
+\\{\small\textit{evidence:} \code{X.IsSeparated := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatedHausdorffClassical.lean:29}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatedHausdorffClassical.lean:29.}
+\\{\small\textit{evidence:} \code{TopologicalSpace (complexPoints X) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatedHausdorffClassical.lean:36}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatedHausdorffClassical.lean:36.}
+\\{\small\textit{evidence:} \code{X.IsSeparated $\leftrightarrow$ @T2Space (complexPoints X) (classicalTopology X f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SeparatednessCriterion.lean:113}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SeparatednessCriterion.lean:113.}
+\\{\small\textit{evidence:} \code{($\forall$ n, growthFun f n $\leq$ C * growthFun\_polyring d n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:22}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:22.}
+\\{\small\textit{evidence:} \code{noncomputable def IsInvertibleSheaf \{X : Scheme.\{u\}\} ( : X.Modules) : Prop := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:26.}
+\\{\small\textit{evidence:} \code{IsInvertibleSheaf (SheafOfModules.unit X.ringCatSheaf) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:51}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:51.}
+\\{\small\textit{evidence:} \code{mul := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:52}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:52.}
+\\{\small\textit{evidence:} \code{mul\_assoc := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:54}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:54.}
+\\{\small\textit{evidence:} \code{one\_mul := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:55}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:55.}
+\\{\small\textit{evidence:} \code{mul\_one := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:56.}
+\\{\small\textit{evidence:} \code{inv := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:57}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:57.}
+\\{\small\textit{evidence:} \code{inv\_mul\_cancel := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:58}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:58.}
+\\{\small\textit{evidence:} \code{mul\_comm := sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreCoherentSheavesProjVar.lean:89}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreCoherentSheavesProjVar.lean:89.}
+\\{\small\textit{evidence:} \code{PicardGroupScheme (Spec (.of R)) * CommRing.Pic R := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreDualityStatement.lean:50}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreDualityStatement.lean:50.}
+\\{\small\textit{evidence:} \code{Module.Dual k (X.globalSections E) [k] X.H1 (X.serreDual E) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreDualityTate.lean:149}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreDualityTate.lean:149.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SerreDualityTate.lean:154}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SerreDualityTate.lean:154.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothLocalStructure.lean:29}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothLocalStructure.lean:29.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothLocalStructure.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothLocalStructure.lean:33.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothLocalStructure.lean:45}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothLocalStructure.lean:45.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothLocallyFree.lean:24}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothLocallyFree.lean:24.}
+\\{\small\textit{evidence:} \code{(hreg : IsRegularLocalRing R) : Module.Free R ([Rk]) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothLocallyFree.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothLocallyFree.lean:31.}
+\\{\small\textit{evidence:} \code{(hfree : Module.Free R ([Rk])) : IsRegularLocalRing R := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SmoothnessJacobianCriterion.lean:80}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SmoothnessJacobianCriterion.lean:80.}
+\\{\small\textit{evidence:} \code{n - (jacobianMatrix\_SJC f x).rank := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TangentConeExceptionalLocus.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TangentConeExceptionalLocus.lean:43.}
+\\{\small\textit{evidence:} \code{exact sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TangentConeExceptionalLocus.lean:122}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TangentConeExceptionalLocus.lean:122.}
+\\{\small\textit{evidence:} \code{exact sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TorsionSheaves.lean:98}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TorsionSheaves.lean:98.}
+\\{\small\textit{evidence:} \code{IsTorsionSection F U s) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwistingSheaves.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwistingSheaves.lean:31.}
+\\{\small\textit{evidence:} \code{noncomputable def IsLocallyFreeRank : \{X : Scheme.\{u\}\} $\to$ X.Modules $\to$ $\mathbb{N}$ $\to$ Prop := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwistingSheaves.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwistingSheaves.lean:40.}
+\\{\small\textit{evidence:} \code{IsLineBundle (twistingSheaf  d) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwistingSheaves.lean:53}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwistingSheaves.lean:53.}
+\\{\small\textit{evidence:} \code{Function.Bijective f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

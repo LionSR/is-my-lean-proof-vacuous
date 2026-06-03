@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / BooleanFunctions}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{GaussianStability.borel\_isoperimetric\_theorem, BooleanFourier.fkn\_theorem, BooleanFourier.friedgut\_junta\_theorem, BooleanFourier.kkl\_theorem, uniqueGamesConjecture}
+\item \textbf{Scanned:} 98 file(s), 649 declaration(s)
+\item \textbf{Findings:} LOW=1, MEDIUM=17, HIGH=52
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Borel.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorelCoordSymmetrization.lean:82} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorelCoordSymmetrization.lean:90} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorelCoordSymmetrization.lean:97} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorelCoordSymmetrization.lean:104} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorelOneD.lean:43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainNoiseSensitivity.lean:23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Claim21Lec10.lean:87} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Claim21Lec10.lean:93} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Concentration.lean:25} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FKN.lean:35} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FourierConcentration.lean:68} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FourierSampling.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FriedgutKalai.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FriedgutLevelConcentration.lean:23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GaussianBorelCorollary.lean:44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GaussianHypercontractivity.lean:41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GaussianSpace.lean:51} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GaussianSpace.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hardness.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hardness.lean:63} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hardness.lean:344} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hardness.lean:408} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hardness.lean:507} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Hastad.lean:31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Invariance.lean:98} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergBound.lean:22} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergOneDim.lean:20} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergOneDim.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergOneDim.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MISBound.lean:26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MajorityStablest.lean:59} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MajorityStablest.lean:66} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Margulis.lean:25} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NoiseSensitivityMonotone.lean:20} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PCP.lean:111} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SharpThreshold.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Talagrand.lean:56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwoPointDerivCompute.lean:172} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwoPointDerivCompute.lean:178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwoPointInequality.lean:37} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UGCHardness.lean:20} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UncoveredBatch2.lean:22} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UncoveredBatch3.lean:132} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UncoveredBatch3.lean:139} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:205} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:256} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:304} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:315} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:321} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:325} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/UniqueGames.lean:495} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/EdgeExpansion.lean:40} & `theorem WeightedRegularGraph.edgeExpansion\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/EdgeExpansion.lean:82} & `theorem edgeExpansion\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierWeightNoiseVerification.lean:17} & `example ` has a conclusion-shaped hypothesis `hK`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/GoalVerification69\_74.lean:23} & `example ` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Juntas.lean:20} & `lemma influence\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/KKL.lean:26} & `lemma fourierInfluence\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/NoisyHypercube.lean:24} & `lemma correlatedProb\_factor\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/PCP.lean:100} & `opaque IsPolyTimeReduction` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Theorems.lean:23} & `lemma vol\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Theorems.lean:178} & `theorem exists\_fourierCoeff\_ge\_of\_sum\_cube\_ge` has a conclusion-shaped hypothesis `h$\delta$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/TwoPointDerivCompute.lean:106} & `lemma twoPointLogSumGap\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/TwoPointDerivCompute.lean:175} & `theorem logPathFn\_deriv\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/UncoveredBatch3.lean:33} & `theorem monotone\_fourierCoeff\_singleton\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UncoveredTargets.lean:94} & `theorem low\_degree\_concentration` has a conclusion-shaped hypothesis `hK`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/UniqueGames.lean:61} & `opaque IsPolyTimeUniqueGameReduction` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/UniqueGames.lean:124} & `opaque IsPolyTimeNonBipartiteUGReduction` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/UniqueGames.lean:244} & `opaque IsPolyTimeLongCodeReduction` hides its definition from the kernel\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/MultilinearExtension.lean:68} & `theorem multilinearExtension\_unique'` assumes the hard implication as hypothesis `hagree`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Borel.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Borel.lean:178.}
+\\{\small\textit{evidence:} \code{if (0 : $\mathbb{R}$) $\leq$ x ($\langle$0, hn$\rangle$ : Fin n) then 1 else -1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorelCoordSymmetrization.lean:82}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BorelCoordSymmetrization.lean:82.}
+\\{\small\textit{evidence:} \code{$\partial$(stdGaussian (EuclideanSpace $\mathbb{R}$ (Fin n))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorelCoordSymmetrization.lean:90}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BorelCoordSymmetrization.lean:90.}
+\\{\small\textit{evidence:} \code{$\partial$(stdGaussian (EuclideanSpace $\mathbb{R}$ (Fin n))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorelCoordSymmetrization.lean:97}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BorelCoordSymmetrization.lean:97.}
+\\{\small\textit{evidence:} \code{(stdGaussian (EuclideanSpace $\mathbb{R}$ (Fin n))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorelCoordSymmetrization.lean:104}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BorelCoordSymmetrization.lean:104.}
+\\{\small\textit{evidence:} \code{(stdGaussian (EuclideanSpace $\mathbb{R}$ (Fin n))) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorelOneD.lean:43}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BorelOneD.lean:43.}
+\\{\small\textit{evidence:} \code{ x, (thresholdFn c x) * ( z, (thresholdFn c) ($\rho$ * x + $\sqrt{}$(1 - $\rho$\textasciicircum{}2) * z) $\partial$(gaussianReal 0 1)) $\partial$(gaussianReal 0 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainNoiseSensitivity.lean:23}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BourgainNoiseSensitivity.lean:23.}
+\\{\small\textit{evidence:} \code{c * variance (fun x => boolToReal (f x)) * min ($\delta$ * Real.log (1 / $\tau$)) 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Claim21Lec10.lean:87}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Claim21Lec10.lean:87.}
+\\{\small\textit{evidence:} \code{BooleanFourier.gaussianSignCorrelation $\rho$ = 2 / Real.pi * Real.arcsin $\rho$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Claim21Lec10.lean:93}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Claim21Lec10.lean:93.}
+\\{\small\textit{evidence:} \code{Filter.atTop (nhds (BooleanFourier.gaussianSignCorrelation $\rho$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Concentration.lean:25}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Concentration.lean:25.}
+\\{\small\textit{evidence:} \code{2 * exp (-($\varepsilon$ \textasciicircum{} 2 / (2 + $\varepsilon$)) * n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FKN.lean:35}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FKN.lean:35.}
+\\{\small\textit{evidence:} \code{$\exists$ i : Fin n, boolDist f (dictator i) $\leq$ $\varepsilon$ $\vee$ boolDist f (negDictator i) $\leq$ $\varepsilon$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FourierConcentration.lean:68}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FourierConcentration.lean:68.}
+\\{\small\textit{evidence:} \code{2 * totalInfluence f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FourierSampling.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FourierSampling.lean:40.}
+\\{\small\textit{evidence:} \code{$\leq$ 2 * Real.exp (-(m * $\varepsilon$ \textasciicircum{} 2 / 2)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FriedgutKalai.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FriedgutKalai.lean:33.}
+\\{\small\textit{evidence:} \code{Real.log ((1 - $\varepsilon$) / $\varepsilon$) / (2 * totalInfluence f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FriedgutLevelConcentration.lean:23}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/FriedgutLevelConcentration.lean:23.}
+\\{\small\textit{evidence:} \code{fourierCoeff (liftPM f) S \textasciicircum{} 2 $\leq$ $\varepsilon$ \textasciicircum{} 2 / 4 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GaussianBorelCorollary.lean:44}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GaussianBorelCorollary.lean:44.}
+\\{\small\textit{evidence:} \code{gaussianNoiseStabilityPM $\rho$ f $\leq$ gaussianNoiseStabilityPM $\rho$ g := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GaussianHypercontractivity.lean:41}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GaussianHypercontractivity.lean:41.}
+\\{\small\textit{evidence:} \code{gaussianLpNorm n q f $\leq$ (q - 1) \textasciicircum{} ((d : $\mathbb{R}$) / 2) * gaussianLpNorm n 2 f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GaussianSpace.lean:51}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GaussianSpace.lean:51.}
+\\{\small\textit{evidence:} \code{ornsteinUhlenbeckOp1D $\rho$ (hermiteFun k) x = $\rho$ \textasciicircum{} k * hermiteFun k x := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GaussianSpace.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GaussianSpace.lean:56.}
+\\{\small\textit{evidence:} \code{ornsteinUhlenbeckOp $\rho$ (hermiteFun1 k) x = $\rho$ \textasciicircum{} k * hermiteFun1 k x := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hardness.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hardness.lean:33.}
+\\{\small\textit{evidence:} \code{$\forall$ ($\varepsilon$ : $\mathbb{R}$), $\varepsilon$ > 0 $\to$ MaxCut.IsNPHardGapMaxCut 1 (16 / 17 + $\varepsilon$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hardness.lean:63}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hardness.lean:63.}
+\\{\small\textit{evidence:} \code{IsNPHardToApproximateVertexCover dinurSafraConstant := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hardness.lean:344}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hardness.lean:344.}
+\\{\small\textit{evidence:} \code{2 / Real.pi * Real.arcsin $\rho$ + (2 / (1 - $\rho$)) * Real.sqrt $\tau$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hardness.lean:408}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hardness.lean:408.}
+\\{\small\textit{evidence:} \code{multilinearExtension f x $\in$ Set.Icc (-1 : $\mathbb{R}$) 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hardness.lean:507}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hardness.lean:507.}
+\\{\small\textit{evidence:} \code{noiseStability $\rho$ f $\leq$ 1 - (2 / Real.pi * Real.arccos $\rho$) + $\varepsilon$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Hastad.lean:31}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Hastad.lean:31.}
+\\{\small\textit{evidence:} \code{$\forall$ ($\varepsilon$ : $\mathbb{R}$), $\varepsilon$ > 0 $\to$ Hastad.Gap3SAT\_IsNPHard\_Real (7 / 8 + $\varepsilon$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Invariance.lean:98}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Invariance.lean:98.}
+\\{\small\textit{evidence:} \code{(1 / 2) * h.thirdDerivBound * |a k| \textasciicircum{} 3 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergBound.lean:22}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LindebergBound.lean:22.}
+\\{\small\textit{evidence:} \code{(fourierInfluence f k) \textasciicircum{} ((3 : $\mathbb{R}$) / 2) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergOneDim.lean:20}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LindebergOneDim.lean:20.}
+\\{\small\textit{evidence:} \code{ t, |t| \textasciicircum{} 3 $\partial$(gaussianReal (0 : $\mathbb{R}$) 1) $\leq$ 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergOneDim.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LindebergOneDim.lean:26.}
+\\{\small\textit{evidence:} \code{(1 / 6) * h.thirdDerivBound * |a| \textasciicircum{} 3 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergOneDim.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/LindebergOneDim.lean:33.}
+\\{\small\textit{evidence:} \code{ t, |t| \textasciicircum{} 3 $\partial$(gaussianReal (0 : $\mathbb{R}$) 1) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MISBound.lean:26}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/MISBound.lean:26.}
+\\{\small\textit{evidence:} \code{1 - (2 / Real.pi) * Real.arccos $\rho$ + $\varepsilon$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MajorityStablest.lean:59}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/MajorityStablest.lean:59.}
+\\{\small\textit{evidence:} \code{noiseStability $\rho$ f $\leq$ halfspaceNoiseStability01 $\rho$ (1 / 2) + $\varepsilon$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MajorityStablest.lean:66}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/MajorityStablest.lean:66.}
+\\{\small\textit{evidence:} \code{noiseStability $\rho$ f $\leq$ halfspaceNoiseStability $\rho$ (boolExpectation f) + $\varepsilon$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Margulis.lean:25}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Margulis.lean:25.}
+\\{\small\textit{evidence:} \code{vertexBoundaryMeasure f * totalInfluence f $\geq$ C * boolVariance f \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NoiseSensitivityMonotone.lean:20}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/NoiseSensitivityMonotone.lean:20.}
+\\{\small\textit{evidence:} \code{(1 / 2) * variance (fun x => boolToReal (f x)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PCP.lean:111}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/PCP.lean:111.}
+\\{\small\textit{evidence:} \code{$\exists$ (s : $\mathbb{R}$), 0 < s $\wedge$ s < 1 $\wedge$ Gap3SAT\_IsNPHard s := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SharpThreshold.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SharpThreshold.lean:56.}
+\\{\small\textit{evidence:} \code{IsEpsCloseToIntersectingJunta F p $\varepsilon$ J := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Talagrand.lean:56}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Talagrand.lean:56.}
+\\{\small\textit{evidence:} \code{fourierInfluence f i / (1 + Real.log (1 / fourierInfluence f i)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwoPointDerivCompute.lean:172}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwoPointDerivCompute.lean:172.}
+\\{\small\textit{evidence:} \code{(twoPointLogPathFn\_derivValue p a b t) (Set.Ioo 0 1) t := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwoPointDerivCompute.lean:178}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwoPointDerivCompute.lean:178.}
+\\{\small\textit{evidence:} \code{0 $\leq$ twoPointLogPathFn\_derivValue p a b t := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwoPointInequality.lean:37}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/TwoPointInequality.lean:37.}
+\\{\small\textit{evidence:} \code{((|a| \textasciicircum{} p + |b| \textasciicircum{} p) / 2) \textasciicircum{} (q / p) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UGCHardness.lean:20}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UGCHardness.lean:20.}
+\\{\small\textit{evidence:} \code{MaxCut.IsNPHardGapMaxCut (1 - $\varepsilon$) (MaxCut.goemansWilliamsonConstant + $\varepsilon$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UncoveredBatch2.lean:22}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UncoveredBatch2.lean:22.}
+\\{\small\textit{evidence:} \code{(9 : $\mathbb{R}$) \textasciicircum{} d * ((1 / (2 : $\mathbb{R}$) \textasciicircum{} n) * $\sum$ x : Fin n $\to$ Bool, (f x) \textasciicircum{} 2) \textasciicircum{} 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UncoveredBatch3.lean:132}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UncoveredBatch3.lean:132.}
+\\{\small\textit{evidence:} \code{GaussianStability.gaussianNoiseStability $\rho$$_2$ h$\rho$$_2$ h$\rho$$_2$' f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UncoveredBatch3.lean:139}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UncoveredBatch3.lean:139.}
+\\{\small\textit{evidence:} \code{2 / Real.pi * Real.arcsin $\rho$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:205}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:205.}
+\\{\small\textit{evidence:} \code{$\forall$ $\varepsilon$ $\delta$ : $\mathbb{R}$, $\varepsilon$ > 0 $\to$ $\delta$ > 0 $\to$ $\exists$ k : $\mathbb{N}$, UniqueGames.IsNPHardGapUniqueGame k (1 - $\varepsilon$) $\delta$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:256}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:256.}
+\\{\small\textit{evidence:} \code{MaxCut.IsPolyTimeMaxCutInstanceReduction (fun m x => mcReduce m (ugReduce m x)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:304}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:304.}
+\\{\small\textit{evidence:} \code{MaxCut.value (longCodeReduce $\rho$ k numV numW game) $\geq$ (1 - $\delta$) * (1 + $\rho$) / 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:315}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:315.}
+\\{\small\textit{evidence:} \code{UniqueGames.fractionSatisfied game lab > $\delta$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:321}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:321.}
+\\{\small\textit{evidence:} \code{MaxCut.value (longCodeReduce $\rho$ k numV numW game) $\leq$ (1 + maxBalancedNoiseStab $\rho$ $\delta$ k) / 2 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:325}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:325.}
+\\{\small\textit{evidence:} \code{IsPolyTimeLongCodeReduction (longCodeReduce $\rho$ k numV numW) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/UniqueGames.lean:495}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/UniqueGames.lean:495.}
+\\{\small\textit{evidence:} \code{$\forall$ $\varepsilon$ : $\mathbb{R}$, $\varepsilon$ > 0 $\to$ MaxCut.IsNPHardGapMaxCut (1 - $\varepsilon$) (MaxCut.goemansWilliamsonConstant + $\varepsilon$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}

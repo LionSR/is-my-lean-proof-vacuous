@@ -190,6 +190,36 @@ self-contained (the lib aggregator imports only a \code{"hello world"}; a refere
 \code{Core/Types.lean} is absent from the active tree), so the ``2968/2968 clean'' claim is
 not reproducible as published.
 
+\subsection{Application at scale: Meta's ATLAS autoformalized library}
+As a second, very different real-world test we ran the per-folder scanner
+(\code{scripts/scan\_tree.py}) over \code{facebookresearch/atlas-lean} (ATLAS) ---
+26 undergraduate/graduate textbooks autoformalized by LLMs, 2{,}653 Lean files,
+$\sim$43k declarations, advertised as 92.7\% proved. One verdict per textbook:
+
+\input{tables/atlas.tex}
+
+\noindent The result is what an honest tool should say about an honest
+work-in-progress. \textbf{No textbook is \code{VACUOUS}} --- there is no
+fake-claim fraud here. The dominant verdict is \code{INCOMPLETE} (the majority of
+folders), exactly matching the project's own ``not yet finished'' framing: the
+\code{HIGH} counts are overwhelmingly honest \code{sorry}s. The tool additionally
+isolates concrete, verifiable soundness vectors the percentages hide: locally
+declared \code{axiom}s the model invented (e.g.\ \code{edmonds\_polytope\_perturbation\_local}
+in CombinatorialOptimization, \code{singularChainsLift\_…\_of} in AlgebraicTopologyI),
+\code{native\_decide} (compiler-trust, e.g.\ \code{fin\_cases i <;> native\_decide}),
+and \emph{assumed typeclasses} --- a locally declared \code{class} (\code{HasHodgeNumbers},
+\code{CompactlySupportedMeasureAlgebra}) whose field is the crux, projected out via an
+instance binder with no instance ever constructed. This last pattern
+(\code{V2-class-laundering}) is precisely the bridge/assumption anti-pattern,
+laundered through the typeclass system.
+
+Crucially, running at this scale (2{,}653 files) is what \emph{found three of our own
+false positives}, now fixed and regression-tested: reading the Riemann--Hurwitz
+hypothesis $2g-2 = -2n + \deg R$ as an unsatisfiable $2 = -2$; calling two
+\code{:= by sorry} stubs ``definitionally identical''; and flagging a
+\code{def x := \_.choose} witness extraction as an alias. A detector that is run only
+on adversarial toys never meets these; a real library is the real test.
+
 \subsection{Live agent matrix}
 To validate the end-to-end agent-driven path, we drove the real \code{claude} and
 \code{codex} CLIs headless over the corpus and flagship (21 targets each): every session

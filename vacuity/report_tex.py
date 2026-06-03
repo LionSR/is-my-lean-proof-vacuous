@@ -8,6 +8,8 @@ own LaTeX report so detection and reporting code is not duplicated.
 
 from __future__ import annotations
 
+import re
+
 _SEV_COLOR = {
     "CRITICAL": "critRed",
     "HIGH": "highOrange",
@@ -59,7 +61,9 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 def latex_escape(s: str) -> str:
     if s is None:
         return ""
-    s = str(s)
+    # Collapse all whitespace (incl. newlines) to single spaces — an evidence snippet
+    # with an embedded blank line would otherwise end a paragraph inside \texttt{...}.
+    s = re.sub(r"\s+", " ", str(s)).strip()
     repl = {
         "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
         "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}",

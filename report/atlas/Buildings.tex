@@ -1,0 +1,760 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{lowGray}{HTML}{555555}
+\definecolor{infoGray}{HTML}{777777}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{panelbg}{HTML}{F4F4F6}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small Lean vacuity report}\lhead{\small\leftmark}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries Lean Proof Vacuity Report}\\[4pt]{\large \code{ATLAS / Buildings}}\\[2pt]{\small Generated 2026-06-03}\end{center}\vspace{6pt}
+\noindent\colorbox{lowGray!12}{%
+\parbox{\dimexpr\textwidth-2\fboxsep}{\vspace{2pt}
+{\large\bfseries\color{lowGray} VERDICT: INCOMPLETE}\\[2pt]
+The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspace{3pt}}}
+
+\smallskip\noindent\textit{Honestly unfinished (sorry/admit); not yet a proof.}\par
+
+\section*{At a glance}
+\begin{itemize}[leftmargin=1.2em,nosep]
+\item \textbf{Headline theorem(s):} \code{TitsCone.titsCone\_main\_theorem, maximally\_strong\_transitivity\_theorem, CoxeterBruhat.subexpression\_theorem, GeometricAlgebra.opposite\_systems\_conjugacy\_theorem, FullBNPairContext.hecke\_structure\_theorem, HeckeAlgebra.section6\_1\_theorem, HyperplaneArrangement.simplyTransitive\_theorem, HyperplaneArrangement.fundamentalDomain\_theorem, HyperplaneArrangement.deletionCondition\_theorem, HyperplaneArrangement.wallReflections\_generate\_theorem, HyperplaneArrangement.lengthEqualsGalleryDistance\_theorem, HyperplaneArrangement.isotropyGeneratedByReflections\_theorem, Oriflamme.witt\_extension\_theorem}
+\item \textbf{Scanned:} 331 file(s), 3038 declaration(s)
+\item \textbf{Findings:} LOW=30, MEDIUM=63, HIGH=100
+\end{itemize}
+\section{Findings}
+\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\toprule
+\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
+\midrule\endhead
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineCoxeterHypProof.lean:37} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineCoxeterHypProof.lean:44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:446} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:931} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:1591} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:1595} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:1599} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/AffineWeylBook.lean:1603} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/CanonicalMetric.lean:214} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/CanonicalMetric.lean:224} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/CanonicalMetric.lean:495} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/CanonicalMetric.lean:511} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/Faces.lean:84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/Faces.lean:93} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AffineCoxeter/Faces.lean:109} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BNPair/Generalized/Defs.lean:125} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BNPair/Generalized/Defs.lean:140} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BNPair/Generalized/Defs.lean:160} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AffineSLVStrong.lean:635} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AffineSLVStrong.lean:654} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AffineSLVStrong.lean:670} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AptIsCoxeterProof.lean:79} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AptIsCoxeterProof.lean:87} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/AptIsCoxeterProof.lean:139} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:88} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:142} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:162} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:312} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:394} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:740} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Basic.lean:761} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/BornologyProposition.lean:64} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/BornologyProposition.lean:77} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/CompactSubgroups.lean:121} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/CompactSubgroups.lean:268} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/CompactSubgroups.lean:379} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/CompactSubgroups.lean:414} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/GalleryProjectionHelper.lean:61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/GoodMaximalBounded.lean:164} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/GoodMaximalBounded.lean:173} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/GoodMaximalBounded.lean:198} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/GroupApplicationsCh17.lean:527} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Infinity/SectorGallery.lean:48} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Infinity/SectorGallery.lean:72} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Infinity/SectorGallery.lean:133} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/Infinity/SectorGallery.lean:142} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityConstruction.lean:197} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityConstruction.lean:214} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityConstruction.lean:256} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityConstruction.lean:607} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityMaps.lean:730} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/InfinityMaps.lean:757} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/LinkCoxeterHelper.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/LinkCoxeterHelper.lean:45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/LinkCoxeterHelper.lean:57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/LinkCoxeterHelper.lean:182} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/SphericalFiniteDiameter.lean:198} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/SphericalFiniteDiameter.lean:461} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/SphericalFiniteDiameter.lean:471} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/StrongIsoExtHelper.lean:27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/StrongIsoExtHelper.lean:88} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/StrongIsoExtHelper.lean:199} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/StrongIsoExtHelper.lean:219} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/UniqueLabellingHelper.lean:44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/UniqueLabellingHelper.lean:61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/UniqueLabellingHelper.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/UniqueLabellingHelper.lean:180} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/UniqueRetraction.lean:78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/VertexActionHelper.lean:232} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/VertexActionHelper.lean:239} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Building/VertexActionHelper.lean:247} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChamberComplex/GalleryTypes/CoxeterFolding.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean:84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/DeletionWordRelation.lean:53} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:105} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:197} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:203} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:25} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:29} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CoxeterGroup/UnluckyCase.lean:36} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GeometricAlgebra/BilinHermitianProps.lean:40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GeometricAlgebra/HyperbolicCancellation.lean:287} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GeometricAlgebra/WittCancellationDirectSum.lean:85} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HeckeAlgebra/HeckeStructureTheorem.lean:113} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HeckeAlgebra/HeckeStructureTheorem.lean:118} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:107} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:138} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:979} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:1080} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:1109} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/AffineWeylGroups.lean:1139} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/InnerProductWalls.lean:225} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/InnerProductWalls.lean:249} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/UniqueAdjacentChamber.lean:245} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/UniqueAdjacentChamber.lean:460} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reflection/WallSeparation.lean:298} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SphericalBuilding/Oriflamme.lean:299} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SphericalBuilding/Oriflamme.lean:318} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SphericalBuilding/Oriflamme.lean:449} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/AffineCoxeter/AffineCriterion.lean:97} & `theorem pos\_root\_nonneg\_coeff` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/AffineCoxeter/AffineCriterion.lean:192} & `theorem galleryChasingReflectsIntoFundClosure` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/AffineCoxeter/CanonicalMetric.lean:222} & `theorem AffineCoxeterComplex.labeling\_agrees\_on\_some\_chamber` has a conclusion-shaped hypothesis `h$\tau$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/AffineCoxeter/PerronFrobeniusCorollary.lean:52} & `lemma insertNth\_abs\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/AffineCoxeter/TitsConeConvexity.lean:277} & `theorem wallParam\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/AffineCoxeter/TitsConeFiniteParabolic.lean:251} & `theorem inversions\_append\_finite` has a conclusion-shaped hypothesis `ih`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/AffineCoxeter/TitsConeFiniteParabolic.lean:487} & `lemma e\_mem\_nonposRoots\_of\_neg` has a conclusion-shaped hypothesis `he\_mem`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BNPair/SphericalCase.lean:116} & `theorem conj\_simple\_from\_parabolic` has a conclusion-shaped hypothesis `h\_parabolic`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Building/AffineCurvature.lean:36} & `lemma buildingDist\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/AffineCurvature.lean:137} & `theorem euclidean\_identity\_in\_apartment` has a conclusion-shaped hypothesis `hzt\_x`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/AffineCurvature.lean:138} & `theorem euclidean\_identity\_in\_apartment` has a conclusion-shaped hypothesis `hzt\_y`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/AffineIsometry/Theorems.lean:106} & `lemma closed\_under\_o\_combination\_data` has a conclusion-shaped hypothesis `hvecs`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/AffineSLVStrong.lean:235} & `theorem iwahori\_is\_compact\_in\_SLV` has a conclusion-shaped hypothesis `hB\_in\_compact`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Basic.lean:752} & `theorem retraction\_comp\_preserves\_gallery\_dist` has a conclusion-shaped hypothesis `h$\psi$\_dist`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Building/BruhatTitsFixedPoint.lean:64} & `lemma radiusFrom\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Building/BruhatTitsFixedPoint.lean:84} & `lemma circumradius\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/GoodMaximalBounded.lean:171} & `theorem GoodBoundedSetup.product\_is\_subgroup` has a conclusion-shaped hypothesis `K$_0$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Building/Infinity/AffineFunc.lean:71} & `theorem Wall.pos\_nonneg` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Infinity/SectorGallery.lean:71} & `theorem reduced\_type\_gallery\_replacement` has a conclusion-shaped hypothesis `\_h\_dist\_D'`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/InfinityConstruction.lean:419} & `theorem apartmentBoundary\_coxeter\_face\_completeness` has a conclusion-shaped hypothesis `h$\sigma$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/InfinityConstruction.lean:856} & `theorem buildBoundaryComplex\_SC2` has a conclusion-shaped hypothesis `h$\sigma$$_1$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/InfinityConstruction.lean:857} & `theorem buildBoundaryComplex\_SC2` has a conclusion-shaped hypothesis `h$\sigma$$_2$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/IwahoriGLnClearing.lean:781} & `theorem iwahori\_inductive\_step` has a conclusion-shaped hypothesis `ih`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/IwahoriGLnUniqueness.lean:241} & `theorem iwahori\_decomp\_unique` has a conclusion-shaped hypothesis `heq`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Labels.lean:85} & `lemma label\_agree\_along\_chain` has a conclusion-shaped hypothesis `hagree`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Labels.lean:118} & `lemma label\_agree\_all\_chambers` has a conclusion-shaped hypothesis `hagree$_0$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Labels.lean:151} & `lemma label\_agree\_all\_faces` has a conclusion-shaped hypothesis `hagree$_0$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Labels.lean:210} & `lemma building\_adj\_label\_propagation` has a conclusion-shaped hypothesis `hagree`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/Labels.lean:244} & `lemma building\_subface\_label\_propagation` has a conclusion-shaped hypothesis `hagree`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Building/WallReflectionAction.lean:52} & `theorem gallery\_chain\_tail` has a conclusion-shaped hypothesis `hchain`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ChamberComplex/CoxeterComplex.lean:63} & `theorem isGallery\_cons` has a conclusion-shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/CoxeterGroup/DihedralPositivityFinite.lean:153} & `theorem sin\_nonneg\_of\_nat\_le` concludes a statically-true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CoxeterGroup/ParabolicPositivity.lean:135} & `theorem parabolic\_pos\_vector\_of\_both\_positive` has a conclusion-shaped hypothesis `hpos\_s`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CoxeterGroup/ParabolicPositivity.lean:136} & `theorem parabolic\_pos\_vector\_of\_both\_positive` has a conclusion-shaped hypothesis `hpos\_t`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CoxeterGroup/ReflectionLengthDecrease.lean:122} & `theorem pos\_of\_ascent\_reflection` has a conclusion-shaped hypothesis `hroot\_pos`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CoxeterGroup/UnluckyCase.lean:30} & `theorem all\_unlucky\_implies\_Ltype` has a conclusion-shaped hypothesis `h\_all\_unlucky`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/HyperbolicCancellation.lean:419} & `theorem orthogonal\_direct\_sum\_neg\_isHyperbolic` has a conclusion-shaped hypothesis `h$\varphi$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/HyperbolicCancellation.lean:484} & `theorem ch7\_directSum\_neg\_hyperbolic` has a conclusion-shaped hypothesis `h$\varphi$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-bridge-named} & \code{code/GeometricAlgebra/OppositeConjugacyInstance.lean:123} & `theorem opposite\_systems\_conjugacy\_theorem` takes a crux-named hypothesis `hyp`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/SemidirectExistence.lean:263} & `theorem semidirect\_existence\_inductive\_step` has a conclusion-shaped hypothesis `ih`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/WittCancellationDirectSum.lean:82} & `theorem witt\_extension\_identity\_on\_U` has a conclusion-shaped hypothesis `h$\varphi$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/WittCancellationDirectSum.lean:169} & `lemma extractEquiv\_isometry` has a conclusion-shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GeometricAlgebra/WittCancellationDirectSum.lean:201} & `theorem witt\_cancellation\_direct\_sum` has a conclusion-shaped hypothesis `h$\varphi$`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HeckeAlgebra/OperatorCommutativity.lean:488} & `theorem mul\_alt\_length\_down` has a conclusion-shaped hypothesis `h\_quadratic`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HeckeAlgebra/OperatorCommutativity.lean:542} & `theorem mul\_alt\_gen\_eq` has a conclusion-shaped hypothesis `h\_quadratic`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HeckeAlgebra/OperatorCommutativity.lean:552} & `theorem mul\_alt\_gen\_eq` has a conclusion-shaped hypothesis `h\_gen\_left\_assoc`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Reflection/AffineWeylGroups.lean:770} & `theorem conjugate\_in\_wall\_closure` has a conclusion-shaped hypothesis `hs\_wall`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Reflection/AffineWeylGroups.lean:775} & `theorem conjugate\_in\_wall\_closure` has a conclusion-shaped hypothesis `hw'`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Reflection/AffineWeylGroups.lean:824} & `lemma wall\_closure\_compose\_step` has a conclusion-shaped hypothesis `hs\_wall`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Reflection/AffineWeylGroups.lean:828} & `lemma wall\_closure\_compose\_step` has a conclusion-shaped hypothesis `hw'\_mem`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Reflection/FiniteReflectionGroups/Theorems.lean:75} & `lemma foldr\_refl\_eq\_of\_agree\_on\_roots` has a conclusion-shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/GLnCommonApartmentUnconditional.lean:234} & `theorem jumpCol\_transpose` has a conclusion-shaped hypothesis `hj\_spec`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/JordanHolderPermutation.lean:21} & `theorem existsUnique\_step\_jump` has a conclusion-shaped hypothesis `hstep`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:642} & `theorem distinct\_SO\_orbits` has a conclusion-shaped hypothesis `hY\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:645} & `theorem distinct\_SO\_orbits` has a conclusion-shaped hypothesis `hV$_1$\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:649} & `theorem distinct\_SO\_orbits` has a conclusion-shaped hypothesis `hV$_2$\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:691} & `theorem exactly\_two\_SO\_orbits` has a conclusion-shaped hypothesis `hVp\_ti`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:693} & `theorem exactly\_two\_SO\_orbits` has a conclusion-shaped hypothesis `hVm\_ti`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:749} & `theorem distinct\_orbit\_classes` has a conclusion-shaped hypothesis `F`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:751} & `theorem distinct\_orbit\_classes` has a conclusion-shaped hypothesis `hY\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:754} & `theorem distinct\_orbit\_classes` has a conclusion-shaped hypothesis `hV$_1$\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SphericalBuilding/Oriflamme.lean:758} & `theorem distinct\_orbit\_classes` has a conclusion-shaped hypothesis `hV$_2$\_iso`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Valuation/DVRInstances.lean:162} & `lemma padic\_iwahori\_det\_unit` has a conclusion-shaped hypothesis `hdiag`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/AffineCoxeter/FiniteProperParabolicsInstance.lean:45} & `theorem finiteRoots\_in\_subspan\_of\_AffineCoxeterHyp` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/AffineCoxeter/FiniteProperParabolicsInstance.lean:139} & `theorem bilinForm\_on\_v0\_perp\_coercive` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/AffineCoxeter/FiniteProperParabolicsInstance.lean:207} & `theorem nonposRoots\_coord\_bound` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/AffineCoxeter/FiniteProperParabolicsInstance.lean:309} & `theorem hyperplane\_nonposRoots\_finite\_axiom` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Building/AptIsCoxeterProof.lean:14} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Building/CombinatorialGeometry/ThreeChamber.lean:214} & `theorem three\_chambers\_common\_apartment` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Building/Labels.lean:79} & `lemma label\_agree\_along\_chain` assumes the hard implication as hypothesis `hadj\_prop`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Building/Labels.lean:112} & `lemma label\_agree\_all\_chambers` assumes the hard implication as hypothesis `hadj\_prop`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Building/Labels.lean:140} & `lemma label\_agree\_all\_faces` assumes the hard implication as hypothesis `hadj\_prop`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Building/Labels.lean:144} & `lemma label\_agree\_all\_faces` assumes the hard implication as hypothesis `hsub\_prop`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Building/OppositeChambers.lean:94} & `theorem wall\_separates\_opposite` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Building/OppositeChambers.lean:211} & `theorem chamber\_in\_minimal\_gallery\_of\_opposite` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Building/SphericalFiniteDiameter.lean:765} & `theorem wall\_separates\_opposite\_gen` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/Building/SphericalFiniteDiameter.lean:854} & `theorem chamber\_in\_minimal\_gallery\_of\_opposite\_gen` takes a crux-named hypothesis `hyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Building/UniqueRetraction.lean:14} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Building/UniqueRetraction.lean:18} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CoxeterGroup/ExchangeConditionGenuine.lean:50} & `theorem exchange\_from\_bridge` takes a crux-named hypothesis `bridge`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CoxeterGroup/ReflectionIdentificationGenuine.lean:33} & `theorem reflection\_identification\_genuine` takes a crux-named hypothesis `bridge`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/CoxeterGroup/ReflectionIdentificationGenuine.lean:48} & `theorem strong\_exchange\_from\_bridge` takes a crux-named hypothesis `bridge`\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/CoxeterGroup/SignChangeExchangeProof.lean:15} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-bridge-named} & \code{code/GeometricAlgebra/AnisotropicHyperbolicTrivial.lean:23} & `theorem anisotropic\_hyperbolic\_trivial` takes a crux-named hypothesis `hHyp`\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/GeometricAlgebra/HyperbolicCancellation.lean:17} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/GeometricAlgebra/KernelDecomposition.lean:13} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/HeckeAlgebra/OperatorCommutativity.lean:537} & `theorem mul\_alt\_gen\_eq` assumes the hard implication as hypothesis `h\_length\_up`\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Reflection/UniqueAdjacentChamber.lean:12} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Reflection/WallSeparation.lean:11} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V-opt-maxHeartbeats} & \code{code/Reflection/WallSeparation.lean:16} & `maxHeartbeats 0` removes the elaboration time limit\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/SphericalBuilding/Oriflamme.lean:703} & `theorem exactly\_two\_SO\_orbits` assumes the hard implication as hypothesis `prop1\_transported`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/SphericalBuilding/Oriflamme.lean:709} & `theorem exactly\_two\_SO\_orbits` assumes the hard implication as hypothesis `so\_transitive\_codim1`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/SphericalBuilding/Oriflamme.lean:765} & `theorem distinct\_orbit\_classes` assumes the hard implication as hypothesis `orbit\_class\_transitive`\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Detailed high-severity findings}
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineCoxeterHypProof.lean:37}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineCoxeterHypProof.lean:37.}
+\\{\small\textit{evidence:} \code{c * $\sum$ b : B, (v b) \textasciicircum{} 2 $\leq$ CoxeterGroup.bilinForm M v v := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineCoxeterHypProof.lean:44}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineCoxeterHypProof.lean:44.}
+\\{\small\textit{evidence:} \code{$\forall$ $\alpha$ $\in$ standardpos M, $\forall$ b : B, $\exists$ n : $\mathbb{Z}$, $\alpha$ b = n := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:446}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:446.}
+\\{\small\textit{evidence:} \code{$\eta$.normal, (w : E [$\mathbb{R}$] E) 0\_$\mathbb{R}$ = -$\eta$.offset := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:931}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:931.}
+\\{\small\textit{evidence:} \code{False := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:1591}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:1591.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:1595}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:1595.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:1599}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:1599.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/AffineWeylBook.lean:1603}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/AffineWeylBook.lean:1603.}
+\\{\small\textit{evidence:} \code{sorry \}}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/CanonicalMetric.lean:214}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/CanonicalMetric.lean:214.}
+\\{\small\textit{evidence:} \code{(gallery i.castSucc $\cap$ gallery i.succ).card = A.n) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/CanonicalMetric.lean:224}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/CanonicalMetric.lean:224.}
+\\{\small\textit{evidence:} \code{$\exists$ (C$_0$ : Finset A.V), A.complex.IsMaximal C$_0$ $\wedge$ $\forall$ v $\in$ C$_0$, $\tau$ v = A.vertexType v := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/CanonicalMetric.lean:495}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/CanonicalMetric.lean:495.}
+\\{\small\textit{evidence:} \code{A'.vertexMap (\_star.toMorphism.toFun u) - A'.vertexMap (\_star.toMorphism.toFun w) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/CanonicalMetric.lean:511}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/CanonicalMetric.lean:511.}
+\\{\small\textit{evidence:} \code{$\forall$ v : A.V, \_star.toMorphism.toFun v = $\varphi$.toMorphism.toFun v := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/Faces.lean:84}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/Faces.lean:84.}
+\\{\small\textit{evidence:} \code{$\forall$ $\alpha$ $\in$ inst.pos, pairing $\alpha$ x $\neq$ 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/Faces.lean:93}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/Faces.lean:93.}
+\\{\small\textit{evidence:} \code{IsCompact (closure (affineFundamentalChamber M v$_0$)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AffineCoxeter/Faces.lean:109}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/AffineCoxeter/Faces.lean:109.}
+\\{\small\textit{evidence:} \code{$\exists$! I : Finset B, x $\in$ affineFace M v$_0$ I := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BNPair/Generalized/Defs.lean:125}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BNPair/Generalized/Defs.lean:125.}
+\\{\small\textit{evidence:} \code{x = t * g := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BNPair/Generalized/Defs.lean:140}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BNPair/Generalized/Defs.lean:140.}
+\\{\small\textit{evidence:} \code{t $\in$ gbp.G := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BNPair/Generalized/Defs.lean:160}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/BNPair/Generalized/Defs.lean:160.}
+\\{\small\textit{evidence:} \code{((n' : gbp.G) : Gt) = (h' * g) * ((n : gbp.G) : Gt) * (h' * g)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AffineSLVStrong.lean:635}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AffineSLVStrong.lean:635.}
+\\{\small\textit{evidence:} \code{$\forall$ i, chambers i = $\alpha$.act\_simplex (h\_conj i) '' C$_0$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AffineSLVStrong.lean:654}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AffineSLVStrong.lean:654.}
+\\{\small\textit{evidence:} \code{(B : Set (SLV C)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AffineSLVStrong.lean:670}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AffineSLVStrong.lean:670.}
+\\{\small\textit{evidence:} \code{C$_0$.Nonempty := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AptIsCoxeterProof.lean:79}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AptIsCoxeterProof.lean:79.}
+\\{\small\textit{evidence:} \code{$\forall$ s, s $\in$ A.faces $\to$ lab$_2$ s = (lab$_1$ s).image f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AptIsCoxeterProof.lean:87}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AptIsCoxeterProof.lean:87.}
+\\{\small\textit{evidence:} \code{(h$_1$$_3$ : CoxeterComplex.ChamberAdjacent M w$_1$ w$_3$) : False := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/AptIsCoxeterProof.lean:139}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/AptIsCoxeterProof.lean:139.}
+\\{\small\textit{evidence:} \code{cc.IsThin := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:88}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:88.}
+\\{\small\textit{evidence:} \code{$\forall$ s, s $\in$ A.faces $\to$ lab$_2$ s = (lab$_1$ s).image f) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:142}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:142.}
+\\{\small\textit{evidence:} \code{galleryDist K.toSimplicialComplex C ($\rho$ D) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:162}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:162.}
+\\{\small\textit{evidence:} \code{$\rho$ ($\psi$$_0$ E) = E := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:312}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:312.}
+\\{\small\textit{evidence:} \code{A.IsMaximal ($\varphi$ C) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:394}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:394.}
+\\{\small\textit{evidence:} \code{K.toSimplicialComplex.IsMaximal C := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:740}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:740.}
+\\{\small\textit{evidence:} \code{$\forall$ D, A.IsMaximal D $\to$ f D = g D := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Basic.lean:761}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Basic.lean:761.}
+\\{\small\textit{evidence:} \code{galleryDist K.toSimplicialComplex C D) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/BornologyProposition.lean:64}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/BornologyProposition.lean:64.}
+\\{\small\textit{evidence:} \code{$\exists$ x : X, Bornology.IsBounded (pointOrbit act E x) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/BornologyProposition.lean:77}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/BornologyProposition.lean:77.}
+\\{\small\textit{evidence:} \code{BNPairBornology.IsBoundedGeneralized bp extendedCells E := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/CompactSubgroups.lean:121}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/CompactSubgroups.lean:121.}
+\\{\small\textit{evidence:} \code{$\forall$ w, w $\in$ bp.parabolicSubgroupW (Set.univ \textbackslash{} \{s\}) $\to$ w $\in$ ws := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/CompactSubgroups.lean:268}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/CompactSubgroups.lean:268.}
+\\{\small\textit{evidence:} \code{$\exists$ (g : G), bp.B $\leq$ K.map (MulAut.conj g).toMonoidHom := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/CompactSubgroups.lean:379}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/CompactSubgroups.lean:379.}
+\\{\small\textit{evidence:} \code{bp.standardParabolic S' := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/CompactSubgroups.lean:414}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/CompactSubgroups.lean:414.}
+\\{\small\textit{evidence:} \code{bp.standardParabolic S$_1$ $\subseteq$ bp.standardParabolic S$_2$ $\to$ S$_1$ $\subseteq$ S$_2$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/GalleryProjectionHelper.lean:61}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/GalleryProjectionHelper.lean:61.}
+\\{\small\textit{evidence:} \code{g'.Connects C D $\wedge$ g'.length $\leq$ g.length := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/GoodMaximalBounded.lean:164}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/GoodMaximalBounded.lean:164.}
+\\{\small\textit{evidence:} \code{PermStabilizesSx M s$_0$ $\sigma$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/GoodMaximalBounded.lean:173}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/GoodMaximalBounded.lean:173.}
+\\{\small\textit{evidence:} \code{(H : Set Gt) = productSetOmegaPrimeK$_0$ setup.gbnpair ' K$_0$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/GoodMaximalBounded.lean:198}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/GoodMaximalBounded.lean:198.}
+\\{\small\textit{evidence:} \code{PermStabilizesSx M K$_0$\_data.vertex $\sigma$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/GroupApplicationsCh17.lean:527}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/GroupApplicationsCh17.lean:527.}
+\\{\small\textit{evidence:} \code{$\forall$ A' $\in$ $\Delta$.maxAptSystem, $\exists$ g : G, (fun x => $\Delta$.act g x) '' A' = $\Delta$.A$_0$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Infinity/SectorGallery.lean:48}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Infinity/SectorGallery.lean:48.}
+\\{\small\textit{evidence:} \code{galleryDist A' C\_meet D' = galleryDist A' C\_meet D$_0$ + 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Infinity/SectorGallery.lean:72}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Infinity/SectorGallery.lean:72.}
+\\{\small\textit{evidence:} \code{galleryDist A' C\_meet D = galleryDist A' C\_meet D$_0$ + 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Infinity/SectorGallery.lean:133}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Infinity/SectorGallery.lean:133.}
+\\{\small\textit{evidence:} \code{Finset.image $\rho$.toFun s = s := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/Infinity/SectorGallery.lean:142}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/Infinity/SectorGallery.lean:142.}
+\\{\small\textit{evidence:} \code{galleryDist A X Y = galleryDist A' X Y := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityConstruction.lean:197}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityConstruction.lean:197.}
+\\{\small\textit{evidence:} \code{Function.Injective f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityConstruction.lean:214}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityConstruction.lean:214.}
+\\{\small\textit{evidence:} \code{T.pointsAtInfinity md = S.pointsAtInfinity md := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityConstruction.lean:256}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityConstruction.lean:256.}
+\\{\small\textit{evidence:} \code{d = Quot.mk (Sector.SameDirection b) S \} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityConstruction.lean:607}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityConstruction.lean:607.}
+\\{\small\textit{evidence:} \code{$\sigma$\_min.points $\subseteq$ $\sigma$.points := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityMaps.lean:730}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityMaps.lean:730.}
+\\{\small\textit{evidence:} \code{Nonempty (InfinityLabelling (b := b) (md := md) L\_inf) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/InfinityMaps.lean:757}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/InfinityMaps.lean:757.}
+\\{\small\textit{evidence:} \code{lab\_inf.labelMap (inducedSimplexMapOfAuto f hf $\sigma$) = lab\_inf.labelMap $\sigma$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/LinkCoxeterHelper.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/LinkCoxeterHelper.lean:33.}
+\\{\small\textit{evidence:} \code{g.chambers.head? = some C $\wedge$ g.chambers.getLast? = some D := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/LinkCoxeterHelper.lean:45}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/LinkCoxeterHelper.lean:45.}
+\\{\small\textit{evidence:} \code{cc.IsThin := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/LinkCoxeterHelper.lean:57}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/LinkCoxeterHelper.lean:57.}
+\\{\small\textit{evidence:} \code{cc'.IsThin := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/LinkCoxeterHelper.lean:182}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/LinkCoxeterHelper.lean:182.}
+\\{\small\textit{evidence:} \code{CoxeterComplex.ChamberAdjacent (M.restrictToSet T) ($\varphi$' C) ($\varphi$' C')) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/SphericalFiniteDiameter.lean:198}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/SphericalFiniteDiameter.lean:198.}
+\\{\small\textit{evidence:} \code{$\exists$ (rf : ChamberComplex.ReversibleFolding cc), rf.f = f := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/SphericalFiniteDiameter.lean:461}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/SphericalFiniteDiameter.lean:461.}
+\\{\small\textit{evidence:} \code{Nat.card \{ f : ChamberComplex.Folding cc // ChamberComplex.OppositeSides f A B \} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/SphericalFiniteDiameter.lean:471}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/SphericalFiniteDiameter.lean:471.}
+\\{\small\textit{evidence:} \code{Finite \{ f : ChamberComplex.Folding cc // ChamberComplex.OppositeSides f A B \} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/StrongIsoExtHelper.lean:27}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/StrongIsoExtHelper.lean:27.}
+\\{\small\textit{evidence:} \code{$\exists$ D, A.Adjacent C D $\wedge$ $\varphi$ D = $\varphi$ C * M.toCoxeterSystem.simple i := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/StrongIsoExtHelper.lean:88}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/StrongIsoExtHelper.lean:88.}
+\\{\small\textit{evidence:} \code{A.IsFacet (F.image $\sigma$) ($\rho$bar C)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/StrongIsoExtHelper.lean:199}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/StrongIsoExtHelper.lean:199.}
+\\{\small\textit{evidence:} \code{delta C ($\rho$ D) = delta C D) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/StrongIsoExtHelper.lean:219}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/StrongIsoExtHelper.lean:219.}
+\\{\small\textit{evidence:} \code{$\forall$ y $\in$ Y, $\rho$ y = f y := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/UniqueLabellingHelper.lean:44}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/UniqueLabellingHelper.lean:44.}
+\\{\small\textit{evidence:} \code{(lab s).card = s.card := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/UniqueLabellingHelper.lean:61}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/UniqueLabellingHelper.lean:61.}
+\\{\small\textit{evidence:} \code{$\exists$ v $\in$ s,  $\in$ lab \{v\} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/UniqueLabellingHelper.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/UniqueLabellingHelper.lean:78.}
+\\{\small\textit{evidence:} \code{ $\in$ lab C := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/UniqueLabellingHelper.lean:180}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/UniqueLabellingHelper.lean:180.}
+\\{\small\textit{evidence:} \code{$\tau$$_2$ v = f ($\tau$$_1$ v) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/UniqueRetraction.lean:78}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/UniqueRetraction.lean:78.}
+\\{\small\textit{evidence:} \code{lab.labelMap (s.image $\varphi$) = lab.labelMap s := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/VertexActionHelper.lean:232}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/VertexActionHelper.lean:232.}
+\\{\small\textit{evidence:} \code{ChamberComplex.HasSufficientReversibleFoldings cc := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/VertexActionHelper.lean:239}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/VertexActionHelper.lean:239.}
+\\{\small\textit{evidence:} \code{ChamberComplex.WallReflection cc := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Building/VertexActionHelper.lean:247}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Building/VertexActionHelper.lean:247.}
+\\{\small\textit{evidence:} \code{(reversibleFolding\_to\_wallReflection cc rf).rf = rf := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChamberComplex/GalleryTypes/CoxeterFolding.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChamberComplex/GalleryTypes/CoxeterFolding.lean:40.}
+\\{\small\textit{evidence:} \code{C $\in$ rf.f.fixedChambers $\wedge$ D $\in$ rf.g.fixedChambers := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean:84}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/ChamberComplex/GalleryTypes/TitsForwardHelpers.lean:84.}
+\\{\small\textit{evidence:} \code{K.toSimplicialComplex.IsFacet F D) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/DeletionWordRelation.lean:53}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/DeletionWordRelation.lean:53.}
+\\{\small\textit{evidence:} \code{consecProd (wordCyclicGen gen word (2 * m) hlen (by omega)) (k + 2) (m - 2)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:105}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeAInjectivityHelper.lean:105.}
+\\{\small\textit{evidence:} \code{Cardinal.mk (CoxeterMatrix.A n).Group $\leq$ (n + 1).factorial := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:197}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeAInjectivityHelper.lean:197.}
+\\{\small\textit{evidence:} \code{Equiv.Perm (Fin (n + 1)) * (CoxeterMatrix.A n).Group := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeAInjectivityHelper.lean:203}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeAInjectivityHelper.lean:203.}
+\\{\small\textit{evidence:} \code{Equiv.swap (Fin.castSucc i) (Fin.succ i) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:25}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeCInjectivityHelper.lean:25.}
+\\{\small\textit{evidence:} \code{theorem typeC\_coxeterGroup\_finite (n : $\mathbb{N}$) : Finite (CoxeterMatrix.B n).Group := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:29}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeCInjectivityHelper.lean:29.}
+\\{\small\textit{evidence:} \code{Nat.card (CoxeterMatrix.B n).Group $\leq$ 2 \textasciicircum{} n * n.factorial := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/TypeCInjectivityHelper.lean:33}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/TypeCInjectivityHelper.lean:33.}
+\\{\small\textit{evidence:} \code{(CoxeterMatrix.B n).IsLiftable (fun i : Fin n => typeCGen i) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CoxeterGroup/UnluckyCase.lean:36}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/CoxeterGroup/UnluckyCase.lean:36.}
+\\{\small\textit{evidence:} \code{consecProd (wordCyclicGen gen word (2 * m) hlen (by omega)) (k + 2) (m - 2) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GeometricAlgebra/BilinHermitianProps.lean:40}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GeometricAlgebra/BilinHermitianProps.lean:40.}
+\\{\small\textit{evidence:} \code{FormedSpacesIsometric B$_1$ B$_2$ := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GeometricAlgebra/HyperbolicCancellation.lean:287}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GeometricAlgebra/HyperbolicCancellation.lean:287.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GeometricAlgebra/WittCancellationDirectSum.lean:85}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/GeometricAlgebra/WittCancellationDirectSum.lean:85.}
+\\{\small\textit{evidence:} \code{($\forall$ u : U,  (u, 0) = (u, 0)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HeckeAlgebra/HeckeStructureTheorem.lean:113}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HeckeAlgebra/HeckeStructureTheorem.lean:113.}
+\\{\small\textit{evidence:} \code{$\forall$ ($\sigma$ : ) (w : W), ctx.ch\_full ($\sigma$, w) = ctx.ch\_full ($\sigma$, 1) * ctx.ch\_full (1, w) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HeckeAlgebra/HeckeStructureTheorem.lean:118}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/HeckeAlgebra/HeckeStructureTheorem.lean:118.}
+\\{\small\textit{evidence:} \code{$\forall$ (w : W) ($\sigma$ : ), ctx.ch\_full (1, w) * ctx.ch\_full ($\sigma$, 1) = ctx.ch\_full ($\sigma$, ctx.omegaConj $\sigma$ w) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:107}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:107.}
+\\{\small\textit{evidence:} \code{C.set =  i, \{x : E | normals i, x\_$\mathbb{R}$ > offsets i\} := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:138}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:138.}
+\\{\small\textit{evidence:} \code{(W.separatingHyperplanes D' D).ncard < (W.separatingHyperplanes C D).ncard := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:979}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:979.}
+\\{\small\textit{evidence:} \code{$\exists$ i : Fin (m + 1), $\exists$ c : $\mathbb{R}$, $\eta$.normal = c  normals i := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:1080}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:1080.}
+\\{\small\textit{evidence:} \code{Module.finrank $\mathbb{R}$ (LinearMap.ker (normalLinearCombinationMap normals)) = 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:1109}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:1109.}
+\\{\small\textit{evidence:} \code{$\forall$ i : Fin (m + 1), LinearIndependent $\mathbb{R}$ (normals $\circ$ i.succAbove) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/AffineWeylGroups.lean:1139}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/AffineWeylGroups.lean:1139.}
+\\{\small\textit{evidence:} \code{AffineIndependent $\mathbb{R}$ vertices := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/InnerProductWalls.lean:225}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/InnerProductWalls.lean:225.}
+\\{\small\textit{evidence:} \code{($\forall$ $\gamma$ $\in$ .roots, $\forall$ c : $\mathbb{R}$, $\gamma$ $\neq$ c  (e - f)) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/InnerProductWalls.lean:249}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/InnerProductWalls.lean:249.}
+\\{\small\textit{evidence:} \code{($\forall$ $\gamma$ $\in$ .roots, v, $\gamma$\_$\mathbb{R}$ > 0 $\to$ v, $\gamma$\_$\mathbb{R}$ $\geq$ v, e\_$\mathbb{R}$) := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/UniqueAdjacentChamber.lean:245}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/UniqueAdjacentChamber.lean:245.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/UniqueAdjacentChamber.lean:460}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/UniqueAdjacentChamber.lean:460.}
+\\{\small\textit{evidence:} \code{sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reflection/WallSeparation.lean:298}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/Reflection/WallSeparation.lean:298.}
+\\{\small\textit{evidence:} \code{$\eta$.IsWall C.set $\wedge$ HyperplaneArrangement.SeparatesChambers $\eta$ h$\eta$ C D := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SphericalBuilding/Oriflamme.lean:299}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SphericalBuilding/Oriflamme.lean:299.}
+\\{\small\textit{evidence:} \code{( : V' $\to$[k'] V').det = 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SphericalBuilding/Oriflamme.lean:318}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SphericalBuilding/Oriflamme.lean:318.}
+\\{\small\textit{evidence:} \code{( : V' $\to$[k'] V').det = 1 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SphericalBuilding/Oriflamme.lean:449}\\
+`sorry` placeholder in source\\
+{\small `sorry` occurs at code/SphericalBuilding/Oriflamme.lean:449.}
+\\{\small\textit{evidence:} \code{((g' : V' $\to$[k'] V').restrict he') he\_inner) (b 1) = a  b 0 := by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\end{itemize}
+
+\section{Kernel axiom audit}
+The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
+\textit{Kernel axiom audit was not run (static layers only).}
+
+\section{Faithfulness review (Layer 2)}
+Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.2em]
+\item The static layer is a set of conservative \emph{tripwires}; heuristic findings (\code{V5-*}) flag patterns for review, not proven fraud.
+\item A clean Layer-1 result plus a clean axiom audit certifies the artifact is sound and complete \emph{for the stated theorem} --- it says nothing about whether that theorem is the intended one.
+\item Absence of findings is not a proof of correctness.
+\end{itemize}
+\par\smallskip\noindent\textit{Note: Kernel axiom audit (\#print axioms) was not run --- static layers only. Run `scripts/lean\_axiom\_probe.py` for the definitive kernel verdict.}
+\end{document}
