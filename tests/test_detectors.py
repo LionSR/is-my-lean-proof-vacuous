@@ -236,6 +236,24 @@ def test_tex_statement_extraction():
     assert any("NP-complete" in x["statement"] for x in s)
 
 
+def test_no_python_spawns_agent_sessions():
+    """Invariant: no module spins off a claude/codex agent session from Python.
+
+    Agent-driven work (corpus gen, reviews, red-team, protocol simulation) goes
+    through the Workflow tool's subagents — never `subprocess.run(["claude"/"codex"])`.
+    """
+    import re as _re
+    root = Path(__file__).resolve().parent.parent
+    spawn = _re.compile(r"subprocess|Popen|os\.system|os\.popen|check_output")
+    agent = _re.compile(r"\b(claude|codex)\b", _re.IGNORECASE)
+    offenders = []
+    for py in list((root / "scripts").glob("*.py")) + list((root / "vacuity").glob("*.py")):
+        text = py.read_text()
+        if spawn.search(text) and agent.search(text):
+            offenders.append(py.name)
+    assert not offenders, f"these modules pair a process-spawn with a claude/codex binary: {offenders}"
+
+
 def test_palette_single_source():
     # severity + confidence colours/glyphs come from one place
     from vacuity import palette
