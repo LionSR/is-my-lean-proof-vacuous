@@ -35,11 +35,11 @@ The claimed theorem is logically trivial or assumes its own conclusion.\vspace{3
 \begin{itemize}[leftmargin=1.2em,nosep]
 \item \textbf{Headline theorem(s):} \code{MembershipProject.Core.p\_equals\_np}
 \item \textbf{Scanned:} 48 file(s), 462 declaration(s)
-\item \textbf{Findings:} LOW=8, MEDIUM=26, HIGH=28, CRITICAL=3
+\item \textbf{Findings:} LOW=9, MEDIUM=26, HIGH=28, CRITICAL=3
 \end{itemize}
 \section{Why this verdict}
 This artifact is judged \textbf{VACUOUS}: a headline declaration is logically trivial or assumes its own conclusion. The decisive evidence is \code{P\_equals\_NP} (Core/N\_PEqualsNP.lean:99), \code{p\_equals\_np} (Core/N\_PEqualsNP.lean:317), \code{FullDimensional} (Core/N\_PEqualsNP.lean:74)and 22 more.
-\par\smallskip The scan also surfaced: 18 finding(s) of logically trivial or vacuously-true statements; 16 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 13 finding(s) of unfinished proofs (`sorry`/`admit`); 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip The scan also surfaced: 18 finding(s) of logically trivial or vacuously-true statements; 16 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 13 finding(s) of unfinished proofs (`sorry`/`admit`); 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions); 1 finding(s) of statements that may not mean the intended claim. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit ran. Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
@@ -112,6 +112,7 @@ This artifact is judged \textbf{VACUOUS}: a headline declaration is logically tr
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2c.lean:39} & `theorem adj\_case2c` assumes the hard implication as hypothesis `huniq2`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjacency.lean:33} & `theorem adjacency\_theorem\_edges` assumes the hard implication as hypothesis `huniq1`\\
 {\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjacency.lean:36} & `theorem adjacency\_theorem\_edges` assumes the hard implication as hypothesis `huniq2`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{Core/N\_SupportConcepts.lean:123} & `instantFlow\_outflow`: hypothesis `he` may be extra w.r.t. the source\\
 \bottomrule
 \end{longtable}
 

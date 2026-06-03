@@ -97,10 +97,21 @@ The scripts cannot judge whether the statement *means* the claimed theorem. Do i
      isn't uniform;
    - the conjecture restated as an `axiom` and then "applied";
    - `opaque` headline terms (cannot be unfolded → statement may be unrefutable).
-4. **Check the hypotheses.** A real theorem's content is in its **conclusion**, not
-   parked in premises. Flag bridges / extra hypotheses / "connection" assumptions
-   that carry the crux (the scripts pre-mark these as `V5-*`). Ask: is each premise
-   a cited known result, or is it the hard part in disguise?
+4. **Check the hypotheses against the source.** A real theorem's content is in its
+   **conclusion**, not parked in premises. Two things to check:
+   - *Bridges / smuggled crux:* flag extra hypotheses / "connection"/"oracle"
+     assumptions that carry the crux (the scripts pre-mark these as `V5-*`). Is each
+     premise a cited known result, or the hard part in disguise?
+   - *Extra hypotheses vs. the source (critical for autoformalization):* compare the
+     Lean theorem's hypotheses to the **original source statement** — its `/-- … -/`
+     docstring, the paper, or a dataset's `targets.yaml`/informal text. Every formal
+     hypothesis NOT present in the source **strengthens the premise and weakens the
+     theorem** below what it claims to formalize; in the limit an unsatisfiable or
+     conclusion-implying extra hypothesis makes it vacuous. The scripts pre-mark
+     lexical candidates as `V6-extra-hyp` (advisory only — confirm semantically:
+     "Summable" vs a source saying "converges" is the same hypothesis, not extra).
+     List, per headline theorem: hypotheses in the source, hypotheses added by the
+     formalization, and a verdict on whether each addition is justified.
 
 ### Step 4 — synthesize + report
 ```bash
