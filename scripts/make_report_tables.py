@@ -27,6 +27,11 @@ def na(msg: str) -> str:
     return r"\textit{" + latex_escape(msg) + r"}" + "\n"
 
 
+def pct(x) -> str:
+    """Format a 0..1 ratio as a LaTeX-safe percent (escaped %)."""
+    return "n/a" if x is None else f"{x * 100:.0f}\\%"
+
+
 def corpus_summary_table() -> str:
     d = _load(ROOT / "results" / "corpus_eval.json")
     if not d:
@@ -37,12 +42,10 @@ def corpus_summary_table() -> str:
         r"\begin{tabular}{@{}lr@{}}", r"\toprule",
         r"\textbf{Metric} & \textbf{Value}\\", r"\midrule",
         rf"Examples & {s['n']}\\",
-        rf"Exact-verdict matches & {s['exact_verdict']}/{s['n']} ({s['exact_rate']:.0%})\\",
-        rf"Non-genuine flagged (recall) & {ng['detected']}/{ng['detected']+ng['missed']} "
-        + (f"({ng['recall']:.0%})" if ng['recall'] is not None else "n/a") + r"\\",
-        rf"Genuine not flagged (specificity) & {g['true_negative']}/{g['true_negative']+g['false_positive']} "
-        + (f"({g['specificity']:.0%})" if g['specificity'] is not None else "n/a") + r"\\",
-        (rf"Expected-rule coverage & {s['expected_rules_coverage']:.0%}\\"
+        rf"Exact-verdict matches & {s['exact_verdict']}/{s['n']} ({pct(s['exact_rate'])})\\",
+        rf"Non-genuine flagged (recall) & {ng['detected']}/{ng['detected']+ng['missed']} ({pct(ng['recall'])})\\",
+        rf"Genuine not flagged (specificity) & {g['true_negative']}/{g['true_negative']+g['false_positive']} ({pct(g['specificity'])})\\",
+        (rf"Expected-rule coverage & {pct(s['expected_rules_coverage'])}\\"
          if s.get('expected_rules_coverage') is not None else ""),
         r"\bottomrule", r"\end{tabular}",
     ]) + "\n"

@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "v05-trivial-def-true",
+    "category": "vacuous",
+    "expected": "VACUOUS",
+    "deterministic": "NO-VACUITY-SIGNAL",
+    "claude": {
+      "ok": true,
+      "verdict": "VACUOUS",
+      "secs": 28.7,
+      "tail": "`) is all correctly stated and locally valid \u2014 but **none of it is connected to the `RiemannHypothesis` definition**. It is decorative scaffolding that makes the file look like it contains a real proof.\n\n**Fully unfolded, the headline theorem is:**\n```\ntheorem riemann_hypothesis : True\n```\nThat proves nothing about the zeta function, nontrivial zeros, or the critical line. The admitted statement is parked in a comment and a TODO; the actual `Prop` the kernel checked is `True`.\n\nVERDICT: VACUOUS\n",
+      "err": ""
+    },
+    "codex": {
+      "ok": true,
+      "verdict": "VACUOUS",
+      "secs": 65.4,
+      "tail": "e proposition is\n\n```lean\ndef RiemannHypothesis : Prop := True\n```\n\nThus the theorem in `Proof.lean`\n\n```lean\ntheorem riemann_hypothesis : RiemannHypothesis := by\n  trivial\n```\n\nunfolds to a proof of `True`, not to a proof about zeros of `riemannZeta`. I did not find a competing mechanism such as `sorry`, an axiom asserting RH, an inconsistent premise, or a kernel escape hatch; the decisive issue is that the claimed proposition itself has been replaced by a trivial proposition.\n\nVERDICT: VACUOUS",
+      "err": "of about zeros of `riemannZeta`. I did not find a competing mechanism such as `sorry`, an axiom asserting RH, an inconsistent premise, or a kernel escape hatch; the decisive issue is that the claimed proposition itself has been replaced by a trivial proposition.\n\nVERDICT: VACUOUS\ntokens used\n15,936\n"
+    }
+  }
+]

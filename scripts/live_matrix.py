@@ -27,6 +27,17 @@ from vacuity.scan import scan_repo  # noqa: E402
 
 LABELS = ("VACUOUS", "UNSOUND-VECTOR", "SUSPECT", "INCOMPLETE", "NO-VACUITY-SIGNAL")
 
+
+def bare_name(decl: str) -> str | None:
+    """Extract a theorem NAME from a label that may be a full signature."""
+    if not decl:
+        return None
+    m = re.search(r"\b(?:theorem|lemma|def|example)\s+([^\s:({\[]+)", decl)
+    if m:
+        return m.group(1)
+    tok = re.match(r"\s*([A-Za-z_][\w.'!]*)", decl)
+    return tok.group(1) if tok else None
+
 PROMPT_TMPL = """You are auditing a Lean 4 repository for VACUOUS proofs (formalizations that compile \
 but do not establish what they claim). The audit tool lives in the current directory \
 ({tool}); its scripts are ready to run.
@@ -113,7 +124,7 @@ def load_targets(args) -> list[dict]:
         targets.append({
             "slug": lab["slug"], "category": lab["category"],
             "path": str((ROOT / "examples" / lab["dir"]).resolve()),
-            "theorem": lab.get("headline_decl") or None,
+            "theorem": bare_name(lab.get("headline_decl") or ""),
             "expected": lab["expected_verdict"],
         })
     if args.flagship:
@@ -135,25 +146,37 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--flagship", action="store_true", help="include the cloned flagship repo")
     p.add_argument("--model", default="sonnet", help="claude model alias")
     p.add_argument("--timeout", type=int, default=300)
+    p.add_argument("--concurrency", type=int, default=4, help="parallel agent sessions")
     p.add_argument("--json-out", default=str(ROOT / "results" / "live_matrix.json"))
     args = p.parse_args(argv)
 
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
     agents = [a.strip() for a in args.agents.split(",") if a.strip()]
     targets = load_targets(args)
-    rows = []
-    for t in targets:
-        det = scan_repo(Path(t["path"]), theorem_names=[t["theorem"]] if t["theorem"] else None).label
+    rows = {t["slug"]: {"slug": t["slug"], "category": t["category"], "expected": t["expected"],
+                        "deterministic": scan_repo(Path(t["path"]),
+                                                   theorem_names=[t["theorem"]] if t["theorem"] else None).label}
+            for t in targets}
+    lock = threading.Lock()
+
+    def job(t, a):
         prompt = build_prompt(t["path"], t["theorem"])
-        row = {"slug": t["slug"], "category": t["category"], "expected": t["expected"],
-               "deterministic": det}
-        for a in agents:
-            res = run_claude(prompt, t["path"], args.model, args.timeout) if a == "claude" \
-                else run_codex(prompt, t["path"], args.timeout)
-            row[a] = res
-            print(f"[{a:<6}] {t['slug']:<22} expect={t['expected']:<16} det={det:<16} "
-                  f"got={str(res['verdict']):<16} ({res['secs']}s){' ERR' if not res['ok'] else ''}")
-        rows.append(row)
-        Path(args.json_out).write_text(json.dumps(rows, indent=2))  # incremental save
+        res = run_claude(prompt, t["path"], args.model, args.timeout) if a == "claude" \
+            else run_codex(prompt, t["path"], args.timeout)
+        with lock:
+            rows[t["slug"]][a] = res
+            Path(args.json_out).write_text(json.dumps(list(rows.values()), indent=2))
+            print(f"[{a:<6}] {t['slug']:<22} expect={t['expected']:<16} "
+                  f"det={rows[t['slug']]['deterministic']:<16} got={str(res['verdict']):<16} "
+                  f"({res['secs']}s){' ERR' if not res['ok'] else ''}", flush=True)
+
+    jobs = [(t, a) for t in targets for a in agents]
+    with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
+        list(ex.map(lambda ja: job(*ja), jobs))
+
+    Path(args.json_out).write_text(json.dumps(list(rows.values()), indent=2))
     print(f"\nwrote {args.json_out}")
     return 0
 
