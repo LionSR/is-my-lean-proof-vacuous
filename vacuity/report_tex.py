@@ -199,17 +199,109 @@ def _faithfulness_section(faith: list[dict] | None) -> str:
     return "\n".join(out) + "\n"
 
 
+_CAT_PHRASE = {
+    "incompleteness": "unfinished proofs (`sorry`/`admit`)",
+    "unsoundness": "soundness escape hatches (custom axioms / `native_decide` / `unsafe` / kernel bypass)",
+    "triviality": "logically trivial or vacuously-true statements",
+    "aliasing": "key terms defined to make the claim hold (trivial/aliased/opaque definitions)",
+    "assumed-goal": "the crux assumed as a hypothesis (bridge / conclusion-shaped premises)",
+    "faithfulness": "statements that may not mean the intended claim",
+    "hygiene": "option toggles / build-posture notes",
+}
+
+
+def _cite(findings, rules, n=3):
+    sel = [f for f in findings if f.get("rule") in rules]
+    out = []
+    for f in sel[:n]:
+        loc = f.get("file", "")
+        if f.get("line"):
+            loc += f":{f['line']}"
+        out.append(r"\code{" + latex_escape(f.get("decl") or f.get("rule")) + r"} (" + latex_escape(loc) + ")")
+    extra = f" and {len(sel) - n} more" if len(sel) > n else ""
+    return ", ".join(out) + (latex_escape(extra) if extra else "")
+
+
+def _assessment(v: dict, axiom_audit: dict | None) -> str:
+    from collections import Counter
+    findings = v.get("findings", [])
+    label = v.get("label", "")
+    rule_n = Counter(f["rule"] for f in findings)
+    cats = Counter(f["category"] for f in findings)
+    sorry_n = rule_n.get("V1-sorry", 0) + rule_n.get("V1-admit", 0)
+    lines: list[str] = []
+
+    # 1. the headline rationale, verdict-specific, citing the actual drivers
+    if label == "VACUOUS":
+        crit_rules = {"V3-trivial-concl", "V3-refl-concl", "V3-tautology-concl", "V3-false-hyp",
+                      "V4-trivial-def", "V4-alias", "V4-alias-indirect", "V5-exact-hyp",
+                      "V5-content-in-hyps", "V5-assumed-thesis", "AX-sorry"}
+        lines.append(r"This artifact is judged \textbf{VACUOUS}: a headline declaration is logically "
+                     r"trivial or assumes its own conclusion. The decisive evidence is "
+                     + (_cite(findings, crit_rules) or "the critical findings below") + r".")
+    elif label == "UNSOUND-VECTOR":
+        un_rules = {"V2-axiom", "V2-native_decide", "V2-unsafe", "V2-unsafeCast", "V2-lcProof",
+                    "V2-class-laundering", "V2-ofReduceBool", "AX-custom", "AX-compiler",
+                    "V-opt-debug.skipKernelTC"}
+        lines.append(r"This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a "
+                     r"soundness escape hatch, so the kernel never independently verified the claim. "
+                     r"The escape hatch(es): " + (_cite(findings, un_rules) or "see below") + r".")
+    elif label == "SUSPECT":
+        lines.append(r"This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a "
+                     r"human must inspect the headline statement before trusting it. See the high-severity "
+                     r"findings below.")
+    elif label == "INCOMPLETE":
+        lines.append(rf"This artifact is judged \textbf{{INCOMPLETE}}: it contains {sorry_n} "
+                     r"\code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a "
+                     r"disguised non-proof. It is not yet a proof of its claims, but shows no sign of "
+                     r"fraud. (The kernel axiom audit would confirm which headline theorems carry "
+                     r"`sorryAx` in their closure.)")
+    else:
+        lines.append(r"\textbf{No vacuity signal} was found by the static layers. This is \emph{not} a "
+                     r"certificate of faithfulness: it means the tripwires did not fire, not that the "
+                     r"statement provably means the intended theorem.")
+
+    # 2. what else was surfaced (category breakdown)
+    other = [c for c in cats if c not in ("hygiene",)]
+    if other:
+        bits = []
+        for c in sorted(other, key=lambda c: -cats[c]):
+            if c == "incompleteness" and label == "INCOMPLETE":
+                continue
+            bits.append(f"{cats[c]} finding(s) of {_CAT_PHRASE.get(c, c)}")
+        if bits:
+            lines.append(r"\par\smallskip The scan also surfaced: " + latex_escape("; ".join(bits)) + r". "
+                         r"Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.")
+
+    # 3. what was checked / what was not
+    checks = []
+    checks.append("static layers (tokens, aliasing, triviality, bridges) ran")
+    if axiom_audit and axiom_audit.get("ran"):
+        checks.append("the kernel `#print axioms` audit ran")
+    else:
+        checks.append("the kernel `#print axioms` audit did \\emph{not} run (static-only)")
+    lines.append(r"\par\smallskip \textit{Scope: " + latex_escape("; ".join(checks))
+                 + r". Faithfulness of the statement to the intended claim is addressed in the "
+                 r"Layer-2 review below.}")
+    return "\n".join(lines) + "\n"
+
+
 def render_repo_report(
     repo_name: str,
     verdict: dict,
     *,
     axiom_audit: dict | None = None,
-    faithfulness: list[dict] | None = None,
+    faithfulness=None,
     generated_on: str = "",
 ) -> str:
     counts = verdict.get("counts", {})
     counts_str = ", ".join(f"{k}={v}" for k, v in counts.items() if v)
     hl = ", ".join(verdict.get("headline_decls", [])) or "(none auto-detected)"
+    # faithfulness may be a bare list of findings, or {review: "...", findings: [...]}
+    review_prose, faith_findings = "", faithfulness
+    if isinstance(faithfulness, dict):
+        review_prose = faithfulness.get("review", "")
+        faith_findings = faithfulness.get("findings", [])
     body = [
         PREAMBLE,
         r"\begin{document}",
@@ -225,6 +317,8 @@ def render_repo_report(
         r" file(s), " + latex_escape(str(verdict.get("scanned_decls", 0))) + r" declaration(s)",
         r"\item \textbf{Findings:} " + latex_escape(counts_str or "none"),
         r"\end{itemize}",
+        r"\section{Why this verdict}",
+        _assessment(verdict, axiom_audit),
         r"\section{Findings}",
         findings_table(verdict.get("findings", [])),
         _detail_block(verdict.get("findings", [])),
@@ -236,7 +330,9 @@ def render_repo_report(
         r"\section{Faithfulness review (Layer 2)}",
         r"Whether the statement, fully unfolded, expresses the intended claim. A clean "
         r"build never establishes this --- it must be checked by reading the definitions.",
-        _faithfulness_section(faithfulness),
+        (r"\par\smallskip\noindent " + latex_escape(review_prose) + r"\par\smallskip"
+         if review_prose else ""),
+        _faithfulness_section(faith_findings),
         r"\section{Limitations}",
         r"\begin{itemize}[leftmargin=1.2em]",
         r"\item The static layer is a set of conservative \emph{tripwires}; heuristic "

@@ -37,6 +37,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item \textbf{Scanned:} 107 file(s), 2856 declaration(s)
 \item \textbf{Findings:} LOW=17, MEDIUM=85, HIGH=415
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{rep\_continuous\_theorem} (code/KFiniteProps.lean:432).
+\par\smallskip The scan also surfaced: 411 finding(s) of unfinished proofs (`sorry`/`admit`); 93 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 3 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -2647,6 +2652,7 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
+
 \textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
 
 \section{Limitations}
