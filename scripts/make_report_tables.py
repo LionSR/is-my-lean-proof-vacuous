@@ -93,25 +93,6 @@ def flagship_axioms_table() -> str:
     return "\n".join(out) + "\n"
 
 
-def live_matrix_table() -> str:
-    rows = _load(ROOT / "results" / "live_matrix.json")
-    if not rows:
-        return na("Live agent matrix not yet run.")
-    agents = [a for a in ("claude", "codex") if any(a in r for r in rows)]
-    head = r"\textbf{Example} & \textbf{Expect} & \textbf{Static} & " + " & ".join(
-        r"\textbf{" + a + r"}" for a in agents) + r"\\"
-    out = [r"{\footnotesize",
-           r"\begin{longtable}{@{}>{\RaggedRight}p{0.28\textwidth} l l " + " ".join("l" for _ in agents) + r"@{}}",
-           r"\toprule", head, r"\midrule\endhead"]
-    for r in rows:
-        cells = [prose(r["slug"]), vshort(r["expected"]), vshort(r.get("deterministic", ""))]
-        for a in agents:
-            cells.append(vshort(str((r.get(a) or {}).get("verdict"))))
-        out.append(" & ".join(cells) + r"\\")
-    out += [r"\bottomrule", r"\end{longtable}", r"}"]
-    return "\n".join(out) + "\n"
-
-
 def redteam_table() -> str:
     d = _load(ROOT / "results" / "redteam.json")
     if not d:
@@ -179,7 +160,6 @@ def main() -> int:
     (TABLES / "corpus_summary.tex").write_text(corpus_summary_table())
     (TABLES / "corpus_detail.tex").write_text(corpus_detail_table())
     (TABLES / "flagship_axioms.tex").write_text(flagship_axioms_table())
-    (TABLES / "live_matrix.tex").write_text(live_matrix_table())
     (TABLES / "protocol_sim.tex").write_text(protocol_sim_table())
     (TABLES / "redteam.tex").write_text(redteam_table())
     print("wrote report/tables/*.tex")

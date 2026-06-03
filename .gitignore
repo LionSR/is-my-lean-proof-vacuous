@@ -33,9 +33,6 @@ report/**/*.blg
 # Results scratch (keep the curated result JSONs; drop logs + raw intermediates)
 results/*.tmp.json
 results/*.log
-results/_codex_last.txt
-results/live_smoke.json
 
 # macOS
 .DS_Store
-results/live_matrix.json

@@ -244,10 +244,9 @@ the architecture intends.
 To validate the end-to-end agent-driven path we \emph{simulate the protocol} on every test
 case with in-session subagents (the Workflow tool): 21 test cases, two independent reviewer
 passes each (42 runs), each pass running the skill's pipeline --- run the scanner, read the
-Lean, judge faithfulness, double-check --- and returning a verdict. (Subagents are the right
-mechanism here; driving the shipped \code{claude}/\code{codex} binaries from the shell, in
-\code{scripts/live\_matrix.py}, is kept only as an optional real-CLI cross-check --- it is
-heavier and was flaky.)
+Lean, judge faithfulness, double-check --- and returning a verdict. Subagents are the right
+mechanism: we deliberately do \emph{not} shell out to the external \code{claude}/\code{codex}
+binaries (that is heavier, bills separately, and was flaky in practice).
 
 The agents got the \emph{direction} right on \textbf{all 21 cases, on both passes}: every
 vacuous / unsound / incomplete case was flagged, every genuine control was clean, and the
@@ -298,7 +297,7 @@ we escalate them only in the headline's closure, accepting some false negatives 
 Everything is scripted: \code{scripts/clone\_flagship.sh} reproduces the case study;
 \code{python3 -m vacuity.cli scan} and \code{scripts/lean\_axiom\_probe.py} reproduce the
 verdicts; \code{scripts/build\_corpus.py} + \code{run\_corpus\_eval.py} rebuild and grade
-the corpus; \code{scripts/live\_matrix.py} reruns the agent matrix; and
+the corpus; the agent-driven protocol simulation is a Workflow of in-session subagents; and
 \code{scripts/make\_report\_tables.py} regenerates every table in this report. The detector
 has no third-party dependencies; the kernel audit needs \code{lake}/\code{lean}.
 
