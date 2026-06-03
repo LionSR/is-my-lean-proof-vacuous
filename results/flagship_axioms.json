@@ -1,0 +1,41 @@
+{
+  "ran": true,
+  "error": null,
+  "targets": {
+    "MembershipProject.Core.p_equals_np": {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "MembershipProject.Core.cook_np_completeness",
+        "MembershipProject.Core.gls_optimisation",
+        "MembershipProject.Core.karp_stsp_np_complete",
+        "MembershipProject.Core.maurras_separation",
+        "MembershipProject.Core.membership_An_of_Pn",
+        "MembershipProject.Core.tardos_strongly_polynomial"
+      ],
+      "standard": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sorry": [],
+      "compiler_trust": [],
+      "custom": [
+        "MembershipProject.Core.cook_np_completeness",
+        "MembershipProject.Core.gls_optimisation",
+        "MembershipProject.Core.karp_stsp_np_complete",
+        "MembershipProject.Core.maurras_separation",
+        "MembershipProject.Core.membership_An_of_Pn",
+        "MembershipProject.Core.tardos_strongly_polynomial"
+      ],
+      "clean": false
+    }
+  },
+  "unresolved": [],
+  "any_sorry": false,
+  "any_custom": true,
+  "any_compiler_trust": false,
+  "raw_output_tail": "'MembershipProject.Core.p_equals_np' depends on axioms: [propext,\n Quot.sound,\n MembershipProject.Core.cook_np_completeness,\n MembershipProject.Core.gls_optimisation,\n MembershipProject.Core.karp_stsp_np_complete,\n MembershipProject.Core.maurras_separation,\n MembershipProject.Core.membership_An_of_Pn,\n MembershipProject.Core.tardos_strongly_polynomial]\n\n",
+  "targets_requested": [
+    "MembershipProject.Core.p_equals_np"
+  ]
+}

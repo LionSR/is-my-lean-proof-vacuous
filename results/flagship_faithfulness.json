@@ -1,0 +1,14 @@
+[
+  {"decl":"p_equals_np","term":"P_equals_NP","claim":"the proposition that complexity classes P and NP coincide",
+   "finding":"`P_equals_NP` is defined as `def P_equals_NP : Prop := True`, so the headline theorem proves `True`, not an equality of complexity classes.",
+   "severity":"CRITICAL","evidence":"def P_equals_NP : Prop := True"},
+  {"decl":"SAT_in_P","term":"SAT_in_P","claim":"SAT is decidable in polynomial time",
+   "finding":"`SAT_in_P := True` is a placeholder, not a statement about a polynomial-time algorithm.",
+   "severity":"CRITICAL","evidence":"def SAT_in_P : Prop := True"},
+  {"decl":"STSP_in_P","term":"STSP_in_P","claim":"the symmetric TSP decision problem is in P",
+   "finding":"`STSP_in_P := ∃ _ : ℕ → ℕ, True` asserts only that some function ℕ→ℕ exists; no polynomial bound, no algorithm, no machine model.",
+   "severity":"CRITICAL","evidence":"def STSP_in_P : Prop := ∃ _ : ℕ → ℕ, True"},
+  {"decl":"p_equals_np","term":"cook/karp/tardos/maurras/gls/membership axioms","claim":"the cited classical theorems",
+   "finding":"The entire mathematical chain (Cook, Karp, Tardos, Maurras, GLS, the membership result) is introduced as custom `axiom`s, confirmed by the kernel audit as the sole non-standard dependencies of the headline.",
+   "severity":"CRITICAL","evidence":"#print axioms: cook_np_completeness, karp_stsp_np_complete, tardos_strongly_polynomial, maurras_separation, gls_optimisation, membership_An_of_Pn"}
+]

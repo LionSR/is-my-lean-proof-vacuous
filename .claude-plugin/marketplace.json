@@ -1,0 +1,15 @@
+{
+  "name": "lean-vacuity-check",
+  "description": "Point an agent at a Lean repo and find out whether its headline theorem is real or vacuous",
+  "owner": {
+    "name": "texra-ai"
+  },
+  "plugins": [
+    {
+      "name": "lean-vacuity-check",
+      "description": "Detect vacuous Lean 4 proofs (fake P=NP and friends)",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

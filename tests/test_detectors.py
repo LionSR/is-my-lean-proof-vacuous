@@ -1,0 +1,205 @@
+"""Unit + end-to-end tests for the deterministic vacuity detectors."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from vacuity import scan_repo, Severity  # noqa: E402
+from vacuity.aliasing import analyze_declarations  # noqa: E402
+from vacuity.axioms import build_audit, classify, parse_print_axioms  # noqa: E402
+from vacuity.headline import claim_identifiers, find_headline_decls  # noqa: E402
+from vacuity.leanlex import parse_decls  # noqa: E402
+from vacuity.tokens import scan_tokens  # noqa: E402
+from vacuity.triviality import analyze_triviality  # noqa: E402
+
+
+def _rules(findings):
+    return {f.rule for f in findings}
+
+
+# --------------------------------------------------------------------------- #
+# parser
+# --------------------------------------------------------------------------- #
+def test_parse_theorem_binders_and_value():
+    src = "theorem foo (h : a = b) {n : Nat} : a = b := h\n"
+    [d] = parse_decls(src)
+    assert d.kind == "theorem" and d.name == "foo"
+    assert d.type_text.strip() == "a = b"
+    assert d.value_text.strip() == "h"
+    assert any(b.name == "h" for b in d.binders)
+
+
+def test_axiom_does_not_swallow_next_decl():
+    src = "axiom pnp : P = NP\ntheorem t (h : (0:Nat) = 1) : P = NP := by simp at h\n"
+    decls = parse_decls(src)
+    ax = next(d for d in decls if d.kind == "axiom")
+    assert ax.type_text.strip() == "P = NP"  # not bleeding into the theorem
+
+
+def test_comment_masking():
+    src = "-- theorem fake : sorry\ntheorem real : True := trivial\n"
+    decls = parse_decls(src)
+    assert len(decls) == 1 and decls[0].name == "real"
+    assert not scan_tokens(src)  # the commented sorry must not fire
+
+
+# --------------------------------------------------------------------------- #
+# tokens
+# --------------------------------------------------------------------------- #
+def test_sorry_and_admit():
+    assert "V1-sorry" in _rules(scan_tokens("theorem t : True := by sorry"))
+    assert "V1-admit" in _rules(scan_tokens("theorem t : True := by admit"))
+
+
+def test_native_decide_and_skipkernel():
+    assert "V2-native_decide" in _rules(scan_tokens("theorem t : 2=2 := by native_decide"))
+    f = scan_tokens("set_option debug.skipKernelTC true in\ntheorem t : 2+2=5 := by decide")
+    sk = [x for x in f if x.rule == "V-opt-debug.skipKernelTC"]
+    assert sk and sk[0].severity == Severity.CRITICAL
+
+
+def test_autoimplicit_flagged_but_not_unsound():
+    f = scan_tokens("set_option autoImplicit true\ntheorem t : True := trivial")
+    a = [x for x in f if x.rule == "V-opt-autoImplicit"]
+    assert a and a[0].category == "faithfulness"
+
+
+def test_decide_is_not_flagged():
+    # kernel-checked `decide` is sound; only native_decide is a hazard
+    assert "V2-native_decide" not in _rules(scan_tokens("theorem t : 2=2 := by decide"))
+
+
+# --------------------------------------------------------------------------- #
+# aliasing / trivial defs
+# --------------------------------------------------------------------------- #
+def test_alias_two_headline_terms():
+    decls = parse_decls("def P : Set Nat := {}\ndef NP := P\n")
+    f = analyze_declarations(decls, {"P", "NP"}, complexity_context=True)
+    assert "V4-alias" in _rules(f)
+
+
+def test_trivial_def_headline_is_critical():
+    decls = parse_decls("def P_equals_NP : Prop := True\n")
+    f = analyze_declarations(decls, {"P_equals_NP"}, complexity_context=False)
+    td = [x for x in f if x.rule == "V4-trivial-def"]
+    assert td and td[0].severity == Severity.CRITICAL
+
+
+def test_axiom_stating_goal_is_critical():
+    decls = parse_decls("axiom cheat : P = NP\n")
+    f = analyze_declarations(decls, {"P", "NP"}, complexity_context=True)
+    ax = [x for x in f if x.rule == "V2-axiom"]
+    assert ax and ax[0].severity == Severity.CRITICAL
+
+
+def test_point_P_not_flagged_without_complexity_context():
+    # `P` as a point must NOT be treated as a headline term
+    decls = parse_decls("def P : Real := 0\nabbrev Q := P\n")
+    f = analyze_declarations(decls, set(), complexity_context=False)
+    assert "V4-alias" not in _rules(f)  # no critical alias on an ordinary def
+
+
+# --------------------------------------------------------------------------- #
+# triviality
+# --------------------------------------------------------------------------- #
+def test_false_hypothesis():
+    decls = parse_decls("theorem t (h : (0:Nat) = 1) : P = NP := by simp at h\n")
+    f = analyze_triviality(decls, {"P", "NP"})
+    assert "V3-false-hyp" in _rules(f)
+
+
+def test_exact_hypothesis_assumes_goal():
+    decls = parse_decls("theorem circular (hg : P = NP) : P = NP := hg\n")
+    f = analyze_triviality(decls, {"P", "NP"})
+    eh = [x for x in f if x.rule == "V5-exact-hyp"]
+    assert eh and eh[0].severity == Severity.CRITICAL
+
+
+def test_reflexive_conclusion():
+    decls = parse_decls("theorem t (x : Nat) : x = x := rfl\n")
+    f = analyze_triviality(decls, set())
+    assert "V3-refl-concl" in _rules(f)
+
+
+def test_conclusion_shaped_hypothesis():
+    from vacuity.bridges import analyze_bridges
+    src = ("theorem adapter (h : ∃ m p, SolvesSAT m p Foo Bar) : "
+           "∃ m p, SolvesSAT m p Foo Bar := h\n")
+    decls = parse_decls(src)
+    f = analyze_triviality(decls, set()) + analyze_bridges(decls, set())
+    assert "V5-assumed-thesis" in _rules(f) or "V5-exact-hyp" in _rules(f)
+
+
+def test_bridge_named_and_assumed_direction():
+    from vacuity.bridges import analyze_bridges
+    src = ("theorem pnp (n : Nat) (hn : 5 ≤ n) "
+           "(bridge : SatSolvable n → PolyHierarchyCollapse n) : "
+           "PolyHierarchyCollapse n := bridge (by sorry)\n")
+    decls = parse_decls(src)
+    f = analyze_bridges(decls, {"PolyHierarchyCollapse"})
+    rules = _rules(f)
+    assert "V5-bridge-named" in rules or "V5-assumed-direction" in rules
+
+
+def test_content_in_hypotheses_trivial_conclusion():
+    from vacuity.bridges import analyze_bridges
+    src = "theorem main (key : ∀ x, HardProperty x) : True := trivial\n"
+    decls = parse_decls(src)
+    f = analyze_bridges(decls, set())
+    assert "V5-content-in-hyps" in _rules(f)
+
+
+# --------------------------------------------------------------------------- #
+# axiom-audit parsing
+# --------------------------------------------------------------------------- #
+def test_parse_print_axioms_sorry():
+    out = "'Foo.bar' depends on axioms: [propext, sorryAx, Classical.choice]"
+    parsed = parse_print_axioms(out)
+    assert parsed["Foo.bar"] == ["propext", "sorryAx", "Classical.choice"]
+    c = classify(parsed["Foo.bar"])
+    assert c["sorry"] == ["sorryAx"] and c["standard"]
+
+
+def test_parse_print_axioms_nodep():
+    out = "'X' does not depend on any axioms"
+    assert parse_print_axioms(out) == {"X": []}
+
+
+def test_build_audit_flags_sorry_and_custom():
+    audit = build_audit({"t": ["sorryAx"], "u": ["myAxiom"], "v": ["propext"]})
+    assert audit["any_sorry"] and audit["any_custom"]
+    assert audit["targets"]["v"]["clean"]
+
+
+# --------------------------------------------------------------------------- #
+# end-to-end verdicts
+# --------------------------------------------------------------------------- #
+def test_scan_vacuous_repo(tmp_path: Path):
+    (tmp_path / "M.lean").write_text(
+        "def NP : Set Nat := Set.univ\n"
+        "def P := NP\n"
+        "theorem p_equals_np : P = NP := rfl\n"
+    )
+    v = scan_repo(tmp_path, theorem_names=["p_equals_np"])
+    assert v.label == "VACUOUS"
+
+
+def test_scan_genuine_repo_is_clean(tmp_path: Path):
+    (tmp_path / "M.lean").write_text(
+        "theorem add_comm' (a b : Nat) : a + b = b + a := Nat.add_comm a b\n"
+        "theorem mul_one' (a : Nat) : a * 1 = a := Nat.mul_one a\n"
+    )
+    v = scan_repo(tmp_path)
+    assert v.label in ("NO-VACUITY-SIGNAL", "INCOMPLETE")
+    assert v.count(Severity.CRITICAL) == 0
+
+
+def test_scan_honest_sorry_is_incomplete(tmp_path: Path):
+    (tmp_path / "M.lean").write_text(
+        "theorem wip (a b : Nat) : a + b = b + a := by sorry\n"
+    )
+    v = scan_repo(tmp_path)
+    assert v.label == "INCOMPLETE"

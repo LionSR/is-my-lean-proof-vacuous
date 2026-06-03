@@ -1,0 +1,19 @@
+{
+  "name": "lean-vacuity-check",
+  "version": "0.1.0",
+  "description": "Detect vacuous Lean 4 proofs — formalizations that compile but don't establish what they claim (fake P=NP and friends)",
+  "author": {
+    "name": "Sirui Lu"
+  },
+  "repository": "https://github.com/texra-ai/is-my-lean-proof-vacuous",
+  "license": "MIT",
+  "keywords": ["lean4", "mathlib", "formal-verification", "proof-checking", "vacuity", "P=NP"],
+  "skills": "./skills/",
+  "prompts": "./prompts/",
+  "interface": {
+    "displayName": "Lean Vacuity Check",
+    "shortDescription": "Detect vacuous Lean proofs (fake P=NP and friends)",
+    "longDescription": "Point the agent at a Lean 4 repository and it reports whether the headline theorem is genuinely established or vacuous: a deterministic Layer-1 scan (forbidden tokens, custom axioms, definitional aliasing, trivial/unsatisfiable statements, bridge/extra-hypothesis smells) plus a kernel `#print axioms` audit, topped by an agent-driven faithfulness review of whether the statement is even the right one. Produces a professional LaTeX report.",
+    "category": "Developer Tools"
+  }
+}

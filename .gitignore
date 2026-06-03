@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local launch notes (not part of the published repo)
+PROMO.md
+
+# Lean build artifacts inside example/cloned repos
+**/.lake/
+**/lakefile.olean
+VacuityProbe.lean
+
+# Cloned third-party repos (large; reproduce via scripts/clone_flagship.sh)
+examples/external/
+
+# LaTeX build artifacts (keep .tex and .pdf)
+report/**/*.aux
+report/**/*.log
+report/**/*.out
+report/**/*.toc
+report/**/*.fls
+report/**/*.fdb_latexmk
+report/**/*.synctex.gz
+report/**/_minted*/
+report/**/*.bbl
+report/**/*.blg
+
+# Results scratch (keep curated ones explicitly with git add -f)
+results/*.tmp.json
+
+# macOS
+.DS_Store

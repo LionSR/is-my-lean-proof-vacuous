@@ -1,0 +1,21 @@
+{
+  "name": "lean-vacuity-check",
+  "interface": {
+    "displayName": "Lean Vacuity Check"
+  },
+  "plugins": [
+    {
+      "name": "lean-vacuity-check",
+      "version": "0.1.0",
+      "source": {
+        "source": "local",
+        "path": "../.."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
