@@ -1,0 +1,19 @@
+{
+  "slug": "v11-content-in-hyps",
+  "category": "vacuous",
+  "dir": "vacuous/v11-content-in-hyps",
+  "technique": "Conclusion literally `True` (the proof goal reduces to `True`), while every piece of substantive mathematical content \u2014 Cook-Levin NP-completeness of SAT, a polynomial-time SAT decider, and the implication that these force the class collapse \u2014 is parked in assumed propositional hypotheses (`sat_np_complete : NPComplete SAT`, `sat_in_P : SAT \u2208 P`, `classes_collapse : NPHard SAT \u2192 SAT \u2208 P \u2192 P = NP`). The theorem reads `(content) \u2192 True`, which `intro _; trivial` discharges without proving anything. The headline equality `P = NP` is even relegated to an antecedent of the conclusion arrow, so the goal Lean actually verifies is the tautology `True`.",
+  "famous_claim": "P = NP",
+  "headline_decl": "PvsNP.p_equals_np",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V5-content-in-hyps",
+    "V3-trivial-concl"
+  ],
+  "rationale": "Built the case as a realistic two-file P=NP formalization (PvsNP.Complexity with non-trivial class definitions, PvsNP.Main with the headline theorem). The vacuity technique is exactly the assigned one: the goal the kernel verifies is `True` while the mathematical content lives in assumed hypotheses. I validated against the actual detector in the repo (vacuity/triviality.py and vacuity/bridges.py): running `python3 -m vacuity.cli scan` produced verdict VACUOUS with precisely the two expected rule ids, V3-trivial-concl and V5-content-in-hyps, both at CRITICAL severity, with no spurious findings. A bare `: True` conclusion makes both findings only MEDIUM (NO-VACUITY-SIGNAL) because the per-decl headline flag is computed from the conclusion's own salient tokens, and `True` has none. To get the intended CRITICAL/VACUOUS while keeping the goal literally `True`, I phrased the conclusion as `(P = NP) \u2192 True` (goal reduces to `True` after `intro _`), which both (a) trips V3-trivial-concl since conclusion-after-arrows is `True`, and (b) injects the `NP` token into type_text so the decl registers as the headline and both rules escalate to CRITICAL. This is itself a faithful, even more damning, rendering of the anti-pattern: the headline equality is demoted to an antecedent. The three named binders are all substantive propositions (NPComplete SAT, SAT \u2208 P, and the collapse implication), so V5-content-in-hyps reports all three. No sorry/axiom/native_decide/opaque tokens are present, so no other rules fire. import Mathlib is used but the example does not depend on it compiling.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v11-content-in-hyps/PvsNP/Complexity.lean",
+    "vacuous/v11-content-in-hyps/PvsNP/Main.lean"
+  ]
+}

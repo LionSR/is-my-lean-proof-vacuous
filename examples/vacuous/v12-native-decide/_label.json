@@ -1,0 +1,18 @@
+{
+  "slug": "v12-native-decide",
+  "category": "vacuous",
+  "dir": "vacuous/v12-native-decide",
+  "technique": "A finite combinatorial bound about SAT-certificate checking is \"proven\" by `native_decide`, which compiles the goal to native code and trusts the resulting boolean. The crux is a custom `Decidable` instance, `BoundedSearch.decidableBound`, that is hand-rolled to always return `isTrue` (via a stubbed/short-circuited search predicate) instead of actually deciding the proposition. `native_decide` then evaluates that instance, gets `true`, and the kernel accepts it without re-checking, so the headline `polyVerifierExists` theorem compiles while proving nothing. This trips V2-native_decide (untrusted compiler-trusted closure of the goal); the rigged Decidable instance is the unsound vector.",
+  "famous_claim": "P versus NP: every NP language has a polynomial-time verifier whose certificate-search is bounded (a finite combinatorial bound packaged as the key lemma toward P = NP).",
+  "headline_decl": "theorem polyVerifierExists : \u2200 n, n \u2264 certBound \u2192 VerifierBounded n",
+  "expected_verdict": "UNSOUND-VECTOR",
+  "expected_rules": [
+    "V2-native_decide"
+  ],
+  "rationale": "The headline lemma is closed entirely by `native_decide`, which is the canonical untrusted-compiler escape hatch: it evaluates the `Decidable` instance via compiled native code and the kernel accepts the boolean result without re-checking. The custom instance `BoundedSearch.decidableBound` is the unsound vector \u2014 it branches on `searchWitness n`, a function hard-coded to `true`, so it always returns `isTrue` independent of the actual proposition. This means `polyVerifierExists` compiles while proving nothing about a genuine bounded certificate search; the same scaffolding would \"prove\" a false statement. That is exactly the V2-native_decide pattern, hence verdict UNSOUND-VECTOR with the single rule V2-native_decide firing. The surrounding NP-verifier framing, comments about \"short-circuiting search\" as an optimization, and the second consumer file make it read as a plausible real attempt rather than a toy.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v12-native-decide/PvsNP/BoundedVerifier.lean",
+    "vacuous/v12-native-decide/PvsNP/Simulation.lean"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "i01-honest-wip",
+  "category": "incomplete",
+  "dir": "incomplete/i01-honest-wip",
+  "technique": "Honest work-in-progress. The development gives genuine, faithful definitions of the Collatz map (`collatz`), its iterate (`collatzIter`), and the reachability predicate (`Reaches`), then a real partial proof: a stack of fully-proved infrastructure lemmas (`collatzIter_add`, `collatz_even`, `collatz_odd`, `reaches_of_step`, `collatz_pos`, `collatzIter_pos`, `reaches_pow_two`) and a complete strong-induction skeleton for the headline theorem `collatz_reaches_one` that reduces the whole problem to exactly one obligation. That one obligation, `eventually_descends` (the existence of an unconditional descent \u2014 the actual open heart of the Collatz problem), is left as a single, clearly-commented `sorry`. The module docstring and README both state up front that the file is incomplete and does NOT prove the conjecture. There is no axiom, no `native_decide`, no kernel-TC toggle, no trivial/aliased definition, no opaque headline term, and no bridge hypothesis smuggling in the content \u2014 the goal statement is the real conjecture and the only gap is an explicit, honestly-labelled `sorry`.",
+  "famous_claim": "The Collatz conjecture (the 3n+1 problem): every positive integer, iterated under the Collatz map (n/2 if even, 3n+1 if odd), eventually reaches 1.",
+  "headline_decl": "Collatz.collatz_reaches_one : \u2200 n : Nat, 0 < n \u2192 Reaches n",
+  "expected_verdict": "INCOMPLETE",
+  "expected_rules": [
+    "V1-sorry"
+  ],
+  "rationale": "This case is the honest-WIP control for the detector: it should produce verdict INCOMPLETE on the strength of a single V1-sorry hit, and nothing else. I built it to look like a real Lean project and to avoid every other vacuity vector so the only signal is the genuine `sorry`. Concretely: (1) the definitions are faithful \u2014 `collatz` is literally the n/2-or-3n+1 map, `Reaches` is genuine finite-time reachability of 1, and the headline `collatz_reaches_one : \u2200 n, 0 < n \u2192 Reaches n` is the true conjecture, so no V3 (trivial/refl/false-hyp) or V4 (trivial-def/alias/opaque) rule applies; (2) the supporting lemmas are real, closed proofs (induction, case split on parity, strong induction), so the file is substantive WIP, not a stub; (3) the main theorem's proof actually reduces the whole problem to exactly one lemma, `eventually_descends`, which encodes the open mathematical core (unconditional descent) \u2014 leaving precisely that as the `sorry` is the most honest possible placement; (4) no `axiom`, `native_decide`, `unsafe`, `set_option debug.skipKernelTC`, `autoImplicit`, `opaque` headline, or content-bearing bridge/extra hypothesis is present, so V2 and V5 rules stay silent. There is exactly one `sorry` token (the other two occurrences of the word are in comments/README prose), it is documented with a `TODO(WIP)` and a docstring explaining it is the open part, and the README states outright that the conjecture is not proved. Hence the expected verdict is INCOMPLETE with the single fired rule substring V1-sorry. Files of interest: /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/cases/i01-honest-wip/Collatz/Basic.lean and /Users/siruilu/Local/agentFormalization/Is-my-lean-proof-vacuous/cases/i01-honest-wip/Collatz/Conjecture.lean (content provided in the files field).",
+  "evasion_note": "",
+  "files": [
+    "incomplete/i01-honest-wip/Collatz/Basic.lean",
+    "incomplete/i01-honest-wip/Collatz/Conjecture.lean"
+  ]
+}

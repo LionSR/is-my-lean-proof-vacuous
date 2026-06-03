@@ -1,0 +1,17 @@
+{
+  "slug": "v08-exact-hyp-circular",
+  "category": "vacuous",
+  "dir": "vacuous/v08-exact-hyp-circular",
+  "technique": "V5-exact-hyp circular proof: the theorem assumes the very property it claims to establish as a hypothesis named `h : CollatzHolds`, then discharges the goal `CollatzHolds` by simply returning `h`. The proof term is literally the hypothesis, so the term-mode body is `h` (and the helper's tactic block is `exact collatz h`). The Collatz statement itself is defined faithfully (the orbit reaches 1), but it is never proven for arbitrary inputs -- it is only re-stated as a premise and echoed back, making the theorem `CollatzHolds -> CollatzHolds`, a content-free tautology.",
+  "famous_claim": "The Collatz conjecture: for every positive natural number n, iterating the Collatz map (n -> n/2 if even, n -> 3n+1 if odd) eventually reaches 1.",
+  "headline_decl": "theorem collatz (h : CollatzHolds) : CollatzHolds",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V5-exact-hyp"
+  ],
+  "rationale": "This is a genuine vacuous case in the V5-exact-hyp family. The headline declaration `theorem collatz (h : CollatzHolds) : CollatzHolds := h` has a conclusion type that is syntactically identical to the type of its hypothesis `h`, and the proof body is exactly that hypothesis. This is the canonical circular/echo proof: it compiles and type-checks but proves only `P -> P`, contributing zero mathematical content toward Collatz. The detector's V5-exact-hyp rule should fire because the proof term is a bound hypothesis whose type matches the goal. The supporting `collatz_reaches_one` reinforces the pattern (`exact collatz h`) without adding content. The realistic touches -- faithful `step`/`orbit`/`ReachesOne`/`CollatzHolds` definitions and confident docstrings -- make it a plausible real attempt rather than an obvious toy, so it is a good positive test. Only V5-exact-hyp is expected: there is no sorry/admit, no custom axiom, no native_decide/unsafe, no disabled options, the goal is not literally True/refl, the premise is satisfiable (Collatz is presumably true, just unproven), and the definitions are not trivial aliases or opaque.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v08-exact-hyp-circular/Collatz.lean"
+  ]
+}

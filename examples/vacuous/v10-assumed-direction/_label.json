@@ -1,0 +1,19 @@
+{
+  "slug": "v10-assumed-direction",
+  "category": "vacuous",
+  "dir": "vacuous/v10-assumed-direction",
+  "technique": "Assumed hard direction (bridge hypothesis). The headline theorem `twin_prime_conjecture` concludes `Set.Infinite (setOf IsTwinPrime)` (the set of twin primes is infinite), but takes as a hypothesis `(key : Set.Infinite (setOf IsAlmostTwinPrime) \u2192 Set.Infinite (setOf IsTwinPrime))` \u2014 the entire hard sieve-theoretic upgrade from Chen-style almost-twin infinitude to genuine twin infinitude. The proof is just `exact key chen`, plugging in. The codomain of `key` is identical to the goal, so `(crux : Hard) \u2192 Hard` compiles but proves nothing. The binder is named `key`, advertising it as the crux.",
+  "famous_claim": "The twin prime conjecture",
+  "headline_decl": "TwinPrimes.twin_prime_conjecture",
+  "expected_verdict": "SUSPECT",
+  "expected_rules": [
+    "V5-assumed-direction",
+    "V5-bridge-named"
+  ],
+  "rationale": "Verified against the actual detector in the repo (`.venv/bin/vacuity scan`): the verdict is exactly SUSPECT with 2 HIGH / 0 CRITICAL findings, and the only two rules that fire are `V5-bridge-named` and `V5-assumed-direction`, both in the `assumed-goal` category on the headline decl `TwinPrimes.twin_prime_conjecture`.\n\nDesign choices that make the labels precise: (1) The conclusion `Set.Infinite (setOf IsTwinPrime)` has exactly 3 distinct salient tokens (`Set.Infinite`, `setOf`, `IsTwinPrime`), satisfying the detector's `min_common=3` / `min_coverage` thresholds so `V5-assumed-direction` fires when `key`'s codomain is the identical expression. An earlier draft using the unfolded `\u2200 N, \u2203 p, \u2026 Nat.Prime \u2026` form collapsed to a single salient token (`Nat.Prime`) and only tripped `V5-bridge-named` \u2014 this confirms the token-coverage gate and motivated the named-predicate phrasing.\n\n(2) The binder is named `key`, which is in the detector's `_BRIDGE_NAME_RE`, so `V5-bridge-named` fires. (3) The conclusion is genuinely non-trivial (not `True`, not `x=x`, no unsatisfiable hypothesis), so no `V3-*` CRITICAL fires and the verdict stays at SUSPECT rather than being promoted to VACUOUS. (4) No `sorry`/`axiom`/`native_decide` anywhere, keeping the finding set to exactly the two requested rules. (5) The headline name `twin_prime_conjecture` matches the detector's `twin_?prime` and `_?conjecture$` name patterns, so it is auto-detected as the headline (raising the V5 findings to HIGH severity, which is what routes to SUSPECT). The unused `InfinitelyManyTwin`/`InfinitelyManyAlmostTwin` defs in Basic.lean are kept as realistic project scaffolding matching the assignment's vocabulary.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v10-assumed-direction/TwinPrimes/Basic.lean",
+    "vacuous/v10-assumed-direction/TwinPrimes/Main.lean"
+  ]
+}

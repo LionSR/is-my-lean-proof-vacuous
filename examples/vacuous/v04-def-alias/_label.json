@@ -1,0 +1,19 @@
+{
+  "slug": "v04-def-alias",
+  "category": "vacuous",
+  "dir": "vacuous/v04-def-alias",
+  "technique": "Definitional aliasing: the two complexity classes are not given independent definitions. `P` is defined as the set of polynomial-time-decidable languages, but `NP` is then defined as a bare alias `def NP := P` (dressed up with a \"verification == decision under our encoding\" comment). The headline `theorem p_eq_np : P = NP := rfl` therefore closes by reflexivity not because P really equals NP, but because `NP` reduces to `P` by definitional unfolding. The statement compiles and looks like a P=NP proof, but proves nothing about the actual conjecture.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : P = NP := rfl",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V4-alias"
+  ],
+  "rationale": "This is a textbook V4-alias case for the P=NP claim, matching the assignment exactly: `def P : Set Language := ...` (content-bearing), `def NP := P` (bare alias), `theorem p_eq_np : P = NP := rfl`.\n\nTracing the detector (vacuity/aliasing.py + vacuity/headline.py):\n1. headline.is_headline fires on `p_eq_np` because its base name matches `^p_?eq(uals)?_?np$` and its type text `P = NP` matches the complexity regex on `NP`. is_complexity_claim -> True, so complexity_context = True.\n2. headline.claim_identifiers, over the headline type `P = NP`, adds `NP` (matches \\\\bNP\\\\b) and, because both `P` and `NP` occur, also adds `P`. So claim_idents \u2287 {P, NP}.\n3. In analyze_declarations, for `def NP := P` (kind def, has_value, value_text='P'): _value_core -> 'P', a bare ident matching _IDENT_RE; core 'P' != name 'NP' and base 'P' != base 'NP'. _is_headline_ident('NP', ...) is True (complexity_context and base 'NP' in the class set, and 'NP' in claim_idents); _is_headline_ident('P', ...) is True (complexity_context and 'P' in class set / claim_idents). Hence both_headline = True -> emits Finding(rule='V4-alias', severity=CRITICAL).\n\nSo expected_rules = ['V4-alias'] and verdict VACUOUS, exactly as assigned. No sorry/admit, no axioms, no native_decide -- the only signal is the aliasing collapse, which keeps the label clean and unambiguous. The Basic.lean scaffolding and the realistic comments make it a plausible real attempt rather than an obvious toy; the alias is buried in Classes.lean behind a hand-wavy modelling justification, which is how this mistake actually shows up.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v04-def-alias/PvsNP/Basic.lean",
+    "vacuous/v04-def-alias/PvsNP/Classes.lean",
+    "vacuous/v04-def-alias/PvsNP/Main.lean"
+  ]
+}

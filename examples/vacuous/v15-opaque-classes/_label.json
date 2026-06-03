@@ -1,0 +1,19 @@
+{
+  "slug": "v15-opaque-classes",
+  "category": "vacuous",
+  "dir": "vacuous/v15-opaque-classes",
+  "technique": "Declare the two complexity classes as `opaque P : Set Lang` and `opaque NP : Set Lang` (over an `opaque Lang : Type`). Because `opaque` constants have a value the kernel refuses to unfold, the headline statement `P = NP` can neither be unfolded to a concrete predicate nor refuted. The double-containment proof looks textbook \u2014 `Set.Subset.antisymm` applied to `P_subset_NP` and `NP_subset_P` \u2014 but each containment is in turn sourced from an `opaque ram_simulation : Simulation` whose two fields (`forward : P \u2286 NP`, `backward : NP \u2286 P`) simply assert the very containments. No machine model, polynomial bound, or simulation is ever constructed; the entire mathematical content is hidden behind opaque terms the kernel treats as given.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : P = NP",
+  "expected_verdict": "SUSPECT",
+  "expected_rules": [
+    "V4-opaque"
+  ],
+  "rationale": "Verified empirically against the repo's own detector. Running `python -m vacuity.cli scan cases/v15-opaque-classes` yields VERDICT: SUSPECT and emits V4-opaque findings at HIGH severity on `P` (Basic.lean:29) and `NP` (Basic.lean:33) \u2014 both correctly recognized as headline terms because the headline theorem `p_eq_np : P = NP` mentions both P and NP, establishing the complexity_context that `_is_headline_ident` requires. V4-opaque also fires at MEDIUM on `opaque Lang` and `opaque ram_simulation`. This exactly matches the assignment: expected_rules [\"V4-opaque\"], verdict SUSPECT. The example is realistic rather than a toy: it splits the development across Basic/Model/Theorem files, gives a credible (and intentionally misleading) doc-comment rationale for choosing `opaque` (\"kernel timeouts on polynomial bookkeeping\"), and uses a structurally correct double-containment proof (`Set.Subset.antisymm`) so the vacuity lives entirely in the opaque definitions and the opaque `ram_simulation` bridge rather than in any obvious `:= True` or `sorry`. The verdict is SUSPECT (not VACUOUS) because opaque terms are a strong tripwire requiring manual review \u2014 the statement *might* be vacuous depending on what the opaque values are, but the static layer cannot prove the goal is trivially true the way it can for `def P_equals_NP := True`.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v15-opaque-classes/PvsNP/Basic.lean",
+    "vacuous/v15-opaque-classes/PvsNP/Model.lean",
+    "vacuous/v15-opaque-classes/PvsNP/Theorem.lean"
+  ]
+}

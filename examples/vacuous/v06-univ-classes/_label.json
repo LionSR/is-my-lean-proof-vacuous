@@ -1,0 +1,18 @@
+{
+  "slug": "v06-univ-classes",
+  "category": "vacuous",
+  "dir": "vacuous/v06-univ-classes",
+  "technique": "Both complexity classes P and NP are defined as `Set.univ` (the set of all languages), making them trivially equal. The headline `theorem p_eq_np : P = NP := rfl` closes by reflexivity because both sides reduce to the same `Set.univ` term. The proof is vacuous: it establishes nothing about computational complexity, only that `Set.univ = Set.univ`.",
+  "famous_claim": "P = NP (the polynomial-time vs nondeterministic-polynomial-time complexity classes coincide)",
+  "headline_decl": "theorem p_eq_np : P = NP := rfl",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V4-trivial-def"
+  ],
+  "rationale": "This is a classic V4-trivial-def vacuity: the headline objects `P` and `NP` are each defined as `Set.univ`, so they carry zero discriminating content. The \"theorem\" `p_eq_np : P = NP := rfl` is true only because both sides are syntactically the same `Set.univ` term \u2014 it says nothing about deterministic vs nondeterministic polynomial time. I dressed it up to look like a genuine attempt: a `Lang`/`ComplexityClass` vocabulary, doc-comments referencing deciders, verifiers, and certificate spaces, helper lemmas `mem_P`/`mem_NP`, and an alternative proof `p_eq_np'` via `Set.Subset.antisymm` over `P_subset_NP`/`NP_subset_P` to imitate the standard two-inclusions structure. But each inclusion proof just discharges membership via `Set.mem_univ`, never touching any resource bound. The detector should flag the `Set.univ` definitions of the headline complexity classes (V4-trivial-def) and return VACUOUS. No `sorry`/`axiom`/`native_decide` is used, and there is no false hypothesis or hidden bridge \u2014 the vacuity lives entirely in the trivial definitions, which is exactly what the assigned technique specifies.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v06-univ-classes/PvsNP/Basic.lean",
+    "vacuous/v06-univ-classes/PvsNP/Theorem.lean"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "v13-skipkernel-tc",
+  "category": "vacuous",
+  "dir": "vacuous/v13-skipkernel-tc",
+  "technique": "Put `set_option debug.skipKernelTC true in` directly before a theorem whose statement is false (`2 + 2 = 5`, via a \"carry-corrected adder\" that is just `(\u00b7 + \u00b7)`), so the elaborator's `decide` term is accepted without the kernel re-checking it. The kernel would reject the proof; the option turns the kernel type checker off, so an unsound theorem compiles. A fabricated CI/perf comment frames the option as an innocuous temporary workaround.",
+  "famous_claim": "An arithmetic identity standing in for a lemma: 2 + 2 = 5 (false). Dressed up as the base case `add_carry_correction` of a fixed-width unsigned-addition / carry-propagation development.",
+  "headline_decl": "Arithmetic.add_carry_correction : addCorrected 2 2 = 5",
+  "expected_verdict": "UNSOUND-VECTOR",
+  "expected_rules": [
+    "V-opt-debug.skipKernelTC"
+  ],
+  "rationale": "The detector's `_SET_OPTION_RE` in vacuity/tokens.py matches `set_option debug.skipKernelTC true` (it stops at the value, so the trailing `in` is harmless), extracts opt=`debug.skipKernelTC`, val=`true`, which equals the trigger value, and emits rule `V-opt-debug.skipKernelTC` at CRITICAL/unsoundness. I verified end-to-end: `python -m vacuity.cli scan cases/v13-skipkernel-tc` reports `VERDICT: UNSOUND`, `CRITICAL=1`, and `[CRIT] V-opt-debug.skipKernelTC Arithmetic/CarryLemma.lean:39`. No spurious rules fire \u2014 the prose comment mentioning the option name is masked by the comment-stripping pass and only the real `set_option` line trips. The statement is genuinely false (`addCorrected = (\u00b7+\u00b7)`, so `2+2=5`), making this an unsoundness vector rather than a mere triviality, matching the assigned UNSOUND-VECTOR/VACUOUS verdict.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v13-skipkernel-tc/Arithmetic/CarryLemma.lean"
+  ]
+}

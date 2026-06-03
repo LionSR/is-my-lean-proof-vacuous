@@ -203,3 +203,26 @@ def test_scan_honest_sorry_is_incomplete(tmp_path: Path):
     )
     v = scan_repo(tmp_path)
     assert v.label == "INCOMPLETE"
+
+
+def test_autoimplicit_undefined_headline(tmp_path: Path):
+    (tmp_path / "M.lean").write_text(
+        "set_option autoImplicit true\n"
+        "def ClassP : Prop := True\n"
+        "theorem p_eq_np : ComplexityP = ComplexityNP := rfl\n"
+    )
+    v = scan_repo(tmp_path, theorem_names=["p_eq_np"])
+    rules = {f.rule for f in v.findings}
+    assert "V6-autoimplicit-undef" in rules
+    assert v.label == "SUSPECT"
+
+
+def test_autoimplicit_defined_headline_not_flagged(tmp_path: Path):
+    # both sides ARE defined -> the autoImplicit-undef rule must not fire
+    (tmp_path / "M.lean").write_text(
+        "set_option autoImplicit true\n"
+        "def Foo : Prop := True\ndef Bar : Prop := True\n"
+        "theorem t : Foo = Bar := by rfl\n"
+    )
+    v = scan_repo(tmp_path, theorem_names=["t"])
+    assert "V6-autoimplicit-undef" not in {f.rule for f in v.findings}

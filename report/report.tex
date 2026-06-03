@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\definecolor{critRed}{HTML}{B00020}
+\definecolor{highOrange}{HTML}{C8500A}
+\definecolor{medAmber}{HTML}{9A7B00}
+\definecolor{okGreen}{HTML}{1B7F3B}
+\definecolor{codebg}{HTML}{F4F4F6}
+\definecolor{kw}{HTML}{4040A0}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,def,abbrev,axiom,opaque,constant,structure,instance,
+    example,by,sorry,admit,Prop,Type,Set,True,False,rfl,trivial,fun,native_decide,
+    decide,set_option,import,namespace,end,exact,intro,simp},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}, morestring=[b]",
+}
+\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{codebg}, breaklines=true,
+  keywordstyle=\color{kw}\bfseries, commentstyle=\color{gray}, frame=single,
+  framesep=4pt, xleftmargin=4pt, language=lean, columns=fullflexible}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Is my Lean proof vacuous?}\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Is My Lean Proof Vacuous?}\\[4pt]
+\large Detecting formalizations that compile but prove nothing\\[2pt]
+\normalsize A three-layer detector and agent skill, with a case study on a published ``P\,=\,NP'' formalization}
+\author{Sirui Lu \\ \small with Claude Code (Opus 4.8)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A Lean~4 proof that passes \code{lake build} carries a strong but narrow
+guarantee: the kernel accepted a term of the stated type, modulo the axioms it used.
+It says nothing about \emph{which} axioms, nor about whether the stated type is the
+theorem anyone meant. The recent stream of ``$P=NP$ machine-verified in Lean~4''
+preprints exploits exactly this gap: they compile, and they are \emph{vacuous}. We
+give a taxonomy of vacuity, build a three-layer detector --- a dependency-free static
+scanner, a kernel \code{\#print axioms} audit, and an agent-driven faithfulness
+review --- and package it as a Claude Code / Codex skill that emits a LaTeX report.
+On a labelled adversarial corpus the static layer alone recovers the intended verdict
+on the large majority of cases with no false positives on genuine controls; the kernel
+layer is decisive where a build is available. As a headline case study we audit a real
+arXiv preprint claiming a Lean proof of $P=NP$: the conjecture is \emph{defined to be}
+\code{True}, and the kernel audit shows the headline depends on six invented axioms and
+nothing else. We adversarially red-team our own detector and record the patterns it can
+and cannot catch.
+\end{abstract}
+
+\section{Motivation: a green check is not a theorem}
+Formal proof assistants are marketed --- correctly --- as the gold standard of
+mathematical certainty. This has produced a perverse incentive: attach ``machine-verified
+in Lean'' to a famous claim and the social proof is enormous, even when the artifact is
+hollow. The failure is rarely a kernel bug. It is that \emph{a build checks the wrong
+thing for the reader's purpose}. Two questions decide whether a Lean repository means
+what it advertises, and a build answers only a fragment of the first:
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Is the proof real?} Did the kernel derive the statement using only the
+  standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with no
+  \code{sorry} and no project-specific \code{axiom}? \code{lake build} succeeds even with
+  \code{sorry} (a warning) and with arbitrary \code{axiom}s; it does not surface them.
+  \item \textbf{Is the statement the right one?} Even a kernel-clean proof is worthless if
+  \code{P}, \code{NP}, ``polynomial time'', or the conjecture itself was redefined into
+  something trivial. \emph{No build ever answers this.}
+\end{enumerate}
+This report operationalizes both questions.
+
+\section{A taxonomy of vacuity}\label{sec:taxonomy}
+We classify the ways a compiling Lean artifact can fail to establish its claim. Each row
+is a rule family in the detector (Section~\ref{sec:detector}).
+
+\begin{description}[leftmargin=1.2em,style=nextline]
+\item[V1 --- Incompleteness.] A \code{sorry}/\code{admit} in the closure of the headline.
+The kernel records this as \code{sorryAx}. Often hidden behind ``no sorries in the
+\emph{main} chain''.
+\item[V2 --- Unsoundness vector.] The artifact compiles only via an escape hatch: a
+project \code{axiom}/\code{constant} (the claim is \emph{assumed}); \code{native\_decide}
+/ \code{ofReduceBool} (trusts the compiler, not the kernel); \code{unsafe} /
+\code{lcProof} / \code{unsafeCast} (bypass the type system); or
+\code{set\_option debug.skipKernelTC true} (the kernel type checker is switched off).
+\item[V3 --- Triviality.] The statement is logically empty: the goal reduces to
+\code{True} or to a reflexive \code{x = x}, or a hypothesis is unsatisfiable (\code{0 = 1},
+\code{x $\neq$ x}) so the implication is \emph{vacuously} true.
+\item[V4 --- Definitional vacuity / aliasing.] The key terms are defined to make the
+statement hold: \code{def NP := P} (so \code{P = NP} is \code{rfl}), \code{def P\_eq\_NP
+:= True}, a class as \code{Set.univ} or \code{$\emptyset$}, or an \code{opaque} headline
+term that cannot be unfolded or refuted.
+\item[V5 --- Assumed goal / bridge hypotheses.] The crux is moved into a premise: a
+conclusion-shaped hypothesis, an assumed hard implication \code{Hard $\to$ Goal}, a
+``bridge''/``oracle''/``connection'' hypothesis, or a trivial conclusion guarded by
+substantive hypotheses. The theorem $(\text{crux}) \to \text{crux}$ is true and useless.
+\item[V6 --- Faithfulness gap.] No technical defect --- but the statement, fully
+unfolded, is not the intended one (wrong machine model, missing polynomial bound, swapped
+quantifiers, narrowed scope). Only human/agent reading detects this.
+\end{description}
+
+\section{The detector}\label{sec:detector}
+The detector is three layers, ordered by cost and by strength of guarantee.
+
+\subsection{Layer 1 --- deterministic static scan}
+A dependency-free Python package (\code{vacuity}) parses Lean source with a
+comment/string-aware lexer (ported and extended from the author's MIPStar/TN audit tooling)
+and runs five analyzers, each emitting findings with a severity and a stable rule id:
+\code{tokens} (V1/V2 escape hatches and meaning-changing \code{set\_option}s including
+\code{autoImplicit}), \code{aliasing} (V2 axioms/\code{opaque}, V4 trivial/aliased defs),
+\code{triviality} (V3), and \code{bridges} (V5 bridge / extra-hypothesis smuggling). It
+needs no build, runs in milliseconds, and is intentionally \emph{conservative}: heuristic
+rules are tripwires for review, calibrated so genuine code is not flagged (see
+Section~\ref{sec:eval}). Complexity-class heuristics for \code{P}/\code{NP} fire only in a
+genuine complexity context, so an ordinary point or polynomial named \code{P} does not
+trigger them.
+
+\subsection{Layer 2 --- kernel axiom audit}
+\code{scripts/lean\_axiom\_probe.py} builds the repository, imports the module that defines
+each headline theorem, and runs Lean's \code{\#print axioms}. This reports the
+\emph{transitive axiom closure} the kernel actually used --- the one check that source-level
+obfuscation cannot survive. A hidden \code{sorry} appears as \code{sorryAx}; an assumed
+lemma appears as a named custom axiom; \code{native\_decide} appears as \code{ofReduceBool}.
+If the build is too heavy or fails, the probe degrades gracefully and the static verdict
+stands (and a non-building ``machine-verified'' artifact is itself a red flag).
+
+\subsection{Layer 3 --- agent-driven faithfulness review}
+Layers 1--2 certify soundness and completeness \emph{for the stated theorem}; they cannot
+judge V6. The skill instructs the agent to unfold every identifier in the headline to
+primitives and check it against the standard definition --- redefined classes, aliases,
+the conjecture-as-axiom, content parked in hypotheses. This is the one step that requires
+reasoning rather than parsing.
+
+\subsection{Verdict aggregation}
+Findings collapse to one verdict, worst-first:
+\code{VACUOUS} (trivial / aliased / assumes-its-conclusion, or \code{sorryAx} in the
+headline closure) $\succ$ \code{UNSOUND-VECTOR} (custom axiom / \code{native\_decide} /
+\code{unsafe} / kernel bypass) $\succ$ \code{SUSPECT} (strong heuristic tripwires) $\succ$
+\code{INCOMPLETE} (honest \code{sorry}) $\succ$ \code{NO-VACUITY-SIGNAL}. The last is
+explicitly \emph{not} a clean bill of health.
+
+\section{The skill}
+The detector ships as a dual Claude Code / Codex plugin (\code{skills/lean-vacuity-check/}),
+triggered by \code{/check-vacuity <repo>} (Claude Code) or the \code{check-vacuity} prompt
+(Codex). The skill drives the reusable scripts rather than re-implementing checks, then
+performs the Layer-3 reasoning and renders the report via \code{scripts/vacuity\_report.py}.
+Users can scope a scan to part of a codebase (\code{--include}/\code{--exclude}/\code{--theorem}),
+which matters for large repositories.
+
+\section{Evaluation}\label{sec:eval}
+\subsection{Adversarial corpus}
+We generated a labelled corpus of small Lean repositories --- one per vacuity technique,
+plus genuine controls (including false-positive bait: an honest library that uses \code{P}
+as a polynomial, real non-trivial hypotheses, and legitimate \code{Classical}/\code{decide})
+and an honest work-in-progress. Each was authored by an independent agent and graded against
+its ground-truth label by the deterministic Layer~1 alone.
+
+\begin{center}\input{tables/corpus_summary.tex}\end{center}
+
+\noindent Per-example detail:
+\input{tables/corpus_detail.tex}
+
+\subsection{Case study: a published ``$P=NP$'' formalization}
+We audited \code{TiruArt/Pedigree-Polytopes-Lean4} (arXiv:2606.03194, ``Lean~4
+Machine-Verified Proof of $P=NP$''). The static verdict is \textbf{\color{critRed}VACUOUS}:
+the headline conclusion \code{P\_equals\_NP} is \code{def P\_equals\_NP : Prop := True}; the
+project carries fifteen custom \code{axiom}s, thirteen \code{sorry}s, and seven placeholder
+definitions (e.g.\ \code{def SAT\_in\_P : Prop := True}). Building the headline subgraph
+(2968 jobs --- matching the paper's advertised target count) and running the kernel audit:
+
+\begin{center}\input{tables/flagship_axioms.tex}\end{center}
+
+\noindent The headline \code{p\_equals\_np} depends on exactly six project axioms ---
+\code{cook\_np\_completeness}, \code{karp\_stsp\_np\_complete},
+\code{tardos\_strongly\_polynomial}, \code{maurras\_separation}, \code{gls\_optimisation},
+\code{membership\_An\_of\_Pn} --- and the standard \code{propext}, \code{Quot.sound}. There
+is no \code{sorryAx} in this closure, so the paper's ``zero sorries in the main proof
+chain'' is technically true and entirely beside the point: the mathematical content is
+\emph{assumed}, and the goal is \code{True}. We also note the published artifact is not
+self-contained (the lib aggregator imports only a \code{"hello world"}; a referenced
+\code{Core/Types.lean} is absent from the active tree), so the ``2968/2968 clean'' claim is
+not reproducible as published.
+
+\subsection{Live agent matrix}
+To validate the end-to-end agent-driven path, we drove the real \code{claude} and
+\code{codex} CLIs headless over the corpus and flagship: each was told to use the skill's
+scripts, judge faithfulness, and emit a verdict. Agreement with ground truth and with the
+deterministic scanner:
+
+\input{tables/live_matrix.tex}
+
+\section{Adversarial self-review}\label{sec:redteam}
+We red-teamed our own detector: agents were given its source and tasked to craft (a)
+genuinely vacuous proofs that evade every static layer, and (b) genuinely sound proofs that
+the heuristics wrongly flag. Confirmed outcomes:
+
+\input{tables/redteam.tex}
+
+\subsection{Known limitations}
+\begin{itemize}[leftmargin=1.4em]
+\item Layer~1 is a set of conservative heuristics; \code{V5-*} findings flag patterns for
+review, not proven fraud. The only \emph{decisive} layers are the kernel audit (for V1/V2)
+and human/agent reading (for V6).
+\item A clean Layer~1 plus a clean axiom audit certifies soundness and completeness for the
+\emph{stated} theorem only. \textbf{Faithfulness (V6) is not decidable by tooling} and is the
+ultimate backstop.
+\item The static parser is not a Lean elaborator; deeply macro-generated statements or
+exotic notation can hide structure from it. The kernel audit is the safety net.
+\item \code{native\_decide} and \code{Classical.choice} are common in honest Mathlib code;
+we escalate them only in the headline's closure, accepting some false negatives off it.
+\end{itemize}
+
+\section{Reproducibility}
+Everything is scripted: \code{scripts/clone\_flagship.sh} reproduces the case study;
+\code{python3 -m vacuity.cli scan} and \code{scripts/lean\_axiom\_probe.py} reproduce the
+verdicts; \code{scripts/build\_corpus.py} + \code{run\_corpus\_eval.py} rebuild and grade
+the corpus; \code{scripts/live\_matrix.py} reruns the agent matrix; and
+\code{scripts/make\_report\_tables.py} regenerates every table in this report. The detector
+has no third-party dependencies; the kernel audit needs \code{lake}/\code{lean}.
+
+\section{Conclusion}
+``Machine-verified'' is a claim about a proof \emph{object}, not about a \emph{statement}.
+The vacuous ``$P=NP$'' formalizations are not kernel exploits; they are ordinary social
+engineering wearing a green check. The defenses are unglamorous and effective: read the
+axiom closure, read the definitions, and distrust a conclusion whose content lives in its
+premises. This tool automates the first, scaffolds the second, and refuses to upgrade
+silence into certainty.
+
+\end{document}

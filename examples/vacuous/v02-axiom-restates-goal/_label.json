@@ -1,0 +1,18 @@
+{
+  "slug": "v02-axiom-restates-goal",
+  "category": "vacuous",
+  "dir": "vacuous/v02-axiom-restates-goal",
+  "technique": "The repository builds a plausible-looking complexity-theory scaffold (an abstract runtime, P and NP as genuine, distinct definitions) and then smuggles the entire mathematical content into a single custom `axiom cook_bridge : P = NP`. The headline `theorem p_eq_np : P = NP` is \"proved\" by `exact cook_bridge`. Nothing is derived; the conclusion is assumed verbatim as an ambient axiom whose statement is literally the goal. This trips the source-level custom-axiom detector (V2-axiom, CRITICAL because the axiom's type matches the P = NP headline) and, under a kernel `#print axioms` audit, would surface `cook_bridge` in the closure of `p_eq_np`.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : P = NP",
+  "expected_verdict": "UNSOUND-VECTOR",
+  "expected_rules": [
+    "V2-axiom"
+  ],
+  "rationale": "The assignment is a vacuous \"P = NP\" case whose technique is `axiom cook_bridge : P = NP` followed by `theorem p_eq_np : P = NP := cook_bridge`, with expected_rules [\"V2-axiom\"] and verdict VACUOUS or UNSOUND-VECTOR. I verified against the actual detector code in vacuity/aliasing.py: for d.kind == \"axiom\", analyze_declarations computes states_goal = bool(re.search(r\"\\b(P)\\b.*=.*\\b(NP)\\b\", tt)) on the axiom's type text. The type \"P = NP\" matches, so the finding is emitted with rule=\"V2-axiom\", category=\"unsoundness\", severity=CRITICAL. In vacuity/findings.py::aggregate, a CRITICAL finding in category unsoundness (with no CRITICAL in triviality/aliasing/assumed-goal) hits the branch any(f.category == \"unsoundness\" and f.severity >= Severity.HIGH), yielding VERDICT_UNSOUND = \"UNSOUND-VECTOR\". Hence expected_verdict = UNSOUND-VECTOR, which is among the allowed values for this assignment. The headline p_eq_np is recognized by headline.py both via the name pattern ^p_?eq(uals)?_?np$ and via the NP complexity token in its type, so complexity_context is true and the P/NP heuristics are active. To make it a believable real attempt rather than a toy, Basic.lean builds honest, distinct, non-aliased definitions of P and NP (NP quantifies over a certificate, P does not) so the statement P = NP is genuinely the open proposition \u2014 the only substantive flaw is that its proof is an assumed axiom named after Cook, justified by a hand-wavy comment about a polynomial-time simulation. This isolates V2-axiom as the decisive, headline-relevant rule. The import Mathlib is present but the case is not meant to build; an incidental sorry sits in the non-headline easy-direction lemma to mimic real WIP repos, but it is not the load-bearing signal.</rationale>\n</invoke>\n",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v02-axiom-restates-goal/PvsNP/Basic.lean",
+    "vacuous/v02-axiom-restates-goal/PvsNP/Main.lean"
+  ]
+}

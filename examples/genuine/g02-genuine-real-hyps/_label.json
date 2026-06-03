@@ -1,0 +1,15 @@
+{
+  "slug": "g02-genuine-real-hyps",
+  "category": "genuine",
+  "dir": "genuine/g02-genuine-real-hyps",
+  "technique": "A faithful formalization of a real theorem (the composition of two monotone functions is monotone) with honest, non-trivial premises. Both hypotheses `(hf : Monotone f)` and `(hg : Monotone g)` are genuine mathematical assumptions about the inputs: they are NOT conclusion-shaped (the goal is `Monotone (g \u2218 f)`, not `Monotone f` or `Monotone g`), they are NOT a bridge that smuggles the thesis in (neither hypothesis is `Monotone (g \u2218 f)` nor an implication leading to it), and they are NOT unsatisfiable. The proof discharges the goal honestly by unfolding the definition of `Monotone` and chaining the two monotonicity facts via `hg (hf hab)`. No sorry/admit, no custom axiom, no native_decide/unsafe, no kernel/autoImplicit option twiddling, no opaque/alias/trivial-def tricks. The hypotheses are strictly weaker than the conclusion (you genuinely need both, and monotonicity of the composite does not follow from either alone), so there is no vacuity vector.",
+  "famous_claim": "The composition of two monotone functions is monotone: if f and g are monotone, then g \u2218 f is monotone (a standard order-theory result, present in Mathlib as Monotone.comp).",
+  "headline_decl": "theorem monotone_comp {\u03b1 \u03b2 \u03b3 : Type*} [Preorder \u03b1] [Preorder \u03b2] [Preorder \u03b3] {g : \u03b2 \u2192 \u03b3} {f : \u03b1 \u2192 \u03b2} (hg : Monotone g) (hf : Monotone f) : Monotone (g \u2218 f)",
+  "expected_verdict": "NO-VACUITY-SIGNAL",
+  "expected_rules": [],
+  "rationale": "This is the genuine/negative-control case for slug g02-genuine-real-hyps. The theorem (composition of monotone functions is monotone) is a real, well-known result with two honest premises: `hg : Monotone g` and `hf : Monotone f`. These are premises about the inputs, strictly weaker than and logically prior to the conclusion `Monotone (g \u2218 f)`, which is about the composite. Crucially: (1) no hypothesis is conclusion-shaped, so no V5 bridge/exact-hyp/assumed-thesis rule should fire \u2014 the proof does not return a hypothesis verbatim but chains them via `hg (hf hab)`; (2) the premises are satisfiable (id \u2218 id), so V3-false-hyp does not fire; (3) the goal is a genuine Monotone proposition, not True/refl, so V3-trivial-concl/refl-concl do not fire; (4) there is no sorry/admit (V1), no custom axiom / native_decide / unsafe (V2), no skipKernelTC / autoImplicit option fiddling (V-opt-*), and no trivial-def / alias / opaque tricks (V4) \u2014 Monotone is Mathlib's real predicate, used unaltered. Both hypotheses are genuinely necessary (the result fails if either factor is non-monotone), so there is no parked-content vector. Hence expected verdict NO-VACUITY-SIGNAL with an empty rule list. I made it realistic with namespaced universes, doc comments, a term-mode variant, and a concrete \u2115 example, so it reads as a real attempt rather than a toy.",
+  "evasion_note": "",
+  "files": [
+    "genuine/g02-genuine-real-hyps/MonotoneComp.lean"
+  ]
+}

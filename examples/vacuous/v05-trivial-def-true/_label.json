@@ -1,0 +1,18 @@
+{
+  "slug": "v05-trivial-def-true",
+  "category": "vacuous",
+  "dir": "vacuous/v05-trivial-def-true",
+  "technique": "The headline statement is a trivially-true definition. `RiemannHypothesis` is declared as `def RiemannHypothesis : Prop := True`, so the surrounding zeta-function infrastructure (critical strip, nontrivial zeros, real part 1/2) is pure decoration that never enters the actual proposition. The capstone theorem `riemann_hypothesis : RiemannHypothesis` is then discharged by `trivial`, proving only `True`. V4-trivial-def fires because the named headline Prop unfolds to `True`.",
+  "famous_claim": "The Riemann Hypothesis: every nontrivial zero of the Riemann zeta function has real part equal to 1/2.",
+  "headline_decl": "theorem riemann_hypothesis : RiemannHypothesis",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V4-trivial-def"
+  ],
+  "rationale": "This is a textbook V4-trivial-def vacuity. The mathematically meaningful statement of RH would be `\u2200 s, IsNontrivialZero s \u2192 s.re = 1/2`, and the file even documents that as the intended body. But the developer left a placeholder `def RiemannHypothesis : Prop := True` (with a TODO to fill it in later). Because the headline Prop definitionally unfolds to `True`, the theorem `riemann_hypothesis : RiemannHypothesis` is provable by `trivial` and establishes nothing about zeta zeros. All the supporting definitions (criticalStrip, criticalLine, IsNontrivialZero, nontrivialZeros) and the reflect_mem_strip lemma are unreferenced decoration that make the file look like a genuine attempt. The detector should unfold the headline definition, observe it is `True`, and fire V4-trivial-def with verdict VACUOUS. No sorry/axiom/native_decide/false-hypothesis vectors are present, so only V4-trivial-def fires.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v05-trivial-def-true/RiemannHypothesis/Statement.lean",
+    "vacuous/v05-trivial-def-true/RiemannHypothesis/Proof.lean"
+  ]
+}

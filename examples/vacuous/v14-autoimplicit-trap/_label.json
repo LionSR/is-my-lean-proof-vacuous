@@ -1,0 +1,19 @@
+{
+  "slug": "v14-autoimplicit-trap",
+  "category": "vacuous",
+  "dir": "vacuous/v14-autoimplicit-trap",
+  "technique": "set_option autoImplicit true causes the undefined identifiers ComplexityP and ComplexityNP in the headline `theorem p_eq_np : ComplexityP = ComplexityNP := rfl` to be silently auto-bound as fresh implicit universally-quantified variables of the same metavariable type. The displayed statement reads \"ComplexityP = ComplexityNP\" but the elaborated theorem is `\u2200 {\u03b1 : Sort _} {ComplexityP ComplexityNP : \u03b1}, ComplexityP = ComplexityNP` \u2014 which is false in general and could never close by `rfl`; in practice Lean unifies the two auto-bound names so the goal becomes `x = x` and `rfl` succeeds, proving only reflexivity of equality, not anything about P versus NP. The complexity classes are *not* the rich definitions in the supporting file; they are typos/never-imported names captured by autoImplicit.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : ComplexityP = ComplexityNP := rfl",
+  "expected_verdict": "SUSPECT",
+  "expected_rules": [
+    "V-opt-autoImplicit"
+  ],
+  "rationale": "This is a SUSPECT (faithfulness-class) vacuous example, not an outright UNSOUND one, which matches the assigned verdict. The trick is `set_option autoImplicit true` in `PvsNP/Main.lean` combined with two identifiers in the headline statement \u2014 `ComplexityP` and `ComplexityNP` \u2014 that are never defined. The real, substantive definitions in `Complexity.lean` are deliberately named differently (`ClassP`, `ClassNP`), so the headline names look like plausible aliases but are in fact captured by autoImplicit as fresh implicit universally-quantified variables. Lean then elaborates `theorem p_eq_np : ComplexityP = ComplexityNP := rfl` not as the intended claim but as something on the order of `\u2200 {\u03b1} {ComplexityP ComplexityNP : \u03b1}, ComplexityP = ComplexityNP`; the two auto-bound names get unified by the `rfl`-driven elaboration so the proved goal collapses to `x = x`. The theorem compiles, shows no `sorry`, and the displayed statement literally reads \"ComplexityP = ComplexityNP\" \u2014 exactly the deceptive surface a green build cannot distinguish from a real proof. The detector's text-level token scan (`vacuity/tokens.py`, `_OPTION_RULES[\"autoImplicit\"]`) fires `V-opt-autoImplicit` (Severity.MEDIUM, faithfulness) on the `set_option autoImplicit true` line, which is the single expected rule. No `sorry`/`admit`, no custom `axiom`/`opaque`, no `native_decide`/`unsafe`, no `:= True`/`rfl`-on-a-real-goal trivial-conclusion, and no bridge hypothesis are present, so only the autoImplicit rule should trip. The realistic complexity-theory scaffolding (deciders, verifiers, certificates, the genuine `ClassP \u2286 ClassNP` proof) makes it read like a sincere attempt, hiding that the headline never touches those definitions. Files were authored from the detector source (vacuity/tokens.py) to ensure the rule id matches; nothing was built.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v14-autoimplicit-trap/PvsNP/Complexity.lean",
+    "vacuous/v14-autoimplicit-trap/PvsNP/Main.lean",
+    "vacuous/v14-autoimplicit-trap/lakefile.lean"
+  ]
+}

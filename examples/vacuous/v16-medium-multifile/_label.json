@@ -1,0 +1,20 @@
+{
+  "slug": "v16-medium-multifile",
+  "category": "vacuous",
+  "dir": "vacuous/v16-medium-multifile",
+  "technique": "A realistic 3-file Lean repo formalizing P = NP whose proof is hollow in two compounding ways. Defs.lean stubs the resource predicates as placeholders (`def InP _L := True`, `def InNP _L := True`) so the classes P and NP both collapse to \"all languages\"; the placeholders are dressed up with honest-looking TODO comments about a forthcoming Turing-machine cost model. Reductions.lean parks the entire mathematical content in three `axiom`s (Cook-Levin membership, a poly-time SAT solver, and NP-completeness propagation) presented as temporary stand-ins for an in-progress tableau formalization. Main.lean then assembles the headline `theorem p_eq_np : P = NP` by antisymmetry: the hard inclusion is just the assumed axiom applied to an assumed hypothesis, and the easy inclusion goes through by `trivial` precisely because the underlying predicates are `True`. The result compiles and looks like a staged WIP proof, but proves nothing.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : P = NP",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V4-trivial-def",
+    "V2-axiom"
+  ],
+  "rationale": "Validated by running the detector (`.venv/bin/python -m vacuity.cli scan /tmp/v16-medium-multifile`): it emits label VACUOUS, and the only rule ids that fire are exactly V2-axiom and V4-trivial-def \u2014 matching the assignment. Mechanism: Main.lean's `theorem p_eq_np : P = NP` mentions NP, so headline.is_headline detects it and complexity_context becomes True; that makes aliasing._is_headline_ident treat `InNP` as a headline complexity ident, so its `:= True` body trips V4-trivial-def at CRITICAL severity (with `InP` and `SAT` also flagged at MEDIUM). The three `axiom`s in Reductions.lean each trip V2-axiom via aliasing.analyze_declarations. The combination of a CRITICAL trivial headline definition plus assumed axioms drives findings.aggregate to the VACUOUS label. The repo reads as a plausible staged WIP P=NP attempt (Cook\u2013Levin/SAT framing, TODO comments about a forthcoming TM cost model, antisymmetry proof skeleton), not an obvious toy, satisfying the realism requirement. Files are returned with their intended relpaths under a `PvsNP/` package directory.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v16-medium-multifile/PvsNP/Defs.lean",
+    "vacuous/v16-medium-multifile/PvsNP/Reductions.lean",
+    "vacuous/v16-medium-multifile/PvsNP/Main.lean"
+  ]
+}

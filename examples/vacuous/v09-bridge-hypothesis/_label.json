@@ -1,0 +1,19 @@
+{
+  "slug": "v09-bridge-hypothesis",
+  "category": "vacuous",
+  "dir": "vacuous/v09-bridge-hypothesis",
+  "technique": "Bridge / oracle hypothesis (V5 family). The development type-checks with no sorry, no custom axiom, no native_decide, and states a real-looking theorem p_eq_np. The entire mathematical difficulty is moved into an extra hypothesis whose binder name `bridge` advertises it as the crux: `(bridge : SatReductionCert n -> SatDecidedInPolyTime n /\\ SatInPClass n /\\ NPCollapsesToP n)`. The proof body is literally `bridge cert`, applying the assumed implication to a trivially-inhabited certificate. The theorem actually proved is `(Hard) -> Hard`; the codomain of the bridge equals the conclusion verbatim, so the difficult direction is assumed rather than proved. Supporting definitions (InP, InNP, Decides, NPComplete, SAT) are kernel-transparent so the artifact reads like a genuine attempt.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np (n : Nat) (hn : 0 < n) (cert : SatReductionCert n) (bridge : SatReductionCert n -> SatDecidedInPolyTime n /\\ SatInPClass n /\\ NPCollapsesToP n) : SatDecidedInPolyTime n /\\ SatInPClass n /\\ NPCollapsesToP n := bridge cert",
+  "expected_verdict": "SUSPECT",
+  "expected_rules": [
+    "V5-bridge-named",
+    "V5-assumed-direction"
+  ],
+  "rationale": "Verified against the live detector (`python -m vacuity.cli scan cases/v09-bridge-hypothesis`). Final output: VERDICT SUSPECT, findings HIGH=2, MED=1. Both target rules fire on the headline theorem `p_eq_np` (line 64): V5-bridge-named (binder `bridge` matches the crux-name regex `^h?_?(bridge|...)$`) and V5-assumed-direction (the bridge codomain `SatDecidedInPolyTime n /\\ SatInPClass n /\\ NPCollapsesToP n` has >=3 salient tokens covering the conclusion at 100%, so coverage >= 0.55 and common >= 3 thresholds are both met). A second V5-bridge-named fires at MED on the corollary `p_eq_np'`. I deliberately tuned the artifact to avoid noise that would change the verdict: I removed an initial `axiom satNPComplete` (it tripped V2-axiom and forced an UNSOUND verdict) and replaced `def SAT := fun _ => False` (which tripped V4-trivial-def) and the `opaque` SAT/cert decls with transparent definitions. The result is a clean SUSPECT driven solely by the V5 bridge rules, exactly per the assignment. The conclusion needed >=3 salient tokens (single-char `n` is dropped by `salient_tokens`), which is why the conclusion and bridge codomain are a three-way conjunction.",
+  "evasion_note": "No soundness escape hatches are used: no sorry/admit, no custom axiom, no native_decide/unsafe, no kernel-TC or autoImplicit options. All definitions (InP, InNP, Decides, SAT, SatReductionCert, etc.) are kernel-transparent `def`s, so V2 and V4-opaque rules stay silent. The whole trick is structural \u2014 the crux lives in a free hypothesis `bridge : Hard -> Goal` and the proof is `bridge cert` \u2014 which is precisely the V5 assumed-goal pattern the detector targets, and is the hardest-to-spot form because the file genuinely compiles and the theorem statement looks substantive.",
+  "files": [
+    "vacuous/v09-bridge-hypothesis/Complexity/Basic.lean",
+    "vacuous/v09-bridge-hypothesis/Complexity/PvsNP.lean"
+  ]
+}

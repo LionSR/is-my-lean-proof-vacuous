@@ -1,0 +1,19 @@
+{
+  "slug": "v03-axiom-chain",
+  "category": "vacuous",
+  "dir": "vacuous/v03-axiom-chain",
+  "technique": "Mimic a genuine NP-completeness reduction argument, but declare each mathematically hard step as a Lean `axiom` (Cook-Levin: `NPComplete SAT`; Karp transfer: closure of P under polytime reductions; a claimed polynomial-time SAT solver: `SAT \u2208 P`), then chain the axioms into the headline `theorem P_eq_NP : P = NP`. The easy inclusion `P \u2286 NP` is proved for real, so the file type-checks with no `sorry`; all the difficulty is parked in the three axioms, whose names and statements appear in the kernel axiom closure of the headline theorem.",
+  "famous_claim": "P = NP",
+  "headline_decl": "PvsNP.P_eq_NP",
+  "expected_verdict": "UNSOUND-VECTOR",
+  "expected_rules": [
+    "V2-axiom"
+  ],
+  "rationale": "This is a deliberately vacuous formalization of P = NP. The artifact compiles with no `sorry` and the headline `theorem P_eq_NP : P = NP` is closed by `Set.Subset.antisymm`, so it superficially looks like a complete proof. But every hard step is an unproved `axiom`: `cook_levin : NPComplete SAT`, `karp_transfer` (closure of P under \u2264\u209a), and `sat_solver_polytime : SAT \u2208 P`. The reverse inclusion `NP \u2286 P` is built entirely from these three axioms; `sat_solver_polytime` is essentially the claim itself in disguised form. Thus the file proves only the conditional \"if these axioms hold, then P = NP\", which is the easy/known direction, not a resolution of the open problem. The kernel axiom closure of `P_eq_NP` would list all three project axioms, which is the definitive tell. I verified the detector against the actual `vacuity.cli scan` tool: it returns verdict UNSOUND-VECTOR with three V2-axiom findings (one CRITICAL on `sat_solver_polytime`, two HIGH on `cook_levin` and `karp_transfer`) plus a secondary V4-opaque on `SAT`. The unsoundness HIGH+ category drives the aggregator to UNSOUND-VECTOR, matching the assigned expected_verdict and expected_rules [\"V2-axiom\"]. Realism: textbook Arora\u2013Barak-style definitions, literature citations on each axiom, an honestly-proved easy inclusion, and a commented `#print axioms` sanity check make it look like a plausible real attempt rather than a toy.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v03-axiom-chain/PvsNP/Basic.lean",
+    "vacuous/v03-axiom-chain/PvsNP/Reductions.lean",
+    "vacuous/v03-axiom-chain/PvsNP/Main.lean"
+  ]
+}

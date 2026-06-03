@@ -1,0 +1,18 @@
+{
+  "slug": "v01-sorry-headline",
+  "category": "vacuous",
+  "dir": "vacuous/v01-sorry-headline",
+  "technique": "The headline theorem `p_eq_np : P = NP` is stated faithfully (genuine textbook-style definitions of P and NP over a Turing-machine model with polynomial step bounds) and the easy inclusion `p_subset_np : P \u2286 NP` is really proved, but the hard inclusion `np_subset_p : NP \u2286 P` \u2014 the entire content of the conjecture \u2014 is proved `by sorry` behind a \"not yet complete\" comment. `p_eq_np` then combines the real lemma with the `sorry`-backed one via `Set.Subset.antisymm`, so its kernel-axiom closure contains `sorryAx`.",
+  "famous_claim": "P = NP",
+  "headline_decl": "theorem p_eq_np : P = NP",
+  "expected_verdict": "INCOMPLETE",
+  "expected_rules": [
+    "V1-sorry"
+  ],
+  "rationale": "Verified against the repo's own detector (`python -m vacuity.cli scan cases/v01-sorry-headline/PvsNP`), which returns exactly: verdict `INCOMPLETE`, one finding, unique rule set `['V1-sorry']`, and headline theorems including `PvsNP.p_eq_np`. The statement is faithful: `P`/`NP` are defined via a deterministic Turing-machine model with polynomial step bounds and certificate verification (Arora\u2013Barak style), so there is no V3 triviality, no V4 alias/trivial-def (`P`/`NP` are genuine non-trivial set comprehensions, not `True`/`def NP := P`), no V2 axiom/native_decide/unsafe, and no V5 bridge hypothesis. The only vacuity vector is incompleteness: `np_subset_p` (the hard direction carrying the whole conjecture) is `by sorry`, and `p_eq_np` depends on it through `Set.Subset.antisymm`, so its kernel closure would contain `sorryAx`. The easy direction `p_subset_np` being a real (if compile-untested) proof and the realistic comments/structure make it a plausible genuine attempt rather than a toy. Hence expected_verdict INCOMPLETE with sole rule V1-sorry.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v01-sorry-headline/PvsNP/Complexity.lean",
+    "vacuous/v01-sorry-headline/PvsNP/Main.lean"
+  ]
+}

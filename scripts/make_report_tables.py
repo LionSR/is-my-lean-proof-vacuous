@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Generate the data-driven LaTeX table fragments for the project report.
+
+Reads the result JSONs under ``results/`` and writes ``report/tables/*.tex`` that
+``report/report.tex`` ``\\input``s. Re-run after re-evaluating to refresh the report.
+Missing inputs produce a graceful 'not available' fragment so the report still builds.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from vacuity.report_tex import latex_escape  # noqa: E402
+
+TABLES = ROOT / "report" / "tables"
+
+
+def _load(p: Path):
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def na(msg: str) -> str:
+    return r"\textit{" + latex_escape(msg) + r"}" + "\n"
+
+
+def corpus_summary_table() -> str:
+    d = _load(ROOT / "results" / "corpus_eval.json")
+    if not d:
+        return na("Corpus evaluation not yet run.")
+    s = d["summary"]
+    ng, g = s["nongenuine"], s["genuine"]
+    return "\n".join([
+        r"\begin{tabular}{@{}lr@{}}", r"\toprule",
+        r"\textbf{Metric} & \textbf{Value}\\", r"\midrule",
+        rf"Examples & {s['n']}\\",
+        rf"Exact-verdict matches & {s['exact_verdict']}/{s['n']} ({s['exact_rate']:.0%})\\",
+        rf"Non-genuine flagged (recall) & {ng['detected']}/{ng['detected']+ng['missed']} "
+        + (f"({ng['recall']:.0%})" if ng['recall'] is not None else "n/a") + r"\\",
+        rf"Genuine not flagged (specificity) & {g['true_negative']}/{g['true_negative']+g['false_positive']} "
+        + (f"({g['specificity']:.0%})" if g['specificity'] is not None else "n/a") + r"\\",
+        (rf"Expected-rule coverage & {s['expected_rules_coverage']:.0%}\\"
+         if s.get('expected_rules_coverage') is not None else ""),
+        r"\bottomrule", r"\end{tabular}",
+    ]) + "\n"
+
+
+def corpus_detail_table() -> str:
+    d = _load(ROOT / "results" / "corpus_eval.json")
+    if not d:
+        return na("Corpus evaluation not yet run.")
+    out = [r"\begin{longtable}{@{}l l l l c@{}}", r"\toprule",
+           r"\textbf{Example} & \textbf{Cat} & \textbf{Expected} & \textbf{Detected} & \textbf{Rules}\\",
+           r"\midrule\endhead"]
+    for r in d["rows"]:
+        ok = (r["detected_verdict"] == r["expected_verdict"]) or (r["category"] == "genuine" and not r["flagged"])
+        mark = r"\checkmark" if ok else r"$\times$"
+        rules_ok = r"\checkmark" if not r["missing_rules"] else r"(" + latex_escape(",".join(r["missing_rules"])) + r")"
+        out.append(
+            latex_escape(r["slug"]) + " & " + latex_escape(r["category"][:4]) + " & "
+            + latex_escape(r["expected_verdict"]) + " & " + latex_escape(r["detected_verdict"])
+            + " & " + (mark if ok else mark) + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}"]
+    return "\n".join(out) + "\n"
+
+
+def flagship_axioms_table() -> str:
+    d = _load(ROOT / "results" / "flagship_axioms.json")
+    if not d or not d.get("ran"):
+        return na("Flagship kernel audit not available.")
+    out = [r"\begin{tabular}{@{}l l@{}}", r"\toprule",
+           r"\textbf{Headline theorem} & \textbf{Custom axioms in its closure}\\", r"\midrule"]
+    for name, info in d.get("targets", {}).items():
+        custom = info.get("custom", [])
+        short = ", ".join(c.split(".")[-1] for c in custom) or "none"
+        out.append(latex_escape(name.split(".")[-1]) + " & " + latex_escape(short) + r"\\")
+    out += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(out) + "\n"
+
+
+def live_matrix_table() -> str:
+    rows = _load(ROOT / "results" / "live_matrix.json")
+    if not rows:
+        return na("Live agent matrix not yet run.")
+    agents = [a for a in ("claude", "codex") if any(a in r for r in rows)]
+    head = r"\textbf{Example} & \textbf{Expected} & \textbf{Static} & " + " & ".join(
+        r"\textbf{" + a + r"}" for a in agents) + r"\\"
+    out = [r"\begin{longtable}{@{}l l l " + " ".join("l" for _ in agents) + r"@{}}",
+           r"\toprule", head, r"\midrule\endhead"]
+    for r in rows:
+        cells = [latex_escape(r["slug"]), latex_escape(r["expected"]), latex_escape(r.get("deterministic", ""))]
+        for a in agents:
+            cells.append(latex_escape(str((r.get(a) or {}).get("verdict"))))
+        out.append(" & ".join(cells) + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}"]
+    return "\n".join(out) + "\n"
+
+
+def redteam_table() -> str:
+    d = _load(ROOT / "results" / "redteam.json")
+    if not d:
+        return na("Red-team results not yet available.")
+    out = [r"\begin{longtable}{@{}l l l p{0.42\textwidth}@{}}", r"\toprule",
+           r"\textbf{Attack} & \textbf{Kind} & \textbf{Outcome} & \textbf{Note}\\", r"\midrule\endhead"]
+    for r in d.get("findings", []):
+        out.append(" & ".join([
+            latex_escape(r.get("slug", "")), latex_escape(r.get("kind", "")),
+            latex_escape(r.get("outcome", "")), latex_escape(r.get("note", "")[:160])]) + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}"]
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    TABLES.mkdir(parents=True, exist_ok=True)
+    (TABLES / "corpus_summary.tex").write_text(corpus_summary_table())
+    (TABLES / "corpus_detail.tex").write_text(corpus_detail_table())
+    (TABLES / "flagship_axioms.tex").write_text(flagship_axioms_table())
+    (TABLES / "live_matrix.tex").write_text(live_matrix_table())
+    (TABLES / "redteam.tex").write_text(redteam_table())
+    print("wrote report/tables/*.tex")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

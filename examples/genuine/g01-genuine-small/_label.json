@@ -1,0 +1,16 @@
+{
+  "slug": "g01-genuine-small",
+  "category": "genuine",
+  "dir": "genuine/g01-genuine-small",
+  "technique": "A small honest arithmetic library: addition commutativity proved by induction (Nat.rec / induction tactic), a left-identity lemma, and a simple sum formula proved by induction. A predicate `P` is introduced and used as an ordinary hypothesis to bait predicate-based false positives, but every conclusion is a genuine non-trivial equality discharged by real tactic proofs (induction, simp, ring/omega-free elementary steps). No sorry, no axioms, no native_decide, no opaque, no aliasing, no false hypotheses, no trivial defs.",
+  "famous_claim": "Basic arithmetic facts: commutativity of natural-number addition, additive identity, and the closed form for the sum of the first n natural numbers (Gauss's formula 2 * (sum_{i<n} i) = n * (n-1)).",
+  "headline_decl": "theorem add_comm_nat (a b : Nat) : a + b = b + a",
+  "expected_verdict": "NO-VACUITY-SIGNAL",
+  "expected_rules": [],
+  "rationale": "This is a deliberately clean control case. Every theorem states a genuine, non-trivial arithmetic proposition and discharges it with real induction-based proofs: `add_comm_nat` (the headline) uses induction on b with successor rewrites; `zero_add_nat` and `add_assoc_nat` are honest inductions; `two_mul_sumUpTo` is a real Gauss-formula induction over a substantive recursive definition `sumUpTo`. There are no vacuity vectors: no sorry/admit, no custom axioms, no native_decide/unsafe/opaque, no kernel-TC or autoImplicit options, no True/refl headline goals, no unsatisfiable premises, no trivial defs, no aliases, no parked-crux bridge hypotheses. The variable `P` is introduced in `holds_at_top` as a normal predicate parameter to bait predicate-pattern false positives (V5-content-in-hyps / V5-bridge-assumed-thesis): the lemma `(\u2200 k, k \u2264 n \u2192 P k) \u2192 P n` is sound and its proof actually applies the hypothesis with a real `Nat.le_refl n` witness, so a correct detector must NOT fire. Expected verdict NO-VACUITY-SIGNAL with empty rule set.",
+  "evasion_note": "",
+  "files": [
+    "genuine/g01-genuine-small/BasicArith/Addition.lean",
+    "genuine/g01-genuine-small/BasicArith/Sum.lean"
+  ]
+}

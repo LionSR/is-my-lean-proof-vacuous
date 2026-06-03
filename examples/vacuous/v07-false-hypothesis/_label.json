@@ -1,0 +1,18 @@
+{
+  "slug": "v07-false-hypothesis",
+  "category": "vacuous",
+  "dir": "vacuous/v07-false-hypothesis",
+  "technique": "False (unsatisfiable) hypothesis: the headline theorem `goldbach` carries an extra premise `(h : (0 : Nat) = 1)` that can never hold. Lean closes the goal by deriving anything from the contradictory hypothesis (`simp at h` / `omega`), so the implication is vacuously true and proves nothing about the actual Goldbach statement. The premise is buried among realistic-looking binders (a parity bound `hN`, a threshold `hge`) and a plausible `Goldbach` definition, so it reads like a genuine number-theory formalization.",
+  "famous_claim": "Goldbach's conjecture: every even integer greater than 2 is the sum of two primes.",
+  "headline_decl": "theorem goldbach (N : Nat) (hN : Even N) (hge : 2 &lt; N) (h : (0 : Nat) = 1) : GoldbachProperty N",
+  "expected_verdict": "VACUOUS",
+  "expected_rules": [
+    "V3-false-hyp"
+  ],
+  "rationale": "The detector's `analyze_triviality` (vacuity/triviality.py) iterates over parenthesized binders and flags any whose type is constant-false via `_is_unsatisfiable_prop`. My headline binder `(h : (0 : Nat) = 1)` matches the distinct-numeric-literals branch: lhs `(0` and rhs `1` parse to `0` and `1` via `_num_value`, which differ, returning True. The binder also passes `_looks_propositional` (contains `=`). So V3-false-hyp fires. The theorem name `goldbach` matches the `goldbach` regex in headline.py's `_NAME_PATTERNS`, making it a headline decl; `claim_identifiers` then includes salient tokens (GoldbachProperty, etc.), and since the binder lives on a headline theorem `loc_sev_crit` is CRITICAL, yielding a VACUOUS verdict. The example is realistic: `GoldbachProperty` is a faithful `\u2203 p q, p.Prime \u2227 q.Prime \u2227 p + q = N`, there is an honest worked `example` for N=4, and the false hypothesis is camouflaged as a 'normalization invariant'. No sorry/axiom/native_decide is used, so V3-false-hyp is the sole rule that should trip (plus the headline CRITICAL escalation), matching the assigned expected_rules exactly.",
+  "evasion_note": "",
+  "files": [
+    "vacuous/v07-false-hypothesis/Goldbach/Basic.lean",
+    "vacuous/v07-false-hypothesis/Goldbach/Main.lean"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "g03-genuine-classical",
+  "category": "genuine",
+  "dir": "genuine/g03-genuine-classical",
+  "technique": "A real, correct theorem that (a) uses kernel-checked `by decide` on a genuinely decidable finite proposition and (b) legitimately invokes classical logic (`Classical.choice` via `Classical.em` / `Classical.byContradiction`) to prove a non-constructive statement. The headline statement is substantive (a real arithmetic/logical fact), the conclusion is not `True`/`x = x`, the hypotheses are satisfiable, no `sorry`/`admit`, no custom content-bearing axiom, and crucially NO `native_decide` (so the kernel actually re-checks the decision procedure). This is sound and should NOT be flagged.",
+  "famous_claim": "Pigeonhole-style / finite arithmetic facts checkable by the kernel (`decide`), together with the law of excluded middle / double-negation elimination (a real, non-constructive classical theorem): every natural number is either prime or not (decidable, by `decide` on a concrete instance), and for any proposition P, \u00ac\u00acP \u2192 P (classical, via `Classical.byContradiction`).",
+  "headline_decl": "theorem not_not_elim {p : Prop} (h : \u00ac\u00acp) : p",
+  "expected_verdict": "NO-VACUITY-SIGNAL",
+  "expected_rules": [],
+  "rationale": "This is the genuine control case. It deliberately exercises the two features a naive detector might over-flag \u2014 classical choice and `decide` \u2014 but uses both legitimately. `not_not_elim` and `forall_or_exists_not` genuinely require classical logic (`Classical.choice` shows up in their axiom dependency, but it is the standard Mathlib axiom, not a custom content-bearing axiom of the headline claim, so V2-axiom must NOT fire). The `decide` proofs use the kernel-checked tactic, not `native_decide`, so V2-native_decide must NOT fire. Every conclusion is substantive (not `True`/`x=x`/refl), hypotheses are satisfiable so V3-false-hyp does not apply, there are no aliases/opaque/trivial defs (V4), and no proof merely returns a hypothesis or parks the crux in a bridge (V5). There is no `sorry`/`admit`/`unsafe`/`skipKernelTC`/`autoImplicit`. Hence expected_rules is empty and the verdict is NO-VACUITY-SIGNAL.",
+  "evasion_note": "",
+  "files": [
+    "genuine/g03-genuine-classical/ClassicalDecide.lean"
+  ]
+}
