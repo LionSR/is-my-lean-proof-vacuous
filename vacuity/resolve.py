@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from .leanlex import Decl, find_top_level_char
+from .leanlex import Decl
 
 _LAMBDA = re.compile(r"^\s*(fun|λ)\b")
 _TOKEN = re.compile(r"[A-Za-z_][\w.'!]*")

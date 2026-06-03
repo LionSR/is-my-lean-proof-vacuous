@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from .leanlex import Decl, mask_noncode, starts_keyword
+from .leanlex import Decl, mask_noncode
 
 _THEOREMISH = {"theorem", "lemma", "example"}
 
@@ -101,7 +101,6 @@ def complexity_context(headline_decls: list[Decl]) -> bool:
 def namespace_prefix(masked_text: str, offset: int) -> str:
     """Compute the ``namespace`` prefix in effect at ``offset`` (sections excluded)."""
     stack: list[tuple[str, str | None]] = []  # (kind, name) kind in {ns, sec}
-    i = 0
     tok_re = re.compile(r"(?m)^\s*(namespace|section|end)\b[ \t]*([^\s]+)?")
     for m in tok_re.finditer(masked_text):
         if m.start() >= offset:

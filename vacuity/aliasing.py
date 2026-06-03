@@ -132,7 +132,6 @@ def analyze_declarations(
     findings.extend(_indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies or {}))
 
     for d in decls:
-        loc = f"{d.file}:{d.line}"
         headline = _is_headline_ident(d.name, claim_idents, complexity_context) if d.name else False
 
         # --- custom axioms / constants -------------------------------------

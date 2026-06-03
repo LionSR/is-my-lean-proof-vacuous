@@ -15,7 +15,7 @@ MIPStarRE project and extended to cover ``def``/``abbrev``/``axiom``/``opaque``/
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 OPEN_TO_CLOSE = {"(": ")", "{": "}", "[": "]", "⦃": "⦄"}

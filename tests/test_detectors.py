@@ -10,7 +10,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from vacuity import scan_repo, Severity  # noqa: E402
 from vacuity.aliasing import analyze_declarations  # noqa: E402
 from vacuity.axioms import build_audit, classify, parse_print_axioms  # noqa: E402
-from vacuity.headline import claim_identifiers, find_headline_decls  # noqa: E402
 from vacuity.leanlex import parse_decls  # noqa: E402
 from vacuity.tokens import scan_tokens  # noqa: E402
 from vacuity.triviality import analyze_triviality  # noqa: E402

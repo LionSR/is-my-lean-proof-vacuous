@@ -42,7 +42,7 @@ def autoimplicit_findings(headline_decls, all_decls, file_texts) -> list[Finding
         m = _EQ_CORE_RE.match(concl)
         if not m:
             continue
-        lhs, op, rhs = m.group(1), m.group(2), m.group(3)
+        lhs, rhs = m.group(1), m.group(3)
         undef = [x for x in (lhs, rhs)
                  if x.split(".")[-1] not in defined and x[:1].isupper()]
         if undef:
