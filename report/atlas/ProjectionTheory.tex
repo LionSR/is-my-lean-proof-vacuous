@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 116 file(s), 722 declaration(s)
 \item \textbf{Findings:} MEDIUM=16, HIGH=107
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 107 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 7 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -713,7 +718,17 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-supported: 107 V1-sorry findings across 57 of 115 source files dominate the signal, and the headline GSW theorem (ProjectionTheory.gsw\_theorem @ code/GSW.lean:302) is a faithful, non-trivial formalization whose proof does genuine algebraic and Fourier work (calc chains, log\_dominated\_by\_rpow, dyadic summation) but ultimately depends on two sorry'd lemmas, gsw\_basic\_fourier\_bound (sorry @ GSW.lean:50) and gsw\_geometric\_partition (sorry @ GSW.lean:166). This is honest unfinished work, not vacuity: the statements are mathematically substantive (the GSW conclusion |T| <= C\_e * delta\textasciicircum{}\{-e\} * |E|\textasciicircum{}2/R\textasciicircum{}3 with all the well-spacedness, separation, richness, and essential-distinctness hypotheses present and correctly quantified), and the gaps sit at named, mathematically real lemmas rather than at the top-level claim. The 16 MEDIUM findings are minor: V3-tautology-concl flags like sobolevNormSq\_nonneg @ ProjectionSmoothing.lean:302 are true positives but benign nonnegativity helpers, and V5-assumed-thesis flags such as double\_counting\_real @ DoubleCountingReal.lean:65 are only partially fair --- the hard incidence estimates are assumed as hypotheses, yet the theorem still performs the real double-counting combination (nlinarith chaining of hLower and hUpper). The V5 flag on bounded\_overlap\_fourier @ MainLemma2R.lean:143 is essentially a false positive, since that proof legitimately derives its bound from a (separately sorry'd) pointwise lemma via integral\_mono. Overall the formalizations look faithful to the underlying restriction/projection-theory mathematics, with no hollow or trivially-true headline statements; the folder is simply not yet proved.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{ProjectionTheory.gsw\_theorem} --- Faithful, non-vacuous statement of the GSW projection theorem; proof does genuine algebraic/Fourier work but depends transitively on two sorry'd lemmas (gsw\_basic\_fourier\_bound, gsw\_geometric\_partition), so it is honestly unfinished rather than vacuous.
+\\{\small\textit{evidence:} code/GSW.lean:302 statement; sorry at code/GSW.lean:50 (gsw\_basic\_fourier\_bound) and code/GSW.lean:166 (gsw\_geometric\_partition)}
+\item {\color{lowGray}\textbf{[LOW]}} \code{sobolevNormSq\_nonneg} --- True positive but benign: a mathematically trivial nonnegativity helper (integral of a square is >= 0), flagged V3-tautology-concl; it is a legitimate auxiliary lemma, not a hollow headline claim.
+\\{\small\textit{evidence:} code/ProjectionSmoothing.lean:302, proved by integral\_nonneg + positivity}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{double\_counting\_real} --- Partial true positive for V5-assumed-thesis: the hard incidence-geometry lower/upper bounds are taken as existential hypotheses (hLower, hUpper), but the theorem still performs the real double-counting combination via nlinarith/algebra, so it is a legitimately-scoped combinator rather than a sham.
+\\{\small\textit{evidence:} code/DoubleCountingReal.lean:65-96; hypotheses hLower @ :68, hUpper @ :70 combined into the |D| bound}
+\item {\color{lowGray}\textbf{[LOW]}} \code{bounded\_overlap\_fourier} --- False-positive-leaning V5 flag: the support hypothesis is genuinely needed and the proof derives the integrated bound from the pointwise lemma via Plancherel-style integral\_mono, doing real work; only the pointwise companion (bounded\_overlap\_fourier\_pointwise) is sorry'd.
+\\{\small\textit{evidence:} code/MainLemma2R.lean:143-166 proved; bounded\_overlap\_fourier\_pointwise sorry @ code/MainLemma2R.lean:139}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

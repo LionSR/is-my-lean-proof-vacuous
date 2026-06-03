@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 141 file(s), 1151 declaration(s)
 \item \textbf{Findings:} LOW=2, MEDIUM=41, HIGH=182
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 182 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 22 finding(s) of logically trivial or vacuously-true statements; 21 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -1190,7 +1195,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-supported: the detector finds 182 `sorry` placeholders (confidence 1.0) spread over 91 of 140 files, and the strongest evidence is that headline statements are literally closed by `sorry` --- e.g. `sidorenko\_conjecture` @ code/Chapter10/Sidorenko.lean:42, `harris\_claim` @ code/Chapter8/JansonInequality.lean:40, `erdosRenyiTriangleProb\_le\_expectedTriangles` @ code/Chapter4/Triangles.lean:138, and `mertens\_theorem` @ code/ErdosKac.lean:47 (whose docstring frankly labels it "used here as an axiomatic input"). These are TRUE positives for incompleteness, not vacuity: this is honest unfinished work, not fraud. Faithfulness is high --- statements I checked match the real mathematics (Sperner, EKR, Janson II, Blakey-Roy), and where the hard probabilistic core is `sorry`'d the LLM still proves substantive surrounding content: `sperner\_theorem` @ Chapter1/SetSystems.lean:41 and `erdos\_ko\_rado\_theorem` @ Chapter1/ErdosKoRado.lean:20 are fully proved, and `blakley\_roy` @ Sidorenko.lean:134 is a real Cauchy--Schwarz argument complete modulo one `sorry`'d lemma. The 22 V3-tautology and 19 V5-assumed-thesis findings are MEDIUM and largely benign: the `0 $\leq$ prob` lemmas are legitimately-proved trivial helpers, and the assumed-thesis hypotheses (e.g. `hMarkov`/`hbound`) are the standard "prove the limiting step, assume the hard estimate" decomposition rather than circular cheating --- though they do confirm the hard content is deferred.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{sidorenko\_conjecture} --- Headline conjecture faithfully stated (homDensity F G $\geq$ homDensity K2 G \textasciicircum{} e(F) for bipartite F) but proof is `by sorry`; an open conjecture left unproven.
+\\{\small\textit{evidence:} code/Chapter10/Sidorenko.lean:37-42, `:= by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{mertens\_theorem} --- Faithful statement of the second Mertens estimate, but `sorry`'d and explicitly documented as 'used here as an axiomatic input' --- an assumed lemma feeding Erdos-Kac, not an independent result.
+\\{\small\textit{evidence:} code/ErdosKac.lean:45-49 docstring + `:= by sorry`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{harris\_claim / janson\_inequality\_II} --- Assumed-thesis decomposition: janson\_inequality\_II (Chapter8/JansonInequality.lean:48) is a fully-correct q=$\mu$/$\Delta$ optimization, but it takes the probabilistic bound `hbound` as a hypothesis and the genuinely hard Harris-FKG step `harris\_claim` is `sorry`'d.
+\\{\small\textit{evidence:} code/Chapter8/JansonInequality.lean:24-40 (sorry) and :48-59 (proved consumer)}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{triangleThreshold\_below} --- Real, fully-proved squeeze argument, but the load-bearing Markov bound is passed in as hypothesis `hMarkov` while the actual moment bound `erdosRenyiTriangleProb\_le\_expectedTriangles` is `sorry`'d --- assumed-thesis flag is fair.
+\\{\small\textit{evidence:} code/Chapter4/Triangles.lean:188-198 (proved) vs :138 (sorry)}
+\item {\color{lowGray}\textbf{[LOW]}} \code{erdosRenyiTriangleProb\_nonneg / expectedTriangles\_nonneg} --- V3-tautology flags on `0 $\leq$ ...` are technically true positives (trivially-true conclusions) but these are legitimate, genuinely-proved auxiliary nonnegativity lemmas, not hollow headline claims --- low-impact false alarms for vacuity.
+\\{\small\textit{evidence:} code/Chapter4/Triangles.lean:93,128}
+\item {\color{infoGray}\textbf{[INFO]}} \code{sperner\_theorem / erdos\_ko\_rado\_theorem} --- Counterexamples to any vacuity concern: faithful statements with complete substantive proofs (LYM inequality; Mathlib Finset.erdos\_ko\_rado). Not flagged.
+\\{\small\textit{evidence:} code/Chapter1/SetSystems.lean:41-69; code/Chapter1/ErdosKoRado.lean:20-25}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

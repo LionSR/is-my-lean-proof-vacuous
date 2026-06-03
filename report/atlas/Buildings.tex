@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 331 file(s), 3038 declaration(s)
 \item \textbf{Findings:} LOW=30, MEDIUM=63, HIGH=100
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 100 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 75 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 9 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -748,7 +753,23 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent INCOMPLETE is the correct top-level label: the folder contains 105 `sorry` occurrences spread across 37 of 330 files (the detector capped its sorry findings at 100), and no genuine `axiom` declarations (the two "axiom" grep hits at CoxeterComplexFoldings.lean:31 and InfinityConstruction.lean:129 are inside doc comments). Several headline theorems are honestly unfinished stubs of real, hard mathematics --- e.g. `witt\_extension\_theorem` @ SphericalBuilding/Oriflamme.lean:285 states Witt's extension theorem faithfully (nondegenerate form, isometry of subspaces fixing a codim-1 isotropic, extension to a determinant-1 global isometry) and closes with `:= by sorry`. This is honest unfinished work, not vacuity. The secondary findings are mixed: the V5-bridge-named flags are largely TRUE positives where the hard content is bundled into a `structure` field and the "theorem" merely projects it out --- `exchange\_from\_bridge` @ CoxeterGroup/ExchangeConditionGenuine.lean:48 proves the Coxeter Exchange Condition by `bridge.sign\_change\_exchange ... (bridge.length\_decrease\_negative ...)`, and `opposite\_systems\_conjugacy\_theorem` @ GeometricAlgebra/OppositeConjugacyInstance.lean:121 is literally `hyp.compose\_swaps F F'$_1$ F'$_2$ h$_1$ h$_2$`, so the mathematics is assumed, not proved. By contrast many V5-assumed-thesis hits are FALSE positives: `label\_agree\_along\_chain` @ Building/Labels.lean:74 carries out a real `List`/induction proof where the flagged `hagree` is the induction base case (head-of-chain agreement) and the V3-tautology-concl hits (e.g. `buildingDist\_nonneg`, `radiusFrom\_nonneg`) are ordinary nonnegativity lemmas, not hollow statements. Overall the statements are faithful to the textbook mathematics; the folder is genuinely in-progress, with the main caveat being honest `bridge`/`*Hyp`-structure decompositions that defer the crux rather than fabricate it.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{witt\_extension\_theorem} --- Faithful statement of Witt's extension theorem (nondegenerate bilinear form, isometry of subspaces fixing a codim-1 subspace, extends to determinant-1 global isometry) but proof is `:= by sorry`. Honest unfinished work, not vacuous.
+\\{\small\textit{evidence:} code/SphericalBuilding/Oriflamme.lean:285-299, conclusion `$\exists$  : V' [k'] V', ... ().det = 1 := by sorry`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{exchange\_from\_bridge} --- TRUE positive bridge pattern: the Coxeter Exchange Condition is 'proved' by composing two fields of `GeometricBridgeHyp`, which encode exactly the two hard implications (length-decrease implies negative root; negative root implies exchange). All real content is assumed in the structure.
+\\{\small\textit{evidence:} code/CoxeterGroup/ExchangeConditionGenuine.lean:48-54, proof `exact bridge.sign\_change\_exchange word s hred (bridge.length\_decrease\_negative word s hred hlen)`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{opposite\_systems\_conjugacy\_theorem} --- TRUE positive bridge pattern: theorem body is a single projection `hyp.compose\_swaps ...`; the conjugacy-of-opposite-flags content is the verbatim conclusion stored in the `OppositeConjugacyCompositionHyp.compose\_swaps` field, so nothing is proved here.
+\\{\small\textit{evidence:} code/GeometricAlgebra/OppositeConjugacyInstance.lean:121-130, structure field at :111-116 matches conclusion at :127-129}
+\item {\color{lowGray}\textbf{[LOW]}} \code{label\_agree\_along\_chain} --- FALSE positive for V5-assumed-thesis: this is a genuinely proved induction lemma over a chain of adjacent chambers; the flagged hypothesis `hagree` is the induction base case (agreement at the chain head), the standard shape of a propagation lemma, not the conclusion assumed.
+\\{\small\textit{evidence:} code/Building/Labels.lean:74-102, real `induction cs` proof using `hadj\_prop` as the single-step lemma}
+\item {\color{lowGray}\textbf{[LOW]}} \code{maximally\_strong\_transitivity\_theorem} --- Substantive proof, but the hard analytic/topological facts (chamber transitivity, exhaustion data, fixer equality) are bundled as fields of `ThickBuildingData`; faithful as a relative statement, with the crux deferred into the data structure rather than fabricated.
+\\{\small\textit{evidence:} code/Building/GroupApplicationsCh17.lean:397-453, uses $\Delta$.chamber\_transitive / $\Delta$.exhaustion\_data / $\Delta$.B\_eq\_fixer}
+\item {\color{infoGray}\textbf{[INFO]}} \code{titsCone\_main\_theorem} --- Strong TRUE statement assembled from genuinely proved component lemmas (convexity, cone closure, fundamental-domain existence/uniqueness, face-intersection rigidity, segment finiteness); appears faithful and non-vacuous, an example of completed work in the folder.
+\\{\small\textit{evidence:} code/AffineCoxeter/TitsConeConvexity.lean:929-956, `exact $\langle$titsConeSet\_convex M, ..., segment\_finite\_face\_covering M ...$\rangle$`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{V3-tautology-concl (buildingDist\_nonneg, radiusFrom\_nonneg, etc.)} --- Largely FALSE positives: these are ordinary nonnegativity/auxiliary lemmas (distances, radii, sin bounds) whose conclusions are 'statically true' shapes but are legitimate helper facts, not hollow theorems.
+\\{\small\textit{evidence:} code/Building/AffineCurvature.lean:36 buildingDist\_nonneg; code/Building/BruhatTitsFixedPoint.lean:64,84}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

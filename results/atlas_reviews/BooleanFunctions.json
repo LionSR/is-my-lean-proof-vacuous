@@ -1,0 +1,53 @@
+{
+  "review": "The INCOMPLETE verdict is correct and well-founded: the folder contains 52 genuine `sorry` placeholders (V1, confidence 1.0), and they sit directly under the headline results, so these theorems are honestly unfinished, not vacuously discharged. The strongest evidence is that the flagship statements are stated faithfully but admitted: `fkn_theorem` (FKN.lean:35), `borel_isoperimetric_theorem`/`iterateSymmetrize_balanced_eq_halfspace_stability` (Borel.lean:178), and `uniqueGamesConjecture` (UniqueGames.lean:205) all end in `by sorry`, and even where a proof looks complete (e.g. `kkl_theorem` at KKL.lean:48, a faithful rendering of KKL with a real reduction to `talagrand_influence_inequality`), the chain bottoms out in a `sorry`: `talagrand_influence_inequality` (Talagrand.lean:58) is proven only modulo `variance_le_talagrand_functional` (Talagrand.lean:56, `by sorry`). This is classic honest WIP scaffolding \u2014 definitions, supporting lemmas, and high-level proof skeletons are in place with the hard analytic steps left as `sorry` \u2014 not vacuity or fraud. The non-sorry MEDIUM/LOW findings are essentially all FALSE positives: the V3 \"tautology\" hits (`edgeExpansion_nonneg`, `influence_nonneg`, `fourierInfluence_nonneg`) are legitimate, fully-proven nonnegativity lemmas that merely have the shape `0 \u2264 \u2026`, and the V5 \"assumed-thesis\" hits (`low_degree_concentration` hK, `exists_fourierCoeff_ge_of_sum_cube_ge` h\u03b4) carry real mathematical hypotheses (a Fourier-weight bound, a cube-sum lower bound), not the conclusion smuggled in as an assumption. The formalized statements are faithful to the actual mathematics (Boolean Fourier analysis, KKL/Talagrand, Borel isoperimetry, UGC/MaxCut hardness); the only structural shortcuts are the three `opaque IsPolyTime\u2026Reduction` declarations and `opaque IsPolyTimeReduction`, which are deliberate complexity-theory abstractions rather than vacuity.",
+  "findings": [
+    {
+      "term": "fkn_theorem",
+      "finding": "Faithful FKN statement (low Fourier weight above level 1 implies closeness to a dictator/anti-dictator), but proof is `by sorry`. Honest TRUE-positive incompleteness, not vacuity.",
+      "severity": "HIGH",
+      "evidence": "code/FKN.lean:31-35, `\u2026 \u2192 \u2203 i, boolDist f (dictator i) \u2264 \u03b5 \u2228 boolDist f (negDictator i) \u2264 \u03b5 := by sorry`"
+    },
+    {
+      "term": "variance_le_talagrand_functional",
+      "finding": "Hidden critical dependency: `kkl_theorem` and `talagrand_influence_inequality` have substantive-looking proofs but ultimately rest on this `sorry`, so KKL is not actually proven.",
+      "severity": "HIGH",
+      "evidence": "code/Talagrand.lean:52-56 ends `:= by sorry`; consumed by talagrand_influence_inequality (Talagrand.lean:58) used in kkl_theorem (KKL.lean:54)."
+    },
+    {
+      "term": "borel_isoperimetric_theorem",
+      "finding": "Borel/Sheppard statement is faithful and the top-level proof reduces correctly to `borel_isoperimetric_core`, but the symmetrization lemma it depends on is admitted.",
+      "severity": "HIGH",
+      "evidence": "code/Borel.lean:235 (theorem) depends on iterateSymmetrize_balanced_eq_halfspace_stability at Borel.lean:170-178 `:= by sorry`."
+    },
+    {
+      "term": "uniqueGamesConjecture",
+      "finding": "UGC stated faithfully as an NP-hardness gap statement and left as `sorry` (appropriate, since UGC is open). Honest placeholder, not a vacuous assertion.",
+      "severity": "HIGH",
+      "evidence": "code/UniqueGames.lean:204-205, `\u2200 \u03b5 \u03b4, \u03b5>0 \u2192 \u03b4>0 \u2192 \u2203 k, IsNPHardGapUniqueGame k (1-\u03b5) \u03b4 := by sorry`"
+    },
+    {
+      "term": "edgeExpansion_nonneg",
+      "finding": "FALSE positive for V3-tautology: a genuine, fully-proven nonnegativity lemma (`0 \u2264 edgeExpansion`) with real content via div_nonneg/sum_nonneg; flagged only because its conclusion has the form `0 \u2264 \u2026`.",
+      "severity": "LOW",
+      "evidence": "code/EdgeExpansion.lean:40-54 (and 82-89); complete `split_ifs`/`div_nonneg` proof using G.weight_nonneg, degree_pos."
+    },
+    {
+      "term": "low_degree_concentration",
+      "finding": "FALSE positive for V5-assumed-thesis: `hK` is a legitimate hypothesis (a bound on the level-weighted Fourier sum), not the conclusion restated; lemma is fully proven by a Markov-style argument.",
+      "severity": "LOW",
+      "evidence": "code/UncoveredTargets.lean:91-98; hK bounds \u03a3 |S| f\u0302(S)^2, conclusion bounds the high-degree tail \u03a3_{|S|>2K/\u03b5} f\u0302(S)^2 \u2264 \u03b5."
+    },
+    {
+      "term": "exists_fourierCoeff_ge_of_sum_cube_ge",
+      "finding": "FALSE positive for V5-assumed-thesis: `h\u03b4` is a real cube-sum lower bound hypothesis, not the thesis; proof proceeds by contradiction using Parseval.",
+      "severity": "LOW",
+      "evidence": "code/Theorems.lean:177-190; h\u03b4: \u03a3 f\u0302(S)^3 \u2265 2\u03b4, proof uses parseval_signed."
+    },
+    {
+      "term": "IsPolyTimeReduction / IsPolyTime*Reduction",
+      "finding": "`opaque` declarations hide their definitions from the kernel; these are deliberate complexity-theory abstractions (poly-time reductions), reasonable scaffolding rather than vacuity, though they weaken kernel-checkable content of downstream hardness reductions.",
+      "severity": "INFO",
+      "evidence": "code/PCP.lean:100; code/UniqueGames.lean:61,124,244; code/UniqueGames.lean:244 `opaque IsPolyTimeLongCodeReduction`."
+    }
+  ]
+}

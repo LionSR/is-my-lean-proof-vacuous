@@ -1,0 +1,47 @@
+{
+  "review": "The INCOMPLETE verdict is correct and well-supported: across 290 files / 3389 decls the detector finds 381 genuine `sorry` placeholders (V1-sorry, confidence 1.0) and zero CRITICAL items. These are true positives but signal honest unfinished work, not vacuity \u2014 e.g. `andruskiewitschSchneider_conjecture @ code/HopfAlgebraExamples.lean:110` states the Andruskiewitsch-Schneider conjecture with a faithful, fully-quantified signature (`[CharZero k]`, `[FiniteDimensional k H]`, pointed hypothesis, conclusion `Algebra.adjoin k (coradicalFiltration ... 1) = \u22a4`) and is simply closed `:= by sorry`, and `internalEndMonObj @ code/AlgebrasInCategoriesDefs.lean:113-119` defines the right `MonObj` data while leaving the three monoid axioms as `sorry`. Importantly, the other headline decl `kronecker_theorem @ code/FrobeniusPerron.lean:771` is NOT a stub: it carries a real ~35-line proof routing through `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`, so the file is partially-genuine mathematics rather than uniformly hollow. The non-sorry flags are lower-grade and mostly defensible: the V5-assumed-thesis hits in `CategoricalFreeness.lean` (`hC_pos/hD_pos : categoricalFPdim ... > 0`) are legitimate positivity side-hypotheses feeding a real proof (`fpDimRatio_ge_one @ :290` closes via `one_le_div\u2080`), and the V5-bridge `(hconn : grouplikeElements = {1})` connectivity hypotheses in CartierKostant are the standard Milnor-Moore connectedness assumption, not cheats. The only mild concerns for faithfulness are the deliberately-named placeholders \u2014 `perronFrobenius_positive_eigenvalue_stated : True := by sorry @ code/PerronFrobenius/PositiveMatrix.lean:13` and the `opaque loewyLength @ code/SocleFiltration.lean:21` \u2014 which are hollow handles, but their docstrings openly label them as placeholders/abstract handles, consistent with advertised WIP scaffolding.",
+  "findings": [
+    {
+      "term": "andruskiewitschSchneider_conjecture",
+      "finding": "Headline theorem statement is faithful to the real Andruskiewitsch-Schneider conjecture (correct typeclasses CharZero/FiniteDimensional, pointed hypothesis, conclusion adjoin of coradical level 1 = \u22a4) but the entire proof is `:= by sorry`. True-positive incompleteness, not vacuity.",
+      "severity": "HIGH",
+      "evidence": "code/HopfAlgebraExamples.lean:110-115 \u2014 `... = \u22a4 := by sorry`"
+    },
+    {
+      "term": "kronecker_theorem",
+      "finding": "Second headline decl is NOT a stub: a genuine ~35-line proof (number-field embeddings, minpoly, `pow_eq_one_of_norm_eq_one`) with no sorry in its body. Demonstrates the folder contains real mathematics, tempering the incompleteness picture.",
+      "severity": "INFO",
+      "evidence": "code/FrobeniusPerron.lean:771-806; grep shows 0 sorry in lines 771-807"
+    },
+    {
+      "term": "internalEndMonObj",
+      "finding": "Monoid-object structure on the internal endomorphism object: data (one/mul) supplied correctly, but all three axioms (one_mul, mul_one, mul_assoc) are sorry. Honest unfinished instance.",
+      "severity": "HIGH",
+      "evidence": "code/AlgebrasInCategoriesDefs.lean:117-119 \u2014 `one_mul := by sorry` etc."
+    },
+    {
+      "term": "perronFrobenius_positive_eigenvalue_stated",
+      "finding": "Hollow `True`-valued placeholder proved by sorry; carries no mathematical content. Honestly documented as a placeholder 'to be replaced by the actual statement', so transparent scaffolding rather than disguised vacuity.",
+      "severity": "MEDIUM",
+      "evidence": "code/PerronFrobenius/PositiveMatrix.lean:13 \u2014 `theorem ... : True := by sorry`"
+    },
+    {
+      "term": "loewyLength",
+      "finding": "Declared `opaque` so the Loewy-length function has no computable/definable content; downstream `IsInCoradicalLayer` depends on it. Docstring openly calls it 'an abstract handle', so a faithfulness gap (abstract assumption) but disclosed.",
+      "severity": "MEDIUM",
+      "evidence": "code/SocleFiltration.lean:21 \u2014 `opaque loewyLength ... : \u2115`"
+    },
+    {
+      "term": "cor_1_50_2_part1 / fpDimRatio_ge_one",
+      "finding": "V5-assumed-thesis flags on `hC_pos/hD_pos : categoricalFPdim ... > 0` are FALSE positives for vacuity: these are legitimate FP-dimension positivity side-conditions used in real division/order proofs, not the thesis assumed.",
+      "severity": "LOW",
+      "evidence": "code/CategoricalFreeness.lean:279-307 \u2014 proof closes via `le_div_iff\u2080`, `one_le_div\u2080`"
+    },
+    {
+      "term": "HopfAlgebra.milnorMoore* (hconn = {1})",
+      "finding": "V5-bridge-named hypotheses `grouplikeElements = {1}` are the standard connectedness assumption of Milnor-Moore/Cartier-Kostant, a faithful mathematical hypothesis, not a smuggled conclusion. Low-severity, defensible.",
+      "severity": "LOW",
+      "evidence": "code/CartierKostant/Theorems.lean:27,142,162,223; Axioms.lean:295,323,464"
+    }
+  ]
+}

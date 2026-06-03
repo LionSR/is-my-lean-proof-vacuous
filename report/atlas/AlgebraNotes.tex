@@ -37,6 +37,10 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 60 file(s), 277 declaration(s)
 \item \textbf{Findings:} HIGH=13
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -133,7 +137,19 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent INCOMPLETE is the correct verdict: the detector finds exactly 13 `sorry` placeholders across 7 of 60 files (277 decls), with no custom `axiom`, no `admit`, and no hollow/trivially-true substitutes --- confirmed by `grep` (13 `sorry`, 0 axioms, 0 admit). The strongest evidence is honest unfinished work on hard theorems: `fermat\_last\_theorem` (code/Factorization.lean:266) states the genuine FLT (`a\textasciicircum{}n + b\textasciicircum{}n $\neq$ c\textasciicircum{}n` for `2 < n`, all nonzero) and is closed `by sorry`; `mainTheorem` (code/Characters.lean:998) carries a faithful, non-trivial character-theory statement (Schur orthonormality, `finrank  |G|`, sum-of-squares = |G|) but is transitively unsound because its first conjunct delegates to `mainTheorem\_characters\_span` (code/Characters.lean:350), which is `by sorry`; and `classNumber\_QSqrtNeg5` (code/QuadraticFields.lean:30) proves `= 2` by `omega` over two `sorry`ed bounds (lines 36, 40). These are TRUE positives for incompleteness --- the surrounding statements are mathematically faithful, not weakened or vacuous, so the gap is missing proof, not a hollow theorem. Notably, sibling headline theorems are genuinely complete via real Mathlib lemmas --- `lagrange\_theorem` (code/Lagrange.lean:24, via `Subgroup.card\_subgroup\_dvd\_card`), `cauchy\_theorem` (code/SylowTheorems.lean:95, via `exists\_prime\_orderOf\_dvd\_card`), and the Nullstellensatz chain (code/CommutativeAlgebra.lean:19--43) --- so this folder is partly-finished, honest WIP rather than vacuity, and the kernel axiom audit was not run (static layers only).\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{fermat\_last\_theorem} --- Statement is the faithful, full FLT (2 < n, a/b/c nonzero, a\textasciicircum{}n+b\textasciicircum{}n $\neq$ c\textasciicircum{}n) --- not weakened or vacuous --- but the proof is `by sorry`. Honest incompleteness, true positive.
+\\{\small\textit{evidence:} code/Factorization.lean:264-266: `a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n := by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{Characters.mainTheorem} --- Rich, faithful character-theory statement (orthonormality, finrank  |G|,  d\_i\textasciicircum{}2 = |G|) assembled from sublemmas, but transitively depends on a `sorry`ed sublemma, so the headline theorem is not actually proved.
+\\{\small\textit{evidence:} code/Characters.lean:998 assembles via `mainTheorem\_characters\_span` whose body is `f = 0 := by sorry` at code/Characters.lean:350}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{classNumber\_QSqrtNeg5} --- Final result `classNumber = 2` is closed by `omega`, but both supporting inequalities ($\geq$2 and $\leq$2) are `sorry`, so the conclusion rests entirely on unproven bounds. Downstream `classGroup\_QSqrtNeg5\_iso` inherits this gap.
+\\{\small\textit{evidence:} code/QuadraticFields.lean:30-41: `h1 : ... $\geq$ 2 := by sorry`, `h2 : ... $\leq$ 2 := by sorry`, then `omega`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{arccos\_one\_third\_div\_pi\_irrational} --- Faithful statement of a genuinely hard irrationality result (key to Dehn-invariant arguments); body is `by sorry`. True-positive incompleteness, not a hollow statement.
+\\{\small\textit{evidence:} code/DehnInvariant.lean:50: `theorem arccos\_one\_third\_div\_pi\_irrational : Irrational (arccos (1 / 3) / $\pi$) := by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{lagrange\_theorem / cauchy\_theorem / hilbert\_nullstellensatz\_*} --- Listed among headline\_decls but are genuinely COMPLETE via real Mathlib lemmas --- not false positives of incompleteness. Confirms the folder is partial WIP, with faithful statements where proved.
+\\{\small\textit{evidence:} code/Lagrange.lean:24-27 (Subgroup.card\_subgroup\_dvd\_card); code/SylowTheorems.lean:95-97 (exists\_prime\_orderOf\_dvd\_card); code/CommutativeAlgebra.lean:19-37}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

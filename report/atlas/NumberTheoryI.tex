@@ -37,6 +37,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item \textbf{Scanned:} 155 file(s), 3386 declaration(s)
 \item \textbf{Findings:} LOW=2, MEDIUM=44, HIGH=177
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{V2-native\_decide} (code/GroupCounts.lean:86), \code{V2-native\_decide} (code/GroupCounts.lean:247).
+\par\smallskip The scan also surfaced: 175 finding(s) of unfinished proofs (`sorry`/`admit`); 31 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 9 finding(s) of logically trivial or vacuously-true statements; 2 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -1163,7 +1168,25 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The UNSOUND-VECTOR label is technically correct but mild: of 3386 decls the only true soundness escape hatches are two `native\_decide` calls (GroupCounts.lean:86 `subgroupCarriersIdx2\_card = 15`, :247 `surjKernelsMul\_card = 28`) plus two `opaque` constants (ComplexAnalysis.lean:316 `ParameterizedCurve.curveInterior`, GlobalCFT.lean:838 `orderOfVanishingPrimitive`); there are zero custom `axiom`s (axiom\_audit null, confirmed by grep). The two `native\_decide` uses are legitimate finite-group counting (the canonical correct way to discharge such decidable computations, flagged only because it trusts the compiler) and are effectively false positives for vacuity. The genuine concerns are the `opaque` declarations, which introduce uninterpreted constants that `sorry`-stubbed lemmas like `curveInterior\_disjoint\_image` (ComplexAnalysis.lean:319) then lean on, and `abbrev IsLeftGModule := True` (GaloisExtensions.lean:23), a hollow typeclass any consumer satisfies for free. The dominant signal, though, is incompleteness not unsoundness: 175 of 177 HIGH findings are plain `sorry` (e.g. `cauchy\_theorem` ComplexAnalysis.lean:325 has a faithful statement but a `sorry`-stubbed antiderivative-existence at :340), and the 28 V5-assumed-thesis hits are honest hypothesis-as-input lemmas, not disguised conclusions. Faithfulness is broadly good --- the headline RiemannZeta results are correct, fully-proven wrappers over real Mathlib lemmas (RiemannZeta.lean:25-35) --- so this reads as honest work-in-progress with a few `opaque`/`True` shortcuts rather than a vacuous or fraudulent corpus.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{GaloisExtensions.IsLeftGModule} --- Hollow typeclass: `abbrev IsLeftGModule (G M) [...] : Prop := True`. Any theorem taking this as a hypothesis gets it for free; the abstraction carries no mathematical content (substance is supplied separately by the [DistribMulAction G M] instance).
+\\{\small\textit{evidence:} code/GaloisExtensions.lean:23-24 `abbrev IsLeftGModule ... : Prop := True`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{ComplexAnalysis.ParameterizedCurve.curveInterior} --- `opaque` uninterpreted constant standing in for the curve interior; the only property relating it to the curve (`curveInterior\_disjoint\_image`) is itself `sorry`, so any later result quantifying over its unconstrained value is unfalsifiable.
+\\{\small\textit{evidence:} code/ComplexAnalysis.lean:316 `opaque ... curveInterior ... : Set $\mathbb{C}$`; :318-319 disjointness lemma is `sorry`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{GlobalCFT.orderOfVanishingPrimitive} --- `opaque` natural-number constant used as the order of vanishing of a primitive L-function; introduced rather than defined/proved, so downstream statements about it are uninterpreted.
+\\{\small\textit{evidence:} code/GlobalCFT.lean:838-840 `opaque orderOfVanishingPrimitive ... : $\mathbb{N}$`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{GroupCounts.subgroupCarriersIdx2\_card} --- FALSE POSITIVE for vacuity: `native\_decide` proving a finite count (15 index-2 subgroup carriers) is the standard, faithful discharge of a decidable finite computation; flagged only because native\_decide trusts the compiler, not because the statement is hollow.
+\\{\small\textit{evidence:} code/GroupCounts.lean:85-86 `theorem subgroupCarriersIdx2\_card : subgroupCarriersIdx2.card = 15 := by native\_decide`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Adeles.placeNorm\_nonneg} --- FALSE POSITIVE (V3-tautology-concl): `0 $\leq$ placeNorm v x` is a genuine fact with a real proof via the absolute value's `nonneg`; the `0 $\leq$ \_` shape is flagged heuristically but the lemma is non-vacuous and faithful.
+\\{\small\textit{evidence:} code/Adeles.lean:87-90 proof discharges via `(adicAbv K vi).nonneg` and `w.1.nonneg`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{DedekindExtensions anonymous example} --- TRUE POSITIVE but harmless: an anonymous `example` of the form `dualLattice ... = dualLattice ... := rfl`, a reflexivity placeholder proving nothing. Not a named or load-bearing result.
+\\{\small\textit{evidence:} code/DedekindExtensions.lean:279-283 `example ... : dualLattice A K V $\varphi$ M = dualLattice A K V $\varphi$ M := rfl`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{ArtinUnramified CyclicExtensionData.\_ax fields} --- Honest incompleteness, not vacuity: class-number/Herbrand data (`h0\_ClL\_ax`, `norm\_index\_IK\_ax`) are introduced and their positivity/divisibility lemmas left as `sorry`, then bundled into the structure. Statements look faithful to the cyclic-extension class-number formula but are unproven.
+\\{\small\textit{evidence:} code/ArtinUnramified.lean:881,886,894 multiple `:= by sorry`; :911-916 fields wired from `\_ax` constants}
+\item {\color{infoGray}\textbf{[INFO]}} \code{RiemannZetaFunction headline decls} --- Faithful and sound: thin wrappers re-exporting genuine Mathlib theorems (Euler product, nonvanishing for Re>1, differentiability). Listed in headline\_decls by file association, not because of any vacuity defect.
+\\{\small\textit{evidence:} code/RiemannZeta.lean:25-35 bodies are `\_root\_.riemannZeta\_ne\_zero\_of\_one\_lt\_re hs`, `differentiableAt\_riemannZeta hs`, etc.}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

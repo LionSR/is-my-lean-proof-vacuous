@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 11 file(s), 351 declaration(s)
 \item \textbf{Findings:} MEDIUM=15, HIGH=13
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 8 finding(s) of logically trivial or vacuously-true statements; 7 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -148,7 +153,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct: the V1-sorry rule fires on 13 genuine `sorry` placeholders, all concentrated in code/BrownianMotion.lean (12, e.g. `integrable\_weightedGradientIntegral` @ BrownianMotion.lean:959, plus :1246, :1326, :3356, :4149) and one in code/FourierIntegrals.lean:43 --- these are true positives and represent honest unfinished proofs, not vacuity (no `admit`, no axiomatized cheats, no `True`-shaped goals). Crucially, the two named headline declarations are NOT actually broken: `CentralLimitTheorem.central\_limit\_theorem` (@ CentralLimitTheorem.lean:118) discharges to Mathlib's real CLT `tendstoInDistribution\_inv\_sqrt\_mul\_sum\_sub`, and `FourierOrthonormalBasis.fourier\_hilbertBasis` (@ FourierOrthonormalBasis.lean:19) is a one-line packaging of Mathlib's `fourierBasis`; both live in `sorry`-free files and compile, so the headline-decl association is a labeling artifact rather than evidence those statements are unproved. The MEDIUM findings are essentially all false positives: the V3-tautology-concl hits (`R\_beta\_nonneg` @1027, `rhs\_integral\_nonneg` @1106, `fejerKernel\_nonneg\_aux` @ FourierSeries.lean:407) are substantive non-negativity-of-integral lemmas with real `integral\_nonneg`/`positivity` proofs that feed downstream summability arguments, and the V5-assumed-thesis hits (`indep\_marginal\_tendstoInDistribution\_product` @2726, `slutsky\_deterministic\_perturbation` @2865) take standard convergence/independence hypotheses and do nontrivial measure-theoretic work, not circular assumption of the goal. Overall the formalized statements look faithful to the intended mathematics (CLT, Fourier Hilbert basis, Fejr kernels, Wiener/Brownian power-series machinery); the folder is a partially-completed development whose Brownian-motion module still has open obligations.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{infoGray}\textbf{[INFO]}} \code{central\_limit\_theorem} --- FALSE POSITIVE as headline\_decl: fully proved, faithful Lindeberg-Levy CLT; proof closes via Mathlib's tendstoInDistribution\_inv\_sqrt\_mul\_sum\_sub with proper i.i.d., independence, (2+alpha)-moment, and Gaussian-law hypotheses. Not sorry-affected.
+\\{\small\textit{evidence:} CentralLimitTheorem.lean:118-129; file has 0 sorrys}
+\item {\color{infoGray}\textbf{[INFO]}} \code{fourier\_hilbertBasis} --- FALSE POSITIVE as headline\_decl: complete and faithful; existence of a HilbertBasis on L\textasciicircum{}2(AddCircle) equal to fourierLp, proved by Mathlib's fourierBasis/coe\_fourierBasis. Substantive, not hollow.
+\\{\small\textit{evidence:} FourierOrthonormalBasis.lean:19-22; file has 0 sorrys}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{integrable\_weightedGradientIntegral} --- TRUE POSITIVE incompleteness: genuine open obligation stating L\textasciicircum{}1-integrability of the weighted gradient integral for IID standard Gaussians; statement is faithful but proof is `:= by sorry`.
+\\{\small\textit{evidence:} BrownianMotion.lean:959 `Integrable (weightedGradientIntegral a $\beta$) P := by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{R\_beta\_nonneg} --- FALSE POSITIVE for V3-tautology: `0 $\leq$ R\_beta $\beta$ m` is a real non-negativity-of-integral lemma (proved via intervalIntegral.integral\_nonneg) used in summable\_beta\_integrals; not vacuously true.
+\\{\small\textit{evidence:} BrownianMotion.lean:1027-1031; used at :1065,:1081}
+\item {\color{lowGray}\textbf{[LOW]}} \code{indep\_marginal\_tendstoInDistribution\_product} --- FALSE POSITIVE for V5-assumed-thesis: hypotheses are marginal convergence + independence; conclusion is joint convergence in distribution, derived via product-measure (Measure.pi) reasoning --- a legitimate implication, not assuming the thesis.
+\\{\small\textit{evidence:} BrownianMotion.lean:2726-2754}
+\item {\color{lowGray}\textbf{[LOW]}} \code{fejerKernel\_nonneg / fejerKernelBase\_nonneg} --- FALSE POSITIVE for V3-tautology: standard non-negativity of the Fejr kernel, mathematically meaningful supporting facts with real proofs.
+\\{\small\textit{evidence:} FourierSeries.lean:407; FourierIntegrals.lean:71}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

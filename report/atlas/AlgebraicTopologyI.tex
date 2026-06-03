@@ -37,6 +37,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item \textbf{Scanned:} 60 file(s), 1983 declaration(s)
 \item \textbf{Findings:} LOW=25, MEDIUM=30, HIGH=353
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{singularChainsLift\_intertwines\_subdivisionOp\_of} (code/LocalityPrinciple.lean:258).
+\par\smallskip The scan also surfaced: 352 finding(s) of unfinished proofs (`sorry`/`admit`); 53 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -557,10 +562,8 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{code/LocalityPrinciple.lean:258}\\
 custom `axiom singularChainsLift\_intertwines\_subdivisionOp\_of` introduces an unproved assumption\\
-{\small `axiom singularChainsLift\_intertwines\_subdivisionOp\_of : singularChainsLift X n (subdivisionOp n (X) (FreeAbelianGroup.of $\sigma$)) =
-    (subdivisionOperator.app X).f n (singularChainsLift X n (FreeAbelianGroup.of $\sigma$))` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom singularChainsLift\_intertwines\_subdivisionOp\_of : singularChainsLift X n (subdivisionOp n (X) (FreeAbelianGroup.of $\sigma$)) =
-    (subdivisionOperator.app X).f n (singularCha}}
+{\small `axiom singularChainsLift\_intertwines\_subdivisionOp\_of : singularChainsLift X n (subdivisionOp n (X) (FreeAbelianGroup.of $\sigma$)) = (subdivisionOperator.app X).f n (singularChainsLift X n (FreeAbelianGroup.of $\sigma$))` is an ambient assumption, not a theorem.}
+\\{\small\textit{evidence:} \code{axiom singularChainsLift\_intertwines\_subdivisionOp\_of : singularChainsLift X n (subdivisionOp n (X) (FreeAbelianGroup.of $\sigma$)) = (subdivisionOperator.app X).f n (singularCha}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
 \item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalityPrinciple.lean:821}\\
 `sorry` placeholder in source\\
@@ -2230,7 +2233,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The UNSOUND-VECTOR verdict holds on its strongest evidence: a genuine custom `private axiom singularChainsLift\_intertwines\_subdivisionOp\_of` at LocalityPrinciple.lean:258, which asserts a substantive identity (that the chain lift intertwines the elementary barycentric subdivision operator with the categorical subdivision operator on generators) without proof. This is a true positive, not a stub: the non-axiom theorem `singularChainsLift\_intertwines\_subdivisionOp` (LocalityPrinciple.lean:266) only extends it from generators to arbitrary chains via the free-group universal property, and the axiom is consumed at LocalityPrinciple.lean:302/654/658 inside the locality principle that underpins the faithfully-stated `excision\_theorem` (Section10.lean:661) --- so the soundness escape hatch is reachable from a headline result. The mathematics is largely faithful: `excision\_theorem`, `borsuk\_ulam`, and `wall\_theorem` are stated correctly with proper hypotheses, and the bulk of V5/V3 flags are false positives (e.g. `barySubdivVertex\_nonneg` at SubdivisionSmall.lean:107 is a real `positivity` fact mislabeled tautological, and `stdSimplex\_prod\_acyclic` at ConvexAcyclicity.lean:420 legitimately takes a cycle as hypothesis and produces a bounding chain --- the standard acyclicity statement). The dominant issue is otherwise incompleteness, not vacuity: 352 honest `sorry` placeholders (including `wall\_theorem` at Section18.lean:687) mark unfinished work. Net: one real axiomatic shortcut taints the excision/locality vector, while the rest is faithful, work-in-progress autoformalization rather than hollow proofs.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{singularChainsLift\_intertwines\_subdivisionOp\_of} --- Custom axiom asserting a substantive subdivision-intertwining identity; a genuine soundness escape hatch, reachable via singularChainsLift\_intertwines\_subdivisionOp into the locality principle and excision\_theorem. TRUE positive driving the verdict.
+\\{\small\textit{evidence:} axiom at LocalityPrinciple.lean:258; consumed at LocalityPrinciple.lean:302,654,658; excision\_theorem proof routes through locality (Section10.lean:661)}
+\item {\color{infoGray}\textbf{[INFO]}} \code{excision\_theorem} --- Faithful, correctly-stated excision theorem (IsIso of the relative-homology map under IsExcisive); proof is real but transitively depends on the custom axiom, so its soundness is contingent.
+\\{\small\textit{evidence:} Section10.lean:661-665, uses Excision.excisionRelativeChainMap\_quasiIsoAt}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{wall\_theorem} --- Listed as a headline decl but is actually INCOMPLETE, not unsound: faithful statement of Wall's theorem ending in `by sorry`. Honest unfinished work.
+\\{\small\textit{evidence:} Section18.lean:679-687 ends `:= by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{barySubdivVertex\_nonneg} --- V3-tautology flag is a FALSE positive: a legitimate nonnegativity lemma on real barycentric-subdivision coordinates proved by `positivity`, not a hollow statically-true claim.
+\\{\small\textit{evidence:} SubdivisionSmall.lean:107-109, `simp only [barySubdivVertex]; split <;> positivity`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{stdSimplex\_prod\_acyclic} --- V5-assumed-thesis flag is a FALSE positive: hypotheses `c`/`hc` are just the chain and the cycle condition; conclusion is existence of a bounding chain. Standard, faithful acyclicity statement.
+\\{\small\textit{evidence:} ConvexAcyclicity.lean:420-430}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{V1-sorry (352 occurrences)} --- Pervasive unfinished proofs (CohomologyKunneth, CrossProductExistence, EilenbergZilber, Section18 wall\_theorem, etc.) indicate honest incompleteness rather than vacuity.
+\\{\small\textit{evidence:} e.g. CohomologyKunneth.lean:69,197,274,343; CrossProductExistence.lean:40,56,68,79}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

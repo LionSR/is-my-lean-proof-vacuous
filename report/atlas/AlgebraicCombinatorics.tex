@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 32 file(s), 687 declaration(s)
 \item \textbf{Findings:} LOW=2, MEDIUM=8, HIGH=2
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 2 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 8 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 2 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -77,7 +82,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict holds and is correctly diagnostic: across 687 declarations (\textasciitilde{}499 theorems/lemmas) there are exactly two `sorry`s and zero `admit`s, so the folder is honest work-in-progress rather than vacuous. The two HIGH findings are genuine TRUE positives: `trace\_formula\_closed\_walks` (code/PartitionCycles.lean:50) leaves the core trace/eigenvalue identity unproved, and `HasseWalks.hasseWalk\_finite` (code/WalkTypeCount.lean:289) leaves a finiteness instance unproved --- and both are load-bearing, since e.g. `partition\_cycle\_count` (PartitionCycles.lean:52+) does real algebra on top of the assumed lemma and the finiteness `sorry` backs a `noncomputable instance` used downstream (WalkTypeCount.lean:291-293). The formalized statements otherwise look faithful to the real mathematics (Hasse-walk/up-down operator counting, eigenvalue power sums, orbit-basis invariant subspaces), with substantive non-trivial proofs throughout. The MEDIUM/LOW flags are essentially all FALSE positives: the V5 "assumed-thesis"/"assumed-direction" hits on `linearMap\_preserves\_invariant`, `raisingOp\_mem\_invariantSubspace`, and the `ih` hypotheses in HasseWalkFormula/YoungEigenvalues are ordinary membership premises and legitimate induction hypotheses used correctly, not circular self-assumptions. Net: this is honest unfinished formalization gated by two real `sorry`s, not hollow or trivially-true mathematics.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{trace\_formula\_closed\_walks} --- TRUE positive (HIGH): the central trace = 2 * partitionCycleCount eigenvalue identity is left as `sorry` and is consumed by downstream theorems (partition\_cycle\_count), so its conclusions are conditional on an unproved lemma.
+\\{\small\textit{evidence:} code/PartitionCycles.lean:50 `(2 : $\mathbb{Z}$) * (partitionCycleCount n m : $\mathbb{Z}$) = closedWalkTraceSum n m := by sorry`; used at line 56 `have htrace := trace\_formula\_closed\_walks n m hm`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{HasseWalks.hasseWalk\_finite} --- TRUE positive (HIGH): finiteness of the Hasse-walk type is `sorry`'d and then turned into a `noncomputable instance` (lines 291-293) relied on by walk-counting theorems.
+\\{\small\textit{evidence:} code/WalkTypeCount.lean:289 `Finite (HasseWalks.HasseWalk steps start target) := by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{UD\_form\_nonneg} --- FALSE positive (V3-tautology): conclusion `0 $\leq$ UD\_form i v v` is NOT a static nat-nonnegativity tautology --- `UD\_form` returns $\mathbb{R}$ (def at line 41) and the result is a genuine positivity fact proven as a sum of squares via `mul\_self\_nonneg`.
+\\{\small\textit{evidence:} code/BooleanUpDown.lean:122; def UD\_form ... : $\mathbb{R}$ at line 41; proof uses `Finset.sum\_nonneg fun w \_ => mul\_self\_nonneg (down k v w)` at line 129}
+\item {\color{lowGray}\textbf{[LOW]}} \code{expandBlocks\_partial\_nonneg\_aux} --- FALSE positive (V3-tautology): conclusion is over $\mathbb{Z}$ (HStep.toInt : $\mathbb{Z}$), not $\mathbb{N}$, so it is not statically true; it is a real partial-displacement nonnegativity invariant proven by induction on the block list.
+\\{\small\textit{evidence:} code/HasseWalks.lean:392-397; `def HStep.toInt : HStep $\to$ $\mathbb{Z}$` at HasseWalks.lean:22; proof is `induction w generalizing k base`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{linearMap\_preserves\_invariant / raisingOp\_mem\_invariantSubspace} --- FALSE positive (V5-assumed-thesis): hypothesis `hv : v $\in$ invariantSubspace` is a standard input membership premise, not a paraphrase of the goal `f v $\in$ invariantSubspace`; the proof does real work via the commutation hypothesis.
+\\{\small\textit{evidence:} code/InvariantPreserve.lean:94-103, proof `intro g; rw [hcomm g v]; congr 1; exact hv g`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{hasseWalkCount\_succ\_eq\_finset\_sum\_DU / upWalkCount\_succ\_eq\_finset\_sum} --- FALSE positive (V5-assumed-thesis / assumed-direction): the flagged `ih` is a legitimate induction hypothesis for the walk-count recurrence, not a circular assumption of the thesis; it is rewritten with `simp\_rw [ ih]` to drive a genuine inductive proof.
+\\{\small\textit{evidence:} code/HasseWalkFormula.lean:321 (ih) and :338 `simp\_rw [ ih]`}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

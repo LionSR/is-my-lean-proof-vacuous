@@ -1,0 +1,41 @@
+{
+  "review": "The UNSOUND-VECTOR label is correct but should be read narrowly: it is driven by 10 genuine uses of `native_decide` (V2), e.g. `formula_one_one_verified` @ code/Hilbert2AdicCore.lean:65 and `hilbertAtPrime_neg_one_neg_one_two` @ code/HilbertProductFormula.lean:94, which trust the Lean compiler / kernel-bypass rather than producing a checked proof term. These are TRUE positives for the rule (native_decide enlarges the trusted code base) but are NOT vacuity: they are honest exhaustive verifications over the finite type `(ZMod 8)\u02e3` of a closed-form Hilbert-symbol formula, and they feed a faithfully-stated headline `hilbert_product_formula : globalHilbertProduct a b = 1` (@ HilbertProductFormula.lean:1447) proved by real bilinearity reduction. The more substantive concern is the axiom-laundering pattern flagged by V2-class-laundering at RiemannRoch.lean:685/778: the `RiemannRochData`/`CurveWithConstants` typeclasses (decl @ RiemannRoch.lean:289) bundle the hard analytic content (uniformizer existence, residue evaluation, deg of principal divisor = 0) as fields, and the only instances are built from `..._ax` theorems closed `by sorry` (e.g. constantField_*_ax @ RiemannRoch.lean:72,83), so `riemann_roch` @ RiemannRoch.lean:2106 is real-looking but rests on assumed/sorry-backed data plus a remaining `sorry` in its dependency chain (indexOfSpeciality bound @ RiemannRoch.lean:1985). With 185 `sorry` findings across the folder, the dominant reality is honest INCOMPLETE work, not deception; the soundness-vector label flags the smaller set of native_decide leaf lemmas that should be replaced by a `decide`/term proof before the Hilbert results are considered kernel-checked.",
+  "findings": [
+    {
+      "term": "formula_one_one_verified / hilbert2Adic_formula",
+      "finding": "TRUE positive for V2 but faithful math: native_decide @ Hilbert2AdicCore.lean:65,72,79,88,102 exhaustively checks a closed-form 2-adic Hilbert-symbol formula against primitive-solvability over the finite type (ZMod 8)\u02e3. Statement is non-trivial and correct; only caveat is compiler-trust, not vacuity. Could be discharged by `decide`.",
+      "severity": "MEDIUM",
+      "evidence": "hasPrimSolMod8_one_dec u\u2080 v\u2080 \u2194 hilbert2Adic_formula u\u2080 v\u2080 0 0 = 1 := by native_decide"
+    },
+    {
+      "term": "hilbert_product_formula",
+      "finding": "FALSE positive for vacuity: the headline product formula is faithfully stated and genuinely proved by bilinearity reduction to computed base cases (no sorry in this chain). The native_decide only enters in finite leaf lemmas like (-1,-1)_2 = -1.",
+      "severity": "INFO",
+      "evidence": "theorem hilbert_product_formula (a b : \u211a\u02e3) : globalHilbertProduct a b = 1 := by exact hilbert_product_formula_bilinearity_reduction ... (HilbertProductFormula.lean:1447)"
+    },
+    {
+      "term": "RiemannRochData / instConstantField",
+      "finding": "Axiom-laundering: the hard Riemann-Roch hypotheses are packaged as typeclass fields whose only instances come from `..._ax` theorems proved `by sorry` (constantField_algebraMap_mem_ax, constantField_residueField_finiteDimensional_ax). Downstream theorems requiring [RiemannRochData] thus get a free, sorry-backed instance. TRUE positive for hollowness of the supporting structure.",
+      "severity": "HIGH",
+      "evidence": "theorem constantField_algebraMap_mem_ax ... := by sorry (RiemannRoch.lean:72); noncomputable instance instConstantField ... (RiemannRoch.lean:86)"
+    },
+    {
+      "term": "riemann_roch / duality_theorem",
+      "finding": "Headline is faithfully stated (\u2113(D)=deg D+1-g+\u2113(W-D)) and the visible proof is sound linarith bookkeeping, but it rests on duality_axiom/typeclass data and a remaining sorry in the indexOfSpeciality bound (RiemannRoch.lean:1985) and the sorry-backed dvf_ord infrastructure (lines 116-223). Honest INCOMPLETE, not faked.",
+      "severity": "HIGH",
+      "evidence": "theorem riemann_roch ... := by have hdual := duality_theorem ...; linarith (RiemannRoch.lean:2106); ... := by sorry (RiemannRoch.lean:1985)"
+    },
+    {
+      "term": "riemann_inequality / indexOfSpeciality_nonneg",
+      "finding": "V3-tautology TRUE positive but low-impact: `0 \u2264 indexOfSpeciality D` holds because indexOfSpeciality lands in \u2115-cast/\u2124\u22650, so the inequality is trivially true regardless of any Riemann-Roch content. The named theorem is weaker than the textbook 'Riemann inequality' it purports to capture.",
+      "severity": "MEDIUM",
+      "evidence": "goal `0 \u2264 indexOfSpeciality (F := F) (k := k) D` provably true without hypotheses (RiemannTheorem.lean:20, RiemannRoch.lean:1815)"
+    },
+    {
+      "term": "quaternary_split_padic_isotropy / exists_splitting_value_for_quaternary",
+      "finding": "V5-assumed-thesis is a near-FALSE-positive here: the shared-token overlap is high because the conclusion is a genuine refinement (existence of splitting t) of the local-isotropy hypothesis; this is the standard Hasse-Minkowski reduction. However the leaf lemma quaternary_split_padic_isotropy is itself `by sorry`, so the chain is INCOMPLETE rather than circular.",
+      "severity": "LOW",
+      "evidence": "(hp : \u2200 p [Fact p.Prime], (diagQuadFormOver \u211a_[p] 4 a).IsIsotropic) \u2192 \u2203 t \u2260 0, ... := by sorry (HasseMinkowski.lean:536)"
+    }
+  ]
+}

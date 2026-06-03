@@ -1,0 +1,1218 @@
+{
+  "reviews": [
+    {
+      "folder": "LieGroups",
+      "verdict_agrees": false,
+      "review": "The UNSOUND-VECTOR label rests on exactly one HIGH \"unsoundness\" finding \u2014 the lone V2-class-laundering hit on `rep_continuous_theorem` @ code/KFiniteProps.lean:432 \u2014 since the verdict function (findings.py:147) escalates to UNSOUND whenever any single unsoundness/HIGH finding fires. That finding is a legitimate true positive in substance: the class `CompactlySupportedMeasureAlgebra` (KFiniteProps.lean:379) bundles the hard analytic content (`total_variation_cont`, `discrete_in_closure`) as fields, no `instance` of it is ever constructed in the folder, and the proof projects `inst.total_variation_cont` back out via `total_variation_eval_cont`, so the continuity result is only ever conditional on an unprovided typeclass \u2014 hollow in the same way an axiom is. However, the verdict's HEADLINE (\"custom axiom / native_decide / unsafe / kernel bypass\") is unfaithful to this folder: I found zero `axiom`/`native_decide`/`unsafe`/`ofReduceBool`/`implemented_by` declarations (the 29 \"axiom\" matches are theorems merely *named* `..._axiom`, and they are discharged by `sorry`, e.g. `bgg_theorem_bruhat_order` @ BGGReciprocity.lean:1963). The overwhelming real signal is incompleteness \u2014 416 `sorry` placeholders across the folder (V1-sorry \u00d7 411, e.g. Admissible.lean:81, AnalyticityRegularity.lean:49) \u2014 which is honest, advertised work-in-progress, not vacuity; under the priority rules a class-laundering miss is the only thing keeping this off INCOMPLETE. The statements I sampled look mathematically faithful (e.g. `bgg_theorem` @ BGGReciprocity.lean:3464 states compositionMultiplicity\u22600 \u27f9 BruhatLE, and `corollary_6_13_sub_realizable` @ BernsteinGelfandEquivalence.lean:2178 genuinely builds a RealizingRepData for a submodule), and the dozens of V5-assumed-thesis flags are mostly false positives of a token-overlap heuristic that conflates a shared predicate (`Nonempty (RealizingRepData \u2026)`, `Module.Free \u2026`) applied to *different* subjects with assuming the goal. Net: the unsoundness signal is real but narrow and better described as a conditional/laundered-hypothesis result; the proper characterization of this folder is HONEST-INCOMPLETE with one disguised-assumption theorem, not a kernel-soundness escape hatch, so the deterministic verdict's framing does not hold up.",
+      "one_line": "UNSOUND-VECTOR is driven by a single (genuine) class-laundering hit, but the folder uses no axiom/native_decide/unsafe; the real story is 416 honest `sorry`s plus mostly-false V5 token flags.",
+      "faithfulness": [
+        {
+          "term": "rep_continuous_theorem",
+          "finding": "TRUE POSITIVE class-laundering: takes `[CompactlySupportedMeasureAlgebra G M]` (class @ KFiniteProps.lean:379) and projects its analytic field `total_variation_cont` (via `total_variation_eval_cont`) to prove continuity, yet no `instance` of that class is ever constructed in the folder \u2014 the crux is assumed as a typeclass field, making the theorem only conditionally meaningful (an axiom in disguise, though NOT a kernel bypass).",
+          "severity": "HIGH",
+          "evidence": "code/KFiniteProps.lean:432; class def @ :379 bundling `dirac`, `discrete_in_closure`, `total_variation_cont`; proof uses `total_variation_eval_cont \u2026 = inst.total_variation_cont`"
+        },
+        {
+          "term": "UNSOUND-VECTOR headline",
+          "finding": "Headline ('custom axiom / native_decide / unsafe / kernel bypass') is UNFAITHFUL to the folder: grep finds zero `axiom`/`native_decide`/`unsafe`/`ofReduceBool`/`@[implemented_by]`/`@[extern]` declarations. The label is forced by the single class-laundering finding alone (findings.py:147 escalates on any one unsoundness-HIGH).",
+          "severity": "HIGH",
+          "evidence": "no matches for native_decide/unsafe/ofReduceBool/implemented_by across the folder; verdict logic findings.py:147-149"
+        },
+        {
+          "term": "..._axiom theorems (29 matches)",
+          "finding": "FALSE alarm w.r.t. the 'custom axiom' framing: these are ordinary `theorem`s with `_axiom` in the NAME (e.g. `bgg_theorem_bruhat_order`, `hilbertCompletionRepBundle_axiom`), not Lean `axiom` declarations; they are discharged by `sorry`, so they are incompleteness, not soundness escape hatches.",
+          "severity": "MEDIUM",
+          "evidence": "BGGReciprocity.lean:1963/1985 `sorry`; grep shows all `axiom` tokens are `theorem \u2026_axiom` names, no `^axiom ` decl"
+        },
+        {
+          "term": "V1-sorry (411 findings, 416 sorries)",
+          "finding": "TRUE POSITIVE incompleteness and the dominant real signal: honest unfinished work, heavily concentrated (GrothendieckGroupO 27, DufloJoseph 26, Proposition22_7 24). This is advertised WIP, not vacuity; absent the class-laundering hit the folder would route to INCOMPLETE.",
+          "severity": "HIGH",
+          "evidence": "code/Admissible.lean:81,90,98; AnalyticityRegularity.lean:49; 416 total sorries via grep -c"
+        },
+        {
+          "term": "corollary_6_13_sub_realizable",
+          "finding": "FALSE POSITIVE V5-assumed-thesis (reported 100% token overlap): hypothesis `h_real : Nonempty (RealizingRepData theta N hN)` and goal `Nonempty (RealizingRepData theta M hM)` share the predicate but differ in subject (N vs M); the proof does genuine work, building a RealizingRepData for the submodule M from one for N through the injective embedding f. The statement is faithful.",
+          "severity": "LOW",
+          "evidence": "code/BernsteinGelfandEquivalence.lean:2186 (hyp) \u2192 :2187 (goal); proof @ :2189-2207 constructs embedding `rN.embedding.comp (\u2026 f.toLinearMap)`"
+        },
+        {
+          "term": "bgg_theorem",
+          "finding": "FALSE POSITIVE V5-assumed-thesis (75%): hyp `hcomp : compositionMultiplicity rd wg lam mu \u2260 0` and conclusion `BruhatLE rd mu lam` are mathematically distinct (BGG reciprocity / Bruhat-order content); token overlap is incidental. Statement looks faithful, but it is delegated to `bgg_theorem_bruhat_order`, which is `sorry` \u2014 so it is incomplete, not goal-assuming.",
+          "severity": "LOW",
+          "evidence": "code/BGGReciprocity.lean:3464-3470; `bgg_theorem_bruhat_order` body `sorry` @ :1963"
+        },
+        {
+          "term": "V4-opaque (principalSymbolOn, HasAnalyticCoefficientsOn, IsProperMorphism, \u2026)",
+          "finding": "Partial concern: 8 `opaque` definitions in AnalyticityRegularity.lean/BorelWeil.lean stand in for analytic/geometric notions (e.g. `opaque HasAnalyticCoefficientsOn : Prop`); statements quantifying over them can be unrefutable/trivial. MEDIUM, consistent with WIP scaffolding rather than deliberate vacuity.",
+          "severity": "MEDIUM",
+          "evidence": "code/AnalyticityRegularity.lean:27,37,51,74; code/BorelWeil.lean:698"
+        }
+      ],
+      "_folder": "LieGroups",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "AlgebraicGeometryI",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR label is technically correct but rests on a single, benign soundness escape hatch: the one V2 hit is `fin_cases i <;> native_decide` at code/PluckerGr24.lean:153, used inside `\u03b9Multi_stdBasis_ne_zero` to discharge a decidable equality `b (...) = b i` over `i : Fin 4`. That is a TRUE positive (native_decide does bypass the kernel and compile to native code) but a defensible, non-exploitative use on a finite decidable goal, not a vacuity trick; the surrounding lemma is real exterior-algebra content built on Mathlib's `exteriorPower` API. The far larger signal is 300 V1-sorry findings across 113 of 355 files (e.g. AbelJacobi.lean:24, AdjunctionSheaf.lean:337-391), which is honest unfinished work, not vacuity. The genuine quality concern, well captured by the V5/V4 findings, is the Riemann-Hurwitz / Riemann-Roch cluster (the entire headline_decls list): theorems like `riemann_hurwitz_ramification_determines_genus` (RiemannHurwitzFormula.lean:214) operate over a bare-integer `CurveMorphismData` structure (degree, deg_KX, deg_KY, deg_R) and reduce to one-line `linarith` rearrangements of a hypothesis that already states the formula, and `isPrincipal := True` (AlgebraicEquivalence.lean:44) and the `opaque IsSmoothSubvariety` predicates (Bertini files) are admittedly hollow placeholders. Counterbalancing this, the DVR/Dedekind ramification section (RiemannHurwitzFormula.lean:25-160) is faithful, using real Mathlib API (`ramificationIdx_mul_inertiaDeg_of_isLocalRing`, `inertiaDeg`). Overall the verdict holds, but the \"unsound\" framing overweights one benign native_decide; the substantive issue is numeric-bookkeeping abstraction plus pervasive honest `sorry`, not deliberate vacuity.",
+      "faithfulness": [
+        {
+          "term": "\u03b9Multi_stdBasis_ne_zero (native_decide)",
+          "finding": "Sole V2 soundness-escape-hatch driving the UNSOUND-VECTOR label; `fin_cases i <;> native_decide` (PluckerGr24.lean:153) discharges a decidable `Fin 4` basis equality. TRUE positive that native_decide bypasses the kernel, but a benign computational use, not a vacuity exploit; the lemma proves genuine exterior-algebra content.",
+          "severity": "LOW",
+          "evidence": "code/PluckerGr24.lean:153 \u2014 `fin_cases i <;> native_decide` inside `\u03b9Multi_stdBasis_ne_zero` (nonzero top wedge of standard basis in k^4)"
+        },
+        {
+          "term": "riemann_hurwitz_ramification_determines_genus",
+          "finding": "V5-assumed-thesis TRUE positive: hypothesis `h_decomp : f.deg_KX = f.degree * f.deg_KY + f.deg_R` is the Riemann-Hurwitz formula itself; conclusion `f.deg_R = f.deg_KX - f.degree * f.deg_KY` is a trivial `linarith` rearrangement. Not false, but the mathematical content (that the decomposition holds) is assumed, not proved.",
+          "severity": "MEDIUM",
+          "evidence": "code/RiemannHurwitzFormula.lean:214-217; proof is `by linarith [h_decomp]`"
+        },
+        {
+          "term": "CurveMorphismData",
+          "finding": "The entire Riemann-Hurwitz headline cluster is formalized over a structure of four bare integers (degree, deg_KX, deg_KY, deg_R) with non-negativity fields, decoupled from any actual scheme/curve. Theorems are real arithmetic identities but numerical bookkeeping, so faithfulness to the geometric theorem is weak.",
+          "severity": "MEDIUM",
+          "evidence": "code/RiemannHurwitzFormula.lean:169-175 (structure with `degree deg_KX deg_KY deg_R : \u2124`); used by riemann_hurwitz_genus_from_data, _P1_target, etc."
+        },
+        {
+          "term": "isPrincipal",
+          "finding": "V4-trivial-def TRUE positive but self-disclosed: `def isPrincipal (_D) : Prop := True`. Any statement asserting a divisor is principal is trivially provable. Docstring honestly labels it a placeholder.",
+          "severity": "MEDIUM",
+          "evidence": "code/AlgebraicEquivalence.lean:43-45 \u2014 `/-- Placeholder predicate ... Always True in this skeleton. -/`"
+        },
+        {
+          "term": "IsSmoothSubvariety / IsZariskiDenseOpen (opaque)",
+          "finding": "V4-opaque TRUE positives: Bertini predicates are `opaque ... : Set ... \u2192 Prop`, unfoldable, so statements about them cannot be refuted and may be trivially satisfiable. Hollow stand-ins for the real geometric notions.",
+          "severity": "MEDIUM",
+          "evidence": "code/BertiniGeometric.lean:21,25; code/Lec22BertiniProper.lean:19,29,34"
+        },
+        {
+          "term": "V1-sorry (300 occurrences)",
+          "finding": "Pervasive honest incompleteness, not vacuity: 300 `sorry` across 113/355 files. These are unfinished proofs (work-in-progress), correctly the dominant HIGH category, and should be read as INCOMPLETE rather than unsound.",
+          "severity": "INFO",
+          "evidence": "e.g. code/AbelJacobi.lean:24, code/AdjunctionSheaf.lean:337/348/356/391, code/AdjustedResolutions.lean:77/89"
+        },
+        {
+          "term": "DVR ramification section",
+          "finding": "Counter-evidence of faithful work: DVRRamificationIndex, DVR_ef_eq_degree, DVR_ramification_contribution_nonneg are backed by genuine Mathlib Dedekind/DVR API, not placeholders.",
+          "severity": "INFO",
+          "evidence": "code/RiemannHurwitzFormula.lean:31-82 uses `ramificationIdx_mul_inertiaDeg_of_isLocalRing`, `inertiaDeg`, `IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver`"
+        }
+      ],
+      "_folder": "AlgebraicGeometryI",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "NumberTheoryI",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR label is technically correct but mild: of 3386 decls the only true soundness escape hatches are two `native_decide` calls (GroupCounts.lean:86 `subgroupCarriersIdx2_card = 15`, :247 `surjKernelsMul_card = 28`) plus two `opaque` constants (ComplexAnalysis.lean:316 `ParameterizedCurve.curveInterior`, GlobalCFT.lean:838 `orderOfVanishingPrimitive`); there are zero custom `axiom`s (axiom_audit null, confirmed by grep). The two `native_decide` uses are legitimate finite-group counting (the canonical correct way to discharge such decidable computations, flagged only because it trusts the compiler) and are effectively false positives for vacuity. The genuine concerns are the `opaque` declarations, which introduce uninterpreted constants that `sorry`-stubbed lemmas like `curveInterior_disjoint_image` (ComplexAnalysis.lean:319) then lean on, and `abbrev IsLeftGModule := True` (GaloisExtensions.lean:23), a hollow typeclass any consumer satisfies for free. The dominant signal, though, is incompleteness not unsoundness: 175 of 177 HIGH findings are plain `sorry` (e.g. `cauchy_theorem` ComplexAnalysis.lean:325 has a faithful statement but a `sorry`-stubbed antiderivative-existence at :340), and the 28 V5-assumed-thesis hits are honest hypothesis-as-input lemmas, not disguised conclusions. Faithfulness is broadly good \u2014 the headline RiemannZeta results are correct, fully-proven wrappers over real Mathlib lemmas (RiemannZeta.lean:25-35) \u2014 so this reads as honest work-in-progress with a few `opaque`/`True` shortcuts rather than a vacuous or fraudulent corpus.",
+      "faithfulness": [
+        {
+          "term": "GaloisExtensions.IsLeftGModule",
+          "finding": "Hollow typeclass: `abbrev IsLeftGModule (G M) [...] : Prop := True`. Any theorem taking this as a hypothesis gets it for free; the abstraction carries no mathematical content (substance is supplied separately by the [DistribMulAction G M] instance).",
+          "severity": "MEDIUM",
+          "evidence": "code/GaloisExtensions.lean:23-24 `abbrev IsLeftGModule ... : Prop := True`"
+        },
+        {
+          "term": "ComplexAnalysis.ParameterizedCurve.curveInterior",
+          "finding": "`opaque` uninterpreted constant standing in for the curve interior; the only property relating it to the curve (`curveInterior_disjoint_image`) is itself `sorry`, so any later result quantifying over its unconstrained value is unfalsifiable.",
+          "severity": "MEDIUM",
+          "evidence": "code/ComplexAnalysis.lean:316 `opaque ... curveInterior ... : Set \u2102`; :318-319 disjointness lemma is `sorry`"
+        },
+        {
+          "term": "GlobalCFT.orderOfVanishingPrimitive",
+          "finding": "`opaque` natural-number constant used as the order of vanishing of a primitive L-function; introduced rather than defined/proved, so downstream statements about it are uninterpreted.",
+          "severity": "MEDIUM",
+          "evidence": "code/GlobalCFT.lean:838-840 `opaque orderOfVanishingPrimitive ... : \u2115`"
+        },
+        {
+          "term": "GroupCounts.subgroupCarriersIdx2_card",
+          "finding": "FALSE POSITIVE for vacuity: `native_decide` proving a finite count (15 index-2 subgroup carriers) is the standard, faithful discharge of a decidable finite computation; flagged only because native_decide trusts the compiler, not because the statement is hollow.",
+          "severity": "LOW",
+          "evidence": "code/GroupCounts.lean:85-86 `theorem subgroupCarriersIdx2_card : subgroupCarriersIdx2.card = 15 := by native_decide`"
+        },
+        {
+          "term": "Adeles.placeNorm_nonneg",
+          "finding": "FALSE POSITIVE (V3-tautology-concl): `0 \u2264 placeNorm v x` is a genuine fact with a real proof via the absolute value's `nonneg`; the `0 \u2264 _` shape is flagged heuristically but the lemma is non-vacuous and faithful.",
+          "severity": "INFO",
+          "evidence": "code/Adeles.lean:87-90 proof discharges via `(adicAbv K vi).nonneg` and `w.1.nonneg`"
+        },
+        {
+          "term": "DedekindExtensions anonymous example",
+          "finding": "TRUE POSITIVE but harmless: an anonymous `example` of the form `dualLattice ... = dualLattice ... := rfl`, a reflexivity placeholder proving nothing. Not a named or load-bearing result.",
+          "severity": "LOW",
+          "evidence": "code/DedekindExtensions.lean:279-283 `example ... : dualLattice A K V \u03c6 M = dualLattice A K V \u03c6 M := rfl`"
+        },
+        {
+          "term": "ArtinUnramified CyclicExtensionData._ax fields",
+          "finding": "Honest incompleteness, not vacuity: class-number/Herbrand data (`h0_ClL_ax`, `norm_index_IK_ax`) are introduced and their positivity/divisibility lemmas left as `sorry`, then bundled into the structure. Statements look faithful to the cyclic-extension class-number formula but are unproven.",
+          "severity": "HIGH",
+          "evidence": "code/ArtinUnramified.lean:881,886,894 multiple `:= by sorry`; :911-916 fields wired from `_ax` constants"
+        },
+        {
+          "term": "RiemannZetaFunction headline decls",
+          "finding": "Faithful and sound: thin wrappers re-exporting genuine Mathlib theorems (Euler product, nonvanishing for Re>1, differentiability). Listed in headline_decls by file association, not because of any vacuity defect.",
+          "severity": "INFO",
+          "evidence": "code/RiemannZeta.lean:25-35 bodies are `_root_.riemannZeta_ne_zero_of_one_lt_re hs`, `differentiableAt_riemannZeta hs`, etc."
+        }
+      ],
+      "_folder": "NumberTheoryI",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "AlgebraicTopologyI",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR verdict holds on its strongest evidence: a genuine custom `private axiom singularChainsLift_intertwines_subdivisionOp_of` at LocalityPrinciple.lean:258, which asserts a substantive identity (that the chain lift intertwines the elementary barycentric subdivision operator with the categorical subdivision operator on generators) without proof. This is a true positive, not a stub: the non-axiom theorem `singularChainsLift_intertwines_subdivisionOp` (LocalityPrinciple.lean:266) only extends it from generators to arbitrary chains via the free-group universal property, and the axiom is consumed at LocalityPrinciple.lean:302/654/658 inside the locality principle that underpins the faithfully-stated `excision_theorem` (Section10.lean:661) \u2014 so the soundness escape hatch is reachable from a headline result. The mathematics is largely faithful: `excision_theorem`, `borsuk_ulam`, and `wall_theorem` are stated correctly with proper hypotheses, and the bulk of V5/V3 flags are false positives (e.g. `barySubdivVertex_nonneg` at SubdivisionSmall.lean:107 is a real `positivity` fact mislabeled tautological, and `stdSimplex_prod_acyclic` at ConvexAcyclicity.lean:420 legitimately takes a cycle as hypothesis and produces a bounding chain \u2014 the standard acyclicity statement). The dominant issue is otherwise incompleteness, not vacuity: 352 honest `sorry` placeholders (including `wall_theorem` at Section18.lean:687) mark unfinished work. Net: one real axiomatic shortcut taints the excision/locality vector, while the rest is faithful, work-in-progress autoformalization rather than hollow proofs.",
+      "faithfulness": [
+        {
+          "term": "singularChainsLift_intertwines_subdivisionOp_of",
+          "finding": "Custom axiom asserting a substantive subdivision-intertwining identity; a genuine soundness escape hatch, reachable via singularChainsLift_intertwines_subdivisionOp into the locality principle and excision_theorem. TRUE positive driving the verdict.",
+          "severity": "HIGH",
+          "evidence": "axiom at LocalityPrinciple.lean:258; consumed at LocalityPrinciple.lean:302,654,658; excision_theorem proof routes through locality (Section10.lean:661)"
+        },
+        {
+          "term": "excision_theorem",
+          "finding": "Faithful, correctly-stated excision theorem (IsIso of the relative-homology map under IsExcisive); proof is real but transitively depends on the custom axiom, so its soundness is contingent.",
+          "severity": "INFO",
+          "evidence": "Section10.lean:661-665, uses Excision.excisionRelativeChainMap_quasiIsoAt"
+        },
+        {
+          "term": "wall_theorem",
+          "finding": "Listed as a headline decl but is actually INCOMPLETE, not unsound: faithful statement of Wall's theorem ending in `by sorry`. Honest unfinished work.",
+          "severity": "MEDIUM",
+          "evidence": "Section18.lean:679-687 ends `:= by sorry`"
+        },
+        {
+          "term": "barySubdivVertex_nonneg",
+          "finding": "V3-tautology flag is a FALSE positive: a legitimate nonnegativity lemma on real barycentric-subdivision coordinates proved by `positivity`, not a hollow statically-true claim.",
+          "severity": "LOW",
+          "evidence": "SubdivisionSmall.lean:107-109, `simp only [barySubdivVertex]; split <;> positivity`"
+        },
+        {
+          "term": "stdSimplex_prod_acyclic",
+          "finding": "V5-assumed-thesis flag is a FALSE positive: hypotheses `c`/`hc` are just the chain and the cycle condition; conclusion is existence of a bounding chain. Standard, faithful acyclicity statement.",
+          "severity": "LOW",
+          "evidence": "ConvexAcyclicity.lean:420-430"
+        },
+        {
+          "term": "V1-sorry (352 occurrences)",
+          "finding": "Pervasive unfinished proofs (CohomologyKunneth, CrossProductExistence, EilenbergZilber, Section18 wall_theorem, etc.) indicate honest incompleteness rather than vacuity.",
+          "severity": "HIGH",
+          "evidence": "e.g. CohomologyKunneth.lean:69,197,274,343; CrossProductExistence.lean:40,56,68,79"
+        }
+      ],
+      "_folder": "AlgebraicTopologyI",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "ArithmeticGeometry",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR label is correct but should be read narrowly: it is driven by 10 genuine uses of `native_decide` (V2), e.g. `formula_one_one_verified` @ code/Hilbert2AdicCore.lean:65 and `hilbertAtPrime_neg_one_neg_one_two` @ code/HilbertProductFormula.lean:94, which trust the Lean compiler / kernel-bypass rather than producing a checked proof term. These are TRUE positives for the rule (native_decide enlarges the trusted code base) but are NOT vacuity: they are honest exhaustive verifications over the finite type `(ZMod 8)\u02e3` of a closed-form Hilbert-symbol formula, and they feed a faithfully-stated headline `hilbert_product_formula : globalHilbertProduct a b = 1` (@ HilbertProductFormula.lean:1447) proved by real bilinearity reduction. The more substantive concern is the axiom-laundering pattern flagged by V2-class-laundering at RiemannRoch.lean:685/778: the `RiemannRochData`/`CurveWithConstants` typeclasses (decl @ RiemannRoch.lean:289) bundle the hard analytic content (uniformizer existence, residue evaluation, deg of principal divisor = 0) as fields, and the only instances are built from `..._ax` theorems closed `by sorry` (e.g. constantField_*_ax @ RiemannRoch.lean:72,83), so `riemann_roch` @ RiemannRoch.lean:2106 is real-looking but rests on assumed/sorry-backed data plus a remaining `sorry` in its dependency chain (indexOfSpeciality bound @ RiemannRoch.lean:1985). With 185 `sorry` findings across the folder, the dominant reality is honest INCOMPLETE work, not deception; the soundness-vector label flags the smaller set of native_decide leaf lemmas that should be replaced by a `decide`/term proof before the Hilbert results are considered kernel-checked.",
+      "faithfulness": [
+        {
+          "term": "formula_one_one_verified / hilbert2Adic_formula",
+          "finding": "TRUE positive for V2 but faithful math: native_decide @ Hilbert2AdicCore.lean:65,72,79,88,102 exhaustively checks a closed-form 2-adic Hilbert-symbol formula against primitive-solvability over the finite type (ZMod 8)\u02e3. Statement is non-trivial and correct; only caveat is compiler-trust, not vacuity. Could be discharged by `decide`.",
+          "severity": "MEDIUM",
+          "evidence": "hasPrimSolMod8_one_dec u\u2080 v\u2080 \u2194 hilbert2Adic_formula u\u2080 v\u2080 0 0 = 1 := by native_decide"
+        },
+        {
+          "term": "hilbert_product_formula",
+          "finding": "FALSE positive for vacuity: the headline product formula is faithfully stated and genuinely proved by bilinearity reduction to computed base cases (no sorry in this chain). The native_decide only enters in finite leaf lemmas like (-1,-1)_2 = -1.",
+          "severity": "INFO",
+          "evidence": "theorem hilbert_product_formula (a b : \u211a\u02e3) : globalHilbertProduct a b = 1 := by exact hilbert_product_formula_bilinearity_reduction ... (HilbertProductFormula.lean:1447)"
+        },
+        {
+          "term": "RiemannRochData / instConstantField",
+          "finding": "Axiom-laundering: the hard Riemann-Roch hypotheses are packaged as typeclass fields whose only instances come from `..._ax` theorems proved `by sorry` (constantField_algebraMap_mem_ax, constantField_residueField_finiteDimensional_ax). Downstream theorems requiring [RiemannRochData] thus get a free, sorry-backed instance. TRUE positive for hollowness of the supporting structure.",
+          "severity": "HIGH",
+          "evidence": "theorem constantField_algebraMap_mem_ax ... := by sorry (RiemannRoch.lean:72); noncomputable instance instConstantField ... (RiemannRoch.lean:86)"
+        },
+        {
+          "term": "riemann_roch / duality_theorem",
+          "finding": "Headline is faithfully stated (\u2113(D)=deg D+1-g+\u2113(W-D)) and the visible proof is sound linarith bookkeeping, but it rests on duality_axiom/typeclass data and a remaining sorry in the indexOfSpeciality bound (RiemannRoch.lean:1985) and the sorry-backed dvf_ord infrastructure (lines 116-223). Honest INCOMPLETE, not faked.",
+          "severity": "HIGH",
+          "evidence": "theorem riemann_roch ... := by have hdual := duality_theorem ...; linarith (RiemannRoch.lean:2106); ... := by sorry (RiemannRoch.lean:1985)"
+        },
+        {
+          "term": "riemann_inequality / indexOfSpeciality_nonneg",
+          "finding": "V3-tautology TRUE positive but low-impact: `0 \u2264 indexOfSpeciality D` holds because indexOfSpeciality lands in \u2115-cast/\u2124\u22650, so the inequality is trivially true regardless of any Riemann-Roch content. The named theorem is weaker than the textbook 'Riemann inequality' it purports to capture.",
+          "severity": "MEDIUM",
+          "evidence": "goal `0 \u2264 indexOfSpeciality (F := F) (k := k) D` provably true without hypotheses (RiemannTheorem.lean:20, RiemannRoch.lean:1815)"
+        },
+        {
+          "term": "quaternary_split_padic_isotropy / exists_splitting_value_for_quaternary",
+          "finding": "V5-assumed-thesis is a near-FALSE-positive here: the shared-token overlap is high because the conclusion is a genuine refinement (existence of splitting t) of the local-isotropy hypothesis; this is the standard Hasse-Minkowski reduction. However the leaf lemma quaternary_split_padic_isotropy is itself `by sorry`, so the chain is INCOMPLETE rather than circular.",
+          "severity": "LOW",
+          "evidence": "(hp : \u2200 p [Fact p.Prime], (diagQuadFormOver \u211a_[p] 4 a).IsIsotropic) \u2192 \u2203 t \u2260 0, ... := by sorry (HasseMinkowski.lean:536)"
+        }
+      ],
+      "one_line": "UNSOUND-VECTOR holds on a narrow but real basis: 10 native_decide leaf lemmas trust the compiler, while the bulk is honest sorry-backed/typeclass-assumed work, not vacuity.",
+      "_folder": "ArithmeticGeometry",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "GeometryOfManifolds",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR label is driven by 4 V2-class-laundering findings (the only \"unsoundness\"-category hits); there are NO custom `axiom`/`native_decide`/`unsafe` uses, and the three `opaque` predicates in ConnectionsCurvature.lean:429-435 are hygiene-class, not the label trigger. The strongest TRUE positives are `hodge_conjugation_symmetry` (AdvancedKahler.lean:35) and `betti_eq_sum_hodge` (AdvancedKahler.lean:49): the class `HasHodgeNumbers` (line 22) packs the very conclusions as fields (`conjugation_symmetry`, `betti_hodge_link`) and both proofs are one-line field projections (`hH.conjugation_symmetry p q`), while `grep` confirms NO `instance : HasHodgeNumbers` is ever constructed \u2014 the entire mathematical content is assumed, an axiom in disguise. The other two laundering hits are weaker/borderline: `hodge_representative_exists_unique` (HodgeTheory.lean:1968) and `hodge_decomposition_orthogonal` (HodgeTheory.lean:1772) display the hard analytic input as an explicit `h_green` hypothesis and then carry out genuine, faithful existence/orthogonality/uniqueness algebra, so they are closer to honest \"assumed-hypothesis\" results than vacuity \u2014 and `IsCompactOrientedRiemannian` is a substantive structure with a real builder (line 1027). The statements themselves are faithful to the real mathematics (h^{p,q}=h^{q,p}, Hodge decomposition, Hirzebruch p1=3sigma over Mathlib's genuine `IsManifold (\ud835\udce1 4)` manifolds), but the dominant phenomenon is massive INCOMPLETENESS \u2014 166 `sorry`s across 34 files, with marquee theorems like `hirzebruch_signature_theorem` (PontrjaginObstructions.lean:102) reducing to a `by sorry` `_axiom` stub, plus a clearly-documented `Trivial\u03a9 := PUnit` degenerate model (TrivialDFS.lean) showing the foundational `DifferentialFormSpace` API is only inhabited trivially in-repo. Net: the verdict holds on the two AdvancedKahler theorems, but this folder is best read as honest, heavily-unfinished work-in-progress with a couple of genuinely laundered Hodge-number theorems, not systemic unsoundness.",
+      "faithfulness": [
+        {
+          "term": "hodge_conjugation_symmetry",
+          "finding": "TRUE positive class-laundering: conclusion h^{p,q}=h^{q,p} is a field of class `HasHodgeNumbers` and the proof is the one-line projection `hH.conjugation_symmetry p q`; no instance of `HasHodgeNumbers` exists anywhere in the repo, so the result is conditional on an unprovided/unsatisfiable assumption. Statement is faithful math, but content is assumed not proved.",
+          "severity": "HIGH",
+          "evidence": "AdvancedKahler.lean:35-44; class def AdvancedKahler.lean:22 with field `conjugation_symmetry`; grep finds zero `instance ... HasHodgeNumbers`"
+        },
+        {
+          "term": "betti_eq_sum_hodge",
+          "finding": "TRUE positive class-laundering, same mechanism: b_k = sum h^{p,q} is the class field `betti_hodge_link`, proof is `hH.betti_hodge_link k`, no instance ever built. Faithful statement, fully assumed.",
+          "severity": "HIGH",
+          "evidence": "AdvancedKahler.lean:49-58; field `betti_hodge_link` at AdvancedKahler.lean:30"
+        },
+        {
+          "term": "hodge_representative_exists_unique",
+          "finding": "Borderline / near-FALSE positive at soundness level: the hard PDE existence is an explicit displayed hypothesis `h_green : Nonempty (HasGreenOperatorDecomp ...)`, and the existence+uniqueness derivation is a genuine faithful proof; `IsCompactOrientedRiemannian` is a substantive structure with a real builder (IsCompactSymplectic.toIsCompactOrientedRiemannian, line 1027). Flagged because analytic data flows through a typeclass, but honestly disclosed.",
+          "severity": "MEDIUM",
+          "evidence": "HodgeTheory.lean:1968-1998; class HodgeTheory.lean:1000-1021; builder 1027-1061"
+        },
+        {
+          "term": "hodge_decomposition_orthogonal",
+          "finding": "Partial: existence half is sourced from assumed class `HasLaplacianGreenDecomp` (no instance exists), but orthogonality and uniqueness halves are proved with substantial real algebra (inner-product expansion, harmonic-difference argument). Mixed content, not hollow.",
+          "severity": "MEDIUM",
+          "evidence": "HodgeTheory.lean:1772-1848; class HasLaplacianGreenDecomp line 1762 (no instance)"
+        },
+        {
+          "term": "hirzebruch_signature_theorem",
+          "finding": "INCOMPLETE, not vacuous: faithful statement over Mathlib's real manifold infra (IsManifold (\ud835\udce1 4), EuclideanSpace \u211d (Fin 4)) but proved by reducing to `hirzebruch_signature_axiom` which is itself `by sorry`. Honestly named/documented as axiomatized; mathematical content absent but no soundness escape hatch.",
+          "severity": "HIGH",
+          "evidence": "PontrjaginObstructions.lean:94-108 (axiom stub by sorry at line 99)"
+        },
+        {
+          "term": "DifferentialFormSpace / TrivialDFS",
+          "finding": "Faithfulness caveat: the foundational `DifferentialFormSpace` typeclass underpinning the whole folder is inhabited in-repo only by the degenerate `PUnit` model where every axiom holds by Subsingleton.elim. Clearly documented honest scaffolding, but means no nontrivial model is exhibited, so abstract theorems risk being model-vacuous.",
+          "severity": "LOW",
+          "evidence": "TrivialDFS.lean:16-55 (`def Trivial\u03a9 := fun _ => PUnit`, instance via Subsingleton.elim)"
+        },
+        {
+          "term": "SWModuliQuotient.supNormSq_nonneg",
+          "finding": "FALSE positive for the V3 tautology flag: although the conclusion `0 \u2264 ...` is statically nonneg-shaped, the lemma does honest work descending a gauge-invariant sup-norm through a quotient and projecting `sol.supNormSq_nonneg`. Low-content but not vacuous.",
+          "severity": "LOW",
+          "evidence": "SWModuliQuotient.lean:45-53 (Quotient.ind, real def at 31-42)"
+        }
+      ],
+      "one_line": "UNSOUND-VECTOR holds narrowly via two genuinely class-laundered Hodge-number theorems (HasHodgeNumbers with no instance), but the folder is dominated by honest incompleteness (166 sorries, axiomatized marquee theorems) over faithful statements, not systemic unsoundness.",
+      "_folder": "GeometryOfManifolds",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "CombinatorialOptimization",
+      "verdict_agrees": true,
+      "review": "The UNSOUND-VECTOR verdict is technically correct: there is exactly one genuine soundness escape hatch, `private axiom edmonds_polytope_perturbation_local` @ code/Polyhedra/EdmondsPolytope.lean:297, which asserts unproved (the hard non-integral perturbation step of the Edmonds matching-polytope decomposition). This is a TRUE positive for the rule \u2014 an `axiom` is admitted, not proved \u2014 and it propagates through `edmondsPolytope_pm_decomposition_aux_local` and the Polyhedra/ subsystem. However, the detector's `headline_decls` attribution (hall_marriage_theorem, konig_theorem, tutte_theorem) is a FALSE attribution: those three live in Matching/ and import only Mathlib / ForestCharacterization (no file under Matching/ imports Polyhedra/), so the axiom does NOT contaminate them; Tutte is even a faithful three-line wrapper of Mathlib's `SimpleGraph.tutte`, and Hall/Konig are substantive faithful statements. Tellingly the same hard lemma also exists honestly as a `sorry` (`edmonds_polytope_perturbation` @ code/Polyhedra/PMDecomposition.lean:37), so the `axiom` is scaffolding for one missing analytic step rather than a device to fake the main theorems. The remaining flags are weak or false: the three V3 \"tautology\" hits (e.g. resCap_nonneg @ Flow/ResidualGraph.lean:23) are FALSE positives because the quantities are real-valued (`N.cap - f u v + f v u`) and nonnegativity genuinely uses flow hypotheses, and the 15 `sorry`s are honest INCOMPLETE work-in-progress (no native_decide/unsafe/implemented_by anywhere). Net: one real but narrowly-scoped axiom plus widespread honest `sorry`, with faithful statements \u2014 the soundness-escape-hatch label holds for the Polyhedra/ corner but overstates impact on the named headline theorems.",
+      "faithfulness": [
+        {
+          "term": "edmonds_polytope_perturbation_local",
+          "finding": "Genuine custom axiom admitting the hard non-integral perturbation step of the Edmonds matching polytope decomposition; an ambient unproved assumption (TRUE positive driving the verdict). Scoped to Polyhedra/EdmondsPolytope.lean and PMDecomposition.lean only.",
+          "severity": "HIGH",
+          "evidence": "private axiom edmonds_polytope_perturbation_local ... : \u2203 (y z : G.edgeSet \u2192 \u211d) (t : \u211d), 0 < t \u2227 t < 1 \u2227 y \u2208 edmondsPolytope G \u2227 z \u2208 edmondsPolytope G \u2227 ... @ code/Polyhedra/EdmondsPolytope.lean:297"
+        },
+        {
+          "term": "SimpleGraph.hall_marriage_theorem / konig_theorem / tutte_theorem",
+          "finding": "Named as headline_decls but FALSELY attributed: they reside in Matching/ and do not import Polyhedra/, so the axiom does not enter their proof closure. Statements are faithful to the textbook (Tutte wraps Mathlib's SimpleGraph.tutte; Hall states the deficiency-version iff).",
+          "severity": "INFO",
+          "evidence": "code/Matching/Tutte.lean:38 (rw [SimpleGraph.tutte]); code/Matching/Hall.lean:17; grep 'Polyhedra' in code/Matching/ returns NONE"
+        },
+        {
+          "term": "edmonds_polytope_perturbation (PMDecomposition.lean:37)",
+          "finding": "The same hard lemma also appears as an honest `sorry`, confirming the axiom is unfinished-work scaffolding, not a device to spoof completed theorems.",
+          "severity": "LOW",
+          "evidence": "... := by sorry @ code/Polyhedra/PMDecomposition.lean:37"
+        },
+        {
+          "term": "resCap_nonneg / resCap'_nonneg / diffFlowFun_nonneg",
+          "finding": "V3-tautology-concl flags are FALSE positives: these quantities are real-valued (resCap := N.cap - f u v + f v u over \u211d), so 0 \u2264 _ is not statically true; the proof genuinely uses fl.flow_nonneg and fl.flow_cap via linarith.",
+          "severity": "LOW",
+          "evidence": "lemma resCap_nonneg ... 0 \u2264 resCap N fl u v := by unfold resCap; linarith [fl.flow_nonneg v u, fl.flow_cap u v] @ code/Flow/ResidualGraph.lean:23"
+        },
+        {
+          "term": "15 sorry placeholders",
+          "finding": "Honest INCOMPLETE work-in-progress spread across Flow/, Matching/, LP/, Polyhedra/ (Berge, BlossomShrinking, Menger, Farkas, HopcroftKarp, etc.); not vacuity. No native_decide/unsafe/implemented_by/@[extern]/opaque anywhere in the folder.",
+          "severity": "INFO",
+          "evidence": "grep counts: BlossomShrinking.lean:3, FlowDecomposition.lean:2, Menger.lean:2, BipartiteMatchingPolytope.lean:2, plus singletons; escape-hatch grep returns NONE"
+        }
+      ],
+      "_folder": "CombinatorialOptimization",
+      "_verdict": "UNSOUND-VECTOR"
+    },
+    {
+      "folder": "EllipticCurves",
+      "verdict_agrees": true,
+      "review": "The SUSPECT label is driven overwhelmingly by incompleteness, not vacuity: 501 of the 503 HIGH findings are honest `sorry` placeholders (504 sorry-lines total across 75 files), so this is advertised work-in-progress rather than fraud. The headline named theorems are faithfully *stated* but their hard mathematical content is stubbed: `modularity_theorem` (ModularForms.lean:114), `mazur_isogeny_theorem` (FermatsLastTheorem.lean:259), `taylor_wiles_modularity_theorem` (FermatsLastTheorem.lean:388), `serre_modularity_conjecture` (FermatsLastTheorem.lean:513), `baker_theorem`, `deuring_lifting_theorem` (RingClassField.lean:305) and `uniformization_theorem` are all `:= by sorry`; even the structurally-complete `fermats_last_theorem_cor_25_9` (FermatsLastTheorem.lean:449) is real glue resting on these sorry'd inputs, and `hasse_theorem` (PointCounting.lean:247) genuinely reduces to the sorry'd core inequality `trace_sq_le_four_mul_card`. The genuinely concerning non-sorry items are the two `opaque ... : Prop` predicates `IsReductionOfCurve`/`IsReductionOfEndomorphism` (RingClassField.lean:279,290), which are unfoldable black boxes that make the conclusion of `deuring_lifting_theorem` unverifiable in principle (true positive, though the proof is sorry anyway). Most other non-sorry flags are FALSE positives: `affineSpace := Set.univ` is the standard faithful definition, the V3 \"nonneg\" lemmas (`normMap_nonneg`, EndomorphismNorm.lean:52) have real proofs from a PD-involution typeclass, and the V5 \"assumed-thesis\" hits like `Matrix.constraint_from_two_char_polys` (TateModuleTrace.lean:113) are fully-proved linear-algebra lemmas whose hypotheses are legitimate distinct relations. Net judgment: the statements are largely faithful to the real mathematics; the verdict holds because the deep theorems are honestly unfinished (sorry) plus a couple of opaque-Prop black boxes \u2014 INCOMPLETE/honest-WIP in character, not hollow vacuity.",
+      "faithfulness": [
+        {
+          "term": "modularity_theorem",
+          "finding": "Faithfully stated (every elliptic curve over Q is modular) but proved `by sorry` (ModularForms.lean:114); the whole FLT pipeline depends on this and other sorry'd inputs (mazur_isogeny_theorem, taylor_wiles_modularity_lifting, ribet_level_lowering).",
+          "severity": "HIGH",
+          "evidence": "ModularForms.lean:114-117: `theorem modularity_theorem (E : EllipticCurveOverQ) : IsModularEllipticCurve E := by sorry`"
+        },
+        {
+          "term": "IsReductionOfCurve / IsReductionOfEndomorphism",
+          "finding": "TRUE positive opaque-Prop concern: declared `opaque ... : Prop` with no definition, so they are unfoldable black boxes; the conclusion of deuring_lifting_theorem (which existentially asserts them) is unverifiable in principle even before its `sorry`.",
+          "severity": "HIGH",
+          "evidence": "RingClassField.lean:279 `opaque IsReductionOfCurve ... : Prop`; :290 `opaque IsReductionOfEndomorphism ... : Prop`; used as the conclusion of deuring_lifting_theorem at :305-316 (also sorry)."
+        },
+        {
+          "term": "fermats_last_theorem_cor_25_9",
+          "finding": "Faithful statement and a real structured proof (Frey curve / Ribet / Mazur / Wiles 3-5 trick), but every deep lemma it invokes is `sorry`, so the theorem is true-but-sorry-backed, not independently established.",
+          "severity": "HIGH",
+          "evidence": "FermatsLastTheorem.lean:449-471 proof is genuine glue; mazur_isogeny_theorem (:262), taylor_wiles_modularity_lifting, ribet_level_lowering, wiles_three_five_trick (:354) all `:= by sorry`."
+        },
+        {
+          "term": "hasse_theorem",
+          "finding": "Faithful Hasse-bound statement with a genuine real-analysis proof, but the mathematical core (t^2 <= 4q) is delegated to a sorry'd lemma trace_sq_le_four_mul_card, so the substance is assumed.",
+          "severity": "MEDIUM",
+          "evidence": "PointCounting.lean:247 statement is correct; hasse_bound (:231) `exact Real.sqrt_le_sqrt hsq` where hsq := trace_sq_le_four_mul_card (sorry'd)."
+        },
+        {
+          "term": "affineSpace",
+          "finding": "FALSE positive (V4-trivial-def): `def affineSpace := Set.univ` is the mathematically correct, standard definition of affine n-space as the full tuple space, not a vacuous stub.",
+          "severity": "LOW",
+          "evidence": "AlgebraicGeometry.lean:38 `def affineSpace (\u03c3 K) [Field K] : Set (\u03c3 \u2192 K) := Set.univ`, with honest doc comment referencing Definition 4.41."
+        },
+        {
+          "term": "normMap_nonneg / Matrix.constraint_from_two_char_polys",
+          "finding": "FALSE positives (V3 tautology-concl, V5 assumed-thesis): these have real proofs. normMap_nonneg follows from normMap_pos via a PD-involution typeclass; the matrix lemma is a fully-proved char-poly subtraction whose hypotheses are distinct genuine relations, not a restatement of the goal.",
+          "severity": "LOW",
+          "evidence": "EndomorphismNorm.lean:52 proof uses normMap_pos; TateModuleTrace.lean:113-133 is a complete `ext/ring/linarith`-style proof."
+        },
+        {
+          "term": "fermat_little_theorem",
+          "finding": "Genuinely complete and faithful: a one-line wrapper around Mathlib's ZMod.pow_card, correctly stated (a^p = a in ZMod p).",
+          "severity": "INFO",
+          "evidence": "PrimalityProving.lean:23-26 `:= ZMod.pow_card a` (no sorry)."
+        }
+      ],
+      "one_line": "Honest work-in-progress: faithfully-stated marquee theorems (modularity, Mazur, Taylor-Wiles, Hasse, FLT) are 501-sorry-backed rather than vacuous, with two genuine opaque-Prop black boxes in the Deuring-lifting code and a handful of V3/V5 false positives.",
+      "_folder": "EllipticCurves",
+      "_verdict": "SUSPECT"
+    },
+    {
+      "folder": "TheoryOfProbability",
+      "verdict_agrees": true,
+      "review": "The SUSPECT label is driven almost entirely by the V1-sorry rule (44 of the 64 findings; severity HIGH x45), and that core signal is a TRUE positive of *incompleteness*, not vacuity: 31 of 110 files contain `sorry`, and many headline statements are bare stubs of the form `decl := by sorry` \u2014 e.g. `ProbabilityTheory.bochner_theorem` @ code/BochnerTheorem.lean:53, `cramer_theorem`-related `IsConvexRateFunction ... := by sorry` @ code/CramerTheorem.lean:65, `birkhoff_ergodic_theorem` @ code/BirkhoffErgodic.lean:45/57, and `domain_of_attraction_theorem` @ code/DomainAttraction.lean:90/105/114. Crucially the *statements* of these stubs look faithful to the real mathematics (Bochner is correctly phrased as the iff of continuity + positive-definiteness + \u03c6(0)=1 with a genuine `IsPositiveDefinite` definition; CLT is stated with proper i.i.d./finite-variance hypotheses and convergence in distribution to the standard normal), so this is honest unfinished work flagged by the proof-text `sorry`, not hollow or trivially-true theorems. Counterbalancing the stubs, several headline results are fully proved with zero sorry and are substantive rather than vacuous: `central_limit_theorem` (CLT.lean), `monotone_convergence_theorem`, `caratheodory_extension_theorem`, `pi_lambda_theorem`, `fubini_theorem` (honest wrapper over Mathlib's `integral_prod`), and `ballot_theorem` @ code/BallotTheorem.lean which carries a real ~40-line induction (only the auxiliary `ballotCount_eq_card_favorableSequences` is sorry'd). The remaining non-sorry findings are largely FALSE positives. Overall the verdict holds as a flag for review, but the right characterization is INCOMPLETE/honest-WIP: faithful statements, a mix of genuinely proved and openly-unproved theorems, with no evidence of cheating (no vacuous hypotheses smuggling the conclusion, no `True`-style hollow goals).",
+      "faithfulness": [
+        {
+          "term": "ProbabilityTheory.bochner_theorem",
+          "finding": "TRUE positive incompleteness, not vacuity. Statement is faithful (iff with continuity, IsPositiveDefinite, \u03c6(0)=1, backed by a real IsPositiveDefinite def via the Hermitian-form nonnegativity), but the proof is a bare `:= by sorry` stub.",
+          "severity": "HIGH",
+          "evidence": "IsCharacteristicFunReal \u03c6 \u2194 Continuous \u03c6 \u2227 IsPositiveDefiniteReal \u03c6 \u2227 \u03c6 0 = 1 := by sorry @ code/BochnerTheorem.lean:53 (also :46)"
+        },
+        {
+          "term": "birkhoff_ergodic_theorem / cramer_theorem / domain_of_attraction_theorem",
+          "finding": "TRUE positive incompleteness. Faithfully-stated headline theorems left as `sorry` stubs; honest WIP, no smuggled conclusion.",
+          "severity": "HIGH",
+          "evidence": "`... := by sorry` @ code/BirkhoffErgodic.lean:45,57; code/CramerTheorem.lean:65; code/DomainAttraction.lean:90,105,114"
+        },
+        {
+          "term": "dominated_convergence_theorem",
+          "finding": "FALSE positive for V5-assumed-thesis. The flagged `h_lim` is the legitimate pointwise-a.e. convergence hypothesis of DCT, not an assumed conclusion; the theorem is fully proved as a faithful wrapper over Mathlib's tendsto_integral_of_dominated_convergence.",
+          "severity": "LOW",
+          "evidence": "theorem dominated_convergence_theorem ... := tendsto_integral_of_dominated_convergence bound ... @ code/DominatedConvergence.lean:17-29"
+        },
+        {
+          "term": "scheffe_lemma",
+          "finding": "FALSE positive for V5-assumed-thesis. `hnorm : \u2016f n\u2016\u2081 \u2192 \u2016g\u2016\u2081` is a real hypothesis of Scheffe's lemma; the proof is a genuine ~25-line liminf/squeeze argument, not vacuous.",
+          "severity": "LOW",
+          "evidence": "lemma scheffe_lemma ... (hnorm : Tendsto (fun n => eLpNorm (f n) 1 \u03bc) ...) : Tendsto (fun n => eLpNorm (f n - g) 1 \u03bc) atTop (\ud835\udcdd 0) := by ... @ code/UIConvergenceEquiv.lean:86"
+        },
+        {
+          "term": "IsDistributionFunction.nonneg",
+          "finding": "FALSE positive for V3-tautology-concl. `0 \u2264 F x` is a non-trivial consequence derived from the CDF's tendsto_atBot and monotonicity, with a real proof; not a hollow tautology.",
+          "severity": "LOW",
+          "evidence": "lemma ... : 0 \u2264 F x := le_of_tendsto hF.tendsto_atBot (...) @ code/HellySelection.lean:30"
+        },
+        {
+          "term": "matPow_nonneg",
+          "finding": "FALSE positive for V3-tautology-concl. Entrywise nonnegativity of stochastic-matrix powers is proved by induction (sum_nonneg/mul_nonneg), a genuine helper lemma.",
+          "severity": "LOW",
+          "evidence": "lemma matPow_nonneg ... 0 \u2264 P.matPow n i j := by induction ... @ code/KolmogorovCycle.lean:83"
+        },
+        {
+          "term": "ballot_theorem",
+          "finding": "Strong NEGATIVE evidence against vacuity: a faithfully stated combinatorial Bertrand ballot theorem with a substantial completed induction proof (only an auxiliary card-equality lemma is sorry'd).",
+          "severity": "INFO",
+          "evidence": "theorem ballot_theorem (a b : \u2115) (hab : a > b) : ballotCount a b * (a + b) = (a - b) * Nat.choose (a + b) a := by induction ... @ code/BallotTheorem.lean (sorry only at line 72 in ballotCount_eq_card_favorableSequences)"
+        },
+        {
+          "term": "central_limit_theorem / fubini_theorem / monotone_convergence_theorem",
+          "finding": "NEGATIVE evidence against vacuity: headline theorems with faithful statements and complete (sorry-free) proofs; CLT in particular has a real multi-step argument.",
+          "severity": "INFO",
+          "evidence": "sorry-count=0 in CLT.lean, FubiniTheorem.lean, MonotoneConvergence.lean; e.g. central_limit_theorem @ code/CLT.lean:40 with full proof body"
+        }
+      ],
+      "one_line": "SUSPECT label is real but reflects honest incompleteness (44 sorry across 31 files with faithful statements), alongside genuinely proved headline theorems (CLT, Fubini, MCT, Ballot) and several false-positive tautology/assumed-thesis flags.",
+      "_folder": "TheoryOfProbability",
+      "_verdict": "SUSPECT"
+    },
+    {
+      "folder": "RealAnalysis",
+      "verdict_agrees": false,
+      "review": "The SUSPECT verdict rests on six findings, but on inspection all are false positives or honest incompleteness rather than vacuity. The only genuine red flag is the single `sorry` at `RealNumbers/Basic.lean:27` in `real_uniqueness_up_to_iso` (uniqueness of \u211d up to ordered-ring iso) \u2014 this is honest unfinished work, not a vacuous statement, and it is the lone `sorry` in the 127-decl folder. The three V5 \"assumed-thesis\" hits (`squeeze_theorem` @ Sequences/Basic.lean:30, `subseq_tendsto` @ Subsequences.lean:28, `alternating_series_test` @ ConvergenceTests.lean:113) are textbook false positives: the token-overlap heuristic flags hypotheses like `Tendsto a \u2026 (nhds L)` as paraphrases of the conclusion `Tendsto x \u2026 (nhds L)`, but `a`/`b`/`\u03c6`/`x` are *different* sequences, so the hypotheses are the correct, non-circular premises of the real theorems (e.g. squeeze closes via `tendsto_of_tendsto_of_tendsto_of_le_of_le`). The V3 \"tautology\" flag on `Partition.succ_sub_castSucc_nonneg` @ ModulusContinuity.lean:96 is wrong: `0 \u2264 P.points i.succ - P.points i.castSucc` is NOT statically true (real subtraction can be negative) \u2014 it genuinely uses the partition's `ordered.monotone` hypothesis. Overall the statements look faithful to the underlying mathematics (Bolzano\u2013Weierstrass, Leibniz/alternating-series, LUB property of \u211d, modulus of continuity), with real Mathlib lemmas discharging the proofs, so I do not agree the folder warrants a SUSPECT label \u2014 INCOMPLETE would be more accurate given the single sorry.",
+      "faithfulness": [
+        {
+          "term": "real_uniqueness_up_to_iso",
+          "finding": "Uniqueness of the reals up to ordered-ring isomorphism is stated faithfully (Nonempty (F \u2243+*o \u211d) for a conditionally complete linear strict ordered field F) but proved by `sorry`. Honest unfinished work, not vacuity; it is the only sorry in the folder.",
+          "severity": "HIGH",
+          "evidence": "code/RealNumbers/Basic.lean:27 \u2014 `Nonempty (F \u2243+*o \u211d) := by sorry`"
+        },
+        {
+          "term": "squeeze_theorem",
+          "finding": "FALSE POSITIVE for V5. Hypotheses ha/hb assert convergence of sequences a and b (the bounding sequences), not of x; the conclusion is convergence of x. Non-circular and faithful; proof uses tendsto_of_tendsto_of_tendsto_of_le_of_le.",
+          "severity": "INFO",
+          "evidence": "code/Sequences/Basic.lean:30-35"
+        },
+        {
+          "term": "subseq_tendsto",
+          "finding": "FALSE POSITIVE for V5. Hypothesis hx is convergence of the full sequence x; conclusion is convergence of the subsequence x \u2218 \u03c6. Standard, correct statement proved by hx.comp h\u03c6.tendsto_atTop.",
+          "severity": "INFO",
+          "evidence": "code/Sequences/Subsequences.lean:28-31"
+        },
+        {
+          "term": "alternating_series_test",
+          "finding": "FALSE POSITIVE for V5. hlim asserts x \u2192 0 (the term sequence); conclusion asserts the partial sums of \u2211(-1)^i x i converge to some l. These are different statements; this is Leibniz's test, faithfully stated and proved via Antitone.tendsto_alternating_series_of_tendsto_zero.",
+          "severity": "INFO",
+          "evidence": "code/Series/ConvergenceTests.lean:113-120"
+        },
+        {
+          "term": "Partition.succ_sub_castSucc_nonneg",
+          "finding": "FALSE POSITIVE for V3-tautology. Over \u211d, 0 \u2264 P.points i.succ - P.points i.castSucc is NOT statically true; it depends on the partition being ordered. Proof genuinely uses P.ordered.monotone, so the premise is load-bearing.",
+          "severity": "INFO",
+          "evidence": "code/Integration/ModulusContinuity.lean:96-98 \u2014 `sub_nonneg.mpr (P.ordered.monotone Fin.castSucc_lt_succ.le)`"
+        },
+        {
+          "term": "real_numbers_theorem",
+          "finding": "Faithful and non-vacuous: bundles IsStrictOrderedRing \u211d, injectivity of \u211a\u2192\u211d, and the LUB property, all discharged with real witnesses (Real.isLUB_sSup). Headline-flagged but substantive.",
+          "severity": "INFO",
+          "evidence": "code/RealNumbers/Basic.lean:16-20"
+        }
+      ],
+      "_folder": "RealAnalysis",
+      "_verdict": "SUSPECT"
+    },
+    {
+      "folder": "TheoryOfComputation",
+      "verdict_agrees": true,
+      "review": "SUSPECT is the right call.",
+      "one_line": "Faithful CS-theory statements whose headline theorems (time/space hierarchy, recursion/fixed-point) rest on sorry-backed key lemmas and an entirely sorry-filled concrete TMCoding instance.",
+      "faithfulness": [
+        {
+          "term": "universal_simulation_overhead",
+          "finding": "Key technical lemma powering time_hierarchy_theorem is proved entirely by `sorry`; the time hierarchy theorem's diagonalization is real but depends on this unproven existence claim, so the headline result is not actually established.",
+          "severity": "HIGH",
+          "evidence": "code/HierarchyTheorems.lean:66-74 \u2014 full statement ends `(enc Q' M \u2208 sim.language \u2194 enc Q' M \u2208 M.language) := by sorry`"
+        },
+        {
+          "term": "TMCodingInstance (stdEncode/stdDecode/...)",
+          "finding": "The only concrete instance meant to discharge the abstract TMCoding interface defines and proves every field with `sorry`, including the basic encode/decode functions; thus recursion_theorem, fixed_point_theorem and MIN_TM_not_recognizable are never connected to a real computability model.",
+          "severity": "HIGH",
+          "evidence": "code/TMCodingInstance.lean:13,16,19,23,32,35,38,45,78,81,86,89,102,107,110,118,129 \u2014 17 `:= by sorry` definitions/proofs out of 177 lines"
+        },
+        {
+          "term": "recursion_theorem / fixed_point_theorem",
+          "finding": "Statements are faithful to Sipser and the proofs are valid Lean, but the entire mathematical depth (s-m-n property, representability, computability closure) is assumed as fields of the `TMCoding` structure rather than proved \u2014 an interface-relative result, vacuous until instantiated (which it never honestly is).",
+          "severity": "MEDIUM",
+          "evidence": "code/SelfReference.lean:177-203 (TMCoding fields smn_spec/representable/isComputable_*), proof at 205-227 uses C.representable and C.isComputable_smn_diag directly"
+        },
+        {
+          "term": "fixed_point_theorem hypotheses hf_maps_to_valid / ht_computable",
+          "finding": "FALSE POSITIVE for the V5 'assumed-thesis' rule: the high token overlap is incidental \u2014 these are legitimate well-definedness (codomain lands in valid encodings) and computability side-conditions, not paraphrases of the existence conclusion, so the proof is not circular.",
+          "severity": "INFO",
+          "evidence": "code/SelfReference.lean:238-244; proof at 247-254 derives t via choice and invokes recursion_theorem \u2014 hypotheses feed the construction, they are not the goal"
+        },
+        {
+          "term": "pushing_stepCount_split (h)",
+          "finding": "FALSE POSITIVE: the flagged hypothesis `h : StepCount (toPDA g) n ...` is the standard inductive premise of a step-count splitting lemma, not the conclusion restated; benign.",
+          "severity": "INFO",
+          "evidence": "code/CFGtoPDA.lean:394, MEDIUM V5 hit at 56% token overlap"
+        }
+      ],
+      "_folder": "TheoryOfComputation",
+      "_verdict": "SUSPECT"
+    },
+    {
+      "folder": "HighDimensionalStatistics",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: the detector finds 45 `sorry` placeholders spread across 25 of 133 files (e.g. `exp_integrable_of_subgaussian_tail @ code/Chapter1/Lemma_1_5.lean:619`, `lemma_12_6_css_implies_convolution_condition @ code/Chapter12/MicrolocalAnalysis.lean:152`), so a nontrivial fraction of the ~1520 declarations are honestly unfinished rather than vacuous. These are true positives for incompleteness but NOT signs of fraud: there are zero custom `axiom`s and zero `native_decide`/`implemented_by`/`unsafe` escape hatches, and the unproved statements are faithfully phrased real theorems (integrability of MGFs, H\u00f6rmander wavefront convolution conditions). Crucially, the bulk of the library is genuinely proved \u2014 I verified `theorem_2_15_lasso_slow_rate @ code/Chapter2/Thm_2_15.lean` and `lemma_1_10 @ code/Chapter1/Lemma_1_10.lean` carry full, substantive proofs (Cauchy-Schwarz, H\u00f6lder, layer-cake), and the files `Lemma_1_10.lean`, `Ch1_Bernstein_Section.lean`, and `Thm_2_2.lean` are entirely `sorry`-free. The numerous V5/V3 secondary flags are essentially false positives driven by surface syntax (see faithfulness items below). Net: this is honest work-in-progress whose mathematics is faithful to Rigollet's textbook; the only defect is the remaining `sorry`s, exactly what INCOMPLETE should report.",
+      "faithfulness": [
+        {
+          "term": "theorem_1_19_tail @ code/Chapter1/Ch1_Bernstein_Section.lean:96",
+          "finding": "FALSE POSITIVE for V5-assumed-thesis. The flagged hypothesis `hsg` is the genuine sub-Gaussian assumption (`IsSubGaussian` of every unit-ball linear form), which is the textbook premise of Thm 1.19 \u2014 not the conclusion. The conclusion is the distinct 6^d\u00b7exp(-t^2/8sigma^2) tail bound, and the proof delegates to a real `theorem_1_19_tail_bound`. Faithful statement.",
+          "severity": "LOW"
+        },
+        {
+          "term": "prop_5_6_gibbs_real @ code/Chapter5/Def_5_5.lean:37",
+          "finding": "FALSE POSITIVE for V3-tautology-concl. Despite the nonnegativity-shaped conclusion, this is the real Gibbs inequality proved via Mathlib's `integral_llr_add_sub_measure_univ_nonneg` under genuine AbsolutelyContinuous + integrability hypotheses. Content is non-trivial and faithful; the detector reacts only to the `0 <= ...` surface form. Same applies to the `l1norm_nonneg`/`sqL2norm_nonneg` helper lemmas (Def_2_12.lean:30/42), which are legitimate one-line `Finset.sum_nonneg` facts.",
+          "severity": "LOW"
+        },
+        {
+          "term": "schwartzConvolution / distribProduct / distribProductSc / distribConvolutionSc @ code/Chapter12/MicrolocalAnalysis.lean:67,108,139,144",
+          "finding": "TRUE incompleteness but transparently documented. These are `opaque ... := 0` stubs explicitly commented 'Declared opaque to be filled in later'. They hide the (placeholder) definition from the kernel, so downstream lemmas using them are not yet meaningful, but this is honest scaffolding for the microlocal-analysis chapter, not a disguised false theorem.",
+          "severity": "MEDIUM"
+        },
+        {
+          "term": "Rigollet.buildOk @ code/BuildVerification.lean:23",
+          "finding": "FALSE POSITIVE for V4-trivial-def. This is an intentional `def ... : Bool := true` build sentinel whose only purpose is to force the per-chapter top-level files to compile/link via its imports. It is not a mathematical claim and carries no vacuity weight.",
+          "severity": "INFO"
+        },
+        {
+          "term": "exp_integrable_of_subgaussian_tail @ code/Chapter1/Lemma_1_5.lean:619",
+          "finding": "TRUE positive incompleteness. The statement (a sub-Gaussian tail implies integrability of exp(sX) for all s) is faithful and standard, but the proof is `by sorry`. Representative of the 45 honest unfinished proofs that drive the INCOMPLETE verdict.",
+          "severity": "HIGH"
+        }
+      ],
+      "_folder": "HighDimensionalStatistics",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "Buildings",
+      "verdict_agrees": true,
+      "review": "INCOMPLETE is the correct top-level label: the folder contains 105 `sorry` occurrences spread across 37 of 330 files (the detector capped its sorry findings at 100), and no genuine `axiom` declarations (the two \"axiom\" grep hits at CoxeterComplexFoldings.lean:31 and InfinityConstruction.lean:129 are inside doc comments). Several headline theorems are honestly unfinished stubs of real, hard mathematics \u2014 e.g. `witt_extension_theorem` @ SphericalBuilding/Oriflamme.lean:285 states Witt's extension theorem faithfully (nondegenerate form, isometry of subspaces fixing a codim-1 isotropic, extension to a determinant-1 global isometry) and closes with `:= by sorry`. This is honest unfinished work, not vacuity. The secondary findings are mixed: the V5-bridge-named flags are largely TRUE positives where the hard content is bundled into a `structure` field and the \"theorem\" merely projects it out \u2014 `exchange_from_bridge` @ CoxeterGroup/ExchangeConditionGenuine.lean:48 proves the Coxeter Exchange Condition by `bridge.sign_change_exchange ... (bridge.length_decrease_negative ...)`, and `opposite_systems_conjugacy_theorem` @ GeometricAlgebra/OppositeConjugacyInstance.lean:121 is literally `hyp.compose_swaps F F'\u2081 F'\u2082 h\u2081 h\u2082`, so the mathematics is assumed, not proved. By contrast many V5-assumed-thesis hits are FALSE positives: `label_agree_along_chain` @ Building/Labels.lean:74 carries out a real `List`/induction proof where the flagged `hagree` is the induction base case (head-of-chain agreement) and the V3-tautology-concl hits (e.g. `buildingDist_nonneg`, `radiusFrom_nonneg`) are ordinary nonnegativity lemmas, not hollow statements. Overall the statements are faithful to the textbook mathematics; the folder is genuinely in-progress, with the main caveat being honest `bridge`/`*Hyp`-structure decompositions that defer the crux rather than fabricate it.",
+      "faithfulness": [
+        {
+          "term": "witt_extension_theorem",
+          "finding": "Faithful statement of Witt's extension theorem (nondegenerate bilinear form, isometry of subspaces fixing a codim-1 subspace, extends to determinant-1 global isometry) but proof is `:= by sorry`. Honest unfinished work, not vacuous.",
+          "severity": "HIGH",
+          "evidence": "code/SphericalBuilding/Oriflamme.lean:285-299, conclusion `\u2203 \u03a6 : V' \u2243\u2097[k'] V', ... (\u03a6).det = 1 := by sorry`"
+        },
+        {
+          "term": "exchange_from_bridge",
+          "finding": "TRUE positive bridge pattern: the Coxeter Exchange Condition is 'proved' by composing two fields of `GeometricBridgeHyp`, which encode exactly the two hard implications (length-decrease implies negative root; negative root implies exchange). All real content is assumed in the structure.",
+          "severity": "MEDIUM",
+          "evidence": "code/CoxeterGroup/ExchangeConditionGenuine.lean:48-54, proof `exact bridge.sign_change_exchange word s hred (bridge.length_decrease_negative word s hred hlen)`"
+        },
+        {
+          "term": "opposite_systems_conjugacy_theorem",
+          "finding": "TRUE positive bridge pattern: theorem body is a single projection `hyp.compose_swaps ...`; the conjugacy-of-opposite-flags content is the verbatim conclusion stored in the `OppositeConjugacyCompositionHyp.compose_swaps` field, so nothing is proved here.",
+          "severity": "MEDIUM",
+          "evidence": "code/GeometricAlgebra/OppositeConjugacyInstance.lean:121-130, structure field at :111-116 matches conclusion at :127-129"
+        },
+        {
+          "term": "label_agree_along_chain",
+          "finding": "FALSE positive for V5-assumed-thesis: this is a genuinely proved induction lemma over a chain of adjacent chambers; the flagged hypothesis `hagree` is the induction base case (agreement at the chain head), the standard shape of a propagation lemma, not the conclusion assumed.",
+          "severity": "LOW",
+          "evidence": "code/Building/Labels.lean:74-102, real `induction cs` proof using `hadj_prop` as the single-step lemma"
+        },
+        {
+          "term": "maximally_strong_transitivity_theorem",
+          "finding": "Substantive proof, but the hard analytic/topological facts (chamber transitivity, exhaustion data, fixer equality) are bundled as fields of `ThickBuildingData`; faithful as a relative statement, with the crux deferred into the data structure rather than fabricated.",
+          "severity": "LOW",
+          "evidence": "code/Building/GroupApplicationsCh17.lean:397-453, uses \u0394.chamber_transitive / \u0394.exhaustion_data / \u0394.B_eq_fixer"
+        },
+        {
+          "term": "titsCone_main_theorem",
+          "finding": "Strong TRUE statement assembled from genuinely proved component lemmas (convexity, cone closure, fundamental-domain existence/uniqueness, face-intersection rigidity, segment finiteness); appears faithful and non-vacuous, an example of completed work in the folder.",
+          "severity": "INFO",
+          "evidence": "code/AffineCoxeter/TitsConeConvexity.lean:929-956, `exact \u27e8titsConeSet_convex M, ..., segment_finite_face_covering M ...\u27e9`"
+        },
+        {
+          "term": "V3-tautology-concl (buildingDist_nonneg, radiusFrom_nonneg, etc.)",
+          "finding": "Largely FALSE positives: these are ordinary nonnegativity/auxiliary lemmas (distances, radii, sin bounds) whose conclusions are 'statically true' shapes but are legitimate helper facts, not hollow theorems.",
+          "severity": "LOW",
+          "evidence": "code/Building/AffineCurvature.lean:36 buildingDist_nonneg; code/Building/BruhatTitsFixedPoint.lean:64,84"
+        }
+      ],
+      "one_line": "Buildings is honest, in-progress autoformalization: ~105 `sorry`s and no hidden axioms make INCOMPLETE correct, with several faithful-but-unfinished headline theorems and a handful of true 'bridge-structure' decompositions that defer the crux rather than fabricate it.",
+      "_folder": "Buildings",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "DifferentialAnalysis",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and the dominant signal is honest unfinished work: 130 `sorry` placeholders spread across 37 of 106 files (e.g. DifferentialOperators.lean:74 `\u2203 E, IsTemperedFundamentalSolution n P E := by sorry`, :3024 a bare `sorry`, and 20 in WavefrontSet.lean), with no `admit` and no custom `axiom` declarations papering over gaps (the \"admit\" grep matches are English prose in docstrings). The statements themselves look faithful to the source mathematics: definitions cite Melrose by number (IsElliptic @ DifferentialOperators.lean:46, dbarPoly/dbarOp @ Parametrix.lean:27-33), and the fully-proven core (Lemma11_5.lean and Parametrix.lean) genuinely establishes that the Cauchy\u2013Riemann kernel `(2\u03c0)\u207b\u00b9(x+iy)\u207b\u00b9` is a tempered fundamental solution of \u2202\u0304 via real integrability/seminorm arguments (cauchyRiemannKernel_locallyIntegrable @ Parametrix.lean:53, dbar_dbarFundSol_eq_delta @ Lemma11_5.lean:122) \u2014 these headline_decls are substantive, not hollow. The V3 tautology flags (e.g. ContDiffZeroAtInfty.c1_norm_nonneg @ CkBanach.lean:177 proving `0 \u2264 \u2016u\u2016`) are technically true positives but benign norm-nonnegativity helper lemmas, not deceptive vacuity. The V5 assumed-thesis flags are largely false positives: e.g. schwartz_determines_continuous_DO @ DifferentialOperators.lean:2068 flags hypothesis `h` for token overlap, but `h` is the integral-pairing premise of the fundamental lemma of the calculus of variations and the conclusion is pointwise equality \u2014 a legitimate, non-circular implication (and its proof is `sorry` anyway). Net: the folder is faithfully stated, partially proven real differential-analysis mathematics whose verdict is driven by honest incompleteness, not vacuity or fraud.",
+      "faithfulness": [
+        {
+          "term": "DifferentialOperators (cauchyRiemannKernel cluster)",
+          "finding": "Headline decls are substantive and FULLY PROVEN (no sorry): cauchyRiemannKernel_locallyIntegrable, norm_cauchyRiemannKernel_eq, dbarFundSolDist_eq_cauchyRiemannDistribution faithfully build Melrose Lemma 11.5 (\u2202\u0304 fundamental solution) via real integrability and Schwartz-seminorm continuity arguments.",
+          "severity": "INFO",
+          "evidence": "Parametrix.lean:53 cauchyRiemannKernel_locallyIntegrable; Lemma11_5.lean:29,114,122 dbar_dbarFundSol_eq_delta = delta 0"
+        },
+        {
+          "term": "schwartz_determines_continuous_DO",
+          "finding": "FALSE POSITIVE for V5-assumed-thesis: hypothesis `h` (equality of integral pairings) is the premise of the fundamental lemma of the calculus of variations, not a paraphrase of the pointwise-equality conclusion. Token overlap is expected since both reference the same integrand. The proof is `sorry`, so the real status is incomplete, not circular.",
+          "severity": "LOW",
+          "evidence": "DifferentialOperators.lean:2068-2079, `:= by sorry`"
+        },
+        {
+          "term": "ContDiffZeroAtInfty.c1_norm_nonneg",
+          "finding": "TRUE POSITIVE for V3-tautology-concl but benign: `0 \u2264 \u2016u\u2016` is trivially true; it is a legitimate norm-nonnegativity helper lemma, not a disguised main result. Proof correctly uses add_nonneg/iSup_nonneg.",
+          "severity": "LOW",
+          "evidence": "CkBanach.lean:177-182"
+        },
+        {
+          "term": "V1-sorry (folder-wide)",
+          "finding": "130 sorry across 37/106 files is honest unfinished work, NOT vacuity: no `admit` and no custom `axiom` declarations are used to close goals (grep `^axiom`/`admit` returns only the word 'admits' in docstrings).",
+          "severity": "MEDIUM",
+          "evidence": "DifferentialOperators.lean:74,3024; WavefrontSet.lean (20 occurrences); HeatEquation.lean (8); no axiom/admit found"
+        },
+        {
+          "term": "V5-assumed-thesis (FourierInversion/SobolevEmbedding cluster)",
+          "finding": "Mostly heuristic FALSE POSITIVES driven by token-sharing between measurability/MemLp hypotheses and conclusions (e.g. memLp_mul_of_bound_one, l2_schwartz_mul_integrable); these are standard analysis lemma shapes where premises legitimately constrain the same objects named in the goal.",
+          "severity": "LOW",
+          "evidence": "FourierInversion.lean:976-978,1158-1160; SobolevEmbedding.lean:1464"
+        }
+      ],
+      "_folder": "DifferentialAnalysis",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "ProbabilisticMethodsInCombinatorics",
+      "one_line": "Honest large-scale WIP: 182 explicit `sorry`s across 91/140 files leave the headline conjectures unproven, but statements are faithful and many supporting lemmas are genuinely proved.",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: the detector finds 182 `sorry` placeholders (confidence 1.0) spread over 91 of 140 files, and the strongest evidence is that headline statements are literally closed by `sorry` \u2014 e.g. `sidorenko_conjecture` @ code/Chapter10/Sidorenko.lean:42, `harris_claim` @ code/Chapter8/JansonInequality.lean:40, `erdosRenyiTriangleProb_le_expectedTriangles` @ code/Chapter4/Triangles.lean:138, and `mertens_theorem` @ code/ErdosKac.lean:47 (whose docstring frankly labels it \"used here as an axiomatic input\"). These are TRUE positives for incompleteness, not vacuity: this is honest unfinished work, not fraud. Faithfulness is high \u2014 statements I checked match the real mathematics (Sperner, EKR, Janson II, Blakey-Roy), and where the hard probabilistic core is `sorry`'d the LLM still proves substantive surrounding content: `sperner_theorem` @ Chapter1/SetSystems.lean:41 and `erdos_ko_rado_theorem` @ Chapter1/ErdosKoRado.lean:20 are fully proved, and `blakley_roy` @ Sidorenko.lean:134 is a real Cauchy\u2013Schwarz argument complete modulo one `sorry`'d lemma. The 22 V3-tautology and 19 V5-assumed-thesis findings are MEDIUM and largely benign: the `0 \u2264 prob` lemmas are legitimately-proved trivial helpers, and the assumed-thesis hypotheses (e.g. `hMarkov`/`hbound`) are the standard \"prove the limiting step, assume the hard estimate\" decomposition rather than circular cheating \u2014 though they do confirm the hard content is deferred.",
+      "faithfulness": [
+        {
+          "term": "sidorenko_conjecture",
+          "finding": "Headline conjecture faithfully stated (homDensity F G \u2265 homDensity K2 G ^ e(F) for bipartite F) but proof is `by sorry`; an open conjecture left unproven.",
+          "severity": "HIGH",
+          "evidence": "code/Chapter10/Sidorenko.lean:37-42, `:= by sorry`"
+        },
+        {
+          "term": "mertens_theorem",
+          "finding": "Faithful statement of the second Mertens estimate, but `sorry`'d and explicitly documented as 'used here as an axiomatic input' \u2014 an assumed lemma feeding Erdos-Kac, not an independent result.",
+          "severity": "HIGH",
+          "evidence": "code/ErdosKac.lean:45-49 docstring + `:= by sorry`"
+        },
+        {
+          "term": "harris_claim / janson_inequality_II",
+          "finding": "Assumed-thesis decomposition: janson_inequality_II (Chapter8/JansonInequality.lean:48) is a fully-correct q=\u03bc/\u0394 optimization, but it takes the probabilistic bound `hbound` as a hypothesis and the genuinely hard Harris-FKG step `harris_claim` is `sorry`'d.",
+          "severity": "MEDIUM",
+          "evidence": "code/Chapter8/JansonInequality.lean:24-40 (sorry) and :48-59 (proved consumer)"
+        },
+        {
+          "term": "triangleThreshold_below",
+          "finding": "Real, fully-proved squeeze argument, but the load-bearing Markov bound is passed in as hypothesis `hMarkov` while the actual moment bound `erdosRenyiTriangleProb_le_expectedTriangles` is `sorry`'d \u2014 assumed-thesis flag is fair.",
+          "severity": "MEDIUM",
+          "evidence": "code/Chapter4/Triangles.lean:188-198 (proved) vs :138 (sorry)"
+        },
+        {
+          "term": "erdosRenyiTriangleProb_nonneg / expectedTriangles_nonneg",
+          "finding": "V3-tautology flags on `0 \u2264 ...` are technically true positives (trivially-true conclusions) but these are legitimate, genuinely-proved auxiliary nonnegativity lemmas, not hollow headline claims \u2014 low-impact false alarms for vacuity.",
+          "severity": "LOW",
+          "evidence": "code/Chapter4/Triangles.lean:93,128"
+        },
+        {
+          "term": "sperner_theorem / erdos_ko_rado_theorem",
+          "finding": "Counterexamples to any vacuity concern: faithful statements with complete substantive proofs (LYM inequality; Mathlib Finset.erdos_ko_rado). Not flagged.",
+          "severity": "INFO",
+          "evidence": "code/Chapter1/SetSystems.lean:41-69; code/Chapter1/ErdosKoRado.lean:20-25"
+        }
+      ],
+      "_folder": "ProbabilisticMethodsInCombinatorics",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "IntroductionToPartialDifferentialEquations",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: the dominant signal is 170 HIGH `sorry` placeholders across 21 of 46 files (every flagged proof is a literal single-line `:= by sorry`, ~16% of the ~1084 theorems/lemmas), which is honest unfinished work, not vacuity or fraud. The strongest concrete evidence are headline statements that are genuinely faithful but left as stubs: `VectorCalculus.divergence_theorem` @ code/CM1/NormsDivergence.lean:61 (open connected domain, C^1 field, correct volume-integral = boundary-flux conclusion) and `WaveEnergy.spacetime_divergence_theorem` @ code/CM14/WaveEnergy.lean:1127, both ended with `sorry` over reasonable hypotheses. These V1-sorry findings are TRUE positives for incompleteness. Importantly, two of the \"headline_decls\" are actually FALSE positives for any defect: `FourierAnalysis.fourier_inversion_theorem` @ code/CM16/FourierInversion.lean:89 is fully proved by reducing to Mathlib's `fourier_inversionND`, and `PoissonHarnack.liouville_theorem` @ code/CM9/PoissonHarnackLiouville.lean:2175 is proved via `liouville_nonneg`/`harnack_inequality` \u2014 they appear only because they share files/namespaces with sorried material. The auxiliary V3-tautology and V5-assumed-thesis flags are also mostly false positives (e.g. `euclidNormSq_nonneg`, `wave_eq_of_sub`), being real, non-vacuous lemmas. Overall the formalized statements look faithful to standard PDE theory; this is genuine work-in-progress whose proofs are simply not yet finished.",
+      "faithfulness": [
+        {
+          "term": "VectorCalculus.divergence_theorem",
+          "finding": "Faithful statement (IsOpen + IsConnected domain, ContDiff C^1 field, conclusion equates volume integral of divergence to boundaryFluxIntegral), but proof is `sorry` \u2014 honest TRUE-positive incompleteness, not vacuity.",
+          "severity": "HIGH",
+          "evidence": "code/CM1/NormsDivergence.lean:56-61: `\u222b x in \u03a9, divergence F x = boundaryFluxIntegral \u03a9 F := by sorry`"
+        },
+        {
+          "term": "CM14.spacetime_divergence_theorem",
+          "finding": "Faithful spacetime divergence-theorem statement (wave-solution hypothesis, regular domain) left as `sorry`. TRUE positive for incompleteness.",
+          "severity": "HIGH",
+          "evidence": "code/CM14/WaveEnergy.lean:1124-1127: `boundaryFluxIntegral \u03c6 X \u03a9 = \u222b p in \u03a9, divCompatibleCurrent \u03c6 X p := by sorry`"
+        },
+        {
+          "term": "FourierAnalysis.fourier_inversion_theorem",
+          "finding": "FALSE positive in headline list: statement is faithful (mutual-inverse conjunction under integrability) and the proof is complete, discharged via `fourier_inversion_forwardND`/`reverseND` which reduce to Mathlib's `fourier_inversionND`. Flagged only by file/namespace association with sorried code.",
+          "severity": "INFO",
+          "evidence": "code/CM16/FourierInversion.lean:89-98 (proof term, no sorry); FourierInversion.lean has 0 occurrences of `sorry`."
+        },
+        {
+          "term": "PoissonHarnack.liouville_theorem",
+          "finding": "FALSE positive: faithful Liouville statement (harmonic on univ, one-sided bound \u21d2 constant) with a genuine proof reducing to liouville_nonneg/harnack_inequality.",
+          "severity": "INFO",
+          "evidence": "code/CM9/PoissonHarnackLiouville.lean:2175-2199 (rcases on the one-sided bound, real proof)."
+        },
+        {
+          "term": "outwardUnitNormal / surfaceMeasure",
+          "finding": "V4-opaque flags are reasonable modeling abstractions for boundary normal and surface measure used in flux integrals, not vacuity dodges in proofs. Acceptable but mildly weakens the literalness of divergence-theorem statements.",
+          "severity": "LOW",
+          "evidence": "code/CM1/NormsDivergence.lean:39,43 `opaque outwardUnitNormal`, `opaque surfaceMeasure`."
+        },
+        {
+          "term": "wave_eq_of_sub / mantleFlux_dominant_energy / euclidNormSq_nonneg",
+          "finding": "V5-assumed-thesis and V3-tautology flags are largely false positives: these are substantive helper lemmas with real proofs (difference-of-solutions solves the wave equation; nonnegativity from sum-of-squares / integral_nonneg), not hollow or trivially-true assumed goals.",
+          "severity": "INFO",
+          "evidence": "code/CM11/Wave1D.lean:300-332; code/CM14/WaveEnergy.lean:1579-1587; code/CM5/HeatFundamental.lean:1358-1359"
+        }
+      ],
+      "_folder": "IntroductionToPartialDifferentialEquations",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "TensorCategories",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: across 290 files / 3389 decls the detector finds 381 genuine `sorry` placeholders (V1-sorry, confidence 1.0) and zero CRITICAL items. These are true positives but signal honest unfinished work, not vacuity \u2014 e.g. `andruskiewitschSchneider_conjecture @ code/HopfAlgebraExamples.lean:110` states the Andruskiewitsch-Schneider conjecture with a faithful, fully-quantified signature (`[CharZero k]`, `[FiniteDimensional k H]`, pointed hypothesis, conclusion `Algebra.adjoin k (coradicalFiltration ... 1) = \u22a4`) and is simply closed `:= by sorry`, and `internalEndMonObj @ code/AlgebrasInCategoriesDefs.lean:113-119` defines the right `MonObj` data while leaving the three monoid axioms as `sorry`. Importantly, the other headline decl `kronecker_theorem @ code/FrobeniusPerron.lean:771` is NOT a stub: it carries a real ~35-line proof routing through `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`, so the file is partially-genuine mathematics rather than uniformly hollow. The non-sorry flags are lower-grade and mostly defensible: the V5-assumed-thesis hits in `CategoricalFreeness.lean` (`hC_pos/hD_pos : categoricalFPdim ... > 0`) are legitimate positivity side-hypotheses feeding a real proof (`fpDimRatio_ge_one @ :290` closes via `one_le_div\u2080`), and the V5-bridge `(hconn : grouplikeElements = {1})` connectivity hypotheses in CartierKostant are the standard Milnor-Moore connectedness assumption, not cheats. The only mild concerns for faithfulness are the deliberately-named placeholders \u2014 `perronFrobenius_positive_eigenvalue_stated : True := by sorry @ code/PerronFrobenius/PositiveMatrix.lean:13` and the `opaque loewyLength @ code/SocleFiltration.lean:21` \u2014 which are hollow handles, but their docstrings openly label them as placeholders/abstract handles, consistent with advertised WIP scaffolding.",
+      "faithfulness": [
+        {
+          "term": "andruskiewitschSchneider_conjecture",
+          "finding": "Headline theorem statement is faithful to the real Andruskiewitsch-Schneider conjecture (correct typeclasses CharZero/FiniteDimensional, pointed hypothesis, conclusion adjoin of coradical level 1 = \u22a4) but the entire proof is `:= by sorry`. True-positive incompleteness, not vacuity.",
+          "severity": "HIGH",
+          "evidence": "code/HopfAlgebraExamples.lean:110-115 \u2014 `... = \u22a4 := by sorry`"
+        },
+        {
+          "term": "kronecker_theorem",
+          "finding": "Second headline decl is NOT a stub: a genuine ~35-line proof (number-field embeddings, minpoly, `pow_eq_one_of_norm_eq_one`) with no sorry in its body. Demonstrates the folder contains real mathematics, tempering the incompleteness picture.",
+          "severity": "INFO",
+          "evidence": "code/FrobeniusPerron.lean:771-806; grep shows 0 sorry in lines 771-807"
+        },
+        {
+          "term": "internalEndMonObj",
+          "finding": "Monoid-object structure on the internal endomorphism object: data (one/mul) supplied correctly, but all three axioms (one_mul, mul_one, mul_assoc) are sorry. Honest unfinished instance.",
+          "severity": "HIGH",
+          "evidence": "code/AlgebrasInCategoriesDefs.lean:117-119 \u2014 `one_mul := by sorry` etc."
+        },
+        {
+          "term": "perronFrobenius_positive_eigenvalue_stated",
+          "finding": "Hollow `True`-valued placeholder proved by sorry; carries no mathematical content. Honestly documented as a placeholder 'to be replaced by the actual statement', so transparent scaffolding rather than disguised vacuity.",
+          "severity": "MEDIUM",
+          "evidence": "code/PerronFrobenius/PositiveMatrix.lean:13 \u2014 `theorem ... : True := by sorry`"
+        },
+        {
+          "term": "loewyLength",
+          "finding": "Declared `opaque` so the Loewy-length function has no computable/definable content; downstream `IsInCoradicalLayer` depends on it. Docstring openly calls it 'an abstract handle', so a faithfulness gap (abstract assumption) but disclosed.",
+          "severity": "MEDIUM",
+          "evidence": "code/SocleFiltration.lean:21 \u2014 `opaque loewyLength ... : \u2115`"
+        },
+        {
+          "term": "cor_1_50_2_part1 / fpDimRatio_ge_one",
+          "finding": "V5-assumed-thesis flags on `hC_pos/hD_pos : categoricalFPdim ... > 0` are FALSE positives for vacuity: these are legitimate FP-dimension positivity side-conditions used in real division/order proofs, not the thesis assumed.",
+          "severity": "LOW",
+          "evidence": "code/CategoricalFreeness.lean:279-307 \u2014 proof closes via `le_div_iff\u2080`, `one_le_div\u2080`"
+        },
+        {
+          "term": "HopfAlgebra.milnorMoore* (hconn = {1})",
+          "finding": "V5-bridge-named hypotheses `grouplikeElements = {1}` are the standard connectedness assumption of Milnor-Moore/Cartier-Kostant, a faithful mathematical hypothesis, not a smuggled conclusion. Low-severity, defensible.",
+          "severity": "LOW",
+          "evidence": "code/CartierKostant/Theorems.lean:27,142,162,223; Axioms.lean:295,323,464"
+        }
+      ],
+      "_folder": "TensorCategories",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "AnAlgorithmistsToolkit",
+      "verdict_agrees": true,
+      "one_line": "Honest unfinished work: faithful, non-trivial theorem statements (Brunn-Minkowski, Dvoretzky, Hall) left as `sorry`, with no axiom/admit tricks, plus benign secondary false positives.",
+      "review": "The INCOMPLETE verdict holds and is the correct call: the dominant signal is 43 HIGH `V1-sorry` findings, and the headline theorems are genuinely faithful, non-trivial formalizations whose proofs are simply unfinished, e.g. `brunn_minkowski_inequality` (BrunnMinkowskiInequality.lean:25) and `dvoretzky_theorem` (HighDimensional.lean:348-360, a correctly-quantified existence of a near-spherical section of dimension k \u2273 \u03b5\u00b2 log n) both end in `by sorry`. These are TRUE positives for incompleteness but explicitly NOT vacuity: a folder-wide audit found zero custom `axiom`, `admit`, `sorryAx`, or `native_decl`, so the only mechanism is honest `sorry`, and several decls (e.g. `brunn_minkowski_theorem` at line 40) merely assemble `sorry`-backed lemmas, so the detector's headline propagation is accurate. The secondary MEDIUM/LOW findings are mostly weak or false positives: the V3 `quadForm_nonneg` flag (Cheeger.lean:56) is a FALSE positive since `quadForm` is a real \u211d sum-of-squares legitimately proved nonneg via `positivity`, and the V5 `corollary12` assumed-thesis flag (LovaszSimonovits.lean:451) is only a mild structural concern (one direction supplied as `hLS_lower`) that the sibling `corollary12_from_theorem11` discharges from a substantive lemma. Faithfulness is good overall: the statements look mathematically honest with appropriate hypotheses (measurability, finite volume, convexity, symmetry), and supporting files like Matchings.lean contain substantial real proofs rather than hollow stubs. In short, this is advertised work-in-progress with real, faithful goals awaiting proof, not trivially-true or assumed theorems.",
+      "faithfulness": [
+        {
+          "term": "BrunnMinkowskiInequality.brunn_minkowski_inequality",
+          "finding": "Faithful, correctly-hypothesized statement of the Brunn-Minkowski inequality but proof is `by sorry` (HIGH incompleteness, not vacuity).",
+          "severity": "HIGH",
+          "evidence": "code/BrunnMinkowskiInequality.lean:25 \u2014 `(volume (A + B)).toReal ^ (1/n) \u2265 ... := by sorry`"
+        },
+        {
+          "term": "BrunnMinkowskiInequality.brunn_minkowski_theorem",
+          "finding": "Appears proved (term-mode `\u27e8...,...\u27e9`) but only assembles two `sorry`-backed lemmas; the headline propagation is a true positive \u2014 the theorem is not actually proved.",
+          "severity": "HIGH",
+          "evidence": "code/BrunnMinkowskiInequality.lean:40-54 delegates to brunn_minkowski_inequality and brunn_minkowski_equality_condition (both `sorry`)."
+        },
+        {
+          "term": "HighDimensional.dvoretzky_theorem",
+          "finding": "Faithful, well-quantified formalization of Dvoretzky's theorem (near-spherical section of dimension k \u2273 \u03b5\u00b2 log n); genuinely non-trivial statement left as `sorry`.",
+          "severity": "HIGH",
+          "evidence": "code/HighDimensional.lean:348-360, ends `:= by sorry`"
+        },
+        {
+          "term": "Cheeger.quadForm_nonneg",
+          "finding": "FALSE POSITIVE: V3 tautology flag. `quadForm` is a real sum of squares over \u211d; `0 \u2264 quadForm` is a meaningful, correctly-proved fact via `Finset.sum_nonneg`/`positivity`, not a hollow `0 \u2264 nat` triviality.",
+          "severity": "LOW",
+          "evidence": "code/Cheeger.lean:53-60 (def quadForm = \u2211 (f e.1 - f e.2)^2; proof uses positivity)"
+        },
+        {
+          "term": "LovaszSimonovits.corollary12",
+          "finding": "Partly real concern (V5 assumed-thesis, 100% token overlap): one direction of the |\u00b7| bound is supplied as hypothesis `hLS_lower`, so the proof is essentially `abs_le`+`linarith`. Mitigated because the sibling `corollary12_from_theorem11` derives that direction from a substantive lemma.",
+          "severity": "LOW",
+          "evidence": "code/LovaszSimonovits.lean:451-465 vs 467-479"
+        },
+        {
+          "term": "folder-wide axiom/admit audit",
+          "finding": "No custom `axiom`, `admit`, `sorryAx`, or `native_decl` found; incompleteness is exclusively honest `sorry`, confirming INCOMPLETE (unfinished) rather than vacuous/false.",
+          "severity": "INFO",
+          "evidence": "grep over code/*.lean: 0 axiom/admit; 43 `sorry` across 18 of 38 files."
+        }
+      ],
+      "_folder": "AnAlgorithmistsToolkit",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "BooleanFunctions",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-founded: the folder contains 52 genuine `sorry` placeholders (V1, confidence 1.0), and they sit directly under the headline results, so these theorems are honestly unfinished, not vacuously discharged. The strongest evidence is that the flagship statements are stated faithfully but admitted: `fkn_theorem` (FKN.lean:35), `borel_isoperimetric_theorem`/`iterateSymmetrize_balanced_eq_halfspace_stability` (Borel.lean:178), and `uniqueGamesConjecture` (UniqueGames.lean:205) all end in `by sorry`, and even where a proof looks complete (e.g. `kkl_theorem` at KKL.lean:48, a faithful rendering of KKL with a real reduction to `talagrand_influence_inequality`), the chain bottoms out in a `sorry`: `talagrand_influence_inequality` (Talagrand.lean:58) is proven only modulo `variance_le_talagrand_functional` (Talagrand.lean:56, `by sorry`). This is classic honest WIP scaffolding \u2014 definitions, supporting lemmas, and high-level proof skeletons are in place with the hard analytic steps left as `sorry` \u2014 not vacuity or fraud. The non-sorry MEDIUM/LOW findings are essentially all FALSE positives: the V3 \"tautology\" hits (`edgeExpansion_nonneg`, `influence_nonneg`, `fourierInfluence_nonneg`) are legitimate, fully-proven nonnegativity lemmas that merely have the shape `0 \u2264 \u2026`, and the V5 \"assumed-thesis\" hits (`low_degree_concentration` hK, `exists_fourierCoeff_ge_of_sum_cube_ge` h\u03b4) carry real mathematical hypotheses (a Fourier-weight bound, a cube-sum lower bound), not the conclusion smuggled in as an assumption. The formalized statements are faithful to the actual mathematics (Boolean Fourier analysis, KKL/Talagrand, Borel isoperimetry, UGC/MaxCut hardness); the only structural shortcuts are the three `opaque IsPolyTime\u2026Reduction` declarations and `opaque IsPolyTimeReduction`, which are deliberate complexity-theory abstractions rather than vacuity.",
+      "faithfulness": [
+        {
+          "term": "fkn_theorem",
+          "finding": "Faithful FKN statement (low Fourier weight above level 1 implies closeness to a dictator/anti-dictator), but proof is `by sorry`. Honest TRUE-positive incompleteness, not vacuity.",
+          "severity": "HIGH",
+          "evidence": "code/FKN.lean:31-35, `\u2026 \u2192 \u2203 i, boolDist f (dictator i) \u2264 \u03b5 \u2228 boolDist f (negDictator i) \u2264 \u03b5 := by sorry`"
+        },
+        {
+          "term": "variance_le_talagrand_functional",
+          "finding": "Hidden critical dependency: `kkl_theorem` and `talagrand_influence_inequality` have substantive-looking proofs but ultimately rest on this `sorry`, so KKL is not actually proven.",
+          "severity": "HIGH",
+          "evidence": "code/Talagrand.lean:52-56 ends `:= by sorry`; consumed by talagrand_influence_inequality (Talagrand.lean:58) used in kkl_theorem (KKL.lean:54)."
+        },
+        {
+          "term": "borel_isoperimetric_theorem",
+          "finding": "Borel/Sheppard statement is faithful and the top-level proof reduces correctly to `borel_isoperimetric_core`, but the symmetrization lemma it depends on is admitted.",
+          "severity": "HIGH",
+          "evidence": "code/Borel.lean:235 (theorem) depends on iterateSymmetrize_balanced_eq_halfspace_stability at Borel.lean:170-178 `:= by sorry`."
+        },
+        {
+          "term": "uniqueGamesConjecture",
+          "finding": "UGC stated faithfully as an NP-hardness gap statement and left as `sorry` (appropriate, since UGC is open). Honest placeholder, not a vacuous assertion.",
+          "severity": "HIGH",
+          "evidence": "code/UniqueGames.lean:204-205, `\u2200 \u03b5 \u03b4, \u03b5>0 \u2192 \u03b4>0 \u2192 \u2203 k, IsNPHardGapUniqueGame k (1-\u03b5) \u03b4 := by sorry`"
+        },
+        {
+          "term": "edgeExpansion_nonneg",
+          "finding": "FALSE positive for V3-tautology: a genuine, fully-proven nonnegativity lemma (`0 \u2264 edgeExpansion`) with real content via div_nonneg/sum_nonneg; flagged only because its conclusion has the form `0 \u2264 \u2026`.",
+          "severity": "LOW",
+          "evidence": "code/EdgeExpansion.lean:40-54 (and 82-89); complete `split_ifs`/`div_nonneg` proof using G.weight_nonneg, degree_pos."
+        },
+        {
+          "term": "low_degree_concentration",
+          "finding": "FALSE positive for V5-assumed-thesis: `hK` is a legitimate hypothesis (a bound on the level-weighted Fourier sum), not the conclusion restated; lemma is fully proven by a Markov-style argument.",
+          "severity": "LOW",
+          "evidence": "code/UncoveredTargets.lean:91-98; hK bounds \u03a3 |S| f\u0302(S)^2, conclusion bounds the high-degree tail \u03a3_{|S|>2K/\u03b5} f\u0302(S)^2 \u2264 \u03b5."
+        },
+        {
+          "term": "exists_fourierCoeff_ge_of_sum_cube_ge",
+          "finding": "FALSE positive for V5-assumed-thesis: `h\u03b4` is a real cube-sum lower bound hypothesis, not the thesis; proof proceeds by contradiction using Parseval.",
+          "severity": "LOW",
+          "evidence": "code/Theorems.lean:177-190; h\u03b4: \u03a3 f\u0302(S)^3 \u2265 2\u03b4, proof uses parseval_signed."
+        },
+        {
+          "term": "IsPolyTimeReduction / IsPolyTime*Reduction",
+          "finding": "`opaque` declarations hide their definitions from the kernel; these are deliberate complexity-theory abstractions (poly-time reductions), reasonable scaffolding rather than vacuity, though they weaken kernel-checkable content of downstream hardness reductions.",
+          "severity": "INFO",
+          "evidence": "code/PCP.lean:100; code/UniqueGames.lean:61,124,244; code/UniqueGames.lean:244 `opaque IsPolyTimeLongCodeReduction`."
+        }
+      ],
+      "_folder": "BooleanFunctions",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "ProjectionTheory",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: 107 V1-sorry findings across 57 of 115 source files dominate the signal, and the headline GSW theorem (ProjectionTheory.gsw_theorem @ code/GSW.lean:302) is a faithful, non-trivial formalization whose proof does genuine algebraic and Fourier work (calc chains, log_dominated_by_rpow, dyadic summation) but ultimately depends on two sorry'd lemmas, gsw_basic_fourier_bound (sorry @ GSW.lean:50) and gsw_geometric_partition (sorry @ GSW.lean:166). This is honest unfinished work, not vacuity: the statements are mathematically substantive (the GSW conclusion |T| <= C_e * delta^{-e} * |E|^2/R^3 with all the well-spacedness, separation, richness, and essential-distinctness hypotheses present and correctly quantified), and the gaps sit at named, mathematically real lemmas rather than at the top-level claim. The 16 MEDIUM findings are minor: V3-tautology-concl flags like sobolevNormSq_nonneg @ ProjectionSmoothing.lean:302 are true positives but benign nonnegativity helpers, and V5-assumed-thesis flags such as double_counting_real @ DoubleCountingReal.lean:65 are only partially fair \u2014 the hard incidence estimates are assumed as hypotheses, yet the theorem still performs the real double-counting combination (nlinarith chaining of hLower and hUpper). The V5 flag on bounded_overlap_fourier @ MainLemma2R.lean:143 is essentially a false positive, since that proof legitimately derives its bound from a (separately sorry'd) pointwise lemma via integral_mono. Overall the formalizations look faithful to the underlying restriction/projection-theory mathematics, with no hollow or trivially-true headline statements; the folder is simply not yet proved.",
+      "faithfulness": [
+        {
+          "term": "ProjectionTheory.gsw_theorem",
+          "finding": "Faithful, non-vacuous statement of the GSW projection theorem; proof does genuine algebraic/Fourier work but depends transitively on two sorry'd lemmas (gsw_basic_fourier_bound, gsw_geometric_partition), so it is honestly unfinished rather than vacuous.",
+          "severity": "HIGH",
+          "evidence": "code/GSW.lean:302 statement; sorry at code/GSW.lean:50 (gsw_basic_fourier_bound) and code/GSW.lean:166 (gsw_geometric_partition)"
+        },
+        {
+          "term": "sobolevNormSq_nonneg",
+          "finding": "True positive but benign: a mathematically trivial nonnegativity helper (integral of a square is >= 0), flagged V3-tautology-concl; it is a legitimate auxiliary lemma, not a hollow headline claim.",
+          "severity": "LOW",
+          "evidence": "code/ProjectionSmoothing.lean:302, proved by integral_nonneg + positivity"
+        },
+        {
+          "term": "double_counting_real",
+          "finding": "Partial true positive for V5-assumed-thesis: the hard incidence-geometry lower/upper bounds are taken as existential hypotheses (hLower, hUpper), but the theorem still performs the real double-counting combination via nlinarith/algebra, so it is a legitimately-scoped combinator rather than a sham.",
+          "severity": "MEDIUM",
+          "evidence": "code/DoubleCountingReal.lean:65-96; hypotheses hLower @ :68, hUpper @ :70 combined into the |D| bound"
+        },
+        {
+          "term": "bounded_overlap_fourier",
+          "finding": "False-positive-leaning V5 flag: the support hypothesis is genuinely needed and the proof derives the integrated bound from the pointwise lemma via Plancherel-style integral_mono, doing real work; only the pointwise companion (bounded_overlap_fourier_pointwise) is sorry'd.",
+          "severity": "LOW",
+          "evidence": "code/MainLemma2R.lean:143-166 proved; bounded_overlap_fourier_pointwise sorry @ code/MainLemma2R.lean:139"
+        }
+      ],
+      "one_line": "Honestly unfinished work: 107 sorry placeholders across 57 files, with a faithfully-stated headline GSW theorem whose proof bottoms out in two sorry'd lemmas \u2014 incomplete, not vacuous.",
+      "_folder": "ProjectionTheory",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "FourierAnalysis",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct: the V1-sorry rule fires on 13 genuine `sorry` placeholders, all concentrated in code/BrownianMotion.lean (12, e.g. `integrable_weightedGradientIntegral` @ BrownianMotion.lean:959, plus :1246, :1326, :3356, :4149) and one in code/FourierIntegrals.lean:43 \u2014 these are true positives and represent honest unfinished proofs, not vacuity (no `admit`, no axiomatized cheats, no `True`-shaped goals). Crucially, the two named headline declarations are NOT actually broken: `CentralLimitTheorem.central_limit_theorem` (@ CentralLimitTheorem.lean:118) discharges to Mathlib's real CLT `tendstoInDistribution_inv_sqrt_mul_sum_sub`, and `FourierOrthonormalBasis.fourier_hilbertBasis` (@ FourierOrthonormalBasis.lean:19) is a one-line packaging of Mathlib's `fourierBasis`; both live in `sorry`-free files and compile, so the headline-decl association is a labeling artifact rather than evidence those statements are unproved. The MEDIUM findings are essentially all false positives: the V3-tautology-concl hits (`R_beta_nonneg` @1027, `rhs_integral_nonneg` @1106, `fejerKernel_nonneg_aux` @ FourierSeries.lean:407) are substantive non-negativity-of-integral lemmas with real `integral_nonneg`/`positivity` proofs that feed downstream summability arguments, and the V5-assumed-thesis hits (`indep_marginal_tendstoInDistribution_product` @2726, `slutsky_deterministic_perturbation` @2865) take standard convergence/independence hypotheses and do nontrivial measure-theoretic work, not circular assumption of the goal. Overall the formalized statements look faithful to the intended mathematics (CLT, Fourier Hilbert basis, Fej\u00e9r kernels, Wiener/Brownian power-series machinery); the folder is a partially-completed development whose Brownian-motion module still has open obligations.",
+      "one_line": "Honest work-in-progress: 13 real `sorry`s confined to BrownianMotion.lean/FourierIntegrals.lean, while the two headline theorems are actually complete and faithful \u2014 MEDIUM tautology/assumed-thesis flags are false positives.",
+      "faithfulness": [
+        {
+          "term": "central_limit_theorem",
+          "finding": "FALSE POSITIVE as headline_decl: fully proved, faithful Lindeberg-Levy CLT; proof closes via Mathlib's tendstoInDistribution_inv_sqrt_mul_sum_sub with proper i.i.d., independence, (2+alpha)-moment, and Gaussian-law hypotheses. Not sorry-affected.",
+          "severity": "INFO",
+          "evidence": "CentralLimitTheorem.lean:118-129; file has 0 sorrys"
+        },
+        {
+          "term": "fourier_hilbertBasis",
+          "finding": "FALSE POSITIVE as headline_decl: complete and faithful; existence of a HilbertBasis on L^2(AddCircle) equal to fourierLp, proved by Mathlib's fourierBasis/coe_fourierBasis. Substantive, not hollow.",
+          "severity": "INFO",
+          "evidence": "FourierOrthonormalBasis.lean:19-22; file has 0 sorrys"
+        },
+        {
+          "term": "integrable_weightedGradientIntegral",
+          "finding": "TRUE POSITIVE incompleteness: genuine open obligation stating L^1-integrability of the weighted gradient integral for IID standard Gaussians; statement is faithful but proof is `:= by sorry`.",
+          "severity": "HIGH",
+          "evidence": "BrownianMotion.lean:959 `Integrable (weightedGradientIntegral a \u03b2) P := by sorry`"
+        },
+        {
+          "term": "R_beta_nonneg",
+          "finding": "FALSE POSITIVE for V3-tautology: `0 \u2264 R_beta \u03b2 m` is a real non-negativity-of-integral lemma (proved via intervalIntegral.integral_nonneg) used in summable_beta_integrals; not vacuously true.",
+          "severity": "LOW",
+          "evidence": "BrownianMotion.lean:1027-1031; used at :1065,:1081"
+        },
+        {
+          "term": "indep_marginal_tendstoInDistribution_product",
+          "finding": "FALSE POSITIVE for V5-assumed-thesis: hypotheses are marginal convergence + independence; conclusion is joint convergence in distribution, derived via product-measure (Measure.pi) reasoning \u2014 a legitimate implication, not assuming the thesis.",
+          "severity": "LOW",
+          "evidence": "BrownianMotion.lean:2726-2754"
+        },
+        {
+          "term": "fejerKernel_nonneg / fejerKernelBase_nonneg",
+          "finding": "FALSE POSITIVE for V3-tautology: standard non-negativity of the Fej\u00e9r kernel, mathematically meaningful supporting facts with real proofs.",
+          "severity": "LOW",
+          "evidence": "FourierSeries.lean:407; FourierIntegrals.lean:71"
+        }
+      ],
+      "_folder": "FourierAnalysis",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "DifferentialGeometry",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-supported: the folder contains 106 `sorry` placeholders across ~379 theorem/lemma declarations (~28%), and every headline result is literally unfinished rather than faked. The strongest evidence is that the flagship theorems are bare `sorry` stubs whose statements are nonetheless faithful to the real mathematics: `jordan_curve_theorem` (ClosedCurves.lean:47-55) correctly states open/connected/disjoint complementary regions with one bounded and one unbounded; `rigidity_theorem` (Hypersurfaces.lean:230-241) correctly produces an SO(n+1) rigid motion from matching first/second fundamental forms; and the Theorema-Egregium chain `riemannCurvatureMatrix_eq_gaussCurvature_mul_det`, `_metric_skew`, `_GR_entry` (Intrinsic.lean:392-408) are all `sorry`. These are TRUE-positive incompleteness flags, not vacuity. The few V5-assumed-thesis findings are the only items worth nuance: `secondFundamentalForm_coordinate_change_of_entries` (Hypersurfaces.lean:345) and `shapeOperator_coordinate_change` (Hypersurfaces.lean:394) take the actual transformation law as a hypothesis (`h_chain`/`hG`/`hH`) and merely do bookkeeping algebra, with the real content deferred to the `sorry`-backed `secondFundamentalForm_entry_formula` (Hypersurfaces.lean:375) \u2014 a real but mild concern, since the assumed identities are genuine and the helper is honestly stubbed. Overall the statements look faithful and the project is honest work-in-progress (`sorry`), not hollow or trivially-true theorems.",
+      "one_line": "Honestly unfinished differential geometry (106 `sorry`s, faithful statements) \u2014 incompleteness, not vacuity.",
+      "faithfulness": [
+        {
+          "term": "ClosedCurves.jordan_curve_theorem",
+          "finding": "Headline theorem is a bare `sorry`; statement itself is faithful (open, connected, disjoint U/V whose union is the curve-complement, exactly one bounded). True-positive incompleteness, not a hollow statement.",
+          "severity": "HIGH",
+          "evidence": "code/ClosedCurves.lean:47-55, `... \u2227 Bornology.IsBounded U \u2227 \u00acBornology.IsBounded V := by sorry`"
+        },
+        {
+          "term": "rigidity_theorem (Hypersurfaces)",
+          "finding": "Fundamental theorem of hypersurfaces (matching I & II forms \u21d2 rigid motion) is `sorry`. Statement faithfully requires A \u2208 orthogonalGroup with det 1 (i.e. SO(n+1)) plus translation. Honest unfinished work.",
+          "severity": "HIGH",
+          "evidence": "code/Hypersurfaces.lean:230-241, `A \u2208 Matrix.orthogonalGroup ... \u2227 A.det = 1 \u2227 ... = A.mulVec (patch\u2081.f x) + b := by sorry`"
+        },
+        {
+          "term": "MovingFrame.riemannCurvatureMatrix_eq_gaussCurvature_mul_det",
+          "finding": "Core Theorema Egregium identity (R_1001 = K\u00b7det g) is `sorry`; two sibling lemmas (_metric_skew, _GR_entry) are also `sorry`. Statement is mathematically correct. The one assembled sibling (conjScale_riemannCurvatureMatrix) has a genuine algebraic proof but transitively depends on a `sorry`.",
+          "severity": "HIGH",
+          "evidence": "code/Intrinsic.lean:392-408 (three sorrys); conjScale proof at 411-435 invokes sorry-backed _metric_skew"
+        },
+        {
+          "term": "secondFundamentalForm_coordinate_change_of_entries / shapeOperator_coordinate_change",
+          "finding": "V5-assumed-thesis: the substantive transformation law is taken as a hypothesis (h_chain / hG / hH) and the body only does index/algebra reshuffling; the real proof obligation is pushed into secondFundamentalForm_entry_formula which is `sorry`. Genuine (if mild) concern \u2014 these wrappers prove little on their own.",
+          "severity": "MEDIUM",
+          "evidence": "code/Hypersurfaces.lean:345-358 (h_chain assumed), 394-406 (hG/hH assumed), 375 (entry_formula := by sorry)"
+        },
+        {
+          "term": "geodesicCurvature_eq_connection_formula",
+          "finding": "V5-assumed-thesis AND `sorry`: a strong structural hypothesis hX1 fixes the moving-frame first column to the unit tangent, baking in setup, and the proof is still unfinished. Statement is plausible but the assumption does heavy lifting.",
+          "severity": "MEDIUM",
+          "evidence": "code/GeodesicCurvature.lean:45-52, `(hX1 : \u2200 t, \u2200 k, (X (c t)) k 0 = (deriv c t) k / Real.sqrt ...) ... := by sorry`"
+        },
+        {
+          "term": "ClosedCurves.whitney_formula (hnormal)",
+          "finding": "Flagged V5-assumed-thesis, but `hnormal` (transversality of self-crossings, det2 \u2260 0) is a legitimate non-degeneracy precondition of Whitney's formula, not a smuggled conclusion. Borderline FALSE positive for the assumed-thesis concern; the genuine issue is the `sorry` body.",
+          "severity": "LOW",
+          "evidence": "code/ClosedCurves.lean:680-682, `(hnormal : \u2200 p \u2208 crossings, det2 (deriv c p.1) (deriv c p.2) \u2260 0) ... := by sorry`"
+        },
+        {
+          "term": "V5-bridge-named (IsConnected / IsHypersurface hyps)",
+          "finding": "Several flags (rigidity_theorem hconn, geodesic_constant_speed hHyp, secondFF_sign_constant_on_connected) are standard, mathematically-required hypotheses (connectedness, being a hypersurface), not vacuity bridges. These are FALSE positives for hollowness.",
+          "severity": "LOW",
+          "evidence": "code/Hypersurfaces.lean:231, code/Geodesics.lean:69, code/Intrinsic.lean:1276/1290/1323/1335"
+        }
+      ],
+      "_folder": "DifferentialGeometry",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "AlgebraicCombinatorics",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict holds and is correctly diagnostic: across 687 declarations (~499 theorems/lemmas) there are exactly two `sorry`s and zero `admit`s, so the folder is honest work-in-progress rather than vacuous. The two HIGH findings are genuine TRUE positives: `trace_formula_closed_walks` (code/PartitionCycles.lean:50) leaves the core trace/eigenvalue identity unproved, and `HasseWalks.hasseWalk_finite` (code/WalkTypeCount.lean:289) leaves a finiteness instance unproved \u2014 and both are load-bearing, since e.g. `partition_cycle_count` (PartitionCycles.lean:52+) does real algebra on top of the assumed lemma and the finiteness `sorry` backs a `noncomputable instance` used downstream (WalkTypeCount.lean:291-293). The formalized statements otherwise look faithful to the real mathematics (Hasse-walk/up-down operator counting, eigenvalue power sums, orbit-basis invariant subspaces), with substantive non-trivial proofs throughout. The MEDIUM/LOW flags are essentially all FALSE positives: the V5 \"assumed-thesis\"/\"assumed-direction\" hits on `linearMap_preserves_invariant`, `raisingOp_mem_invariantSubspace`, and the `ih` hypotheses in HasseWalkFormula/YoungEigenvalues are ordinary membership premises and legitimate induction hypotheses used correctly, not circular self-assumptions. Net: this is honest unfinished formalization gated by two real `sorry`s, not hollow or trivially-true mathematics.",
+      "faithfulness": [
+        {
+          "term": "trace_formula_closed_walks",
+          "finding": "TRUE positive (HIGH): the central trace = 2 * partitionCycleCount eigenvalue identity is left as `sorry` and is consumed by downstream theorems (partition_cycle_count), so its conclusions are conditional on an unproved lemma.",
+          "severity": "HIGH",
+          "evidence": "code/PartitionCycles.lean:50 `(2 : \u2124) * (partitionCycleCount n m : \u2124) = closedWalkTraceSum n m := by sorry`; used at line 56 `have htrace := trace_formula_closed_walks n m hm`"
+        },
+        {
+          "term": "HasseWalks.hasseWalk_finite",
+          "finding": "TRUE positive (HIGH): finiteness of the Hasse-walk type is `sorry`'d and then turned into a `noncomputable instance` (lines 291-293) relied on by walk-counting theorems.",
+          "severity": "HIGH",
+          "evidence": "code/WalkTypeCount.lean:289 `Finite (HasseWalks.HasseWalk steps start target) := by sorry`"
+        },
+        {
+          "term": "UD_form_nonneg",
+          "finding": "FALSE positive (V3-tautology): conclusion `0 \u2264 UD_form i v v` is NOT a static nat-nonnegativity tautology \u2014 `UD_form` returns \u211d (def at line 41) and the result is a genuine positivity fact proven as a sum of squares via `mul_self_nonneg`.",
+          "severity": "LOW",
+          "evidence": "code/BooleanUpDown.lean:122; def UD_form ... : \u211d at line 41; proof uses `Finset.sum_nonneg fun w _ => mul_self_nonneg (down k v w)` at line 129"
+        },
+        {
+          "term": "expandBlocks_partial_nonneg_aux",
+          "finding": "FALSE positive (V3-tautology): conclusion is over \u2124 (HStep.toInt : \u2124), not \u2115, so it is not statically true; it is a real partial-displacement nonnegativity invariant proven by induction on the block list.",
+          "severity": "LOW",
+          "evidence": "code/HasseWalks.lean:392-397; `def HStep.toInt : HStep \u2192 \u2124` at HasseWalks.lean:22; proof is `induction w generalizing k base`"
+        },
+        {
+          "term": "linearMap_preserves_invariant / raisingOp_mem_invariantSubspace",
+          "finding": "FALSE positive (V5-assumed-thesis): hypothesis `hv : v \u2208 invariantSubspace` is a standard input membership premise, not a paraphrase of the goal `f v \u2208 invariantSubspace`; the proof does real work via the commutation hypothesis.",
+          "severity": "LOW",
+          "evidence": "code/InvariantPreserve.lean:94-103, proof `intro g; rw [hcomm g v]; congr 1; exact hv g`"
+        },
+        {
+          "term": "hasseWalkCount_succ_eq_finset_sum_DU / upWalkCount_succ_eq_finset_sum",
+          "finding": "FALSE positive (V5-assumed-thesis / assumed-direction): the flagged `ih` is a legitimate induction hypothesis for the walk-count recurrence, not a circular assumption of the thesis; it is rewritten with `simp_rw [\u2190 ih]` to drive a genuine inductive proof.",
+          "severity": "LOW",
+          "evidence": "code/HasseWalkFormula.lean:321 (ih) and :338 `simp_rw [\u2190 ih]`"
+        }
+      ],
+      "_folder": "AlgebraicCombinatorics",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "IntroductionToFunctionalAnalysis",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-founded: three genuine `sorry` placeholders remain, at LpSpaces.lean:219 (`continuous_vanishing_endpoints_dense_in_Lp`), SpectralTheory.lean:217 (`compact_selfAdjoint_maximum_principle`), and SpectralTheory.lean:780 (`sturm_liouville_existence`). These are TRUE positives in the only sense that matters \u2014 the proofs are honestly unfinished, not vacuous \u2014 and they sit on hard, faithfully-stated theorems (Lp density of continuous functions vanishing at endpoints, the ordered-eigenvalue max-principle with the correct sup_{\u2016u\u2016=1, u\u22a5span} |\u27e8Au,u\u27e9| formula, and Sturm-Liouville Dirichlet existence), exactly the kind of result one expects to defer. The MEDIUM findings are FALSE positives: `fejerKernel_nonneg` (FourierSeries.lean:277) is flagged as a tautology, but `0 \u2264 (fejerKernel N x).re` is a real-valued claim discharged via `mul_nonneg` of `(1+N)\u207b\u00b9` and `normSq_nonneg` over a real expression, not a free natural-number bound. Likewise the three V5 \"assumed-thesis\" hits (HilbertSpace.lean:113, Integration.lean:85, LpSpaces.lean:213) merely share filter/membership tokens (Tendsto/nhds/MemLp) while the hypotheses constrain different objects than the conclusions, and they carry real Mathlib proofs (`hx.inner hy`, `tendsto_atTop_iSup`). Overall the formalizations look faithful to the underlying functional analysis with no hollow or trivially-true statements; the folder is honest work-in-progress, with completeness gated only by the three deferred proofs.",
+      "faithfulness": [
+        {
+          "term": "compact_selfAdjoint_maximum_principle",
+          "finding": "Faithful, hard statement left as `sorry` (honest incompleteness). The conclusion correctly encodes ordered eigenvalues |s_{n+1}|<=|s_n|, orthonormal eigenvectors, decay to 0, and the variational sup-formula |s_n| = sup over \u2016x\u2016=1, x \u22a5 span(u_0..u_{n-1}) of |\u27e8Tx,x\u27e9|.",
+          "severity": "INFO",
+          "evidence": "SpectralTheory.lean:206-217, `:= by sorry`"
+        },
+        {
+          "term": "sturm_liouville_existence",
+          "finding": "Faithful boundary-value-problem existence statement (-u''+Vu=f on [0,1], u(0)=u(1)=0) left unproved with `sorry`; not vacuous, just unfinished.",
+          "severity": "INFO",
+          "evidence": "SpectralTheory.lean:773-780"
+        },
+        {
+          "term": "continuous_vanishing_endpoints_dense_in_Lp",
+          "finding": "Faithful Lp density statement deferred via `sorry`. The V5 'assumed-thesis' flag on `hf : MemLp f p ...` is a FALSE positive: hf merely asserts f is in Lp; the conclusion asserts existence of a continuous approximant g with \u2016f-g\u2016_p<\u03b5 \u2014 different content, no circularity.",
+          "severity": "LOW",
+          "evidence": "LpSpaces.lean:213-219"
+        },
+        {
+          "term": "fejerKernel_nonneg",
+          "finding": "FALSE positive (V3 tautology). `0 <= (fejerKernel N x).re` is a real-valued positivity claim proved from `mul_nonneg` of `(1+N)\u207b\u00b9` and `normSq_nonneg`, not a free 0<=nat fact; the detector misreads `.re` as a natural number.",
+          "severity": "LOW",
+          "evidence": "FourierSeries.lean:277-288, proof uses `mul_conj`, `mul_nonneg`, `normSq_nonneg`"
+        },
+        {
+          "term": "inner_tendsto_of_tendsto",
+          "finding": "FALSE positive (V5). Standard continuity of the inner product, fully proved by `hx.inner hy`. Hypotheses concern convergence of input sequences x_n->a, y_n->b; conclusion concerns \u27e8x_n,y_n\u27e9->\u27e8a,b\u27e9 \u2014 token overlap is incidental, not self-assumption.",
+          "severity": "LOW",
+          "evidence": "HilbertSpace.lean:113-118, term `hx.inner hy`"
+        },
+        {
+          "term": "monotone_convergence_lintegral_tendsto",
+          "finding": "FALSE positive (V5). Faithful MCT limit form, fully proved via `tendsto_nhds_unique`/`tendsto_atTop_iSup`. The `h_lim` pointwise-convergence hypothesis is genuine input, not a paraphrase of the integral-convergence goal.",
+          "severity": "LOW",
+          "evidence": "Integration.lean:85-96"
+        }
+      ],
+      "_folder": "IntroductionToFunctionalAnalysis",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "ComplexVariables",
+      "verdict_agrees": true,
+      "review": "The INCOMPLETE verdict is correct and well-grounded: the detector finds exactly 4 `sorry`s across 258 declarations (Lecture14.lean:144 `diffContOnCl_piecewise_cauchy_extension`, Lecture14.lean:411, Lecture16.lean:819 `G\u2081 z = G\u2082 z`, Lecture21.lean:841 `differentiableAt_of_closedRightHalfPlane`), each confidence 1.0 \u2014 these are honest unfinished proofs, not vacuity. The surrounding mathematics is genuinely formalized at a high level: `residue_theorem` (Lecture14.lean:378) states the full residue formula `(2\u03c0i)\u207b\u00b9 \u222e_{C(c,R)} f = \u2211 residue f a\u2c7c r\u2c7c` with correct injectivity/separation hypotheses and is discharged by a real auxiliary lemma (`residue_theorem_aux`), and `rouche_theorem`, `cauchy_theorem`, `euler_product_riemannZeta_inv` are likewise substantive faithful statements. The two MEDIUM V5 \"assumed-thesis\" flags are FALSE positives: `summation_by_parts_convergence` (Lecture17.lean:17) is the Dirichlet test where `hv : v \u2192 0` is a standard premise distinct from the convergence conclusion, proved fully via Abel summation (lines 23\u201355); `inverse_points_maps_circle`'s `hdisj` disjointness is a real geometric hypothesis, not the multi-part Apollonius conclusion. The MEDIUM V3 flag on `poissonKernel_nonneg_circleMap` (Lecture16.lean:556) is also a FALSE positive \u2014 the proof actually uses `ha : a \u2208 ball 0 1` at line 561 to bound the numerator; the \"true for every natural number\" heuristic misfires on a real-valued kernel. Net: faithful, substantive autoformalization that is honestly work-in-progress with a handful of localized `sorry` stubs; no hollow or circular core results.",
+      "faithfulness": [
+        {
+          "term": "diffContOnCl_piecewise_cauchy_extension",
+          "finding": "Honest `sorry` stub (TRUE positive incompleteness, not vacuity): the statement is a substantive piecewise DiffContOnCl extension lemma with disjoint-ball hypotheses, proof left unfinished.",
+          "severity": "HIGH",
+          "evidence": "code/Lecture14.lean:131-144, ends `... else f z + \u2211 k, P k z) (ball c R) := by sorry`"
+        },
+        {
+          "term": "differentiableAt_of_closedRightHalfPlane",
+          "finding": "TRUE positive on both counts: the decl is a `sorry` stub AND its proof, if completed, could close by applying the hypothesis. But the hypothesis `hg : \u2200 z, 0 \u2264 z.re \u2192 DifferentiableAt g z` is genuinely weaker (restricted to the closed right half-plane); extending to all of \u2102 is the real analytic-continuation content of Newman's theorem. Low severity, unfinished.",
+          "severity": "LOW",
+          "evidence": "code/Lecture21.lean:839-841, `(hg : \u2200 z, 0 \u2264 z.re \u2192 DifferentiableAt \u2102 g z) : \u2200 z, DifferentiableAt \u2102 g z := by sorry`"
+        },
+        {
+          "term": "poissonKernel_nonneg_circleMap",
+          "finding": "FALSE positive (V3 tautology): the conclusion `0 \u2264 poissonKernel ...` is NOT statically true; the proof genuinely consumes the hypothesis `ha : a \u2208 ball 0 1` via `mem_ball` to show the numerator `1 - \u2016a\u2016\u00b2` is nonneg. Detector heuristic misfired on a real-valued expression.",
+          "severity": "INFO",
+          "evidence": "code/Lecture16.lean:556-562; hypothesis used at line 561 `rw [mem_ball, dist_zero_right] at ha; exact ha.le`"
+        },
+        {
+          "term": "summation_by_parts_convergence",
+          "finding": "FALSE positive (V5 assumed-thesis): this is the Dirichlet/Abel convergence test; `hv : v \u2192 0` is a standard premise that differs from the conclusion `\u2203 l, Tendsto (\u2211 a\u1d62v\u1d62) (nhds l)`. Token overlap is coincidental; the proof is a complete genuine Abel-summation argument.",
+          "severity": "INFO",
+          "evidence": "code/Lecture17.lean:17-55, full proof using Finset.sum_range_by_parts and Summable.of_norm_bounded"
+        },
+        {
+          "term": "inverse_points_maps_circle",
+          "finding": "FALSE positive (V5 assumed-thesis): `hdisj` is a real geometric disjointness hypothesis (line/circle disjoint), not a paraphrase of the multi-clause Apollonius-circle conclusion; substantive proof follows (set up at line 432+).",
+          "severity": "INFO",
+          "evidence": "code/Lecture6.lean:417-443, hypothesis `hdisj : Disjoint {z | \u03b1 z.re + \u03b2 z.im = \u03b3} B\u2081.toSet` vs rich existential conclusion"
+        },
+        {
+          "term": "residue_theorem",
+          "finding": "Faithful, non-vacuous core result: correct residue-theorem statement with proper injectivity/separation hypotheses, proved (not sorry) by delegating to residue_theorem_aux.",
+          "severity": "INFO",
+          "evidence": "code/Lecture14.lean:378-389"
+        }
+      ],
+      "_folder": "ComplexVariables",
+      "_verdict": "INCOMPLETE"
+    },
+    {
+      "folder": "AlgebraNotes",
+      "verdict_agrees": true,
+      "review": "INCOMPLETE is the correct verdict: the detector finds exactly 13 `sorry` placeholders across 7 of 60 files (277 decls), with no custom `axiom`, no `admit`, and no hollow/trivially-true substitutes \u2014 confirmed by `grep` (13 `sorry`, 0 axioms, 0 admit). The strongest evidence is honest unfinished work on hard theorems: `fermat_last_theorem` (code/Factorization.lean:266) states the genuine FLT (`a^n + b^n \u2260 c^n` for `2 < n`, all nonzero) and is closed `by sorry`; `mainTheorem` (code/Characters.lean:998) carries a faithful, non-trivial character-theory statement (Schur orthonormality, `finrank \u2223 |G|`, sum-of-squares = |G|) but is transitively unsound because its first conjunct delegates to `mainTheorem_characters_span` (code/Characters.lean:350), which is `by sorry`; and `classNumber_QSqrtNeg5` (code/QuadraticFields.lean:30) proves `= 2` by `omega` over two `sorry`ed bounds (lines 36, 40). These are TRUE positives for incompleteness \u2014 the surrounding statements are mathematically faithful, not weakened or vacuous, so the gap is missing proof, not a hollow theorem. Notably, sibling headline theorems are genuinely complete via real Mathlib lemmas \u2014 `lagrange_theorem` (code/Lagrange.lean:24, via `Subgroup.card_subgroup_dvd_card`), `cauchy_theorem` (code/SylowTheorems.lean:95, via `exists_prime_orderOf_dvd_card`), and the Nullstellensatz chain (code/CommutativeAlgebra.lean:19\u201343) \u2014 so this folder is partly-finished, honest WIP rather than vacuity, and the kernel axiom audit was not run (static layers only).",
+      "faithfulness": [
+        {
+          "term": "fermat_last_theorem",
+          "finding": "Statement is the faithful, full FLT (2 < n, a/b/c nonzero, a^n+b^n \u2260 c^n) \u2014 not weakened or vacuous \u2014 but the proof is `by sorry`. Honest incompleteness, true positive.",
+          "severity": "HIGH",
+          "evidence": "code/Factorization.lean:264-266: `a ^ n + b ^ n \u2260 c ^ n := by sorry`"
+        },
+        {
+          "term": "Characters.mainTheorem",
+          "finding": "Rich, faithful character-theory statement (orthonormality, finrank \u2223 |G|, \u03a3 d_i^2 = |G|) assembled from sublemmas, but transitively depends on a `sorry`ed sublemma, so the headline theorem is not actually proved.",
+          "severity": "HIGH",
+          "evidence": "code/Characters.lean:998 assembles via `mainTheorem_characters_span` whose body is `f = 0 := by sorry` at code/Characters.lean:350"
+        },
+        {
+          "term": "classNumber_QSqrtNeg5",
+          "finding": "Final result `classNumber = 2` is closed by `omega`, but both supporting inequalities (\u22652 and \u22642) are `sorry`, so the conclusion rests entirely on unproven bounds. Downstream `classGroup_QSqrtNeg5_iso` inherits this gap.",
+          "severity": "HIGH",
+          "evidence": "code/QuadraticFields.lean:30-41: `h1 : ... \u2265 2 := by sorry`, `h2 : ... \u2264 2 := by sorry`, then `omega`"
+        },
+        {
+          "term": "arccos_one_third_div_pi_irrational",
+          "finding": "Faithful statement of a genuinely hard irrationality result (key to Dehn-invariant arguments); body is `by sorry`. True-positive incompleteness, not a hollow statement.",
+          "severity": "HIGH",
+          "evidence": "code/DehnInvariant.lean:50: `theorem arccos_one_third_div_pi_irrational : Irrational (arccos (1 / 3) / \u03c0) := by sorry`"
+        },
+        {
+          "term": "lagrange_theorem / cauchy_theorem / hilbert_nullstellensatz_*",
+          "finding": "Listed among headline_decls but are genuinely COMPLETE via real Mathlib lemmas \u2014 not false positives of incompleteness. Confirms the folder is partial WIP, with faithful statements where proved.",
+          "severity": "INFO",
+          "evidence": "code/Lagrange.lean:24-27 (Subgroup.card_subgroup_dvd_card); code/SylowTheorems.lean:95-97 (exists_prime_orderOf_dvd_card); code/CommutativeAlgebra.lean:19-37"
+        }
+      ],
+      "one_line": "Honest work-in-progress: 13 `sorry` placeholders (no axioms/admit) on hard theorems with faithful statements; many sibling headline theorems are genuinely complete.",
+      "_folder": "AlgebraNotes",
+      "_verdict": "INCOMPLETE"
+    }
+  ]
+}

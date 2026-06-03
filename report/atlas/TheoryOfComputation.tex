@@ -37,6 +37,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \item \textbf{Scanned:} 44 file(s), 946 declaration(s)
 \item \textbf{Findings:} MEDIUM=1, HIGH=73
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
+\par\smallskip The scan also surfaced: 71 finding(s) of unfinished proofs (`sorry`/`admit`); 3 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -324,14 +329,12 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/SelfReference.lean:238}\\
 `theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `hf\_maps\_to\_valid`\\
 {\small Hypothesis `hf\_maps\_to\_valid` shares 4/5 salient tokens with the conclusion (80\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(hf\_maps\_to\_valid : $\forall$ M : C.TMIndex,
-      $\exists$ S : C.TMIndex, C.decode (f (C.encode M)) = some S)}}
+\\{\small\textit{evidence:} \code{(hf\_maps\_to\_valid : $\forall$ M : C.TMIndex, $\exists$ S : C.TMIndex, C.decode (f (C.encode M)) = some S)}}
 \\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
 \item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/SelfReference.lean:240}\\
 `theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `ht\_computable`\\
 {\small Hypothesis `ht\_computable` shares 4/5 salient tokens with the conclusion (80\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(ht\_computable : $\forall$ (t : C.TMIndex $\to$ C.TMIndex),
-      ($\forall$ M, C.decode (f (C.encode M)) = some (t M)) $\to$ C.IsC)}}
+\\{\small\textit{evidence:} \code{(ht\_computable : $\forall$ (t : C.TMIndex $\to$ C.TMIndex), ($\forall$ M, C.decode (f (C.encode M)) = some (t M)) $\to$ C.IsC)}}
 \\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
 \item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SharpSATCoNPHard.lean:211}\\
 `sorry` placeholder in source\\
@@ -496,7 +499,19 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent SUSPECT is the right call.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{universal\_simulation\_overhead} --- Key technical lemma powering time\_hierarchy\_theorem is proved entirely by `sorry`; the time hierarchy theorem's diagonalization is real but depends on this unproven existence claim, so the headline result is not actually established.
+\\{\small\textit{evidence:} code/HierarchyTheorems.lean:66-74 --- full statement ends `(enc Q' M $\in$ sim.language $\leftrightarrow$ enc Q' M $\in$ M.language) := by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{TMCodingInstance (stdEncode/stdDecode/...)} --- The only concrete instance meant to discharge the abstract TMCoding interface defines and proves every field with `sorry`, including the basic encode/decode functions; thus recursion\_theorem, fixed\_point\_theorem and MIN\_TM\_not\_recognizable are never connected to a real computability model.
+\\{\small\textit{evidence:} code/TMCodingInstance.lean:13,16,19,23,32,35,38,45,78,81,86,89,102,107,110,118,129 --- 17 `:= by sorry` definitions/proofs out of 177 lines}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{recursion\_theorem / fixed\_point\_theorem} --- Statements are faithful to Sipser and the proofs are valid Lean, but the entire mathematical depth (s-m-n property, representability, computability closure) is assumed as fields of the `TMCoding` structure rather than proved --- an interface-relative result, vacuous until instantiated (which it never honestly is).
+\\{\small\textit{evidence:} code/SelfReference.lean:177-203 (TMCoding fields smn\_spec/representable/isComputable\_*), proof at 205-227 uses C.representable and C.isComputable\_smn\_diag directly}
+\item {\color{infoGray}\textbf{[INFO]}} \code{fixed\_point\_theorem hypotheses hf\_maps\_to\_valid / ht\_computable} --- FALSE POSITIVE for the V5 'assumed-thesis' rule: the high token overlap is incidental --- these are legitimate well-definedness (codomain lands in valid encodings) and computability side-conditions, not paraphrases of the existence conclusion, so the proof is not circular.
+\\{\small\textit{evidence:} code/SelfReference.lean:238-244; proof at 247-254 derives t via choice and invokes recursion\_theorem --- hypotheses feed the construction, they are not the goal}
+\item {\color{infoGray}\textbf{[INFO]}} \code{pushing\_stepCount\_split (h)} --- FALSE POSITIVE: the flagged hypothesis `h : StepCount (toPDA g) n ...` is the standard inductive premise of a step-count splitting lemma, not the conclusion restated; benign.
+\\{\small\textit{evidence:} code/CFGtoPDA.lean:394, MEDIUM V5 hit at 56\% token overlap}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

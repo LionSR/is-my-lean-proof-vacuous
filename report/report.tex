@@ -220,6 +220,20 @@ hypothesis $2g-2 = -2n + \deg R$ as an unsatisfiable $2 = -2$; calling two
 \code{def x := \_.choose} witness extraction as an alias. A detector that is run only
 on adversarial toys never meets these; a real library is the real test.
 
+\paragraph{Per-folder expert reviews.} Each textbook also gets its own report
+(\code{report/atlas/}) whose ``Why this verdict'' section is written by a reviewer
+agent that re-ran the scan, opened the flagged Lean, and judged true-positive vs.\
+false-positive and faithfulness. The reviews \textbf{upheld the verdict for 24 of 26}
+folders and flagged two framing refinements that the deterministic layer alone gets
+slightly wrong: (i) when a folder's only soundness signal is \code{V2-class-laundering},
+the \code{UNSOUND-VECTOR} headline (``custom axiom / native\_decide'') over-states ---
+the right description is ``one laundered-typeclass assumption amid hundreds of honest
+\code{sorry}s'' (LieGroups); and (ii) \code{V5-assumed-thesis} has a false-positive mode
+when a hypothesis and the goal share a predicate but apply it to \emph{different}
+subjects (e.g.\ \code{Nonempty (RealizingRepData $\theta$ N)} vs.\ \code{… M}). These are
+exactly the calls a static layer cannot make and Layer 2 can --- the division of labour
+the architecture intends.
+
 \subsection{Live agent matrix}
 To validate the end-to-end agent-driven path, we drove the real \code{claude} and
 \code{codex} CLIs headless over the corpus and flagship (21 targets each): every session

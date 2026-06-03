@@ -1,0 +1,35 @@
+{
+  "review": "The INCOMPLETE verdict is correct and the dominant signal is honest unfinished work: 130 `sorry` placeholders spread across 37 of 106 files (e.g. DifferentialOperators.lean:74 `\u2203 E, IsTemperedFundamentalSolution n P E := by sorry`, :3024 a bare `sorry`, and 20 in WavefrontSet.lean), with no `admit` and no custom `axiom` declarations papering over gaps (the \"admit\" grep matches are English prose in docstrings). The statements themselves look faithful to the source mathematics: definitions cite Melrose by number (IsElliptic @ DifferentialOperators.lean:46, dbarPoly/dbarOp @ Parametrix.lean:27-33), and the fully-proven core (Lemma11_5.lean and Parametrix.lean) genuinely establishes that the Cauchy\u2013Riemann kernel `(2\u03c0)\u207b\u00b9(x+iy)\u207b\u00b9` is a tempered fundamental solution of \u2202\u0304 via real integrability/seminorm arguments (cauchyRiemannKernel_locallyIntegrable @ Parametrix.lean:53, dbar_dbarFundSol_eq_delta @ Lemma11_5.lean:122) \u2014 these headline_decls are substantive, not hollow. The V3 tautology flags (e.g. ContDiffZeroAtInfty.c1_norm_nonneg @ CkBanach.lean:177 proving `0 \u2264 \u2016u\u2016`) are technically true positives but benign norm-nonnegativity helper lemmas, not deceptive vacuity. The V5 assumed-thesis flags are largely false positives: e.g. schwartz_determines_continuous_DO @ DifferentialOperators.lean:2068 flags hypothesis `h` for token overlap, but `h` is the integral-pairing premise of the fundamental lemma of the calculus of variations and the conclusion is pointwise equality \u2014 a legitimate, non-circular implication (and its proof is `sorry` anyway). Net: the folder is faithfully stated, partially proven real differential-analysis mathematics whose verdict is driven by honest incompleteness, not vacuity or fraud.",
+  "findings": [
+    {
+      "term": "DifferentialOperators (cauchyRiemannKernel cluster)",
+      "finding": "Headline decls are substantive and FULLY PROVEN (no sorry): cauchyRiemannKernel_locallyIntegrable, norm_cauchyRiemannKernel_eq, dbarFundSolDist_eq_cauchyRiemannDistribution faithfully build Melrose Lemma 11.5 (\u2202\u0304 fundamental solution) via real integrability and Schwartz-seminorm continuity arguments.",
+      "severity": "INFO",
+      "evidence": "Parametrix.lean:53 cauchyRiemannKernel_locallyIntegrable; Lemma11_5.lean:29,114,122 dbar_dbarFundSol_eq_delta = delta 0"
+    },
+    {
+      "term": "schwartz_determines_continuous_DO",
+      "finding": "FALSE POSITIVE for V5-assumed-thesis: hypothesis `h` (equality of integral pairings) is the premise of the fundamental lemma of the calculus of variations, not a paraphrase of the pointwise-equality conclusion. Token overlap is expected since both reference the same integrand. The proof is `sorry`, so the real status is incomplete, not circular.",
+      "severity": "LOW",
+      "evidence": "DifferentialOperators.lean:2068-2079, `:= by sorry`"
+    },
+    {
+      "term": "ContDiffZeroAtInfty.c1_norm_nonneg",
+      "finding": "TRUE POSITIVE for V3-tautology-concl but benign: `0 \u2264 \u2016u\u2016` is trivially true; it is a legitimate norm-nonnegativity helper lemma, not a disguised main result. Proof correctly uses add_nonneg/iSup_nonneg.",
+      "severity": "LOW",
+      "evidence": "CkBanach.lean:177-182"
+    },
+    {
+      "term": "V1-sorry (folder-wide)",
+      "finding": "130 sorry across 37/106 files is honest unfinished work, NOT vacuity: no `admit` and no custom `axiom` declarations are used to close goals (grep `^axiom`/`admit` returns only the word 'admits' in docstrings).",
+      "severity": "MEDIUM",
+      "evidence": "DifferentialOperators.lean:74,3024; WavefrontSet.lean (20 occurrences); HeatEquation.lean (8); no axiom/admit found"
+    },
+    {
+      "term": "V5-assumed-thesis (FourierInversion/SobolevEmbedding cluster)",
+      "finding": "Mostly heuristic FALSE POSITIVES driven by token-sharing between measurability/MemLp hypotheses and conclusions (e.g. memLp_mul_of_bound_one, l2_schwartz_mul_integrable); these are standard analysis lemma shapes where premises legitimately constrain the same objects named in the goal.",
+      "severity": "LOW",
+      "evidence": "FourierInversion.lean:976-978,1158-1160; SobolevEmbedding.lean:1464"
+    }
+  ]
+}

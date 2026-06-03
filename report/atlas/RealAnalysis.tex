@@ -37,6 +37,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \item \textbf{Scanned:} 32 file(s), 127 declaration(s)
 \item \textbf{Findings:} MEDIUM=3, HIGH=3
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
+\par\smallskip The scan also surfaced: 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of unfinished proofs (`sorry`/`admit`); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -76,7 +81,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The SUSPECT verdict rests on six findings, but on inspection all are false positives or honest incompleteness rather than vacuity. The only genuine red flag is the single `sorry` at `RealNumbers/Basic.lean:27` in `real\_uniqueness\_up\_to\_iso` (uniqueness of $\mathbb{R}$ up to ordered-ring iso) --- this is honest unfinished work, not a vacuous statement, and it is the lone `sorry` in the 127-decl folder. The three V5 "assumed-thesis" hits (`squeeze\_theorem` @ Sequences/Basic.lean:30, `subseq\_tendsto` @ Subsequences.lean:28, `alternating\_series\_test` @ ConvergenceTests.lean:113) are textbook false positives: the token-overlap heuristic flags hypotheses like `Tendsto a \ldots{} (nhds L)` as paraphrases of the conclusion `Tendsto x \ldots{} (nhds L)`, but `a`/`b`/`$\varphi$`/`x` are *different* sequences, so the hypotheses are the correct, non-circular premises of the real theorems (e.g. squeeze closes via `tendsto\_of\_tendsto\_of\_tendsto\_of\_le\_of\_le`). The V3 "tautology" flag on `Partition.succ\_sub\_castSucc\_nonneg` @ ModulusContinuity.lean:96 is wrong: `0 $\leq$ P.points i.succ - P.points i.castSucc` is NOT statically true (real subtraction can be negative) --- it genuinely uses the partition's `ordered.monotone` hypothesis. Overall the statements look faithful to the underlying mathematics (Bolzano--Weierstrass, Leibniz/alternating-series, LUB property of $\mathbb{R}$, modulus of continuity), with real Mathlib lemmas discharging the proofs, so I do not agree the folder warrants a SUSPECT label --- INCOMPLETE would be more accurate given the single sorry.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{real\_uniqueness\_up\_to\_iso} --- Uniqueness of the reals up to ordered-ring isomorphism is stated faithfully (Nonempty (F +*o $\mathbb{R}$) for a conditionally complete linear strict ordered field F) but proved by `sorry`. Honest unfinished work, not vacuity; it is the only sorry in the folder.
+\\{\small\textit{evidence:} code/RealNumbers/Basic.lean:27 --- `Nonempty (F +*o $\mathbb{R}$) := by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{squeeze\_theorem} --- FALSE POSITIVE for V5. Hypotheses ha/hb assert convergence of sequences a and b (the bounding sequences), not of x; the conclusion is convergence of x. Non-circular and faithful; proof uses tendsto\_of\_tendsto\_of\_tendsto\_of\_le\_of\_le.
+\\{\small\textit{evidence:} code/Sequences/Basic.lean:30-35}
+\item {\color{infoGray}\textbf{[INFO]}} \code{subseq\_tendsto} --- FALSE POSITIVE for V5. Hypothesis hx is convergence of the full sequence x; conclusion is convergence of the subsequence x $\circ$ $\varphi$. Standard, correct statement proved by hx.comp h$\varphi$.tendsto\_atTop.
+\\{\small\textit{evidence:} code/Sequences/Subsequences.lean:28-31}
+\item {\color{infoGray}\textbf{[INFO]}} \code{alternating\_series\_test} --- FALSE POSITIVE for V5. hlim asserts x $\to$ 0 (the term sequence); conclusion asserts the partial sums of $\sum$(-1)\textasciicircum{}i x i converge to some l. These are different statements; this is Leibniz's test, faithfully stated and proved via Antitone.tendsto\_alternating\_series\_of\_tendsto\_zero.
+\\{\small\textit{evidence:} code/Series/ConvergenceTests.lean:113-120}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Partition.succ\_sub\_castSucc\_nonneg} --- FALSE POSITIVE for V3-tautology. Over $\mathbb{R}$, 0 $\leq$ P.points i.succ - P.points i.castSucc is NOT statically true; it depends on the partition being ordered. Proof genuinely uses P.ordered.monotone, so the premise is load-bearing.
+\\{\small\textit{evidence:} code/Integration/ModulusContinuity.lean:96-98 --- `sub\_nonneg.mpr (P.ordered.monotone Fin.castSucc\_lt\_succ.le)`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{real\_numbers\_theorem} --- Faithful and non-vacuous: bundles IsStrictOrderedRing $\mathbb{R}$, injectivity of $\mathbb{Q}$$\to$$\mathbb{R}$, and the LUB property, all discharged with real witnesses (Real.isLUB\_sSup). Headline-flagged but substantive.
+\\{\small\textit{evidence:} code/RealNumbers/Basic.lean:16-20}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

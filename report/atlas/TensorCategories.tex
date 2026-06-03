@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 290 file(s), 3389 declaration(s)
 \item \textbf{Findings:} LOW=8, MEDIUM=21, HIGH=381
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 381 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 20 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -2370,7 +2375,23 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-supported: across 290 files / 3389 decls the detector finds 381 genuine `sorry` placeholders (V1-sorry, confidence 1.0) and zero CRITICAL items. These are true positives but signal honest unfinished work, not vacuity --- e.g. `andruskiewitschSchneider\_conjecture @ code/HopfAlgebraExamples.lean:110` states the Andruskiewitsch-Schneider conjecture with a faithful, fully-quantified signature (`[CharZero k]`, `[FiniteDimensional k H]`, pointed hypothesis, conclusion `Algebra.adjoin k (coradicalFiltration ... 1) = $\top$`) and is simply closed `:= by sorry`, and `internalEndMonObj @ code/AlgebrasInCategoriesDefs.lean:113-119` defines the right `MonObj` data while leaving the three monoid axioms as `sorry`. Importantly, the other headline decl `kronecker\_theorem @ code/FrobeniusPerron.lean:771` is NOT a stub: it carries a real \textasciitilde{}35-line proof routing through `NumberField.Embeddings.pow\_eq\_one\_of\_norm\_eq\_one`, so the file is partially-genuine mathematics rather than uniformly hollow. The non-sorry flags are lower-grade and mostly defensible: the V5-assumed-thesis hits in `CategoricalFreeness.lean` (`hC\_pos/hD\_pos : categoricalFPdim ... > 0`) are legitimate positivity side-hypotheses feeding a real proof (`fpDimRatio\_ge\_one @ :290` closes via `one\_le\_div$_0$`), and the V5-bridge `(hconn : grouplikeElements = \{1\})` connectivity hypotheses in CartierKostant are the standard Milnor-Moore connectedness assumption, not cheats. The only mild concerns for faithfulness are the deliberately-named placeholders --- `perronFrobenius\_positive\_eigenvalue\_stated : True := by sorry @ code/PerronFrobenius/PositiveMatrix.lean:13` and the `opaque loewyLength @ code/SocleFiltration.lean:21` --- which are hollow handles, but their docstrings openly label them as placeholders/abstract handles, consistent with advertised WIP scaffolding.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{andruskiewitschSchneider\_conjecture} --- Headline theorem statement is faithful to the real Andruskiewitsch-Schneider conjecture (correct typeclasses CharZero/FiniteDimensional, pointed hypothesis, conclusion adjoin of coradical level 1 = $\top$) but the entire proof is `:= by sorry`. True-positive incompleteness, not vacuity.
+\\{\small\textit{evidence:} code/HopfAlgebraExamples.lean:110-115 --- `... = $\top$ := by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{kronecker\_theorem} --- Second headline decl is NOT a stub: a genuine \textasciitilde{}35-line proof (number-field embeddings, minpoly, `pow\_eq\_one\_of\_norm\_eq\_one`) with no sorry in its body. Demonstrates the folder contains real mathematics, tempering the incompleteness picture.
+\\{\small\textit{evidence:} code/FrobeniusPerron.lean:771-806; grep shows 0 sorry in lines 771-807}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{internalEndMonObj} --- Monoid-object structure on the internal endomorphism object: data (one/mul) supplied correctly, but all three axioms (one\_mul, mul\_one, mul\_assoc) are sorry. Honest unfinished instance.
+\\{\small\textit{evidence:} code/AlgebrasInCategoriesDefs.lean:117-119 --- `one\_mul := by sorry` etc.}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{perronFrobenius\_positive\_eigenvalue\_stated} --- Hollow `True`-valued placeholder proved by sorry; carries no mathematical content. Honestly documented as a placeholder 'to be replaced by the actual statement', so transparent scaffolding rather than disguised vacuity.
+\\{\small\textit{evidence:} code/PerronFrobenius/PositiveMatrix.lean:13 --- `theorem ... : True := by sorry`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{loewyLength} --- Declared `opaque` so the Loewy-length function has no computable/definable content; downstream `IsInCoradicalLayer` depends on it. Docstring openly calls it 'an abstract handle', so a faithfulness gap (abstract assumption) but disclosed.
+\\{\small\textit{evidence:} code/SocleFiltration.lean:21 --- `opaque loewyLength ... : $\mathbb{N}$`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{cor\_1\_50\_2\_part1 / fpDimRatio\_ge\_one} --- V5-assumed-thesis flags on `hC\_pos/hD\_pos : categoricalFPdim ... > 0` are FALSE positives for vacuity: these are legitimate FP-dimension positivity side-conditions used in real division/order proofs, not the thesis assumed.
+\\{\small\textit{evidence:} code/CategoricalFreeness.lean:279-307 --- proof closes via `le\_div\_iff$_0$`, `one\_le\_div$_0$`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{HopfAlgebra.milnorMoore* (hconn = \{1\})} --- V5-bridge-named hypotheses `grouplikeElements = \{1\}` are the standard connectedness assumption of Milnor-Moore/Cartier-Kostant, a faithful mathematical hypothesis, not a smuggled conclusion. Low-severity, defensible.
+\\{\small\textit{evidence:} code/CartierKostant/Theorems.lean:27,142,162,223; Axioms.lean:295,323,464}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

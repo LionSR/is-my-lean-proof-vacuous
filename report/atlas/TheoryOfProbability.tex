@@ -37,6 +37,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \item \textbf{Scanned:} 111 file(s), 499 declaration(s)
 \item \textbf{Findings:} LOW=4, MEDIUM=11, HIGH=45
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
+\par\smallskip The scan also surfaced: 44 finding(s) of unfinished proofs (`sorry`/`admit`); 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 3 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -340,7 +345,25 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The SUSPECT label is driven almost entirely by the V1-sorry rule (44 of the 64 findings; severity HIGH x45), and that core signal is a TRUE positive of *incompleteness*, not vacuity: 31 of 110 files contain `sorry`, and many headline statements are bare stubs of the form `decl := by sorry` --- e.g. `ProbabilityTheory.bochner\_theorem` @ code/BochnerTheorem.lean:53, `cramer\_theorem`-related `IsConvexRateFunction ... := by sorry` @ code/CramerTheorem.lean:65, `birkhoff\_ergodic\_theorem` @ code/BirkhoffErgodic.lean:45/57, and `domain\_of\_attraction\_theorem` @ code/DomainAttraction.lean:90/105/114. Crucially the *statements* of these stubs look faithful to the real mathematics (Bochner is correctly phrased as the iff of continuity + positive-definiteness + $\varphi$(0)=1 with a genuine `IsPositiveDefinite` definition; CLT is stated with proper i.i.d./finite-variance hypotheses and convergence in distribution to the standard normal), so this is honest unfinished work flagged by the proof-text `sorry`, not hollow or trivially-true theorems. Counterbalancing the stubs, several headline results are fully proved with zero sorry and are substantive rather than vacuous: `central\_limit\_theorem` (CLT.lean), `monotone\_convergence\_theorem`, `caratheodory\_extension\_theorem`, `pi\_lambda\_theorem`, `fubini\_theorem` (honest wrapper over Mathlib's `integral\_prod`), and `ballot\_theorem` @ code/BallotTheorem.lean which carries a real \textasciitilde{}40-line induction (only the auxiliary `ballotCount\_eq\_card\_favorableSequences` is sorry'd). The remaining non-sorry findings are largely FALSE positives. Overall the verdict holds as a flag for review, but the right characterization is INCOMPLETE/honest-WIP: faithful statements, a mix of genuinely proved and openly-unproved theorems, with no evidence of cheating (no vacuous hypotheses smuggling the conclusion, no `True`-style hollow goals).\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{ProbabilityTheory.bochner\_theorem} --- TRUE positive incompleteness, not vacuity. Statement is faithful (iff with continuity, IsPositiveDefinite, $\varphi$(0)=1, backed by a real IsPositiveDefinite def via the Hermitian-form nonnegativity), but the proof is a bare `:= by sorry` stub.
+\\{\small\textit{evidence:} IsCharacteristicFunReal $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ IsPositiveDefiniteReal $\varphi$ $\wedge$ $\varphi$ 0 = 1 := by sorry @ code/BochnerTheorem.lean:53 (also :46)}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{birkhoff\_ergodic\_theorem / cramer\_theorem / domain\_of\_attraction\_theorem} --- TRUE positive incompleteness. Faithfully-stated headline theorems left as `sorry` stubs; honest WIP, no smuggled conclusion.
+\\{\small\textit{evidence:} `... := by sorry` @ code/BirkhoffErgodic.lean:45,57; code/CramerTheorem.lean:65; code/DomainAttraction.lean:90,105,114}
+\item {\color{lowGray}\textbf{[LOW]}} \code{dominated\_convergence\_theorem} --- FALSE positive for V5-assumed-thesis. The flagged `h\_lim` is the legitimate pointwise-a.e. convergence hypothesis of DCT, not an assumed conclusion; the theorem is fully proved as a faithful wrapper over Mathlib's tendsto\_integral\_of\_dominated\_convergence.
+\\{\small\textit{evidence:} theorem dominated\_convergence\_theorem ... := tendsto\_integral\_of\_dominated\_convergence bound ... @ code/DominatedConvergence.lean:17-29}
+\item {\color{lowGray}\textbf{[LOW]}} \code{scheffe\_lemma} --- FALSE positive for V5-assumed-thesis. `hnorm : f n$_1$ $\to$ g$_1$` is a real hypothesis of Scheffe's lemma; the proof is a genuine \textasciitilde{}25-line liminf/squeeze argument, not vacuous.
+\\{\small\textit{evidence:} lemma scheffe\_lemma ... (hnorm : Tendsto (fun n => eLpNorm (f n) 1 $\mu$) ...) : Tendsto (fun n => eLpNorm (f n - g) 1 $\mu$) atTop ( 0) := by ... @ code/UIConvergenceEquiv.lean:86}
+\item {\color{lowGray}\textbf{[LOW]}} \code{IsDistributionFunction.nonneg} --- FALSE positive for V3-tautology-concl. `0 $\leq$ F x` is a non-trivial consequence derived from the CDF's tendsto\_atBot and monotonicity, with a real proof; not a hollow tautology.
+\\{\small\textit{evidence:} lemma ... : 0 $\leq$ F x := le\_of\_tendsto hF.tendsto\_atBot (...) @ code/HellySelection.lean:30}
+\item {\color{lowGray}\textbf{[LOW]}} \code{matPow\_nonneg} --- FALSE positive for V3-tautology-concl. Entrywise nonnegativity of stochastic-matrix powers is proved by induction (sum\_nonneg/mul\_nonneg), a genuine helper lemma.
+\\{\small\textit{evidence:} lemma matPow\_nonneg ... 0 $\leq$ P.matPow n i j := by induction ... @ code/KolmogorovCycle.lean:83}
+\item {\color{infoGray}\textbf{[INFO]}} \code{ballot\_theorem} --- Strong NEGATIVE evidence against vacuity: a faithfully stated combinatorial Bertrand ballot theorem with a substantial completed induction proof (only an auxiliary card-equality lemma is sorry'd).
+\\{\small\textit{evidence:} theorem ballot\_theorem (a b : $\mathbb{N}$) (hab : a > b) : ballotCount a b * (a + b) = (a - b) * Nat.choose (a + b) a := by induction ... @ code/BallotTheorem.lean (sorry only at line 72 in ballotCount\_eq\_card\_favorableSequences)}
+\item {\color{infoGray}\textbf{[INFO]}} \code{central\_limit\_theorem / fubini\_theorem / monotone\_convergence\_theorem} --- NEGATIVE evidence against vacuity: headline theorems with faithful statements and complete (sorry-free) proofs; CLT in particular has a real multi-step argument.
+\\{\small\textit{evidence:} sorry-count=0 in CLT.lean, FubiniTheorem.lean, MonotoneConvergence.lean; e.g. central\_limit\_theorem @ code/CLT.lean:40 with full proof body}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

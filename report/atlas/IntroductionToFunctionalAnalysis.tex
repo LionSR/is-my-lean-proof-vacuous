@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 15 file(s), 113 declaration(s)
 \item \textbf{Findings:} MEDIUM=5, HIGH=3
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 3 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 4 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -78,7 +83,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-founded: three genuine `sorry` placeholders remain, at LpSpaces.lean:219 (`continuous\_vanishing\_endpoints\_dense\_in\_Lp`), SpectralTheory.lean:217 (`compact\_selfAdjoint\_maximum\_principle`), and SpectralTheory.lean:780 (`sturm\_liouville\_existence`). These are TRUE positives in the only sense that matters --- the proofs are honestly unfinished, not vacuous --- and they sit on hard, faithfully-stated theorems (Lp density of continuous functions vanishing at endpoints, the ordered-eigenvalue max-principle with the correct sup\_\{u=1, u$\bot$span\} |$\langle$Au,u$\rangle$| formula, and Sturm-Liouville Dirichlet existence), exactly the kind of result one expects to defer. The MEDIUM findings are FALSE positives: `fejerKernel\_nonneg` (FourierSeries.lean:277) is flagged as a tautology, but `0 $\leq$ (fejerKernel N x).re` is a real-valued claim discharged via `mul\_nonneg` of `(1+N)` and `normSq\_nonneg` over a real expression, not a free natural-number bound. Likewise the three V5 "assumed-thesis" hits (HilbertSpace.lean:113, Integration.lean:85, LpSpaces.lean:213) merely share filter/membership tokens (Tendsto/nhds/MemLp) while the hypotheses constrain different objects than the conclusions, and they carry real Mathlib proofs (`hx.inner hy`, `tendsto\_atTop\_iSup`). Overall the formalizations look faithful to the underlying functional analysis with no hollow or trivially-true statements; the folder is honest work-in-progress, with completeness gated only by the three deferred proofs.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{infoGray}\textbf{[INFO]}} \code{compact\_selfAdjoint\_maximum\_principle} --- Faithful, hard statement left as `sorry` (honest incompleteness). The conclusion correctly encodes ordered eigenvalues |s\_\{n+1\}|<=|s\_n|, orthonormal eigenvectors, decay to 0, and the variational sup-formula |s\_n| = sup over x=1, x $\bot$ span(u\_0..u\_\{n-1\}) of |$\langle$Tx,x$\rangle$|.
+\\{\small\textit{evidence:} SpectralTheory.lean:206-217, `:= by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{sturm\_liouville\_existence} --- Faithful boundary-value-problem existence statement (-u''+Vu=f on [0,1], u(0)=u(1)=0) left unproved with `sorry`; not vacuous, just unfinished.
+\\{\small\textit{evidence:} SpectralTheory.lean:773-780}
+\item {\color{lowGray}\textbf{[LOW]}} \code{continuous\_vanishing\_endpoints\_dense\_in\_Lp} --- Faithful Lp density statement deferred via `sorry`. The V5 'assumed-thesis' flag on `hf : MemLp f p ...` is a FALSE positive: hf merely asserts f is in Lp; the conclusion asserts existence of a continuous approximant g with f-g\_p<$\varepsilon$ --- different content, no circularity.
+\\{\small\textit{evidence:} LpSpaces.lean:213-219}
+\item {\color{lowGray}\textbf{[LOW]}} \code{fejerKernel\_nonneg} --- FALSE positive (V3 tautology). `0 <= (fejerKernel N x).re` is a real-valued positivity claim proved from `mul\_nonneg` of `(1+N)` and `normSq\_nonneg`, not a free 0<=nat fact; the detector misreads `.re` as a natural number.
+\\{\small\textit{evidence:} FourierSeries.lean:277-288, proof uses `mul\_conj`, `mul\_nonneg`, `normSq\_nonneg`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{inner\_tendsto\_of\_tendsto} --- FALSE positive (V5). Standard continuity of the inner product, fully proved by `hx.inner hy`. Hypotheses concern convergence of input sequences x\_n->a, y\_n->b; conclusion concerns $\langle$x\_n,y\_n$\rangle$->$\langle$a,b$\rangle$ --- token overlap is incidental, not self-assumption.
+\\{\small\textit{evidence:} HilbertSpace.lean:113-118, term `hx.inner hy`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{monotone\_convergence\_lintegral\_tendsto} --- FALSE positive (V5). Faithful MCT limit form, fully proved via `tendsto\_nhds\_unique`/`tendsto\_atTop\_iSup`. The `h\_lim` pointwise-convergence hypothesis is genuine input, not a paraphrase of the integral-convergence goal.
+\\{\small\textit{evidence:} Integration.lean:85-96}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

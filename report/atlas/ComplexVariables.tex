@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 25 file(s), 258 declaration(s)
 \item \textbf{Findings:} LOW=1, MEDIUM=3, HIGH=4
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 4 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 3 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -83,7 +88,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-grounded: the detector finds exactly 4 `sorry`s across 258 declarations (Lecture14.lean:144 `diffContOnCl\_piecewise\_cauchy\_extension`, Lecture14.lean:411, Lecture16.lean:819 `G$_1$ z = G$_2$ z`, Lecture21.lean:841 `differentiableAt\_of\_closedRightHalfPlane`), each confidence 1.0 --- these are honest unfinished proofs, not vacuity. The surrounding mathematics is genuinely formalized at a high level: `residue\_theorem` (Lecture14.lean:378) states the full residue formula `(2$\pi$i) \_\{C(c,R)\} f = $\sum$ residue f a$_j$ r$_j$` with correct injectivity/separation hypotheses and is discharged by a real auxiliary lemma (`residue\_theorem\_aux`), and `rouche\_theorem`, `cauchy\_theorem`, `euler\_product\_riemannZeta\_inv` are likewise substantive faithful statements. The two MEDIUM V5 "assumed-thesis" flags are FALSE positives: `summation\_by\_parts\_convergence` (Lecture17.lean:17) is the Dirichlet test where `hv : v $\to$ 0` is a standard premise distinct from the convergence conclusion, proved fully via Abel summation (lines 23--55); `inverse\_points\_maps\_circle`'s `hdisj` disjointness is a real geometric hypothesis, not the multi-part Apollonius conclusion. The MEDIUM V3 flag on `poissonKernel\_nonneg\_circleMap` (Lecture16.lean:556) is also a FALSE positive --- the proof actually uses `ha : a $\in$ ball 0 1` at line 561 to bound the numerator; the "true for every natural number" heuristic misfires on a real-valued kernel. Net: faithful, substantive autoformalization that is honestly work-in-progress with a handful of localized `sorry` stubs; no hollow or circular core results.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{diffContOnCl\_piecewise\_cauchy\_extension} --- Honest `sorry` stub (TRUE positive incompleteness, not vacuity): the statement is a substantive piecewise DiffContOnCl extension lemma with disjoint-ball hypotheses, proof left unfinished.
+\\{\small\textit{evidence:} code/Lecture14.lean:131-144, ends `... else f z + $\sum$ k, P k z) (ball c R) := by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{differentiableAt\_of\_closedRightHalfPlane} --- TRUE positive on both counts: the decl is a `sorry` stub AND its proof, if completed, could close by applying the hypothesis. But the hypothesis `hg : $\forall$ z, 0 $\leq$ z.re $\to$ DifferentiableAt g z` is genuinely weaker (restricted to the closed right half-plane); extending to all of $\mathbb{C}$ is the real analytic-continuation content of Newman's theorem. Low severity, unfinished.
+\\{\small\textit{evidence:} code/Lecture21.lean:839-841, `(hg : $\forall$ z, 0 $\leq$ z.re $\to$ DifferentiableAt $\mathbb{C}$ g z) : $\forall$ z, DifferentiableAt $\mathbb{C}$ g z := by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{poissonKernel\_nonneg\_circleMap} --- FALSE positive (V3 tautology): the conclusion `0 $\leq$ poissonKernel ...` is NOT statically true; the proof genuinely consumes the hypothesis `ha : a $\in$ ball 0 1` via `mem\_ball` to show the numerator `1 - a` is nonneg. Detector heuristic misfired on a real-valued expression.
+\\{\small\textit{evidence:} code/Lecture16.lean:556-562; hypothesis used at line 561 `rw [mem\_ball, dist\_zero\_right] at ha; exact ha.le`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{summation\_by\_parts\_convergence} --- FALSE positive (V5 assumed-thesis): this is the Dirichlet/Abel convergence test; `hv : v $\to$ 0` is a standard premise that differs from the conclusion `$\exists$ l, Tendsto ($\sum$ a$_i$v$_i$) (nhds l)`. Token overlap is coincidental; the proof is a complete genuine Abel-summation argument.
+\\{\small\textit{evidence:} code/Lecture17.lean:17-55, full proof using Finset.sum\_range\_by\_parts and Summable.of\_norm\_bounded}
+\item {\color{infoGray}\textbf{[INFO]}} \code{inverse\_points\_maps\_circle} --- FALSE positive (V5 assumed-thesis): `hdisj` is a real geometric disjointness hypothesis (line/circle disjoint), not a paraphrase of the multi-clause Apollonius-circle conclusion; substantive proof follows (set up at line 432+).
+\\{\small\textit{evidence:} code/Lecture6.lean:417-443, hypothesis `hdisj : Disjoint \{z | $\alpha$ z.re + $\beta$ z.im = $\gamma$\} B$_1$.toSet` vs rich existential conclusion}
+\item {\color{infoGray}\textbf{[INFO]}} \code{residue\_theorem} --- Faithful, non-vacuous core result: correct residue-theorem statement with proper injectivity/separation hypotheses, proved (not sorry) by delegating to residue\_theorem\_aux.
+\\{\small\textit{evidence:} code/Lecture14.lean:378-389}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

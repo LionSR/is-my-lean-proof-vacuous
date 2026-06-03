@@ -37,6 +37,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item \textbf{Scanned:} 129 file(s), 2524 declaration(s)
 \item \textbf{Findings:} LOW=1, MEDIUM=25, HIGH=198
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{V2-native\_decide} (code/Hilbert2AdicCore.lean:65), \code{V2-native\_decide} (code/Hilbert2AdicCore.lean:72), \code{V2-native\_decide} (code/Hilbert2AdicCore.lean:79)and 9 more.
+\par\smallskip The scan also surfaced: 185 finding(s) of unfinished proofs (`sorry`/`admit`); 18 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 12 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass); 8 finding(s) of logically trivial or vacuously-true statements; 1 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -1064,16 +1069,12 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item {\color{highOrange}\textbf{[HIGH] V2-class-laundering}} \code{code/RiemannRoch.lean:685}\\
 `mem\_riemannRochSpace\_zero\_iff\_algebraMap` rests on an unconstructed typeclass `RiemannRochData`\\
 {\small The headline takes an instance binder of `RiemannRochData` (a locally-declared class/structure) and its proof projects a field out of it, yet no `instance` of `RiemannRochData` is constructed in the repository. The crux is assumed as a class field --- an axiom in disguise.}
-\\{\small\textit{evidence:} \code{[... : RiemannRochData] ... := by
-  constructor
-  $\cdot$ intro hf
-    rw [mem\_riemannRochSpace\_i}}
+\\{\small\textit{evidence:} \code{[... : RiemannRochData] ... := by constructor $\cdot$ intro hf rw [mem\_riemannRochSpace\_i}}
 \\{\small$\hookrightarrow$ Check whether any `instance : RiemannRochData` is ever built; if not, the result is conditional on an unprovided assumption.}
 \item {\color{highOrange}\textbf{[HIGH] V2-class-laundering}} \code{code/RiemannRoch.lean:778}\\
 `riemannRochSpace\_dvr\_eval` rests on an unconstructed typeclass `RiemannRochData`\\
 {\small The headline takes an instance binder of `RiemannRochData` (a locally-declared class/structure) and its proof projects a field out of it, yet no `instance` of `RiemannRochData` is constructed in the repository. The crux is assumed as a class field --- an axiom in disguise.}
-\\{\small\textit{evidence:} \code{[... : RiemannRochData] ... := by
-  obtain $\langle$$\varphi$$_0$, h$\varphi$$_0$$\rangle$ := RiemannRochData.dvr\_eval (F := F) (}}
+\\{\small\textit{evidence:} \code{[... : RiemannRochData] ... := by obtain $\langle$$\varphi$$_0$, h$\varphi$$_0$$\rangle$ := RiemannRochData.dvr\_eval (F := F) (}}
 \\{\small$\hookrightarrow$ Check whether any `instance : RiemannRochData` is ever built; if not, the result is conditional on an unprovided assumption.}
 \item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RiemannRoch.lean:1185}\\
 `sorry` placeholder in source\\
@@ -1273,7 +1274,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The UNSOUND-VECTOR label is correct but should be read narrowly: it is driven by 10 genuine uses of `native\_decide` (V2), e.g. `formula\_one\_one\_verified` @ code/Hilbert2AdicCore.lean:65 and `hilbertAtPrime\_neg\_one\_neg\_one\_two` @ code/HilbertProductFormula.lean:94, which trust the Lean compiler / kernel-bypass rather than producing a checked proof term. These are TRUE positives for the rule (native\_decide enlarges the trusted code base) but are NOT vacuity: they are honest exhaustive verifications over the finite type `(ZMod 8)` of a closed-form Hilbert-symbol formula, and they feed a faithfully-stated headline `hilbert\_product\_formula : globalHilbertProduct a b = 1` (@ HilbertProductFormula.lean:1447) proved by real bilinearity reduction. The more substantive concern is the axiom-laundering pattern flagged by V2-class-laundering at RiemannRoch.lean:685/778: the `RiemannRochData`/`CurveWithConstants` typeclasses (decl @ RiemannRoch.lean:289) bundle the hard analytic content (uniformizer existence, residue evaluation, deg of principal divisor = 0) as fields, and the only instances are built from `...\_ax` theorems closed `by sorry` (e.g. constantField\_*\_ax @ RiemannRoch.lean:72,83), so `riemann\_roch` @ RiemannRoch.lean:2106 is real-looking but rests on assumed/sorry-backed data plus a remaining `sorry` in its dependency chain (indexOfSpeciality bound @ RiemannRoch.lean:1985). With 185 `sorry` findings across the folder, the dominant reality is honest INCOMPLETE work, not deception; the soundness-vector label flags the smaller set of native\_decide leaf lemmas that should be replaced by a `decide`/term proof before the Hilbert results are considered kernel-checked.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{formula\_one\_one\_verified / hilbert2Adic\_formula} --- TRUE positive for V2 but faithful math: native\_decide @ Hilbert2AdicCore.lean:65,72,79,88,102 exhaustively checks a closed-form 2-adic Hilbert-symbol formula against primitive-solvability over the finite type (ZMod 8). Statement is non-trivial and correct; only caveat is compiler-trust, not vacuity. Could be discharged by `decide`.
+\\{\small\textit{evidence:} hasPrimSolMod8\_one\_dec u$_0$ v$_0$ $\leftrightarrow$ hilbert2Adic\_formula u$_0$ v$_0$ 0 0 = 1 := by native\_decide}
+\item {\color{infoGray}\textbf{[INFO]}} \code{hilbert\_product\_formula} --- FALSE positive for vacuity: the headline product formula is faithfully stated and genuinely proved by bilinearity reduction to computed base cases (no sorry in this chain). The native\_decide only enters in finite leaf lemmas like (-1,-1)\_2 = -1.
+\\{\small\textit{evidence:} theorem hilbert\_product\_formula (a b : $\mathbb{Q}$) : globalHilbertProduct a b = 1 := by exact hilbert\_product\_formula\_bilinearity\_reduction ... (HilbertProductFormula.lean:1447)}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{RiemannRochData / instConstantField} --- Axiom-laundering: the hard Riemann-Roch hypotheses are packaged as typeclass fields whose only instances come from `...\_ax` theorems proved `by sorry` (constantField\_algebraMap\_mem\_ax, constantField\_residueField\_finiteDimensional\_ax). Downstream theorems requiring [RiemannRochData] thus get a free, sorry-backed instance. TRUE positive for hollowness of the supporting structure.
+\\{\small\textit{evidence:} theorem constantField\_algebraMap\_mem\_ax ... := by sorry (RiemannRoch.lean:72); noncomputable instance instConstantField ... (RiemannRoch.lean:86)}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{riemann\_roch / duality\_theorem} --- Headline is faithfully stated ((D)=deg D+1-g+(W-D)) and the visible proof is sound linarith bookkeeping, but it rests on duality\_axiom/typeclass data and a remaining sorry in the indexOfSpeciality bound (RiemannRoch.lean:1985) and the sorry-backed dvf\_ord infrastructure (lines 116-223). Honest INCOMPLETE, not faked.
+\\{\small\textit{evidence:} theorem riemann\_roch ... := by have hdual := duality\_theorem ...; linarith (RiemannRoch.lean:2106); ... := by sorry (RiemannRoch.lean:1985)}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{riemann\_inequality / indexOfSpeciality\_nonneg} --- V3-tautology TRUE positive but low-impact: `0 $\leq$ indexOfSpeciality D` holds because indexOfSpeciality lands in $\mathbb{N}$-cast/$\mathbb{Z}$$\geq$0, so the inequality is trivially true regardless of any Riemann-Roch content. The named theorem is weaker than the textbook 'Riemann inequality' it purports to capture.
+\\{\small\textit{evidence:} goal `0 $\leq$ indexOfSpeciality (F := F) (k := k) D` provably true without hypotheses (RiemannTheorem.lean:20, RiemannRoch.lean:1815)}
+\item {\color{lowGray}\textbf{[LOW]}} \code{quaternary\_split\_padic\_isotropy / exists\_splitting\_value\_for\_quaternary} --- V5-assumed-thesis is a near-FALSE-positive here: the shared-token overlap is high because the conclusion is a genuine refinement (existence of splitting t) of the local-isotropy hypothesis; this is the standard Hasse-Minkowski reduction. However the leaf lemma quaternary\_split\_padic\_isotropy is itself `by sorry`, so the chain is INCOMPLETE rather than circular.
+\\{\small\textit{evidence:} (hp : $\forall$ p [Fact p.Prime], (diagQuadFormOver $\mathbb{Q}$\_[p] 4 a).IsIsotropic) $\to$ $\exists$ t $\neq$ 0, ... := by sorry (HasseMinkowski.lean:536)}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

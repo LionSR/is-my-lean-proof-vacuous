@@ -37,6 +37,11 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \item \textbf{Scanned:} 36 file(s), 324 declaration(s)
 \item \textbf{Findings:} LOW=1, MEDIUM=4, HIGH=16
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundness escape hatch, so the kernel never independently verified the claim. The escape hatch(es): \code{edmonds\_polytope\_perturbation\_local} (code/Polyhedra/EdmondsPolytope.lean:297).
+\par\smallskip The scan also surfaced: 15 finding(s) of unfinished proofs (`sorry`/`admit`); 3 finding(s) of logically trivial or vacuously-true statements; 2 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 1 finding(s) of soundness escape hatches (custom axioms / `native\_decide` / `unsafe` / kernel bypass). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -140,17 +145,8 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{code/Polyhedra/EdmondsPolytope.lean:297}\\
 custom `axiom edmonds\_polytope\_perturbation\_local` introduces an unproved assumption\\
-{\small `axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$),
-      0 < t $\wedge$ t < 1 $\wedge$
-      y $\in$ edmondsPolytope G $\wedge$
-      z $\in$ edmondsPolytope G $\wedge$
-      ($\forall$ e, x e = t * y e + (1 - t) * z e) $\wedge$
-` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$),
-      0 < t $\wedge$ t < 1 $\wedge$
-      y $\in$ edmondsPolytope G $\wedge$
-      z $\in$ edmondsPolytope G $\wedge$
-     }}
+{\small `axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$), 0 < t $\wedge$ t < 1 $\wedge$ y $\in$ edmondsPolytope G $\wedge$ z $\in$ edmondsPolytope G $\wedge$ ($\forall$ e, x e = t * y e + (1 - t) * z e) $\wedge$ ` is an ambient assumption, not a theorem.}
+\\{\small\textit{evidence:} \code{axiom edmonds\_polytope\_perturbation\_local : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$), 0 < t $\wedge$ t < 1 $\wedge$ y $\in$ edmondsPolytope G $\wedge$ z $\in$ edmondsPolytope G $\wedge$}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
 \item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Polyhedra/PMDecomposition.lean:37}\\
 `sorry` placeholder in source\\
@@ -165,7 +161,19 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The UNSOUND-VECTOR verdict is technically correct: there is exactly one genuine soundness escape hatch, `private axiom edmonds\_polytope\_perturbation\_local` @ code/Polyhedra/EdmondsPolytope.lean:297, which asserts unproved (the hard non-integral perturbation step of the Edmonds matching-polytope decomposition). This is a TRUE positive for the rule --- an `axiom` is admitted, not proved --- and it propagates through `edmondsPolytope\_pm\_decomposition\_aux\_local` and the Polyhedra/ subsystem. However, the detector's `headline\_decls` attribution (hall\_marriage\_theorem, konig\_theorem, tutte\_theorem) is a FALSE attribution: those three live in Matching/ and import only Mathlib / ForestCharacterization (no file under Matching/ imports Polyhedra/), so the axiom does NOT contaminate them; Tutte is even a faithful three-line wrapper of Mathlib's `SimpleGraph.tutte`, and Hall/Konig are substantive faithful statements. Tellingly the same hard lemma also exists honestly as a `sorry` (`edmonds\_polytope\_perturbation` @ code/Polyhedra/PMDecomposition.lean:37), so the `axiom` is scaffolding for one missing analytic step rather than a device to fake the main theorems. The remaining flags are weak or false: the three V3 "tautology" hits (e.g. resCap\_nonneg @ Flow/ResidualGraph.lean:23) are FALSE positives because the quantities are real-valued (`N.cap - f u v + f v u`) and nonnegativity genuinely uses flow hypotheses, and the 15 `sorry`s are honest INCOMPLETE work-in-progress (no native\_decide/unsafe/implemented\_by anywhere). Net: one real but narrowly-scoped axiom plus widespread honest `sorry`, with faithful statements --- the soundness-escape-hatch label holds for the Polyhedra/ corner but overstates impact on the named headline theorems.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{edmonds\_polytope\_perturbation\_local} --- Genuine custom axiom admitting the hard non-integral perturbation step of the Edmonds matching polytope decomposition; an ambient unproved assumption (TRUE positive driving the verdict). Scoped to Polyhedra/EdmondsPolytope.lean and PMDecomposition.lean only.
+\\{\small\textit{evidence:} private axiom edmonds\_polytope\_perturbation\_local ... : $\exists$ (y z : G.edgeSet $\to$ $\mathbb{R}$) (t : $\mathbb{R}$), 0 < t $\wedge$ t < 1 $\wedge$ y $\in$ edmondsPolytope G $\wedge$ z $\in$ edmondsPolytope G $\wedge$ ... @ code/Polyhedra/EdmondsPolytope.lean:297}
+\item {\color{infoGray}\textbf{[INFO]}} \code{SimpleGraph.hall\_marriage\_theorem / konig\_theorem / tutte\_theorem} --- Named as headline\_decls but FALSELY attributed: they reside in Matching/ and do not import Polyhedra/, so the axiom does not enter their proof closure. Statements are faithful to the textbook (Tutte wraps Mathlib's SimpleGraph.tutte; Hall states the deficiency-version iff).
+\\{\small\textit{evidence:} code/Matching/Tutte.lean:38 (rw [SimpleGraph.tutte]); code/Matching/Hall.lean:17; grep 'Polyhedra' in code/Matching/ returns NONE}
+\item {\color{lowGray}\textbf{[LOW]}} \code{edmonds\_polytope\_perturbation (PMDecomposition.lean:37)} --- The same hard lemma also appears as an honest `sorry`, confirming the axiom is unfinished-work scaffolding, not a device to spoof completed theorems.
+\\{\small\textit{evidence:} ... := by sorry @ code/Polyhedra/PMDecomposition.lean:37}
+\item {\color{lowGray}\textbf{[LOW]}} \code{resCap\_nonneg / resCap'\_nonneg / diffFlowFun\_nonneg} --- V3-tautology-concl flags are FALSE positives: these quantities are real-valued (resCap := N.cap - f u v + f v u over $\mathbb{R}$), so 0 $\leq$ \_ is not statically true; the proof genuinely uses fl.flow\_nonneg and fl.flow\_cap via linarith.
+\\{\small\textit{evidence:} lemma resCap\_nonneg ... 0 $\leq$ resCap N fl u v := by unfold resCap; linarith [fl.flow\_nonneg v u, fl.flow\_cap u v] @ code/Flow/ResidualGraph.lean:23}
+\item {\color{infoGray}\textbf{[INFO]}} \code{15 sorry placeholders} --- Honest INCOMPLETE work-in-progress spread across Flow/, Matching/, LP/, Polyhedra/ (Berge, BlossomShrinking, Menger, Farkas, HopcroftKarp, etc.); not vacuity. No native\_decide/unsafe/implemented\_by/@[extern]/opaque anywhere in the folder.
+\\{\small\textit{evidence:} grep counts: BlossomShrinking.lean:3, FlowDecomposition.lean:2, Menger.lean:2, BipartiteMatchingPolytope.lean:2, plus singletons; escape-hatch grep returns NONE}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

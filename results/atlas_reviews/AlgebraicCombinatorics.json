@@ -1,0 +1,41 @@
+{
+  "review": "The INCOMPLETE verdict holds and is correctly diagnostic: across 687 declarations (~499 theorems/lemmas) there are exactly two `sorry`s and zero `admit`s, so the folder is honest work-in-progress rather than vacuous. The two HIGH findings are genuine TRUE positives: `trace_formula_closed_walks` (code/PartitionCycles.lean:50) leaves the core trace/eigenvalue identity unproved, and `HasseWalks.hasseWalk_finite` (code/WalkTypeCount.lean:289) leaves a finiteness instance unproved \u2014 and both are load-bearing, since e.g. `partition_cycle_count` (PartitionCycles.lean:52+) does real algebra on top of the assumed lemma and the finiteness `sorry` backs a `noncomputable instance` used downstream (WalkTypeCount.lean:291-293). The formalized statements otherwise look faithful to the real mathematics (Hasse-walk/up-down operator counting, eigenvalue power sums, orbit-basis invariant subspaces), with substantive non-trivial proofs throughout. The MEDIUM/LOW flags are essentially all FALSE positives: the V5 \"assumed-thesis\"/\"assumed-direction\" hits on `linearMap_preserves_invariant`, `raisingOp_mem_invariantSubspace`, and the `ih` hypotheses in HasseWalkFormula/YoungEigenvalues are ordinary membership premises and legitimate induction hypotheses used correctly, not circular self-assumptions. Net: this is honest unfinished formalization gated by two real `sorry`s, not hollow or trivially-true mathematics.",
+  "findings": [
+    {
+      "term": "trace_formula_closed_walks",
+      "finding": "TRUE positive (HIGH): the central trace = 2 * partitionCycleCount eigenvalue identity is left as `sorry` and is consumed by downstream theorems (partition_cycle_count), so its conclusions are conditional on an unproved lemma.",
+      "severity": "HIGH",
+      "evidence": "code/PartitionCycles.lean:50 `(2 : \u2124) * (partitionCycleCount n m : \u2124) = closedWalkTraceSum n m := by sorry`; used at line 56 `have htrace := trace_formula_closed_walks n m hm`"
+    },
+    {
+      "term": "HasseWalks.hasseWalk_finite",
+      "finding": "TRUE positive (HIGH): finiteness of the Hasse-walk type is `sorry`'d and then turned into a `noncomputable instance` (lines 291-293) relied on by walk-counting theorems.",
+      "severity": "HIGH",
+      "evidence": "code/WalkTypeCount.lean:289 `Finite (HasseWalks.HasseWalk steps start target) := by sorry`"
+    },
+    {
+      "term": "UD_form_nonneg",
+      "finding": "FALSE positive (V3-tautology): conclusion `0 \u2264 UD_form i v v` is NOT a static nat-nonnegativity tautology \u2014 `UD_form` returns \u211d (def at line 41) and the result is a genuine positivity fact proven as a sum of squares via `mul_self_nonneg`.",
+      "severity": "LOW",
+      "evidence": "code/BooleanUpDown.lean:122; def UD_form ... : \u211d at line 41; proof uses `Finset.sum_nonneg fun w _ => mul_self_nonneg (down k v w)` at line 129"
+    },
+    {
+      "term": "expandBlocks_partial_nonneg_aux",
+      "finding": "FALSE positive (V3-tautology): conclusion is over \u2124 (HStep.toInt : \u2124), not \u2115, so it is not statically true; it is a real partial-displacement nonnegativity invariant proven by induction on the block list.",
+      "severity": "LOW",
+      "evidence": "code/HasseWalks.lean:392-397; `def HStep.toInt : HStep \u2192 \u2124` at HasseWalks.lean:22; proof is `induction w generalizing k base`"
+    },
+    {
+      "term": "linearMap_preserves_invariant / raisingOp_mem_invariantSubspace",
+      "finding": "FALSE positive (V5-assumed-thesis): hypothesis `hv : v \u2208 invariantSubspace` is a standard input membership premise, not a paraphrase of the goal `f v \u2208 invariantSubspace`; the proof does real work via the commutation hypothesis.",
+      "severity": "LOW",
+      "evidence": "code/InvariantPreserve.lean:94-103, proof `intro g; rw [hcomm g v]; congr 1; exact hv g`"
+    },
+    {
+      "term": "hasseWalkCount_succ_eq_finset_sum_DU / upWalkCount_succ_eq_finset_sum",
+      "finding": "FALSE positive (V5-assumed-thesis / assumed-direction): the flagged `ih` is a legitimate induction hypothesis for the walk-count recurrence, not a circular assumption of the thesis; it is rewritten with `simp_rw [\u2190 ih]` to drive a genuine inductive proof.",
+      "severity": "LOW",
+      "evidence": "code/HasseWalkFormula.lean:321 (ih) and :338 `simp_rw [\u2190 ih]`"
+    }
+  ]
+}

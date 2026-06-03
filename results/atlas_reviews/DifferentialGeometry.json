@@ -1,0 +1,47 @@
+{
+  "review": "The INCOMPLETE verdict is correct and well-supported: the folder contains 106 `sorry` placeholders across ~379 theorem/lemma declarations (~28%), and every headline result is literally unfinished rather than faked. The strongest evidence is that the flagship theorems are bare `sorry` stubs whose statements are nonetheless faithful to the real mathematics: `jordan_curve_theorem` (ClosedCurves.lean:47-55) correctly states open/connected/disjoint complementary regions with one bounded and one unbounded; `rigidity_theorem` (Hypersurfaces.lean:230-241) correctly produces an SO(n+1) rigid motion from matching first/second fundamental forms; and the Theorema-Egregium chain `riemannCurvatureMatrix_eq_gaussCurvature_mul_det`, `_metric_skew`, `_GR_entry` (Intrinsic.lean:392-408) are all `sorry`. These are TRUE-positive incompleteness flags, not vacuity. The few V5-assumed-thesis findings are the only items worth nuance: `secondFundamentalForm_coordinate_change_of_entries` (Hypersurfaces.lean:345) and `shapeOperator_coordinate_change` (Hypersurfaces.lean:394) take the actual transformation law as a hypothesis (`h_chain`/`hG`/`hH`) and merely do bookkeeping algebra, with the real content deferred to the `sorry`-backed `secondFundamentalForm_entry_formula` (Hypersurfaces.lean:375) \u2014 a real but mild concern, since the assumed identities are genuine and the helper is honestly stubbed. Overall the statements look faithful and the project is honest work-in-progress (`sorry`), not hollow or trivially-true theorems.",
+  "findings": [
+    {
+      "term": "ClosedCurves.jordan_curve_theorem",
+      "finding": "Headline theorem is a bare `sorry`; statement itself is faithful (open, connected, disjoint U/V whose union is the curve-complement, exactly one bounded). True-positive incompleteness, not a hollow statement.",
+      "severity": "HIGH",
+      "evidence": "code/ClosedCurves.lean:47-55, `... \u2227 Bornology.IsBounded U \u2227 \u00acBornology.IsBounded V := by sorry`"
+    },
+    {
+      "term": "rigidity_theorem (Hypersurfaces)",
+      "finding": "Fundamental theorem of hypersurfaces (matching I & II forms \u21d2 rigid motion) is `sorry`. Statement faithfully requires A \u2208 orthogonalGroup with det 1 (i.e. SO(n+1)) plus translation. Honest unfinished work.",
+      "severity": "HIGH",
+      "evidence": "code/Hypersurfaces.lean:230-241, `A \u2208 Matrix.orthogonalGroup ... \u2227 A.det = 1 \u2227 ... = A.mulVec (patch\u2081.f x) + b := by sorry`"
+    },
+    {
+      "term": "MovingFrame.riemannCurvatureMatrix_eq_gaussCurvature_mul_det",
+      "finding": "Core Theorema Egregium identity (R_1001 = K\u00b7det g) is `sorry`; two sibling lemmas (_metric_skew, _GR_entry) are also `sorry`. Statement is mathematically correct. The one assembled sibling (conjScale_riemannCurvatureMatrix) has a genuine algebraic proof but transitively depends on a `sorry`.",
+      "severity": "HIGH",
+      "evidence": "code/Intrinsic.lean:392-408 (three sorrys); conjScale proof at 411-435 invokes sorry-backed _metric_skew"
+    },
+    {
+      "term": "secondFundamentalForm_coordinate_change_of_entries / shapeOperator_coordinate_change",
+      "finding": "V5-assumed-thesis: the substantive transformation law is taken as a hypothesis (h_chain / hG / hH) and the body only does index/algebra reshuffling; the real proof obligation is pushed into secondFundamentalForm_entry_formula which is `sorry`. Genuine (if mild) concern \u2014 these wrappers prove little on their own.",
+      "severity": "MEDIUM",
+      "evidence": "code/Hypersurfaces.lean:345-358 (h_chain assumed), 394-406 (hG/hH assumed), 375 (entry_formula := by sorry)"
+    },
+    {
+      "term": "geodesicCurvature_eq_connection_formula",
+      "finding": "V5-assumed-thesis AND `sorry`: a strong structural hypothesis hX1 fixes the moving-frame first column to the unit tangent, baking in setup, and the proof is still unfinished. Statement is plausible but the assumption does heavy lifting.",
+      "severity": "MEDIUM",
+      "evidence": "code/GeodesicCurvature.lean:45-52, `(hX1 : \u2200 t, \u2200 k, (X (c t)) k 0 = (deriv c t) k / Real.sqrt ...) ... := by sorry`"
+    },
+    {
+      "term": "ClosedCurves.whitney_formula (hnormal)",
+      "finding": "Flagged V5-assumed-thesis, but `hnormal` (transversality of self-crossings, det2 \u2260 0) is a legitimate non-degeneracy precondition of Whitney's formula, not a smuggled conclusion. Borderline FALSE positive for the assumed-thesis concern; the genuine issue is the `sorry` body.",
+      "severity": "LOW",
+      "evidence": "code/ClosedCurves.lean:680-682, `(hnormal : \u2200 p \u2208 crossings, det2 (deriv c p.1) (deriv c p.2) \u2260 0) ... := by sorry`"
+    },
+    {
+      "term": "V5-bridge-named (IsConnected / IsHypersurface hyps)",
+      "finding": "Several flags (rigidity_theorem hconn, geodesic_constant_speed hHyp, secondFF_sign_constant_on_connected) are standard, mathematically-required hypotheses (connectedness, being a hypersurface), not vacuity bridges. These are FALSE positives for hollowness.",
+      "severity": "LOW",
+      "evidence": "code/Hypersurfaces.lean:231, code/Geodesics.lean:69, code/Intrinsic.lean:1276/1290/1323/1335"
+    }
+  ]
+}

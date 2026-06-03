@@ -37,6 +37,11 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 \item \textbf{Scanned:} 75 file(s), 2881 declaration(s)
 \item \textbf{Findings:} LOW=2, MEDIUM=21, HIGH=503
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a human must inspect the headline statement before trusting it. See the high-severity findings below.
+\par\smallskip The scan also surfaced: 501 finding(s) of unfinished proofs (`sorry`/`admit`); 13 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 6 finding(s) of logically trivial or vacuously-true statements; 3 finding(s) of key terms defined to make the claim hold (trivial/aliased/opaque definitions). Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -3094,7 +3099,23 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The SUSPECT label is driven overwhelmingly by incompleteness, not vacuity: 501 of the 503 HIGH findings are honest `sorry` placeholders (504 sorry-lines total across 75 files), so this is advertised work-in-progress rather than fraud. The headline named theorems are faithfully *stated* but their hard mathematical content is stubbed: `modularity\_theorem` (ModularForms.lean:114), `mazur\_isogeny\_theorem` (FermatsLastTheorem.lean:259), `taylor\_wiles\_modularity\_theorem` (FermatsLastTheorem.lean:388), `serre\_modularity\_conjecture` (FermatsLastTheorem.lean:513), `baker\_theorem`, `deuring\_lifting\_theorem` (RingClassField.lean:305) and `uniformization\_theorem` are all `:= by sorry`; even the structurally-complete `fermats\_last\_theorem\_cor\_25\_9` (FermatsLastTheorem.lean:449) is real glue resting on these sorry'd inputs, and `hasse\_theorem` (PointCounting.lean:247) genuinely reduces to the sorry'd core inequality `trace\_sq\_le\_four\_mul\_card`. The genuinely concerning non-sorry items are the two `opaque ... : Prop` predicates `IsReductionOfCurve`/`IsReductionOfEndomorphism` (RingClassField.lean:279,290), which are unfoldable black boxes that make the conclusion of `deuring\_lifting\_theorem` unverifiable in principle (true positive, though the proof is sorry anyway). Most other non-sorry flags are FALSE positives: `affineSpace := Set.univ` is the standard faithful definition, the V3 "nonneg" lemmas (`normMap\_nonneg`, EndomorphismNorm.lean:52) have real proofs from a PD-involution typeclass, and the V5 "assumed-thesis" hits like `Matrix.constraint\_from\_two\_char\_polys` (TateModuleTrace.lean:113) are fully-proved linear-algebra lemmas whose hypotheses are legitimate distinct relations. Net judgment: the statements are largely faithful to the real mathematics; the verdict holds because the deep theorems are honestly unfinished (sorry) plus a couple of opaque-Prop black boxes --- INCOMPLETE/honest-WIP in character, not hollow vacuity.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{modularity\_theorem} --- Faithfully stated (every elliptic curve over Q is modular) but proved `by sorry` (ModularForms.lean:114); the whole FLT pipeline depends on this and other sorry'd inputs (mazur\_isogeny\_theorem, taylor\_wiles\_modularity\_lifting, ribet\_level\_lowering).
+\\{\small\textit{evidence:} ModularForms.lean:114-117: `theorem modularity\_theorem (E : EllipticCurveOverQ) : IsModularEllipticCurve E := by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{IsReductionOfCurve / IsReductionOfEndomorphism} --- TRUE positive opaque-Prop concern: declared `opaque ... : Prop` with no definition, so they are unfoldable black boxes; the conclusion of deuring\_lifting\_theorem (which existentially asserts them) is unverifiable in principle even before its `sorry`.
+\\{\small\textit{evidence:} RingClassField.lean:279 `opaque IsReductionOfCurve ... : Prop`; :290 `opaque IsReductionOfEndomorphism ... : Prop`; used as the conclusion of deuring\_lifting\_theorem at :305-316 (also sorry).}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{fermats\_last\_theorem\_cor\_25\_9} --- Faithful statement and a real structured proof (Frey curve / Ribet / Mazur / Wiles 3-5 trick), but every deep lemma it invokes is `sorry`, so the theorem is true-but-sorry-backed, not independently established.
+\\{\small\textit{evidence:} FermatsLastTheorem.lean:449-471 proof is genuine glue; mazur\_isogeny\_theorem (:262), taylor\_wiles\_modularity\_lifting, ribet\_level\_lowering, wiles\_three\_five\_trick (:354) all `:= by sorry`.}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{hasse\_theorem} --- Faithful Hasse-bound statement with a genuine real-analysis proof, but the mathematical core (t\textasciicircum{}2 <= 4q) is delegated to a sorry'd lemma trace\_sq\_le\_four\_mul\_card, so the substance is assumed.
+\\{\small\textit{evidence:} PointCounting.lean:247 statement is correct; hasse\_bound (:231) `exact Real.sqrt\_le\_sqrt hsq` where hsq := trace\_sq\_le\_four\_mul\_card (sorry'd).}
+\item {\color{lowGray}\textbf{[LOW]}} \code{affineSpace} --- FALSE positive (V4-trivial-def): `def affineSpace := Set.univ` is the mathematically correct, standard definition of affine n-space as the full tuple space, not a vacuous stub.
+\\{\small\textit{evidence:} AlgebraicGeometry.lean:38 `def affineSpace ($\sigma$ K) [Field K] : Set ($\sigma$ $\to$ K) := Set.univ`, with honest doc comment referencing Definition 4.41.}
+\item {\color{lowGray}\textbf{[LOW]}} \code{normMap\_nonneg / Matrix.constraint\_from\_two\_char\_polys} --- FALSE positives (V3 tautology-concl, V5 assumed-thesis): these have real proofs. normMap\_nonneg follows from normMap\_pos via a PD-involution typeclass; the matrix lemma is a fully-proved char-poly subtraction whose hypotheses are distinct genuine relations, not a restatement of the goal.
+\\{\small\textit{evidence:} EndomorphismNorm.lean:52 proof uses normMap\_pos; TateModuleTrace.lean:113-133 is a complete `ext/ring/linarith`-style proof.}
+\item {\color{infoGray}\textbf{[INFO]}} \code{fermat\_little\_theorem} --- Genuinely complete and faithful: a one-line wrapper around Mathlib's ZMod.pow\_card, correctly stated (a\textasciicircum{}p = a in ZMod p).
+\\{\small\textit{evidence:} PrimalityProving.lean:23-26 `:= ZMod.pow\_card a` (no sorry).}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

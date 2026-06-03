@@ -1,0 +1,41 @@
+{
+  "review": "The INCOMPLETE verdict is correct and well-supported: the dominant signal is 170 HIGH `sorry` placeholders across 21 of 46 files (every flagged proof is a literal single-line `:= by sorry`, ~16% of the ~1084 theorems/lemmas), which is honest unfinished work, not vacuity or fraud. The strongest concrete evidence are headline statements that are genuinely faithful but left as stubs: `VectorCalculus.divergence_theorem` @ code/CM1/NormsDivergence.lean:61 (open connected domain, C^1 field, correct volume-integral = boundary-flux conclusion) and `WaveEnergy.spacetime_divergence_theorem` @ code/CM14/WaveEnergy.lean:1127, both ended with `sorry` over reasonable hypotheses. These V1-sorry findings are TRUE positives for incompleteness. Importantly, two of the \"headline_decls\" are actually FALSE positives for any defect: `FourierAnalysis.fourier_inversion_theorem` @ code/CM16/FourierInversion.lean:89 is fully proved by reducing to Mathlib's `fourier_inversionND`, and `PoissonHarnack.liouville_theorem` @ code/CM9/PoissonHarnackLiouville.lean:2175 is proved via `liouville_nonneg`/`harnack_inequality` \u2014 they appear only because they share files/namespaces with sorried material. The auxiliary V3-tautology and V5-assumed-thesis flags are also mostly false positives (e.g. `euclidNormSq_nonneg`, `wave_eq_of_sub`), being real, non-vacuous lemmas. Overall the formalized statements look faithful to standard PDE theory; this is genuine work-in-progress whose proofs are simply not yet finished.",
+  "findings": [
+    {
+      "term": "VectorCalculus.divergence_theorem",
+      "finding": "Faithful statement (IsOpen + IsConnected domain, ContDiff C^1 field, conclusion equates volume integral of divergence to boundaryFluxIntegral), but proof is `sorry` \u2014 honest TRUE-positive incompleteness, not vacuity.",
+      "severity": "HIGH",
+      "evidence": "code/CM1/NormsDivergence.lean:56-61: `\u222b x in \u03a9, divergence F x = boundaryFluxIntegral \u03a9 F := by sorry`"
+    },
+    {
+      "term": "CM14.spacetime_divergence_theorem",
+      "finding": "Faithful spacetime divergence-theorem statement (wave-solution hypothesis, regular domain) left as `sorry`. TRUE positive for incompleteness.",
+      "severity": "HIGH",
+      "evidence": "code/CM14/WaveEnergy.lean:1124-1127: `boundaryFluxIntegral \u03c6 X \u03a9 = \u222b p in \u03a9, divCompatibleCurrent \u03c6 X p := by sorry`"
+    },
+    {
+      "term": "FourierAnalysis.fourier_inversion_theorem",
+      "finding": "FALSE positive in headline list: statement is faithful (mutual-inverse conjunction under integrability) and the proof is complete, discharged via `fourier_inversion_forwardND`/`reverseND` which reduce to Mathlib's `fourier_inversionND`. Flagged only by file/namespace association with sorried code.",
+      "severity": "INFO",
+      "evidence": "code/CM16/FourierInversion.lean:89-98 (proof term, no sorry); FourierInversion.lean has 0 occurrences of `sorry`."
+    },
+    {
+      "term": "PoissonHarnack.liouville_theorem",
+      "finding": "FALSE positive: faithful Liouville statement (harmonic on univ, one-sided bound \u21d2 constant) with a genuine proof reducing to liouville_nonneg/harnack_inequality.",
+      "severity": "INFO",
+      "evidence": "code/CM9/PoissonHarnackLiouville.lean:2175-2199 (rcases on the one-sided bound, real proof)."
+    },
+    {
+      "term": "outwardUnitNormal / surfaceMeasure",
+      "finding": "V4-opaque flags are reasonable modeling abstractions for boundary normal and surface measure used in flux integrals, not vacuity dodges in proofs. Acceptable but mildly weakens the literalness of divergence-theorem statements.",
+      "severity": "LOW",
+      "evidence": "code/CM1/NormsDivergence.lean:39,43 `opaque outwardUnitNormal`, `opaque surfaceMeasure`."
+    },
+    {
+      "term": "wave_eq_of_sub / mantleFlux_dominant_energy / euclidNormSq_nonneg",
+      "finding": "V5-assumed-thesis and V3-tautology flags are largely false positives: these are substantive helper lemmas with real proofs (difference-of-solutions solves the wave equation; nonnegativity from sum-of-squares / integral_nonneg), not hollow or trivially-true assumed goals.",
+      "severity": "INFO",
+      "evidence": "code/CM11/Wave1D.lean:300-332; code/CM14/WaveEnergy.lean:1579-1587; code/CM5/HeatFundamental.lean:1358-1359"
+    }
+  ]
+}

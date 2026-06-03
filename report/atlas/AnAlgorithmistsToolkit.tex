@@ -37,6 +37,11 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 \item \textbf{Scanned:} 39 file(s), 607 declaration(s)
 \item \textbf{Findings:} LOW=10, MEDIUM=16, HIGH=43
 \end{itemize}
+\section{Why this verdict}
+This artifact is judged \textbf{INCOMPLETE}: it contains 43 \code{sorry}/\code{admit} placeholder(s) --- honestly unfinished proofs, not a disguised non-proof. It is not yet a proof of its claims, but shows no sign of fraud. (The kernel axiom audit would confirm which headline theorems carry `sorryAx` in their closure.)
+\par\smallskip The scan also surfaced: 22 finding(s) of the crux assumed as a hypothesis (bridge / conclusion-shaped premises); 4 finding(s) of logically trivial or vacuously-true statements. Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.
+\par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
+
 \section{Findings}
 \begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
 \toprule
@@ -339,7 +344,21 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\textit{No Layer-2 faithfulness findings were supplied. Faithfulness of the statement to the intended claim is therefore \textbf{unverified}.}
+\par\smallskip\noindent The INCOMPLETE verdict holds and is the correct call: the dominant signal is 43 HIGH `V1-sorry` findings, and the headline theorems are genuinely faithful, non-trivial formalizations whose proofs are simply unfinished, e.g. `brunn\_minkowski\_inequality` (BrunnMinkowskiInequality.lean:25) and `dvoretzky\_theorem` (HighDimensional.lean:348-360, a correctly-quantified existence of a near-spherical section of dimension k  $\varepsilon$ log n) both end in `by sorry`. These are TRUE positives for incompleteness but explicitly NOT vacuity: a folder-wide audit found zero custom `axiom`, `admit`, `sorryAx`, or `native\_decl`, so the only mechanism is honest `sorry`, and several decls (e.g. `brunn\_minkowski\_theorem` at line 40) merely assemble `sorry`-backed lemmas, so the detector's headline propagation is accurate. The secondary MEDIUM/LOW findings are mostly weak or false positives: the V3 `quadForm\_nonneg` flag (Cheeger.lean:56) is a FALSE positive since `quadForm` is a real $\mathbb{R}$ sum-of-squares legitimately proved nonneg via `positivity`, and the V5 `corollary12` assumed-thesis flag (LovaszSimonovits.lean:451) is only a mild structural concern (one direction supplied as `hLS\_lower`) that the sibling `corollary12\_from\_theorem11` discharges from a substantive lemma. Faithfulness is good overall: the statements look mathematically honest with appropriate hypotheses (measurability, finite volume, convexity, symmetry), and supporting files like Matchings.lean contain substantial real proofs rather than hollow stubs. In short, this is advertised work-in-progress with real, faithful goals awaiting proof, not trivially-true or assumed theorems.\par\smallskip
+\begin{itemize}[leftmargin=1.2em]
+\item {\color{highOrange}\textbf{[HIGH]}} \code{BrunnMinkowskiInequality.brunn\_minkowski\_inequality} --- Faithful, correctly-hypothesized statement of the Brunn-Minkowski inequality but proof is `by sorry` (HIGH incompleteness, not vacuity).
+\\{\small\textit{evidence:} code/BrunnMinkowskiInequality.lean:25 --- `(volume (A + B)).toReal \textasciicircum{} (1/n) $\geq$ ... := by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{BrunnMinkowskiInequality.brunn\_minkowski\_theorem} --- Appears proved (term-mode `$\langle$...,...$\rangle$`) but only assembles two `sorry`-backed lemmas; the headline propagation is a true positive --- the theorem is not actually proved.
+\\{\small\textit{evidence:} code/BrunnMinkowskiInequality.lean:40-54 delegates to brunn\_minkowski\_inequality and brunn\_minkowski\_equality\_condition (both `sorry`).}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{HighDimensional.dvoretzky\_theorem} --- Faithful, well-quantified formalization of Dvoretzky's theorem (near-spherical section of dimension k  $\varepsilon$ log n); genuinely non-trivial statement left as `sorry`.
+\\{\small\textit{evidence:} code/HighDimensional.lean:348-360, ends `:= by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{Cheeger.quadForm\_nonneg} --- FALSE POSITIVE: V3 tautology flag. `quadForm` is a real sum of squares over $\mathbb{R}$; `0 $\leq$ quadForm` is a meaningful, correctly-proved fact via `Finset.sum\_nonneg`/`positivity`, not a hollow `0 $\leq$ nat` triviality.
+\\{\small\textit{evidence:} code/Cheeger.lean:53-60 (def quadForm = $\sum$ (f e.1 - f e.2)\textasciicircum{}2; proof uses positivity)}
+\item {\color{lowGray}\textbf{[LOW]}} \code{LovaszSimonovits.corollary12} --- Partly real concern (V5 assumed-thesis, 100\% token overlap): one direction of the |$\cdot$| bound is supplied as hypothesis `hLS\_lower`, so the proof is essentially `abs\_le`+`linarith`. Mitigated because the sibling `corollary12\_from\_theorem11` derives that direction from a substantive lemma.
+\\{\small\textit{evidence:} code/LovaszSimonovits.lean:451-465 vs 467-479}
+\item {\color{infoGray}\textbf{[INFO]}} \code{folder-wide axiom/admit audit} --- No custom `axiom`, `admit`, `sorryAx`, or `native\_decl` found; incompleteness is exclusively honest `sorry`, confirming INCOMPLETE (unfinished) rather than vacuous/false.
+\\{\small\textit{evidence:} grep over code/*.lean: 0 axiom/admit; 43 `sorry` across 18 of 38 files.}
+\end{itemize}
 
 \section{Limitations}
 \begin{itemize}[leftmargin=1.2em]

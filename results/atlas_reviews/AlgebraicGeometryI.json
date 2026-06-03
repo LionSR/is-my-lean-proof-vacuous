@@ -1,0 +1,47 @@
+{
+  "review": "The UNSOUND-VECTOR label is technically correct but rests on a single, benign soundness escape hatch: the one V2 hit is `fin_cases i <;> native_decide` at code/PluckerGr24.lean:153, used inside `\u03b9Multi_stdBasis_ne_zero` to discharge a decidable equality `b (...) = b i` over `i : Fin 4`. That is a TRUE positive (native_decide does bypass the kernel and compile to native code) but a defensible, non-exploitative use on a finite decidable goal, not a vacuity trick; the surrounding lemma is real exterior-algebra content built on Mathlib's `exteriorPower` API. The far larger signal is 300 V1-sorry findings across 113 of 355 files (e.g. AbelJacobi.lean:24, AdjunctionSheaf.lean:337-391), which is honest unfinished work, not vacuity. The genuine quality concern, well captured by the V5/V4 findings, is the Riemann-Hurwitz / Riemann-Roch cluster (the entire headline_decls list): theorems like `riemann_hurwitz_ramification_determines_genus` (RiemannHurwitzFormula.lean:214) operate over a bare-integer `CurveMorphismData` structure (degree, deg_KX, deg_KY, deg_R) and reduce to one-line `linarith` rearrangements of a hypothesis that already states the formula, and `isPrincipal := True` (AlgebraicEquivalence.lean:44) and the `opaque IsSmoothSubvariety` predicates (Bertini files) are admittedly hollow placeholders. Counterbalancing this, the DVR/Dedekind ramification section (RiemannHurwitzFormula.lean:25-160) is faithful, using real Mathlib API (`ramificationIdx_mul_inertiaDeg_of_isLocalRing`, `inertiaDeg`). Overall the verdict holds, but the \"unsound\" framing overweights one benign native_decide; the substantive issue is numeric-bookkeeping abstraction plus pervasive honest `sorry`, not deliberate vacuity.",
+  "findings": [
+    {
+      "term": "\u03b9Multi_stdBasis_ne_zero (native_decide)",
+      "finding": "Sole V2 soundness-escape-hatch driving the UNSOUND-VECTOR label; `fin_cases i <;> native_decide` (PluckerGr24.lean:153) discharges a decidable `Fin 4` basis equality. TRUE positive that native_decide bypasses the kernel, but a benign computational use, not a vacuity exploit; the lemma proves genuine exterior-algebra content.",
+      "severity": "LOW",
+      "evidence": "code/PluckerGr24.lean:153 \u2014 `fin_cases i <;> native_decide` inside `\u03b9Multi_stdBasis_ne_zero` (nonzero top wedge of standard basis in k^4)"
+    },
+    {
+      "term": "riemann_hurwitz_ramification_determines_genus",
+      "finding": "V5-assumed-thesis TRUE positive: hypothesis `h_decomp : f.deg_KX = f.degree * f.deg_KY + f.deg_R` is the Riemann-Hurwitz formula itself; conclusion `f.deg_R = f.deg_KX - f.degree * f.deg_KY` is a trivial `linarith` rearrangement. Not false, but the mathematical content (that the decomposition holds) is assumed, not proved.",
+      "severity": "MEDIUM",
+      "evidence": "code/RiemannHurwitzFormula.lean:214-217; proof is `by linarith [h_decomp]`"
+    },
+    {
+      "term": "CurveMorphismData",
+      "finding": "The entire Riemann-Hurwitz headline cluster is formalized over a structure of four bare integers (degree, deg_KX, deg_KY, deg_R) with non-negativity fields, decoupled from any actual scheme/curve. Theorems are real arithmetic identities but numerical bookkeeping, so faithfulness to the geometric theorem is weak.",
+      "severity": "MEDIUM",
+      "evidence": "code/RiemannHurwitzFormula.lean:169-175 (structure with `degree deg_KX deg_KY deg_R : \u2124`); used by riemann_hurwitz_genus_from_data, _P1_target, etc."
+    },
+    {
+      "term": "isPrincipal",
+      "finding": "V4-trivial-def TRUE positive but self-disclosed: `def isPrincipal (_D) : Prop := True`. Any statement asserting a divisor is principal is trivially provable. Docstring honestly labels it a placeholder.",
+      "severity": "MEDIUM",
+      "evidence": "code/AlgebraicEquivalence.lean:43-45 \u2014 `/-- Placeholder predicate ... Always True in this skeleton. -/`"
+    },
+    {
+      "term": "IsSmoothSubvariety / IsZariskiDenseOpen (opaque)",
+      "finding": "V4-opaque TRUE positives: Bertini predicates are `opaque ... : Set ... \u2192 Prop`, unfoldable, so statements about them cannot be refuted and may be trivially satisfiable. Hollow stand-ins for the real geometric notions.",
+      "severity": "MEDIUM",
+      "evidence": "code/BertiniGeometric.lean:21,25; code/Lec22BertiniProper.lean:19,29,34"
+    },
+    {
+      "term": "V1-sorry (300 occurrences)",
+      "finding": "Pervasive honest incompleteness, not vacuity: 300 `sorry` across 113/355 files. These are unfinished proofs (work-in-progress), correctly the dominant HIGH category, and should be read as INCOMPLETE rather than unsound.",
+      "severity": "INFO",
+      "evidence": "e.g. code/AbelJacobi.lean:24, code/AdjunctionSheaf.lean:337/348/356/391, code/AdjustedResolutions.lean:77/89"
+    },
+    {
+      "term": "DVR ramification section",
+      "finding": "Counter-evidence of faithful work: DVRRamificationIndex, DVR_ef_eq_degree, DVR_ramification_contribution_nonneg are backed by genuine Mathlib Dedekind/DVR API, not placeholders.",
+      "severity": "INFO",
+      "evidence": "code/RiemannHurwitzFormula.lean:31-82 uses `ramificationIdx_mul_inertiaDeg_of_isLocalRing`, `inertiaDeg`, `IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver`"
+    }
+  ]
+}

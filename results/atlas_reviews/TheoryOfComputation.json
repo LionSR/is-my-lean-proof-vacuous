@@ -1,0 +1,35 @@
+{
+  "review": "SUSPECT is the right call.",
+  "findings": [
+    {
+      "term": "universal_simulation_overhead",
+      "finding": "Key technical lemma powering time_hierarchy_theorem is proved entirely by `sorry`; the time hierarchy theorem's diagonalization is real but depends on this unproven existence claim, so the headline result is not actually established.",
+      "severity": "HIGH",
+      "evidence": "code/HierarchyTheorems.lean:66-74 \u2014 full statement ends `(enc Q' M \u2208 sim.language \u2194 enc Q' M \u2208 M.language) := by sorry`"
+    },
+    {
+      "term": "TMCodingInstance (stdEncode/stdDecode/...)",
+      "finding": "The only concrete instance meant to discharge the abstract TMCoding interface defines and proves every field with `sorry`, including the basic encode/decode functions; thus recursion_theorem, fixed_point_theorem and MIN_TM_not_recognizable are never connected to a real computability model.",
+      "severity": "HIGH",
+      "evidence": "code/TMCodingInstance.lean:13,16,19,23,32,35,38,45,78,81,86,89,102,107,110,118,129 \u2014 17 `:= by sorry` definitions/proofs out of 177 lines"
+    },
+    {
+      "term": "recursion_theorem / fixed_point_theorem",
+      "finding": "Statements are faithful to Sipser and the proofs are valid Lean, but the entire mathematical depth (s-m-n property, representability, computability closure) is assumed as fields of the `TMCoding` structure rather than proved \u2014 an interface-relative result, vacuous until instantiated (which it never honestly is).",
+      "severity": "MEDIUM",
+      "evidence": "code/SelfReference.lean:177-203 (TMCoding fields smn_spec/representable/isComputable_*), proof at 205-227 uses C.representable and C.isComputable_smn_diag directly"
+    },
+    {
+      "term": "fixed_point_theorem hypotheses hf_maps_to_valid / ht_computable",
+      "finding": "FALSE POSITIVE for the V5 'assumed-thesis' rule: the high token overlap is incidental \u2014 these are legitimate well-definedness (codomain lands in valid encodings) and computability side-conditions, not paraphrases of the existence conclusion, so the proof is not circular.",
+      "severity": "INFO",
+      "evidence": "code/SelfReference.lean:238-244; proof at 247-254 derives t via choice and invokes recursion_theorem \u2014 hypotheses feed the construction, they are not the goal"
+    },
+    {
+      "term": "pushing_stepCount_split (h)",
+      "finding": "FALSE POSITIVE: the flagged hypothesis `h : StepCount (toPDA g) n ...` is the standard inductive premise of a step-count splitting lemma, not the conclusion restated; benign.",
+      "severity": "INFO",
+      "evidence": "code/CFGtoPDA.lean:394, MEDIUM V5 hit at 56% token overlap"
+    }
+  ]
+}
