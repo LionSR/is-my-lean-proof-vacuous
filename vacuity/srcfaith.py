@@ -27,6 +27,8 @@ from .triviality import _conclusion_after_arrows, salient_tokens
 
 _THEOREMISH = {"theorem", "lemma"}
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
+_CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
+_PRED_IDENT_RE = re.compile(r"[A-Za-z_][\w.']*")
 # predicate heads that are pure plumbing / typeclass and never "extra" mathematically
 _PLUMBING_PREDS = {
     "decidableeq", "decidable", "decidablepred", "fintype", "inhabited", "nonempty",
@@ -37,8 +39,7 @@ _PLUMBING_PREDS = {
 def _camel_words(ident: str) -> set[str]:
     """`HasSum` -> {has, sum}; `IsCompact` -> {is, compact}; `Summable` -> {summable}."""
     base = ident.split(".")[-1]
-    parts = re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+", base)
-    return {p.lower() for p in parts if len(p) > 1}
+    return {p.lower() for p in _CAMEL_RE.findall(base) if len(p) > 1}
 
 
 def _doc_word_bag(doc: str) -> set[str]:
@@ -47,7 +48,7 @@ def _doc_word_bag(doc: str) -> set[str]:
 
 def _predicate_idents(type_text: str) -> list[str]:
     """Capitalised predicate-like identifiers heading a hypothesis type."""
-    return [t for t in re.findall(r"[A-Za-z_][\w.']*", type_text)
+    return [t for t in _PRED_IDENT_RE.findall(type_text)
             if t.split(".")[-1][:1].isupper()]
 
 

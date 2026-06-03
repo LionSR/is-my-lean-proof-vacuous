@@ -34,7 +34,7 @@ _THEOREMISH = {"theorem", "lemma", "example"}
 # Binder names that advertise a smuggled crux.
 _BRIDGE_NAME_RE = re.compile(
     r"(?i)^h?_?(bridge|conn|connect|connection|link|glue|key|crux|main|hard|"
-    r"oracle|assume|assumption|assumption|assumptions|hyp|hyps|reduction|reduce|"
+    r"oracle|assume|assumption|assumptions|hyp|hyps|reduction|reduce|"
     r"residual|repair|witness|sufficien\w*|provide[sd]?|given|magic|blackbox|"
     r"cheat|admit|grant|posit|stipulat\w*)$"
 )
@@ -45,6 +45,7 @@ _DATA_CODOMAINS = {"Bool", "Nat", "Int", "Type", "Sort", "String", "Char", "Floa
                    "ℕ", "ℝ", "ℤ", "ℚ", "ℂ", "Prop", "Unit", "PUnit", "List", "Array",
                    "Option", "Finset", "Set"}
 _REL = ("=", "≠", "<", "≤", ">", "≥", "↔", "∃", "∀", "∈", "∉", "∧", "∨")
+_ORDERING_RE = re.compile(r"[<≤>≥≠]")
 
 
 def _is_prop_atom(s: str) -> bool:
@@ -86,7 +87,7 @@ def _is_plumbing(bt: str, btoks: set[str]) -> bool:
     if len(btoks) == 0:
         return True  # e.g. `5 ≤ n`, `0 < k`, `n ≠ 0` — only single-char / numeric tokens
     # `0 < n`, `n ≤ m`, `n ≠ 0` style with at most one salient token
-    if len(btoks) <= 1 and re.search(r"[<≤>≥≠]", s) and "→" not in s and "↔" not in s \
+    if len(btoks) <= 1 and _ORDERING_RE.search(s) and "→" not in s and "↔" not in s \
             and "∃" not in s and "∀" not in s:
         return True
     return False
@@ -152,9 +153,9 @@ def analyze_bridges(
         headline = bool(d.name) and d.name in headline_names
         sev_hi = Severity.HIGH if headline else Severity.MEDIUM
         sev_md = Severity.MEDIUM if headline else Severity.LOW
+        _eq_m = re.match(r"^(.+?)=(.+)$", concl_core)
         concl_trivial = concl_core in _TRIVIAL_CONCL or (
-            bool(re.match(r"^(.+?)=(.+)$", concl_core))
-            and (lambda m: m and m.group(1).strip() == m.group(2).strip())(re.match(r"^(.+?)=(.+)$", concl_core))
+            bool(_eq_m) and _eq_m.group(1).strip() == _eq_m.group(2).strip()
         )
 
         subst_props: list[tuple[str, str, int, set[str]]] = []  # (name, type, line, tokens)

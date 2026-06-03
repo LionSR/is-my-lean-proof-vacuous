@@ -38,10 +38,11 @@ _STOPLIST = frozenset({
 _TRIVIAL_PROPS = {"True", "⊤"}
 
 # unsatisfiable-hypothesis patterns (conservative)
-_NUM = r"\(?\s*-?\d+\s*(?::\s*[^)]+)?\)?"  # 0, (1 : ℕ), -3
-_FALSE_EQ_RE = re.compile(rf"^{_NUM}\s*=\s*{_NUM}$")
 _NEQ_SELF_RE = re.compile(r"^(.+?)\s*(?:≠|!=)\s*(.+?)$")
 _LT_SELF_RE = re.compile(r"^(.+?)\s*<\s*(.+?)$")
+_FORALL_RE = re.compile(r"^forall\b")
+_NUM_VALUE_RE = re.compile(r"\(?\s*(-?\d+)\s*(?::\s*[^)]+)?\)?")  # a pure numeral (opt. ascription)
+_BARE_IDENT_RE = re.compile(r"^[A-Za-z_][\w.'!]*$")
 
 
 def _strip_foralls(text: str) -> str:
@@ -49,7 +50,7 @@ def _strip_foralls(text: str) -> str:
     s = text.strip()
     for _ in range(12):
         s = s.strip()
-        if s.startswith("∀") or re.match(r"^forall\b", s):
+        if s.startswith("∀") or _FORALL_RE.match(s):
             comma = find_top_level_char(s, ",")
             if comma is None:
                 break
@@ -82,7 +83,7 @@ def _num_value(tok: str) -> int | None:
     not the literal ``2`` (this guards against flagging the Riemann--Hurwitz formula
     ``2*g - 2 = -2*n + degR`` as an unsatisfiable ``2 = -2``).
     """
-    m = re.fullmatch(r"\(?\s*(-?\d+)\s*(?::\s*[^)]+)?\)?", tok.strip())
+    m = _NUM_VALUE_RE.fullmatch(tok.strip())
     return int(m.group(1)) if m else None
 
 
@@ -141,7 +142,7 @@ def _proof_is_exact_hyp(decl: Decl) -> str | None:
     m = re.match(r"^by\s+exact\s+([A-Za-z_][\w.'!]*)\s*$", v)
     if m:
         cand = m.group(1)
-    elif re.match(r"^[A-Za-z_][\w.'!]*$", v):
+    elif _BARE_IDENT_RE.match(v):
         cand = v
     else:
         return None

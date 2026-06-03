@@ -19,8 +19,6 @@ from .triviality import _conclusion_after_arrows, analyze_triviality
 
 _AUTOIMPL_RE = re.compile(r"set_option\s+(?:relaxedAutoImplicit|autoImplicit)\s+true")
 _EQ_CORE_RE = re.compile(r"^([A-Za-z_][\w.']*)\s*(=|↔|⊆|⊂)\s*([A-Za-z_][\w.']*)$")
-_DEFINING_KINDS = {"def", "abbrev", "structure", "inductive", "class",
-                   "axiom", "constant", "opaque", "instance"}
 
 
 def autoimplicit_findings(headline_decls, all_decls, file_texts) -> list[Finding]:
@@ -68,9 +66,6 @@ def _matches(rel: str, patterns: list[str]) -> bool:
                 or fnmatch.fnmatch(rel, pat + "/*") or p in rel.split("/"):
             return True
     return False
-
-
-_PROJ_RE = re.compile(r"\b([A-Za-z_][\w']*)\.([A-Za-z_][\w']*)")
 
 
 def class_laundering_findings(headline_decls, all_decls, file_texts) -> list[Finding]:

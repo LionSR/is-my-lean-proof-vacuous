@@ -16,33 +16,13 @@ import re
 
 from .findings import Finding, Severity
 from .leanlex import Decl
-from .resolve import resolve_core
+from .resolve import resolve_core, value_core
 
 # RHS cores that make a definition contentless.
 _TRIVIAL_TRUE = {"True", "true", "⊤", "trivial", "Unit", "PUnit", "PUnit.unit", "()"}
 _TRIVIAL_UNIV = {"Set.univ", "univ", "⊤", "Finset.univ"}
 _TRIVIAL_EMPTY = {"∅", "False", "false", "Set.empty", "⊥", "Empty", "PEmpty"}
 _IDENT_RE = re.compile(r"^[A-Za-z_][\w.'!]*$")
-_LAMBDA_HEAD_RE = re.compile(r"^\s*(fun|λ)\b")
-
-
-def _value_core(value_text: str) -> str:
-    """Strip lambda heads and outer parens to get the essential RHS expression."""
-    s = value_text.strip()
-    # Peel `fun ... =>` / `λ ... =>` / `... ↦` lambda heads.
-    for _ in range(8):
-        s = s.strip()
-        if _LAMBDA_HEAD_RE.match(s):
-            arrow = s.find("=>")
-            if arrow == -1:
-                break
-            s = s[arrow + 2:].strip()
-            continue
-        if s.startswith("(") and s.endswith(")"):
-            s = s[1:-1].strip()
-            continue
-        break
-    return s.strip()
 
 
 def _is_headline_ident(name: str, claim_idents: set[str], complexity_context: bool) -> bool:
@@ -103,7 +83,7 @@ def _indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies
             continue
         if not _is_headline_ident(d.name, claim_idents, complexity_context):
             continue
-        core = _value_core(d.value_text)
+        core = value_core(d.value_text)
         if _IDENT_RE.match(core):
             continue  # bare-ident aliases are handled by V4-alias
         nf = resolve_core(core, def_bodies)
@@ -190,7 +170,7 @@ def analyze_declarations(
 
         # --- definitional aliasing & trivial bodies ------------------------
         if d.kind in ("def", "abbrev") and d.has_value:
-            core = _value_core(d.value_text)
+            core = value_core(d.value_text)
             base_name = d.name.split(".")[-1]
 
             # trivial body (checked first: `Set.univ`/`True`/`∅` also match the ident regex)

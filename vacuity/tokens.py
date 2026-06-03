@@ -61,6 +61,7 @@ _TOKEN_RE = re.compile(
 
 # Dangerous / meaning-changing set_option lines.
 _SET_OPTION_RE = re.compile(r"set_option\s+([A-Za-z_][\w.]*)\s+(true|false|[0-9]+)")
+_EXIT_RE = re.compile(r"(?m)^\s*#exit\b")
 _OPTION_RULES = {
     "debug.skipKernelTC": (Severity.CRITICAL, "unsoundness",
                            "`set_option debug.skipKernelTC true` disables the kernel type checker",
@@ -118,7 +119,7 @@ def scan_tokens(text: str, *, file: str = "<memory>") -> list[Finding]:
         ))
 
     # #exit silently truncates a file: anything after it (incl. errors) is ignored.
-    for m in re.finditer(r"(?m)^\s*#exit\b", masked):
+    for m in _EXIT_RE.finditer(masked):
         ln = line_number(text, m.start())
         findings.append(Finding(
             rule="V-exit", severity=Severity.HIGH, category="hygiene",

@@ -337,12 +337,6 @@ def find_matching_group(text: str, start: int) -> int | None:
 # --------------------------------------------------------------------------- #
 # Declaration extraction
 # --------------------------------------------------------------------------- #
-VALUE_KINDS = {"theorem", "lemma", "def", "abbrev", "instance", "example", "abbreviation"}
-TYPE_ONLY_KINDS = {"axiom", "constant", "opaque"}
-DECL_KEYWORDS = (
-    "theorem", "lemma", "def", "abbrev", "instance", "example",
-    "axiom", "constant", "opaque", "structure", "inductive", "class",
-)
 MODIFIER_RE = (
     r"(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial|nonrec|"
     r"scoped|local|mutual)[ \t]+)*"
