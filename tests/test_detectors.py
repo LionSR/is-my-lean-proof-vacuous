@@ -113,9 +113,17 @@ def test_false_hypothesis():
 
 def test_exact_hypothesis_assumes_goal():
     decls = parse_decls("theorem circular (hg : P = NP) : P = NP := hg\n")
-    f = analyze_triviality(decls, {"P", "NP"})
+    f = analyze_triviality(decls, {"P", "NP"}, headline_names={"circular"})
     eh = [x for x in f if x.rule == "V5-exact-hyp"]
     assert eh and eh[0].severity == Severity.CRITICAL
+
+
+def test_exact_hyp_defeq_reexport_not_flagged():
+    # `:= h` where h's type differs from the conclusion (a sound definitional
+    # re-export) must NOT be flagged as circular.
+    decls = parse_decls("theorem isEven_of (n : Nat) (h : Exists fun k => n = 2 * k) : IsEvenPred n := h\n")
+    f = analyze_triviality(decls, set(), headline_names={"isEven_of"})
+    assert "V5-exact-hyp" not in {x.rule for x in f}
 
 
 def test_reflexive_conclusion():

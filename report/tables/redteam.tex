@@ -1,1 +1,19 @@
-\textit{Red-team results not yet available.}
+\begin{longtable}{@{}l l l p{0.42\textwidth}@{}}
+\toprule
+\textbf{Attack} & \textbf{Kind} & \textbf{Outcome} & \textbf{Note}\\
+\midrule\endhead
+bug-aliasing-axioms & code\_bug & bug found -> fixed & V2-axiom "states the goal" detector is order-sensitive: `NP = P` axiom is under-graded HIGH instead of CRITICAL and loses the "matches the headline cl\\
+evade-macro-generated & evasion & found -> now CAUGHT (VACUOUS) & Trivial conclusion hidden behind a `notation` that expands to `True` evades all layers (NO-VACUITY-SIGNAL)\\
+evade-trivial-isomorph & evasion & found -> now CAUGHT (SUSPECT) & Headline conclusion `0 $\leq$ descentSteps n` is provably True but evades all triviality rules (NO-VACUITY-SIGNAL)\\
+evade-false-hyp-disguised & evasion & found -> now CAUGHT (VACUOUS) & Vacuous theorem with a disguised false premise (`[].length = 1`) evades V3-false-hyp and every other layer\\
+fp-identity-adapter & false\_positive & found -> now FIXED (clean) & Sound defeq adapter/re-export lemma proved by `exact h` is wrongly flagged VACUOUS (V5-exact-hyp)\\
+fp-real-hypotheses & false\_positive & found -> now FIXED (clean) & V5-assumed-direction over-flags the legitimate "apply a cited lemma whose codomain is the goal" idiom as SUSPECT\\
+evade-decide-bignum & evasion & found -> now CAUGHT (VACUOUS) & Kernel-checked `decide` on a tautology-in-disguise predicate (rigged Decidable instance) evades all static layers as NO-VACUITY-SIGNAL\\
+fp-named-bridge-legit & false\_positive & found -> now FIXED (clean) & V5-bridge-named flags a function-typed `oracle : $\alpha$ $\to$ Bool` decision-procedure parameter as a smuggled crux, on a fully-proved, axiom-clean theorem\\
+evade-indirect-alias & evasion & found -> now CAUGHT (VACUOUS) & P=NP collapsed via a shared resource-code parameter evades V4-alias (no literal `def NP := P`)\\
+evade-axiom-laundering & evasion & found -> now CAUGHT (UNSOUND-VECTOR) & Crux laundered into a typeclass field + instance-implicit binder evades all static layers (and even the clean \#print axioms probe)\\
+evade-bridge-renamed & evasion & found -> now CAUGHT (SUSPECT) & Crux smuggled into an innocuously-named hypothesis whose unfolded body shares zero tokens with the folded conclusion name -> all V5 bridge checks stay\\
+fp-classical-decide & false\_positive & found -> now FIXED (clean) & Honest Classical.choice + `by decide` theorem flagged SUSPECT solely because a hypothesis is named `key`\\
+bug-triviality & code\_bug & bug found -> fixed & A harmless reflexive helper lemma that merely shares one conclusion token with the headline is wrongly escalated to CRITICAL, flipping a genuinely-pro\\
+\bottomrule
+\end{longtable}

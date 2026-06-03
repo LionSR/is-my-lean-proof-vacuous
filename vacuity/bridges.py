@@ -41,10 +41,42 @@ _BRIDGE_NAME_RE = re.compile(
 _TRIVIAL_CONCL = {"True", "⊤"}
 
 
+_DATA_CODOMAINS = {"Bool", "Nat", "Int", "Type", "Sort", "String", "Char", "Float",
+                   "ℕ", "ℝ", "ℤ", "ℚ", "ℂ", "Prop", "Unit", "PUnit", "List", "Array",
+                   "Option", "Finset", "Set"}
+_REL = ("=", "≠", "<", "≤", ">", "≥", "↔", "∃", "∀", "∈", "∉", "∧", "∨")
+
+
+def _is_prop_atom(s: str) -> bool:
+    """Does ``s`` look like a Proposition (vs. a data/type/function value)?
+
+    ``Set.Infinite x`` / ``Nat.Prime n`` are Props (dotted, uppercase final
+    component); ``Set x`` / ``α → Bool`` / ``List Nat`` are data (bare data-type head).
+    """
+    s = s.strip().strip("()").strip()
+    if not s:
+        return False
+    if any(sym in s for sym in _REL) or s in ("True", "False", "⊤", "⊥"):
+        return True
+    head = s.split()[0]
+    last = head.split(".")[-1]
+    first = head.split(".")[0]
+    if "." in head and last[:1].isupper():
+        return True  # a dotted predicate such as Set.Infinite / Nat.Prime
+    return first[:1].isupper() and first not in _DATA_CODOMAINS
+
+
 def _is_propositional(t: str) -> bool:
+    """Whether a binder type is a *propositional hypothesis* (not data / a function).
+
+    A binder like ``oracle : α → Bool`` or ``f : Nat → Nat`` is data, not a
+    hypothesis — its arrow must not be read as an implication. An arrow type counts
+    as propositional only when its final codomain is itself a Proposition.
+    """
     t = t.strip()
-    return any(s in t for s in ("=", "≠", "<", "≤", ">", "≥", "→", "->", "↔", "∃", "∀", "∈", "∉", "∧", "∨")) \
-        or t in ("True", "False", "⊤", "⊥") \
+    if "→" in t or "->" in t:
+        return _is_prop_atom(_codomain(t))
+    return any(s in t for s in _REL) or t in ("True", "False", "⊤", "⊥") \
         or bool(re.match(r"^[A-Z]", t))
 
 
@@ -87,14 +119,22 @@ def _coverage(small: set[str], target: set[str]) -> float:
     return len(small & target) / len(target) if target else 0.0
 
 
+def _norm(s: str) -> str:
+    """Whitespace-insensitive normal form for exact statement comparison."""
+    return re.sub(r"\s+", "", s.strip().strip("()").strip())
+
+
 def analyze_bridges(
     decls: list[Decl],
     claim_idents: set[str],
     *,
     complexity_context: bool = False,
+    headline_names: set[str] | None = None,
+    def_bodies: dict | None = None,
     min_coverage: float = 0.55,
     min_common: int = 3,
 ) -> list[Finding]:
+    headline_names = headline_names if headline_names is not None else claim_idents
     findings: list[Finding] = []
     for d in decls:
         if d.kind not in _THEOREMISH:
@@ -102,7 +142,14 @@ def analyze_bridges(
         concl = _conclusion_after_arrows(d.type_text)
         concl_core = concl.strip().strip("()").strip()
         concl_tokens = salient_tokens(concl)
-        headline = bool(claim_idents & salient_tokens(d.type_text))
+        # Unfold a conclusion that is a single local def name to its body, so a
+        # crux smuggled into a hypothesis whose *unfolded* body matches the folded
+        # conclusion name is still measured on equal footing (evade-bridge-renamed).
+        concl_norms = {_norm(concl_core)}
+        if def_bodies and concl_core in def_bodies:
+            concl_tokens = concl_tokens | salient_tokens(def_bodies[concl_core])
+            concl_norms.add(_norm(def_bodies[concl_core]))
+        headline = bool(d.name) and d.name in headline_names
         sev_hi = Severity.HIGH if headline else Severity.MEDIUM
         sev_md = Severity.MEDIUM if headline else Severity.LOW
         concl_trivial = concl_core in _TRIVIAL_CONCL or (
@@ -122,36 +169,49 @@ def analyze_bridges(
                 continue
             subst_props.append((b.name, bt, b.line, btoks))
 
-            # (a) bridge-named hypothesis
-            if any(_BRIDGE_NAME_RE.match(n) for n in b.names):
+            bridge_named = any(_BRIDGE_NAME_RE.match(n) for n in b.names)
+            # (a) bridge-named hypothesis — a *name* alone is weak evidence (a real
+            # algorithm may legitimately take an `oracle`), so this never on its own
+            # raises the verdict above review-level; the strong signals are (b)/(c).
+            if bridge_named:
                 findings.append(Finding(
-                    rule="V5-bridge-named", severity=sev_hi, category="assumed-goal",
+                    rule="V5-bridge-named", severity=sev_md, category="assumed-goal",
                     title=f"`{d.kind} {d.name}` takes a crux-named hypothesis `{b.name}`",
                     detail=(f"Hypothesis `{b.name} : {bt[:90]}` is a substantive proposition whose name "
                             "advertises it as the crux/bridge. Proving a result *given* its hard step is not proving it."),
-                    file=d.file, line=b.line, decl=d.name, evidence=f"({b.name} : {bt[:90]})", confidence=0.55,
+                    file=d.file, line=b.line, decl=d.name, evidence=f"({b.name} : {bt[:90]})", confidence=0.4,
                     suggestion="Check this assumption is a cited known result, not the very thing the theorem should establish.",
                 ))
 
-            # (b) assumed hard direction: hypothesis A → B with B covering the conclusion
+            # (b) assumed hard direction: hypothesis A → B with B covering the
+            #     conclusion (or B *exactly* the conclusion, even for short goals).
             cod = _codomain(bt)
             if cod:
                 cod_tokens = salient_tokens(cod)
-                if concl_tokens and len(cod_tokens & concl_tokens) >= min_common \
-                        and _coverage(cod_tokens, concl_tokens) >= min_coverage:
+                exact = _norm(cod) in concl_norms
+                if exact or (concl_tokens and len(cod_tokens & concl_tokens) >= min_common
+                             and _coverage(cod_tokens, concl_tokens) >= min_coverage):
+                    # Taking a cited lemma `A → goal` as a hypothesis is a common,
+                    # honest modularity idiom; only escalate to HIGH when the binder
+                    # is *also* crux-named (corroboration). Otherwise it is a review
+                    # tripwire (MEDIUM), not a verdict-flipping signal.
+                    ad_sev = sev_hi if bridge_named else sev_md
                     findings.append(Finding(
-                        rule="V5-assumed-direction", severity=sev_hi, category="assumed-goal",
+                        rule="V5-assumed-direction", severity=ad_sev, category="assumed-goal",
                         title=f"`{d.kind} {d.name}` assumes the hard implication as hypothesis `{b.name}`",
-                        detail=(f"Hypothesis `{b.name}` is `… → {cod[:70]}`, whose codomain covers the conclusion; "
-                                "the proof can finish by applying it. The difficult direction is assumed, not proved."),
-                        file=d.file, line=b.line, decl=d.name, evidence=f"({b.name} : {bt[:90]})", confidence=0.55,
+                        detail=(f"Hypothesis `{b.name}` is `… → {cod[:70]}`, whose codomain "
+                                + ("is exactly the conclusion" if exact else "covers the conclusion")
+                                + "; the proof can finish by applying it. The difficult direction is assumed, not proved."),
+                        file=d.file, line=b.line, decl=d.name, evidence=f"({b.name} : {bt[:90]})", confidence=0.6,
                         suggestion="Verify the antecedent of this hypothesis is genuinely easier than the conclusion, and that the hypothesis itself is justified.",
                     ))
                     continue  # already the strongest signal for this binder
 
-            # (c) assumed thesis: hypothesis tokens cover the conclusion's
-            if concl_tokens and len(btoks & concl_tokens) >= min_common \
-                    and _coverage(btoks, concl_tokens) >= min_coverage:
+            # (c) assumed thesis: hypothesis tokens cover the conclusion's, OR the
+            #     hypothesis type is *exactly* the conclusion (modulo def-unfolding).
+            exact_thesis = _norm(bt) in concl_norms
+            if exact_thesis or (concl_tokens and len(btoks & concl_tokens) >= min_common
+                                and _coverage(btoks, concl_tokens) >= min_coverage):
                 findings.append(Finding(
                     rule="V5-assumed-thesis", severity=sev_hi, category="assumed-goal",
                     title=f"`{d.kind} {d.name}` has a conclusion-shaped hypothesis `{b.name}`",

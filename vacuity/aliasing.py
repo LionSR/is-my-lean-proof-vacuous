@@ -16,6 +16,7 @@ import re
 
 from .findings import Finding, Severity
 from .leanlex import Decl
+from .resolve import resolve_core
 
 # RHS cores that make a definition contentless.
 _TRIVIAL_TRUE = {"True", "true", "⊤", "trivial", "Unit", "PUnit", "PUnit.unit", "()"}
@@ -58,8 +59,62 @@ def _is_headline_ident(name: str, claim_idents: set[str], complexity_context: bo
     return any(k in low for k in ("polytime", "polynomialtime", "innp", "complexity"))
 
 
+_GOAL_REL = ("=", "↔", "⊆", "⊂", "≃", "≅")
+
+
+def _states_goal(axiom_type: str, axiom_name: str, claim_idents: set[str]) -> bool:
+    """Symmetric, claim-driven: does the axiom relate two claim identifiers (any order)?"""
+    if re.search(r"(?i)\bp[_ ]?(eq|equals|=|ne)[_ ]?np\b", axiom_name or ""):
+        return True
+    if not any(rel in axiom_type for rel in _GOAL_REL):
+        return False
+    toks = set(re.findall(r"[A-Za-z_][\w.'!]*", axiom_type))
+    hit = {c for c in claim_idents if c in toks and len(c) > 1}
+    # the canonical P=NP shape, or any two distinct claim identifiers related
+    has_pnp = ("NP" in toks) and bool(re.search(r"\bP\b", axiom_type))
+    return has_pnp or len(hit) >= 2
+
+
+def _indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies) -> list[Finding]:
+    """Two headline-ident defs that reduce to the same normal form are an alias.
+
+    Catches the indirection that defeats bare-``def NP := P`` matching, e.g.
+    ``def P := ClassUpTo polyCode`` / ``def NP := ClassUpTo npCode`` with
+    ``def npCode := polyCode`` — both normalise to ``ClassUpTo polyCode``.
+    """
+    norms = {}
+    for d in decls:
+        if d.kind not in ("def", "abbrev") or not d.name or not d.has_value:
+            continue
+        if not _is_headline_ident(d.name, claim_idents, complexity_context):
+            continue
+        core = _value_core(d.value_text)
+        if _IDENT_RE.match(core):
+            continue  # bare-ident aliases are handled by V4-alias
+        norms[d.name] = (d, resolve_core(core, def_bodies))
+    out, names, seen = [], list(norms), set()
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            d1, n1 = norms[names[i]]
+            d2, n2 = norms[names[j]]
+            if n1 and n1 == n2 and (names[i], names[j]) not in seen:
+                seen.add((names[i], names[j]))
+                out.append(Finding(
+                    rule="V4-alias-indirect", severity=Severity.CRITICAL, category="aliasing",
+                    title=f"`{d1.name}` and `{d2.name}` are definitionally identical",
+                    detail=(f"`{d1.name}` and `{d2.name}` both reduce to `{n1[:80]}` after unfolding "
+                            "local definitions; the two classes are the same object, so any claim "
+                            "relating them holds by `rfl`."),
+                    file=d2.file, line=d2.line, decl=d2.name,
+                    evidence=f"{d1.name} ≡ {d2.name} ≡ {n1[:60]}",
+                    suggestion="Distinct classes must have genuinely different definitions; an indirect alias is a definitional collapse.",
+                ))
+    return out
+
+
 def analyze_declarations(
-    decls: list[Decl], claim_idents: set[str], *, complexity_context: bool = False
+    decls: list[Decl], claim_idents: set[str], *, complexity_context: bool = False,
+    def_bodies: dict | None = None,
 ) -> list[Finding]:
     findings: list[Finding] = []
     def_targets: dict[str, Decl] = {}
@@ -68,6 +123,8 @@ def analyze_declarations(
         if d.kind in ("def", "abbrev") and d.name:
             def_targets[d.name] = def_targets.get(d.name, d)
 
+    findings.extend(_indirect_alias_findings(decls, claim_idents, complexity_context, def_bodies or {}))
+
     for d in decls:
         loc = f"{d.file}:{d.line}"
         headline = _is_headline_ident(d.name, claim_idents, complexity_context) if d.name else False
@@ -75,9 +132,9 @@ def analyze_declarations(
         # --- custom axioms / constants -------------------------------------
         if d.kind in ("axiom", "constant"):
             tt = d.type_text.strip()
-            # Does the axiom *state the goal*? (equality/⊆ of two claim idents, or a name like p_eq_np)
-            states_goal = bool(re.search(r"\b(P)\b.*=.*\b(NP)\b", tt)) or \
-                re.search(r"(?i)p[_ ]?(eq|equals|=)[_ ]?np", d.name or "")
+            # Does the axiom *state the goal*? Symmetric & claim-driven, so `NP = P`
+            # grades the same as `P = NP`.
+            states_goal = _states_goal(tt, d.name, claim_idents)
             sev = Severity.CRITICAL if (states_goal or headline) else Severity.HIGH
             findings.append(Finding(
                 rule="V2-axiom", severity=sev, category="unsoundness",

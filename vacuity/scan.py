@@ -12,6 +12,7 @@ from .bridges import analyze_bridges
 from .findings import Finding, Severity, Verdict, aggregate
 from .headline import claim_identifiers, complexity_context, find_headline_decls, qualified_name
 from .leanlex import Decl, mask_noncode, parse_decls, read_lean_files
+from .resolve import collect_def_bodies, collect_notation
 from .tokens import scan_tokens
 from .triviality import _conclusion_after_arrows, analyze_triviality
 
@@ -68,6 +69,55 @@ def _matches(rel: str, patterns: list[str]) -> bool:
     return False
 
 
+_PROJ_RE = re.compile(r"\b([A-Za-z_][\w']*)\.([A-Za-z_][\w']*)")
+
+
+def class_laundering_findings(headline_decls, all_decls, file_texts) -> list[Finding]:
+    """Catch a crux laundered into a typeclass and pulled in via an instance binder.
+
+    ``theorem foo [inst : Oracle] : Hard := inst.certificate`` assumes ``Hard`` as a
+    field of ``Oracle`` and projects it back out. If no instance of that class is ever
+    constructed in the repo, the result rests on an unconstructed assumption — as
+    hollow as an ``axiom``, but invisible to the token/axiom layers.
+    """
+    classlike = {d.name.split(".")[-1] for d in all_decls if d.kind in ("class", "structure")}
+    constructed = set()
+    for d in all_decls:
+        if d.kind == "instance":
+            # `instance : C` / `instance foo : C` — record the class it builds
+            for tok in re.findall(r"[A-Za-z_][\w'.]*", d.type_text):
+                constructed.add(tok.split(".")[-1])
+        # explicit `inferInstance`/`⟨...⟩` constructions are hard to track; we stay
+        # conservative and only fire when NO instance decl mentions the class.
+    out: list[Finding] = []
+    for d in headline_decls:
+        proj_binders = [b for b in d.binders if b.delimiter in ("[", "⦃")]
+        for b in proj_binders:
+            cls = next((tok.split(".")[-1] for tok in re.findall(r"[A-Za-z_][\w'.]*", b.type_text)
+                        if tok.split(".")[-1] in classlike), None)
+            if not cls or cls in constructed:
+                continue
+            # does the proof project a field out of this instance binder?
+            inst_names = set(b.names) or {cls}
+            body = d.value_text
+            projects = any(re.search(rf"\b{re.escape(n)}\.", body) for n in inst_names) \
+                or any(f"{cls}." in body for _ in [0])
+            if projects or not d.value_text.strip():
+                out.append(Finding(
+                    rule="V2-class-laundering", severity=Severity.HIGH, category="unsoundness",
+                    title=f"`{d.name}` rests on an unconstructed typeclass `{cls}`",
+                    detail=(f"The headline takes an instance binder of `{cls}` (a locally-declared "
+                            f"class/structure) and its proof projects a field out of it, yet no `instance` "
+                            f"of `{cls}` is constructed in the repository. The crux is assumed as a class "
+                            "field — an axiom in disguise."),
+                    file=d.file, line=d.line, decl=d.name, evidence=f"[... : {cls}] ... := {d.value_text[:60]}",
+                    confidence=0.65,
+                    suggestion=f"Check whether any `instance : {cls}` is ever built; if not, the result is conditional on an unprovided assumption.",
+                ))
+                break
+    return out
+
+
 def scan_repo(
     root: Path,
     *,
@@ -111,11 +161,18 @@ def scan_repo(
     headline_decls = find_headline_decls(all_decls, names=theorem_names)
     claim_idents = claim_identifiers(headline_decls)
     cplx = complexity_context(headline_decls)
+    headline_names = {d.name for d in headline_decls if d.name}
+    def_bodies = collect_def_bodies(all_decls)
+    notation = collect_notation(file_texts)
 
-    findings.extend(analyze_declarations(all_decls, claim_idents, complexity_context=cplx))
-    findings.extend(analyze_triviality(all_decls, claim_idents))
-    findings.extend(analyze_bridges(all_decls, claim_idents, complexity_context=cplx))
+    findings.extend(analyze_declarations(all_decls, claim_idents, complexity_context=cplx,
+                                         def_bodies=def_bodies))
+    findings.extend(analyze_triviality(all_decls, claim_idents, headline_names=headline_names,
+                                       def_bodies=def_bodies, notation=notation))
+    findings.extend(analyze_bridges(all_decls, claim_idents, complexity_context=cplx,
+                                    headline_names=headline_names, def_bodies=def_bodies))
     findings.extend(autoimplicit_findings(headline_decls, all_decls, file_texts))
+    findings.extend(class_laundering_findings(headline_decls, all_decls, file_texts))
 
     notes: list[str] = []
     if axiom_audit is not None:

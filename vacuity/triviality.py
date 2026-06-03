@@ -23,6 +23,7 @@ import re
 
 from .findings import Finding, Severity
 from .leanlex import Decl, find_top_level_char, find_top_level_token
+from .resolve import normalize_through_notation
 
 _THEOREMISH = {"theorem", "lemma", "example"}
 
@@ -99,6 +100,14 @@ def _is_unsatisfiable_prop(t: str) -> tuple[bool, str]:
     ml = _LT_SELF_RE.match(s)
     if ml and ml.group(1).strip() == ml.group(2).strip() and ml.group(1).strip():
         return True, f"`{s}` is `x < x`"
+    # a concrete list literal's `.length` equated to the wrong numeral
+    lm = re.search(r"\[([^\[\]]*)\]\s*(?::[^).]*)?\)?\.length\s*=\s*\(?\s*(-?\d+)", s) \
+        or re.search(r"List\.length\s*\[([^\[\]]*)\]\s*=\s*\(?\s*(-?\d+)", s)
+    if lm:
+        items = lm.group(1).strip()
+        n = 0 if not items else items.count(",") + 1
+        if n != int(lm.group(2)):
+            return True, f"a list literal of length {n} cannot equal {lm.group(2)}"
     return False, ""
 
 
@@ -134,57 +143,131 @@ def _proof_is_exact_hyp(decl: Decl) -> str | None:
     return cand if cand in hyp_names else None
 
 
+_TAUTOLOGY_ALWAYS = "always"   # true regardless of types
+_TAUTOLOGY_NATISH = "natish"   # true only for ℕ-like types (weaker signal)
+
+
+def _statically_true_shape(s: str) -> tuple[str, str] | None:
+    """Recognise conclusions that are provably True without using the hypotheses.
+
+    Returns ``(kind, reason)`` where kind is 'always' (type-independent) or
+    'natish' (true only over ℕ-like types — a weaker, type-dependent signal).
+    """
+    s = s.strip().strip("()").strip()
+    if not s:
+        return None
+    # reflexive iff / order / subset:  A op A
+    m = re.match(r"^(.+?)\s*(↔|≤|⊆|≥|⊇)\s*(.+)$", s)
+    if m and m.group(1).strip() and m.group(1).strip() == m.group(3).strip():
+        return (_TAUTOLOGY_ALWAYS, f"`x {m.group(2)} x` is reflexively true")
+    # membership in the universal set
+    if re.search(r"∈\s*(Set\.univ|Finset\.univ|⊤)\s*$", s):
+        return (_TAUTOLOGY_ALWAYS, "membership in the universal set is trivially true")
+    # disjunction containing True, or a reflexive `t = t` disjunct (always true)
+    if re.search(r"(^|[^A-Za-z0-9_])True\s*∨", s) or re.search(r"∨\s*True([^A-Za-z0-9_]|$)", s):
+        return (_TAUTOLOGY_ALWAYS, "a disjunction containing `True` is trivially true")
+    if "∨" in s:
+        for part in s.split("∨"):
+            em = re.match(r"^\(*\s*(.+?)\s*=\s*(.+?)\s*\)*$", part.strip())
+            if em and em.group(1).strip() and em.group(1).strip() == em.group(2).strip():
+                return (_TAUTOLOGY_ALWAYS, f"a disjunct `{em.group(1).strip()} = {em.group(1).strip()}` is reflexively true")
+    # trivially-inhabited Nonempty/Inhabited
+    if re.match(r"^(Nonempty|Inhabited)\s+(Unit|PUnit|True|ℕ|Nat|Bool|Prop)\b", s):
+        return (_TAUTOLOGY_ALWAYS, "the type is manifestly inhabited")
+    # 0 ≤ e  /  e ≥ 0  (true for every ℕ; type-dependent)
+    if re.match(r"^0\s*≤\s*\S", s) or re.match(r"^\S.*≥\s*0$", s) or re.match(r"^0\s*<=\s*\S", s):
+        return (_TAUTOLOGY_NATISH, "`0 ≤ _` holds for every natural number")
+    return None
+
+
 def analyze_triviality(
     decls: list[Decl],
     claim_idents: set[str],
     *,
+    headline_names: set[str] | None = None,
+    def_bodies: dict | None = None,
+    notation: dict | None = None,
     min_coverage: float = 0.6,
     min_common: int = 3,
 ) -> list[Finding]:
+    headline_names = headline_names if headline_names is not None else claim_idents
+    def_bodies = def_bodies or {}
+    notation = notation or {}
     findings: list[Finding] = []
     for d in decls:
         if d.kind not in _THEOREMISH:
             continue
-        headline = bool(claim_idents & salient_tokens(d.type_text))
-        # Headline trivialities are damning (CRITICAL); a lone trivial helper lemma
-        # elsewhere is a smell worth surfacing but should not, by itself, condemn a
-        # large genuine repository — hence MEDIUM off the headline.
+        # "headline" means THIS declaration is an advertised result — not merely that
+        # it shares a token with the claim (the earlier bug that escalated harmless
+        # helper lemmas). A lone trivial helper elsewhere is a MEDIUM smell, not a
+        # repository-condemning CRITICAL.
+        headline = bool(d.name) and d.name in headline_names
         loc_sev_crit = Severity.CRITICAL if headline else Severity.MEDIUM
         concl = _conclusion_after_arrows(d.type_text)
         concl_core = concl.strip().strip("()").strip()
+        # Resolve the conclusion through `notation` and single-step `def` unfolding,
+        # so a trivial statement hidden behind `notation "⟪RH⟫" => True` or a def is
+        # still seen (evade-macro-generated).
+        concl_norm = normalize_through_notation(concl_core, notation).strip().strip("()").strip()
+        _head = concl_norm.split()[0] if concl_norm.split() else ""
+        if concl_norm in def_bodies:
+            concl_norm = def_bodies[concl_norm].strip().strip("()").strip()
+        elif _head in def_bodies:  # conclusion is `SomeDef args` — unfold the head def
+            concl_norm = def_bodies[_head].strip().strip("()").strip()
 
-        # 1. trivial conclusion
-        if concl_core in _TRIVIAL_PROPS:
+        # 1. trivial conclusion (literal True, or True reached via notation/def)
+        if concl_core in _TRIVIAL_PROPS or concl_norm in _TRIVIAL_PROPS:
+            via = "" if concl_core in _TRIVIAL_PROPS else " (after unfolding notation/definitions)"
             findings.append(Finding(
                 rule="V3-trivial-concl", severity=loc_sev_crit, category="triviality",
-                title=f"`{d.kind} {d.name}` concludes `{concl_core}`",
-                detail=f"The goal of `{d.name}` is `{concl_core}` — logically trivial regardless of the hypotheses.",
+                title=f"`{d.kind} {d.name}` concludes `True`{via}",
+                detail=f"The goal of `{d.name}` reduces to `True`{via} — logically trivial regardless of the hypotheses.",
                 file=d.file, line=d.line, decl=d.name, evidence=d.type_text[:160],
                 suggestion="A claim of substance cannot reduce to `True`.",
             ))
         else:
-            # x = x  (syntactic) -> rfl-trivial
+            shape = _statically_true_shape(concl_core) or _statically_true_shape(concl_norm)
             eq = re.match(r"^(.+?)=(.+)$", concl_core)
-            if eq and "↔" not in concl_core and find_top_level_token(concl_core, "→") is None:
-                lhs, rhs = eq.group(1).strip(), eq.group(2).strip()
-                if lhs and lhs == rhs:
-                    findings.append(Finding(
-                        rule="V3-refl-concl", severity=loc_sev_crit, category="triviality",
-                        title=f"`{d.kind} {d.name}` concludes a reflexive equality",
-                        detail=f"The goal `{lhs} = {rhs}` has identical sides — provable by `rfl`, says nothing.",
-                        file=d.file, line=d.line, decl=d.name, evidence=concl_core[:160],
-                    ))
+            if eq and "↔" not in concl_core and find_top_level_token(concl_core, "→") is None \
+                    and eq.group(1).strip() and eq.group(1).strip() == eq.group(2).strip():
+                findings.append(Finding(
+                    rule="V3-refl-concl", severity=loc_sev_crit, category="triviality",
+                    title=f"`{d.kind} {d.name}` concludes a reflexive equality",
+                    detail=f"The goal `{eq.group(1).strip()} = {eq.group(2).strip()}` has identical sides — provable by `rfl`, says nothing.",
+                    file=d.file, line=d.line, decl=d.name, evidence=concl_core[:160],
+                ))
+            elif shape is not None:
+                kind, reason = shape
+                # type-independent tautologies are as damning as `True`; ℕ-only ones
+                # are a weaker (type-dependent) signal, capped below CRITICAL.
+                sev = loc_sev_crit if kind == _TAUTOLOGY_ALWAYS else \
+                    (Severity.HIGH if headline else Severity.MEDIUM)
+                findings.append(Finding(
+                    rule="V3-tautology-concl", severity=sev, category="triviality",
+                    title=f"`{d.kind} {d.name}` concludes a statically-true proposition",
+                    detail=f"The goal `{concl_core[:80]}` is provably true without using any hypothesis: {reason}.",
+                    file=d.file, line=d.line, decl=d.name, evidence=concl_core[:160], confidence=0.7,
+                    suggestion="A meaningful theorem's conclusion should not be a tautology that ignores its premises.",
+                ))
 
-        # 2. proof is exactly a hypothesis
+        # 2. proof is exactly a hypothesis AND that hypothesis is (a paraphrase of)
+        #    the conclusion. We require the conclusion's salient tokens to be covered
+        #    by the hypothesis type — otherwise `:= h` is a sound definitional
+        #    re-export (e.g. `(h : ∃k, n=2*k) : IsEven n := h`), not circularity.
         exact_hyp = _proof_is_exact_hyp(d)
         if exact_hyp is not None:
-            findings.append(Finding(
-                rule="V5-exact-hyp", severity=loc_sev_crit, category="assumed-goal",
-                title=f"`{d.kind} {d.name}` is proved by returning hypothesis `{exact_hyp}`",
-                detail=f"The proof is `exact {exact_hyp}`, so the theorem is `({exact_hyp} : C) → C` — it assumes its conclusion.",
-                file=d.file, line=d.line, decl=d.name, evidence=f":= {d.value_text[:80]}",
-                suggestion="Check whether the hypothesis is (a paraphrase of) the headline claim itself.",
-            ))
+            hyp_binder = next((b for b in d.binders if exact_hyp in b.names), None)
+            concl_toks = salient_tokens(concl)
+            hyp_toks = salient_tokens(hyp_binder.type_text) if hyp_binder else set()
+            same_statement = bool(concl_toks) and concl_toks <= hyp_toks
+            if same_statement:
+                findings.append(Finding(
+                    rule="V5-exact-hyp", severity=loc_sev_crit, category="assumed-goal",
+                    title=f"`{d.kind} {d.name}` is proved by returning hypothesis `{exact_hyp}`",
+                    detail=f"The proof is `exact {exact_hyp}` and `{exact_hyp}`'s type matches the conclusion, so the theorem is `({exact_hyp} : C) → C` — it assumes its conclusion.",
+                    file=d.file, line=d.line, decl=d.name, evidence=f":= {d.value_text[:80]}",
+                    suggestion="Check whether the hypothesis is (a paraphrase of) the headline claim itself.",
+                ))
 
         # 3. unsatisfiable hypothesis -> vacuous implication
         #    (conclusion-shaped / bridge / extra-hypothesis detection lives in

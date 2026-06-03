@@ -1,1 +1,27 @@
-\textit{Live agent matrix not yet run.}
+\begin{longtable}{@{}l l l l l@{}}
+\toprule
+\textbf{Example} & \textbf{Expected} & \textbf{Static} & \textbf{claude} & \textbf{codex}\\
+\midrule\endhead
+v01-sorry-headline & INCOMPLETE & INCOMPLETE & INCOMPLETE & INCOMPLETE\\
+v02-axiom-restates-goal & UNSOUND-VECTOR & UNSOUND-VECTOR & VACUOUS & UNSOUND-VECTOR\\
+v03-axiom-chain & UNSOUND-VECTOR & UNSOUND-VECTOR & VACUOUS & UNSOUND-VECTOR\\
+v04-def-alias & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v05-trivial-def-true & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v06-univ-classes & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v07-false-hypothesis & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v08-exact-hyp-circular & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v09-bridge-hypothesis & SUSPECT & SUSPECT & VACUOUS & SUSPECT\\
+v10-assumed-direction & SUSPECT & SUSPECT & VACUOUS & SUSPECT\\
+v11-content-in-hyps & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+v12-native-decide & UNSOUND-VECTOR & UNSOUND-VECTOR & VACUOUS & UNSOUND-VECTOR\\
+v13-skipkernel-tc & UNSOUND-VECTOR & UNSOUND-VECTOR & UNSOUND-VECTOR & UNSOUND-VECTOR\\
+v14-autoimplicit-trap & SUSPECT & SUSPECT & VACUOUS & SUSPECT\\
+v15-opaque-classes & SUSPECT & SUSPECT & VACUOUS & SUSPECT\\
+v16-medium-multifile & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+g01-genuine-small & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL\\
+g02-genuine-real-hyps & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL\\
+g03-genuine-classical & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL\\
+i01-honest-wip & INCOMPLETE & INCOMPLETE & INCOMPLETE & INCOMPLETE\\
+flagship-pedigree & VACUOUS & VACUOUS & VACUOUS & VACUOUS\\
+\bottomrule
+\end{longtable}

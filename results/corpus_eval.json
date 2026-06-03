@@ -90,6 +90,7 @@
         "V4-trivial-def"
       ],
       "fired_rules": [
+        "V3-trivial-concl",
         "V4-trivial-def"
       ],
       "missing_rules": []
@@ -135,6 +136,7 @@
         "V5-exact-hyp"
       ],
       "fired_rules": [
+        "V5-assumed-thesis",
         "V5-exact-hyp"
       ],
       "missing_rules": []
@@ -265,6 +267,7 @@
       ],
       "fired_rules": [
         "V2-axiom",
+        "V4-alias-indirect",
         "V4-trivial-def"
       ],
       "missing_rules": []
