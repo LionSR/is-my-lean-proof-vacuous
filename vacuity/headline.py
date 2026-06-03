@@ -41,6 +41,22 @@ _GENERIC = frozenset({
 })
 
 
+def bare_name(decl: str) -> str | None:
+    """Extract a theorem NAME from a label that may be a full signature.
+
+    e.g. ``"theorem p_eq_np : P = NP := rfl"`` -> ``"p_eq_np"``; a bare/dotted name
+    passes through. Used by the corpus-eval and live-matrix drivers to sanitise the
+    ``headline_decl`` field (agents sometimes return a whole statement there).
+    """
+    if not decl:
+        return None
+    m = re.search(r"\b(?:theorem|lemma|def|example)\s+([^\s:({\[]+)", decl)
+    if m:
+        return m.group(1)
+    tok = re.match(r"\s*([A-Za-z_][\w.'!]*)", decl)
+    return tok.group(1) if tok else None
+
+
 def is_headline(decl: Decl) -> bool:
     if decl.kind not in _THEOREMISH or not decl.name:
         return False

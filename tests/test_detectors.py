@@ -225,6 +225,27 @@ def test_autoimplicit_undefined_headline(tmp_path: Path):
     assert v.label == "SUSPECT"
 
 
+def test_tex_statement_extraction():
+    from vacuity.texsource import extract_tex_statements
+    tex = (r"\newtheorem{mainthm}{Main}" "\n"
+           r"\begin{theorem}[Cook]\label{t:c} SAT is NP-complete. \end{theorem}" "\n"
+           r"\begin{mainthm} If M3P in P then P=NP. \end{mainthm}")
+    s = extract_tex_statements(tex)
+    envs = {x["env"] for x in s}
+    assert "theorem" in envs and "mainthm" in envs
+    assert any("NP-complete" in x["statement"] for x in s)
+
+
+def test_palette_single_source():
+    # severity + confidence colours/glyphs come from one place
+    from vacuity import palette
+    from vacuity.findings import Severity
+    assert palette.glyph(Severity.CRITICAL) and palette.sev_tex("CRITICAL")
+    assert palette.confidence_band(0.9) == "high" and palette.confidence_band(0.6) == "medium"
+    assert palette.confidence_band(0.1) == "low" and palette.confidence_band(None) == "medium"
+    assert r"\definecolor" in palette.latex_color_defs()
+
+
 def test_extra_hypothesis_vs_source():
     from vacuity.srcfaith import analyze_source_faithfulness
     # hypothesis `Summable M` is NOT in the source docstring and shares the conclusion's

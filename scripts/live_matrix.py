@@ -23,20 +23,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from vacuity.headline import bare_name  # noqa: E402
 from vacuity.scan import scan_repo  # noqa: E402
 
 LABELS = ("VACUOUS", "UNSOUND-VECTOR", "SUSPECT", "INCOMPLETE", "NO-VACUITY-SIGNAL")
 
 
-def bare_name(decl: str) -> str | None:
-    """Extract a theorem NAME from a label that may be a full signature."""
-    if not decl:
-        return None
-    m = re.search(r"\b(?:theorem|lemma|def|example)\s+([^\s:({\[]+)", decl)
-    if m:
-        return m.group(1)
-    tok = re.match(r"\s*([A-Za-z_][\w.'!]*)", decl)
-    return tok.group(1) if tok else None
 
 PROMPT_TMPL = """You are auditing a Lean 4 repository for VACUOUS proofs (formalizations that compile \
 but do not establish what they claim). The audit tool lives in the current directory \

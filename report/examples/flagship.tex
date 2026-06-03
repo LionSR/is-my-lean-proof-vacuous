@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The claimed theorem is logically trivial or assumes its own conclusion.\vspace{3
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{MembershipProject.Core.p\_equals\_np}
+\item \textbf{Headline theorem(s):} \code{Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}p\_\allowbreak{}equals\_\allowbreak{}np}
 \item \textbf{Scanned:} 48 file(s), 462 declaration(s)
 \item \textbf{Findings:} LOW=9, MEDIUM=26, HIGH=28, CRITICAL=3
 \end{itemize}
@@ -43,260 +52,256 @@ This artifact is judged \textbf{VACUOUS}: a headline declaration is logically tr
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit ran. Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{critRed}\textbf{CRIT}} & \code{AX-custom} & \code{} & `MembershipProject.Core.p\_equals\_np` depends on custom axiom(s): MembershipProject.Core.cook\_np\_completeness, MembershipProject.Core.gls\_optimisation, MembershipProject.Core.karp\_stsp\_np\_complete, MembershipProject.Core.maurras\_separation, MembershipProject.Core.membership\_An\_of\_Pn, MembershipProject.Core.tardos\_strongly\_polynomial\\
-{\color{critRed}\textbf{CRIT}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:99} & `P\_equals\_NP` is defined as everything (`True`/`univ`)\\
-{\color{critRed}\textbf{CRIT}} & \code{V3-trivial-concl} & \code{Core/N\_PEqualsNP.lean:317} & `theorem p\_equals\_np` concludes `True` (after unfolding notation/definitions)\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_EdgeInHC.lean:17} & custom `axiom partialPedigree` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_EdgeInHC.lean:21} & custom `axiom partialPedigree\_hasEdge` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_MembershipCharacterisation.lean:55} & custom `axiom necessity\_of\_mcf` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:173} & custom `axiom tardos\_strongly\_polynomial` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:184} & custom `axiom maurras\_separation` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:196} & custom `axiom gls\_optimisation` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:206} & custom `axiom cook\_np\_completeness` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:215} & custom `axiom karp\_stsp\_np\_complete` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_PEqualsNP.lean:273} & custom `axiom membership\_An\_of\_Pn` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_SelectionPedigreeExt.lean:28} & custom `axiom partialPedigree\_hpair\_list` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_SelectionPedigreeExt.lean:36} & custom `axiom extend\_last\_get` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_SupportConcepts.lean:234} & custom `axiom inst\_feasible` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Core/N\_SupportConcepts.lean:248} & custom `axiom wit\_partition` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:65} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:71} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:99} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:120} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:138} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:151} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:166} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:196} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:209} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Theory/Complexity.lean:218} & custom `axiom m3p\_optimality\_conjecture` introduces an unproved assumption\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:246} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:249} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:252} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{Theory/Complexity.lean:261} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-axiom} & \code{Theory/Complexity.lean:270} & custom `axiom lower\_bound\_conjecture` introduces an unproved assumption\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:74} & `FullDimensional` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:77} & `RationalityGuaranteed` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:80} & `HasInteriorPoint` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:102} & `SAT\_in\_P` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/N\_PEqualsNP.lean:137} & `An` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-trivial-concl} & \code{Core/N\_PEqualsNP.lean:161} & `lemma pedigree\_polytope\_combinatorial` concludes `True`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-trivial-concl} & \code{Core/N\_PEqualsNP.lean:227} & `lemma convAn\_full\_dimensional` concludes `True` (after unfolding notation/definitions)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-trivial-concl} & \code{Core/N\_PEqualsNP.lean:245} & `lemma convAn\_rationality\_guaranteed` concludes `True` (after unfolding notation/definitions)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-trivial-concl} & \code{Core/N\_PEqualsNP.lean:262} & `lemma convAn\_has\_interior\_point` concludes `True` (after unfolding notation/definitions)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_SlackComputation.lean:95} & `lemma computeSlack\_nonneg\_fuel` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_SlackComputation.lean:130} & `theorem computeSlack\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_SupportConcepts.lean:82} & `lemma f\_instant\_nn` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_SupportConcepts.lean:95} & `lemma f\_s\_instant\_nn` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:96} & `lemma Ys\_direct\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:100} & `lemma Ys\_rigid\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:118} & `lemma Ys\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:122} & `lemma Ys\_top\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:136} & `lemma Ys\_full\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_YisinMI.lean:142} & `lemma Ys\_norm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Core/N\_complexity.lean:146} & `theorem step1a\_strongly\_polynomial` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{Core/PedigreeBijection.lean:17} & `opaque isValidEdgeSequence` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{Core/PedigreeBijection.lean:18} & `opaque generators` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{Core/PedigreeBijection.lean:19} & `opaque Delta` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{Core/SwappableImpliesNonAdjacent.lean:120} & `sampleIsWelded` is defined as nothing (`False`/`$\emptyset$`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Exercises in Lean/BitLengthTeorems.lean:43} & `theorem ratBitLengthUpper\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{Exercises in Lean/BitLengthTeorems.lean:100} & `theorem ratBitLengthUpper\_nonneg` concludes a statically-true proposition\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2a.lean:54} & `theorem adj\_case2a` assumes the hard implication as hypothesis `huniq1`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2a.lean:57} & `theorem adj\_case2a` assumes the hard implication as hypothesis `huniq2`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2b.lean:25} & `theorem adj\_case2b` assumes the hard implication as hypothesis `huniq1`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2b.lean:28} & `theorem adj\_case2b` assumes the hard implication as hypothesis `huniq2`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2c.lean:36} & `theorem adj\_case2c` assumes the hard implication as hypothesis `huniq1`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjCase2c.lean:39} & `theorem adj\_case2c` assumes the hard implication as hypothesis `huniq2`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjacency.lean:33} & `theorem adjacency\_theorem\_edges` assumes the hard implication as hypothesis `huniq1`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{Core/N\_RigidAdjacency.lean:36} & `theorem adjacency\_theorem\_edges` assumes the hard implication as hypothesis `huniq2`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{Core/N\_SupportConcepts.lean:123} & `instantFlow\_outflow`: hypothesis `he` may be extra w.r.t. the source\\
+{\color{critRed}\textbf{CRIT}} & \code{AX-\allowbreak{}custom} & \code{} & `Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}p\_\allowbreak{}equals\_\allowbreak{}np` depends on custom axiom(s):\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}cook\_\allowbreak{}np\_\allowbreak{}completeness,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}gls\_\allowbreak{}optimisation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}maurras\_\allowbreak{}separation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial\\
+{\color{critRed}\textbf{CRIT}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}99} & `P\_\allowbreak{}equals\_\allowbreak{}NP` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{critRed}\textbf{CRIT}} & \code{V3-\allowbreak{}trivial-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}317} & `theorem p\_\allowbreak{}equals\_\allowbreak{}np` concludes `True` (after unfolding notation/\allowbreak{}definitions)\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Edge\allowbreak{}In\allowbreak{}HC.\allowbreak{}lean:\allowbreak{}17} & custom `axiom partial\allowbreak{}Pedigree` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Edge\allowbreak{}In\allowbreak{}HC.\allowbreak{}lean:\allowbreak{}21} & custom `axiom partial\allowbreak{}Pedigree\_\allowbreak{}has\allowbreak{}Edge` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Membership\allowbreak{}Characterisation.\allowbreak{}lean:\allowbreak{}55} & custom `axiom necessity\_\allowbreak{}of\_\allowbreak{}mcf` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}173} & custom `axiom tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}184} & custom `axiom maurras\_\allowbreak{}separation` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}196} & custom `axiom gls\_\allowbreak{}optimisation` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}206} & custom `axiom cook\_\allowbreak{}np\_\allowbreak{}completeness` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}215} & custom `axiom karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}273} & custom `axiom membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Selection\allowbreak{}Pedigree\allowbreak{}Ext.\allowbreak{}lean:\allowbreak{}28} & custom `axiom partial\allowbreak{}Pedigree\_\allowbreak{}hpair\_\allowbreak{}list` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Selection\allowbreak{}Pedigree\allowbreak{}Ext.\allowbreak{}lean:\allowbreak{}36} & custom `axiom extend\_\allowbreak{}last\_\allowbreak{}get` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}234} & custom `axiom inst\_\allowbreak{}feasible` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}248} & custom `axiom wit\_\allowbreak{}partition` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}65} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}99} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}120} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}138} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}151} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}166} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}196} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}209} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}218} & custom `axiom m3p\_\allowbreak{}optimality\_\allowbreak{}conjecture` introduces an unproved assumption\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}246} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}249} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}252} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}261} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V2-\allowbreak{}axiom} & \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}270} & custom `axiom lower\_\allowbreak{}bound\_\allowbreak{}conjecture` introduces an unproved assumption\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}74} & `Full\allowbreak{}Dimensional` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}77} & `Rationality\allowbreak{}Guaranteed` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}80} & `Has\allowbreak{}Interior\allowbreak{}Point` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}102} & `SAT\_\allowbreak{}in\_\allowbreak{}P` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}137} & `An` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}trivial-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}161} & `lemma pedigree\_\allowbreak{}polytope\_\allowbreak{}combinatorial` concludes `True`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}trivial-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}227} & `lemma conv\allowbreak{}An\_\allowbreak{}full\_\allowbreak{}dimensional` concludes `True` (after unfolding notation/\allowbreak{}definitions)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}trivial-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}245} & `lemma conv\allowbreak{}An\_\allowbreak{}rationality\_\allowbreak{}guaranteed` concludes `True` (after unfolding notation/\allowbreak{}definitions)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}trivial-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}262} & `lemma conv\allowbreak{}An\_\allowbreak{}has\_\allowbreak{}interior\_\allowbreak{}point` concludes `True` (after unfolding notation/\allowbreak{}definitions)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Slack\allowbreak{}Computation.\allowbreak{}lean:\allowbreak{}95} & `lemma compute\allowbreak{}Slack\_\allowbreak{}nonneg\_\allowbreak{}fuel` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Slack\allowbreak{}Computation.\allowbreak{}lean:\allowbreak{}130} & `theorem compute\allowbreak{}Slack\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}82} & `lemma f\_\allowbreak{}instant\_\allowbreak{}nn` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}95} & `lemma f\_\allowbreak{}s\_\allowbreak{}instant\_\allowbreak{}nn` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}96} & `lemma Ys\_\allowbreak{}direct\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}100} & `lemma Ys\_\allowbreak{}rigid\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}118} & `lemma Ys\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}122} & `lemma Ys\_\allowbreak{}top\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}136} & `lemma Ys\_\allowbreak{}full\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}Yisin\allowbreak{}MI.\allowbreak{}lean:\allowbreak{}142} & `lemma Ys\_\allowbreak{}norm\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Core/\allowbreak{}N\_\allowbreak{}complexity.\allowbreak{}lean:\allowbreak{}146} & `theorem step1a\_\allowbreak{}strongly\_\allowbreak{}polynomial` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{Core/\allowbreak{}Pedigree\allowbreak{}Bijection.\allowbreak{}lean:\allowbreak{}17} & `opaque is\allowbreak{}Valid\allowbreak{}Edge\allowbreak{}Sequence` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{Core/\allowbreak{}Pedigree\allowbreak{}Bijection.\allowbreak{}lean:\allowbreak{}18} & `opaque generators` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{Core/\allowbreak{}Pedigree\allowbreak{}Bijection.\allowbreak{}lean:\allowbreak{}19} & `opaque Delta` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{Core/\allowbreak{}Swappable\allowbreak{}Implies\allowbreak{}Non\allowbreak{}Adjacent.\allowbreak{}lean:\allowbreak{}120} & `sample\allowbreak{}Is\allowbreak{}Welded` is defined as nothing (`False`/\allowbreak{}`$\emptyset$`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Exercises in Lean/\allowbreak{}Bit\allowbreak{}Length\allowbreak{}Teorems.\allowbreak{}lean:\allowbreak{}43} & `theorem rat\allowbreak{}Bit\allowbreak{}Length\allowbreak{}Upper\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{Exercises in Lean/\allowbreak{}Bit\allowbreak{}Length\allowbreak{}Teorems.\allowbreak{}lean:\allowbreak{}100} & `theorem rat\allowbreak{}Bit\allowbreak{}Length\allowbreak{}Upper\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-\allowbreak{}assumed-\allowbreak{}direction} & \code{Core/\allowbreak{}N\_\allowbreak{}Rigid\allowbreak{}Adj\allowbreak{}Case2a.\allowbreak{}lean:\allowbreak{}54} & `theorem adj\_\allowbreak{}case2a` assumes the hard implication as hypothesis `huniq1`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-\allowbreak{}assumed-\allowbreak{}direction} & \code{Core/\allowbreak{}N\_\allowbreak{}Rigid\allowbreak{}Adj\allowbreak{}Case2a.\allowbreak{}lean:\allowbreak{}57} & `theorem adj\_\allowbreak{}case2a` assumes the hard implication as hypothesis `huniq2`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-\allowbreak{}assumed-\allowbreak{}direction} & \code{Core/\allowbreak{}N\_\allowbreak{}Rigid\allowbreak{}Adj\allowbreak{}Case2b.\allowbreak{}lean:\allowbreak{}25} & `theorem adj\_\allowbreak{}case2b` assumes the hard implication as hypothesis `huniq1`\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+6 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 31; omitted: 4x V1-sorry, 2x V2-axiom.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{critRed}\textbf{[CRITICAL] AX-custom}} \code{}\\
-`MembershipProject.Core.p\_equals\_np` depends on custom axiom(s): MembershipProject.Core.cook\_np\_completeness, MembershipProject.Core.gls\_optimisation, MembershipProject.Core.karp\_stsp\_np\_complete, MembershipProject.Core.maurras\_separation, MembershipProject.Core.membership\_An\_of\_Pn, MembershipProject.Core.tardos\_strongly\_polynomial\\
-{\small `MembershipProject.Core.p\_equals\_np` was accepted only because of project-declared axiom(s) ['MembershipProject.Core.cook\_np\_completeness', 'MembershipProject.Core.gls\_optimisation', 'MembershipProject.Core.karp\_stsp\_np\_complete', 'MembershipProject.Core.maurras\_separation', 'MembershipProject.Core.membership\_An\_of\_Pn', 'MembershipProject.Core.tardos\_strongly\_polynomial']. The result is *assumed*, not derived. If one of these axioms restates the claim, the theorem is circular.}
-\\{\small\textit{evidence:} \code{propext, Quot.sound, MembershipProject.Core.cook\_np\_completeness, MembershipProject.Core.gls\_optimisation, MembershipProject.Core.karp\_stsp\_np\_complete, MembershipProject.Core.maurras\_separation, MembershipProject.Core.membership\_An\_of\_Pn, MembershipProject.Core.tardos\_strongly\_polynomial}}
+\item {\color{critRed}\textbf{[CRITICAL] AX-custom}} \conftag{confHigh}{conf: high}~ \code{}\\
+\textbf{`Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}p\_\allowbreak{}equals\_\allowbreak{}np` depends on custom axiom(s):\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}cook\_\allowbreak{}np\_\allowbreak{}completeness,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}gls\_\allowbreak{}optimisation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}maurras\_\allowbreak{}separation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial}\\
+{\small\itshape What this means: The kernel used a project-\allowbreak{}declared axiom to accept this theorem --- the content is assumed.\allowbreak{}}\\
+{\small `Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}p\_\allowbreak{}equals\_\allowbreak{}np` was accepted only because of project-\allowbreak{}declared axiom(s) ['Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}cook\_\allowbreak{}np\_\allowbreak{}completeness',\allowbreak{} 'Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}gls\_\allowbreak{}optimisation',\allowbreak{} 'Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete',\allowbreak{} 'Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}maurras\_\allowbreak{}separation',\allowbreak{} 'Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn',\allowbreak{} 'Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial'].\allowbreak{} The result is *assumed*,\allowbreak{} not derived.\allowbreak{} If one of these axioms restates the claim,\allowbreak{} the theorem is circular.\allowbreak{}}
+\\{\small\textit{evidence:} \code{propext,\allowbreak{} Quot.\allowbreak{}sound,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}cook\_\allowbreak{}np\_\allowbreak{}completeness,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}gls\_\allowbreak{}optimisation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}maurras\_\allowbreak{}separation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial}}
 \\{\small$\hookrightarrow$ Inspect each custom axiom's statement; a sound formalization uses only propext/Classical.choice/Quot.sound.}
-\item {\color{critRed}\textbf{[CRITICAL] V4-trivial-def}} \code{Core/N\_PEqualsNP.lean:99}\\
-`P\_equals\_NP` is defined as everything (`True`/`univ`)\\
-{\small `def P\_equals\_NP := True` ignores its inputs and collapses to everything (`True`/`univ`); any membership/equality statement about it is trivial. This is a headline term.}
-\\{\small\textit{evidence:} \code{def P\_equals\_NP := True}}
+\item {\color{critRed}\textbf{[CRITICAL] V4-trivial-def}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}99}\\
+\textbf{`P\_\allowbreak{}equals\_\allowbreak{}NP` is defined as everything (`True`/\allowbreak{}`univ`)}\\
+{\small\itshape What this means: A key term is defined as everything/\allowbreak{}nothing (`True`/\allowbreak{}`univ`/\allowbreak{}`False`),\allowbreak{} so statements about it are trivial.\allowbreak{}}\\
+{\small `def P\_\allowbreak{}equals\_\allowbreak{}NP :\allowbreak{}= True` ignores its inputs and collapses to everything (`True`/\allowbreak{}`univ`); any membership/\allowbreak{}equality statement about it is trivial.\allowbreak{} This is a headline term.\allowbreak{}}
+\\{\small\textit{evidence:} \code{def P\_\allowbreak{}equals\_\allowbreak{}NP :\allowbreak{}= True}}
 \\{\small$\hookrightarrow$ A real complexity class is neither all languages nor none; check the definition tracks a polynomial bound on a real machine model.}
-\item {\color{critRed}\textbf{[CRITICAL] V3-trivial-concl}} \code{Core/N\_PEqualsNP.lean:317}\\
-`theorem p\_equals\_np` concludes `True` (after unfolding notation/definitions)\\
-{\small The goal of `p\_equals\_np` reduces to `True` (after unfolding notation/definitions) --- logically trivial regardless of the hypotheses.}
-\\{\small\textit{evidence:} \code{P\_equals\_NP}}
+\item {\color{critRed}\textbf{[CRITICAL] V3-trivial-concl}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}317}\\
+\textbf{`theorem p\_\allowbreak{}equals\_\allowbreak{}np` concludes `True` (after unfolding notation/\allowbreak{}definitions)}\\
+{\small\itshape What this means: The goal reduces to `True` --- it holds no matter what,\allowbreak{} so proving it establishes nothing.\allowbreak{}}\\
+{\small The goal of `p\_\allowbreak{}equals\_\allowbreak{}np` reduces to `True` (after unfolding notation/\allowbreak{}definitions) --- logically trivial regardless of the hypotheses.\allowbreak{}}
+\\{\small\textit{evidence:} \code{P\_\allowbreak{}equals\_\allowbreak{}NP}}
 \\{\small$\hookrightarrow$ A claim of substance cannot reduce to `True`.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_EdgeInHC.lean:17}\\
-custom `axiom partialPedigree` introduces an unproved assumption\\
-{\small `axiom partialPedigree : Pedigree (k-1)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom partialPedigree : Pedigree (k-1)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Edge\allowbreak{}In\allowbreak{}HC.\allowbreak{}lean:\allowbreak{}17}\\
+\textbf{custom `axiom partial\allowbreak{}Pedigree` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom partial\allowbreak{}Pedigree :\allowbreak{} Pedigree (k-\allowbreak{}1)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom partial\allowbreak{}Pedigree :\allowbreak{} Pedigree (k-\allowbreak{}1)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_EdgeInHC.lean:21}\\
-custom `axiom partialPedigree\_hasEdge` introduces an unproved assumption\\
-{\small `axiom partialPedigree\_hasEdge : $\exists$ m, $\exists$ hm : m < (partialPedigree k i j hk hi hij hjk).triangles.length, (partialPedigree k i j hk hi hij hjk).triangles.get $\langle$m, hm$\rangle$ $\in$ generators (` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom partialPedigree\_hasEdge : $\exists$ m, $\exists$ hm : m < (partialPedigree k i j hk hi hij hjk).triangles.length, (partialPedigree k i j hk hi hij hjk).tria}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Edge\allowbreak{}In\allowbreak{}HC.\allowbreak{}lean:\allowbreak{}21}\\
+\textbf{custom `axiom partial\allowbreak{}Pedigree\_\allowbreak{}has\allowbreak{}Edge` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom partial\allowbreak{}Pedigree\_\allowbreak{}has\allowbreak{}Edge :\allowbreak{} $\exists$ m,\allowbreak{} $\exists$ hm :\allowbreak{} m < (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}length,\allowbreak{} (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}get $\langle$m,\allowbreak{} hm$\rangle$ $\in$ generators (` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom partial\allowbreak{}Pedigree\_\allowbreak{}has\allowbreak{}Edge :\allowbreak{} $\exists$ m,\allowbreak{} $\exists$ hm :\allowbreak{} m < (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}length,\allowbreak{} (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}tria}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_MembershipCharacterisation.lean:55}\\
-custom `axiom necessity\_of\_mcf` introduces an unproved assumption\\
-{\small `axiom necessity\_of\_mcf : Nonempty (MCFFeasible n k net X)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom necessity\_of\_mcf : Nonempty (MCFFeasible n k net X)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Membership\allowbreak{}Characterisation.\allowbreak{}lean:\allowbreak{}55}\\
+\textbf{custom `axiom necessity\_\allowbreak{}of\_\allowbreak{}mcf` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom necessity\_\allowbreak{}of\_\allowbreak{}mcf :\allowbreak{} Nonempty (MCFFeasible n k net X)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom necessity\_\allowbreak{}of\_\allowbreak{}mcf :\allowbreak{} Nonempty (MCFFeasible n k net X)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:173}\\
-custom `axiom tardos\_strongly\_polynomial` introduces an unproved assumption\\
-{\small `axiom tardos\_strongly\_polynomial : QuickProtocol (LayeredPoint n)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom tardos\_strongly\_polynomial : QuickProtocol (LayeredPoint n)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}173}\\
+\textbf{custom `axiom tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial :\allowbreak{} Quick\allowbreak{}Protocol (Layered\allowbreak{}Point n)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial :\allowbreak{} Quick\allowbreak{}Protocol (Layered\allowbreak{}Point n)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:184}\\
-custom `axiom maurras\_separation` introduces an unproved assumption\\
-{\small `axiom maurras\_separation : PolynomialSeparationOracle (An n)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom maurras\_separation : PolynomialSeparationOracle (An n)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}184}\\
+\textbf{custom `axiom maurras\_\allowbreak{}separation` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom maurras\_\allowbreak{}separation :\allowbreak{} Polynomial\allowbreak{}Separation\allowbreak{}Oracle (An n)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom maurras\_\allowbreak{}separation :\allowbreak{} Polynomial\allowbreak{}Separation\allowbreak{}Oracle (An n)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:196}\\
-custom `axiom gls\_optimisation` introduces an unproved assumption\\
-{\small `axiom gls\_optimisation : PolynomialOptimisation (An n)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom gls\_optimisation : PolynomialOptimisation (An n)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}196}\\
+\textbf{custom `axiom gls\_\allowbreak{}optimisation` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom gls\_\allowbreak{}optimisation :\allowbreak{} Polynomial\allowbreak{}Optimisation (An n)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom gls\_\allowbreak{}optimisation :\allowbreak{} Polynomial\allowbreak{}Optimisation (An n)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:206}\\
-custom `axiom cook\_np\_completeness` introduces an unproved assumption\\
-{\small `axiom cook\_np\_completeness : SAT\_in\_P $\to$ P\_equals\_NP` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom cook\_np\_completeness : SAT\_in\_P $\to$ P\_equals\_NP}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}206}\\
+\textbf{custom `axiom cook\_\allowbreak{}np\_\allowbreak{}completeness` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom cook\_\allowbreak{}np\_\allowbreak{}completeness :\allowbreak{} SAT\_\allowbreak{}in\_\allowbreak{}P $\to$ P\_\allowbreak{}equals\_\allowbreak{}NP` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom cook\_\allowbreak{}np\_\allowbreak{}completeness :\allowbreak{} SAT\_\allowbreak{}in\_\allowbreak{}P $\to$ P\_\allowbreak{}equals\_\allowbreak{}NP}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:215}\\
-custom `axiom karp\_stsp\_np\_complete` introduces an unproved assumption\\
-{\small `axiom karp\_stsp\_np\_complete : STSP\_in\_P $\to$ SAT\_in\_P` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom karp\_stsp\_np\_complete : STSP\_in\_P $\to$ SAT\_in\_P}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}215}\\
+\textbf{custom `axiom karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete :\allowbreak{} STSP\_\allowbreak{}in\_\allowbreak{}P $\to$ SAT\_\allowbreak{}in\_\allowbreak{}P` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete :\allowbreak{} STSP\_\allowbreak{}in\_\allowbreak{}P $\to$ SAT\_\allowbreak{}in\_\allowbreak{}P}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_PEqualsNP.lean:273}\\
-custom `axiom membership\_An\_of\_Pn` introduces an unproved assumption\\
-{\small `axiom membership\_An\_of\_Pn : QuickProtocol (An n)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom membership\_An\_of\_Pn : QuickProtocol (An n)}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}PEquals\allowbreak{}NP.\allowbreak{}lean:\allowbreak{}273}\\
+\textbf{custom `axiom membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn :\allowbreak{} Quick\allowbreak{}Protocol (An n)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn :\allowbreak{} Quick\allowbreak{}Protocol (An n)}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_SelectionPedigreeExt.lean:28}\\
-custom `axiom partialPedigree\_hpair\_list` introduces an unproved assumption\\
-{\small `axiom partialPedigree\_hpair\_list : $\forall$ pos, $\forall$ hpos : pos < (partialPedigree k i j hk hi hij hjk).triangles.length, ((partialPedigree k i j hk hi hij hjk).triangles.get $\langle$pos, hpos$\rangle$).i $\neq$ i $\vee$ ` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom partialPedigree\_hpair\_list : $\forall$ pos, $\forall$ hpos : pos < (partialPedigree k i j hk hi hij hjk).triangles.length, ((partialPedigree k i j hk hi hij hj}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Selection\allowbreak{}Pedigree\allowbreak{}Ext.\allowbreak{}lean:\allowbreak{}28}\\
+\textbf{custom `axiom partial\allowbreak{}Pedigree\_\allowbreak{}hpair\_\allowbreak{}list` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom partial\allowbreak{}Pedigree\_\allowbreak{}hpair\_\allowbreak{}list :\allowbreak{} $\forall$ pos,\allowbreak{} $\forall$ hpos :\allowbreak{} pos < (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}length,\allowbreak{} ((partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}get $\langle$pos,\allowbreak{} hpos$\rangle$).\allowbreak{}i $\neq$ i $\vee$ ` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom partial\allowbreak{}Pedigree\_\allowbreak{}hpair\_\allowbreak{}list :\allowbreak{} $\forall$ pos,\allowbreak{} $\forall$ hpos :\allowbreak{} pos < (partial\allowbreak{}Pedigree k i j hk hi hij hjk).\allowbreak{}triangles.\allowbreak{}length,\allowbreak{} ((partial\allowbreak{}Pedigree k i j hk hi hij hj}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_SelectionPedigreeExt.lean:36}\\
-custom `axiom extend\_last\_get` introduces an unproved assumption\\
-{\small `axiom extend\_last\_get : let Q := P.extend e he hgen hne Q.triangles.get $\langle$Q.triangles.length - 1, by have` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom extend\_last\_get : let Q := P.extend e he hgen hne Q.triangles.get $\langle$Q.triangles.length - 1, by have}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Selection\allowbreak{}Pedigree\allowbreak{}Ext.\allowbreak{}lean:\allowbreak{}36}\\
+\textbf{custom `axiom extend\_\allowbreak{}last\_\allowbreak{}get` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom extend\_\allowbreak{}last\_\allowbreak{}get :\allowbreak{} let Q :\allowbreak{}= P.\allowbreak{}extend e he hgen hne Q.\allowbreak{}triangles.\allowbreak{}get $\langle$Q.\allowbreak{}triangles.\allowbreak{}length - 1,\allowbreak{} by have` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom extend\_\allowbreak{}last\_\allowbreak{}get :\allowbreak{} let Q :\allowbreak{}= P.\allowbreak{}extend e he hgen hne Q.\allowbreak{}triangles.\allowbreak{}get $\langle$Q.\allowbreak{}triangles.\allowbreak{}length - 1,\allowbreak{} by have}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_SupportConcepts.lean:234}\\
-custom `axiom inst\_feasible` introduces an unproved assumption\\
-{\small `axiom inst\_feasible : let I\_s\_u := (instantFlow\_S\_O wit u $\cap$ instantFlow\_arc wit s.src s.arc\_head) (net.nodes.filter (fun w => w.k + 1 = u.k)).sum (fun w => f\_s\_instant wit s w u)` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom inst\_feasible : let I\_s\_u := (instantFlow\_S\_O wit u $\cap$ instantFlow\_arc wit s.src s.arc\_head) (net.nodes.filter (fun w => w.k + 1 = u.}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}234}\\
+\textbf{custom `axiom inst\_\allowbreak{}feasible` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom inst\_\allowbreak{}feasible :\allowbreak{} let I\_\allowbreak{}s\_\allowbreak{}u :\allowbreak{}= (instant\allowbreak{}Flow\_\allowbreak{}S\_\allowbreak{}O wit u $\cap$ instant\allowbreak{}Flow\_\allowbreak{}arc wit s.\allowbreak{}src s.\allowbreak{}arc\_\allowbreak{}head) (net.\allowbreak{}nodes.\allowbreak{}filter (fun w => w.\allowbreak{}k + 1 = u.\allowbreak{}k)).\allowbreak{}sum (fun w => f\_\allowbreak{}s\_\allowbreak{}instant wit s w u)` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom inst\_\allowbreak{}feasible :\allowbreak{} let I\_\allowbreak{}s\_\allowbreak{}u :\allowbreak{}= (instant\allowbreak{}Flow\_\allowbreak{}S\_\allowbreak{}O wit u $\cap$ instant\allowbreak{}Flow\_\allowbreak{}arc wit s.\allowbreak{}src s.\allowbreak{}arc\_\allowbreak{}head) (net.\allowbreak{}nodes.\allowbreak{}filter (fun w => w.\allowbreak{}k + 1 = u.\allowbreak{}}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Core/N\_SupportConcepts.lean:248}\\
-custom `axiom wit\_partition` introduces an unproved assumption\\
-{\small `axiom wit\_partition : comms.foldl (fun acc s => acc + s.flow\_val) 0 + net.rigid.foldl (fun acc e => acc + e.weight) 0 = wit.idx.sum wit.weight end MembershipProject.Core` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom wit\_partition : comms.foldl (fun acc s => acc + s.flow\_val) 0 + net.rigid.foldl (fun acc e => acc + e.weight) 0 = wit.idx.sum wi}}
+\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \conftag{confHigh}{conf: high}~ \code{Core/\allowbreak{}N\_\allowbreak{}Support\allowbreak{}Concepts.\allowbreak{}lean:\allowbreak{}248}\\
+\textbf{custom `axiom wit\_\allowbreak{}partition` introduces an unproved assumption}\\
+{\small\itshape What this means: A custom `axiom` asserts something as true with no proof; the result is assumed,\allowbreak{} not derived.\allowbreak{}}\\
+{\small `axiom wit\_\allowbreak{}partition :\allowbreak{} comms.\allowbreak{}foldl (fun acc s => acc + s.\allowbreak{}flow\_\allowbreak{}val) 0 + net.\allowbreak{}rigid.\allowbreak{}foldl (fun acc e => acc + e.\allowbreak{}weight) 0 = wit.\allowbreak{}idx.\allowbreak{}sum wit.\allowbreak{}weight end Membership\allowbreak{}Project.\allowbreak{}Core` is an ambient assumption,\allowbreak{} not a theorem.\allowbreak{}}
+\\{\small\textit{evidence:} \code{axiom wit\_\allowbreak{}partition :\allowbreak{} comms.\allowbreak{}foldl (fun acc s => acc + s.\allowbreak{}flow\_\allowbreak{}val) 0 + net.\allowbreak{}rigid.\allowbreak{}foldl (fun acc e => acc + e.\allowbreak{}weight) 0 = wit.\allowbreak{}idx.\allowbreak{}sum wi}}
 \\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:65}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:65.}
-\\{\small\textit{evidence:} \code{sorry -- Proof sketch: $\sum$\_\{k=3\}\textasciicircum{}n k/2 $\leq$ n/6}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}65}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}65.\allowbreak{}}
+\\{\small\textit{evidence:} \code{sorry -- Proof sketch:\allowbreak{} $\sum$\_\allowbreak{}\{k=3\}\textasciicircum{}n k/\allowbreak{}2 $\leq$ n/\allowbreak{}6}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:71}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:71.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}71}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}71.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:99}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:99.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}99}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}99.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:120}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:120.}
-\\{\small\textit{evidence:} \code{sorry -- Proof: V = O(k), E = O(k), so V $\sqrt{}$E = O(k)}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}120}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}120.\allowbreak{}}
+\\{\small\textit{evidence:} \code{sorry -- Proof:\allowbreak{} V = O(k),\allowbreak{} E = O(k),\allowbreak{} so V $\sqrt{}$E = O(k)}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:138}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:138.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}138}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}138.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:151}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:151.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}151}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}151.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:166}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:166.}
-\\{\small\textit{evidence:} \code{sorry -- Proof: $\sum$\_\{k=4\}\textasciicircum{}n k $\leq$ n/7}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}166}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}166.\allowbreak{}}
+\\{\small\textit{evidence:} \code{sorry -- Proof:\allowbreak{} $\sum$\_\allowbreak{}\{k=4\}\textasciicircum{}n k $\leq$ n/\allowbreak{}7}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:196}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:196.}
-\\{\small\textit{evidence:} \code{sorry -- Max space at stage n: O(n) vertices + O(n) edges}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}196}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}196.\allowbreak{}}
+\\{\small\textit{evidence:} \code{sorry -- Max space at stage n:\allowbreak{} O(n) vertices + O(n) edges}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:209}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:209.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}209}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at Theory/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}209.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Theory/Complexity.lean:218}\\
-custom `axiom m3p\_optimality\_conjecture` introduces an unproved assumption\\
-{\small `axiom m3p\_optimality\_conjecture : $\forall$ (algorithm : $\mathbb{N}$ $\to$ $\mathbb{N}$), ($\exists$ C d : $\mathbb{N}$, $\forall$ m, algorithm m $\leq$ C * m \textasciicircum{} d) $\to$ m3pTotalCost n $\leq$ algorithm n` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom m3p\_optimality\_conjecture : $\forall$ (algorithm : $\mathbb{N}$ $\to$ $\mathbb{N}$), ($\exists$ C d : $\mathbb{N}$, $\forall$ m, algorithm m $\leq$ C * m \textasciicircum{} d) $\to$ m3pTotalCost n $\leq$ alg}}
-\\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:246}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:246.}
-\\{\small\textit{evidence:} \code{sorry -- Compute exact bound}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:249}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:249.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:252}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:252.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{Theory/Complexity.lean:261}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at Theory/Complexity.lean:261.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V2-axiom}} \code{Theory/Complexity.lean:270}\\
-custom `axiom lower\_bound\_conjecture` introduces an unproved assumption\\
-{\small `axiom lower\_bound\_conjecture : $\forall$ (algorithm : $\mathbb{N}$ $\to$ $\mathbb{N}$), ($\forall$ n $\geq$ 5, algorithm n correctly solves M3P for input n) $\to$ $\exists$ C : $\mathbb{N}$, $\forall$ n $\geq$ 5, C * n \textasciicircum{} 7 $\leq$ algorithm n end MembershipProject.Theory` is an ambient assumption, not a theorem.}
-\\{\small\textit{evidence:} \code{axiom lower\_bound\_conjecture : $\forall$ (algorithm : $\mathbb{N}$ $\to$ $\mathbb{N}$), ($\forall$ n $\geq$ 5, algorithm n correctly solves M3P for input n) $\to$ $\exists$ C : $\mathbb{N}$, $\forall$ n $\geq$ 5, C * n \textasciicircum{} 7 $\leq$ a}}
-\\{\small$\hookrightarrow$ Run the axiom audit (`\#print axioms`) to see whether the headline theorem depends on this axiom.}
 \end{itemize}
 
 \section{Kernel axiom audit}
 The transitive axiom closure of each headline theorem, from Lean's \code{\#print axioms}. Sound closures use only \code{propext}, \code{Classical.choice}, \code{Quot.sound}.
-\begin{longtable}{@{}l l p{0.5\textwidth}@{}}
+{\footnotesize
+\begin{longtable}{@{}>{\RaggedRight}p{0.30\textwidth} l >{\RaggedRight}p{0.48\textwidth}@{}}
 \toprule
 \textbf{Theorem} & \textbf{Status} & \textbf{Axiom closure}\\
 \midrule\endhead
-\code{MembershipProject.Core.p\_equals\_np} & {\color{critRed}\textbf{custom}} & \code{propext, Quot.sound, MembershipProject.Core.cook\_np\_completeness, MembershipProject.Core.gls\_optimisation, MembershipProject.Core.karp\_stsp\_np\_complete, MembershipProject.Core.maurras\_separation, MembershipProject.Core.membership\_An\_of\_Pn, MembershipProject.Core.tardos\_strongly\_polynomial}\\
+\code{Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}p\_\allowbreak{}equals\_\allowbreak{}np} & {\color{critRed}\textbf{custom}} & \code{propext,\allowbreak{} Quot.\allowbreak{}sound,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}cook\_\allowbreak{}np\_\allowbreak{}completeness,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}gls\_\allowbreak{}optimisation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}maurras\_\allowbreak{}separation,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn,\allowbreak{} Membership\allowbreak{}Project.\allowbreak{}Core.\allowbreak{}tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial}\\
 \bottomrule
 \end{longtable}
+}
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
 
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{critRed}\textbf{[CRITICAL]}} \code{P\_equals\_NP} --- `P\_equals\_NP` is defined as `def P\_equals\_NP : Prop := True`, so the headline theorem proves `True`, not an equality of complexity classes.
-\\{\small\textit{evidence:} def P\_equals\_NP : Prop := True}
-\item {\color{critRed}\textbf{[CRITICAL]}} \code{SAT\_in\_P} --- `SAT\_in\_P := True` is a placeholder, not a statement about a polynomial-time algorithm.
-\\{\small\textit{evidence:} def SAT\_in\_P : Prop := True}
-\item {\color{critRed}\textbf{[CRITICAL]}} \code{STSP\_in\_P} --- `STSP\_in\_P := $\exists$ \_ : $\mathbb{N}$ $\to$ $\mathbb{N}$, True` asserts only that some function $\mathbb{N}$$\to$$\mathbb{N}$ exists; no polynomial bound, no algorithm, no machine model.
-\\{\small\textit{evidence:} def STSP\_in\_P : Prop := $\exists$ \_ : $\mathbb{N}$ $\to$ $\mathbb{N}$, True}
-\item {\color{critRed}\textbf{[CRITICAL]}} \code{cook/karp/tardos/maurras/gls/membership axioms} --- The entire mathematical chain (Cook, Karp, Tardos, Maurras, GLS, the membership result) is introduced as custom `axiom`s, confirmed by the kernel audit as the sole non-standard dependencies of the headline.
-\\{\small\textit{evidence:} \#print axioms: cook\_np\_completeness, karp\_stsp\_np\_complete, tardos\_strongly\_polynomial, maurras\_separation, gls\_optimisation, membership\_An\_of\_Pn}
+\item {\color{critRed}\textbf{[CRITICAL]}} \code{P\_\allowbreak{}equals\_\allowbreak{}NP} --- `P\_\allowbreak{}equals\_\allowbreak{}NP` is defined as `def P\_\allowbreak{}equals\_\allowbreak{}NP :\allowbreak{} Prop :\allowbreak{}= True`,\allowbreak{} so the headline theorem proves `True`,\allowbreak{} not an equality of complexity classes.\allowbreak{}
+\\{\small\textit{evidence:} def P\_\allowbreak{}equals\_\allowbreak{}NP :\allowbreak{} Prop :\allowbreak{}= True}
+\item {\color{critRed}\textbf{[CRITICAL]}} \code{SAT\_\allowbreak{}in\_\allowbreak{}P} --- `SAT\_\allowbreak{}in\_\allowbreak{}P :\allowbreak{}= True` is a placeholder,\allowbreak{} not a statement about a polynomial-\allowbreak{}time algorithm.\allowbreak{}
+\\{\small\textit{evidence:} def SAT\_\allowbreak{}in\_\allowbreak{}P :\allowbreak{} Prop :\allowbreak{}= True}
+\item {\color{critRed}\textbf{[CRITICAL]}} \code{STSP\_\allowbreak{}in\_\allowbreak{}P} --- `STSP\_\allowbreak{}in\_\allowbreak{}P :\allowbreak{}= $\exists$ \_\allowbreak{} :\allowbreak{} $\mathbb{N}$ $\to$ $\mathbb{N}$,\allowbreak{} True` asserts only that some function $\mathbb{N}$$\to$$\mathbb{N}$ exists; no polynomial bound,\allowbreak{} no algorithm,\allowbreak{} no machine model.\allowbreak{}
+\\{\small\textit{evidence:} def STSP\_\allowbreak{}in\_\allowbreak{}P :\allowbreak{} Prop :\allowbreak{}= $\exists$ \_\allowbreak{} :\allowbreak{} $\mathbb{N}$ $\to$ $\mathbb{N}$,\allowbreak{} True}
+\item {\color{critRed}\textbf{[CRITICAL]}} \code{cook/\allowbreak{}karp/\allowbreak{}tardos/\allowbreak{}maurras/\allowbreak{}gls/\allowbreak{}membership axioms} --- The entire mathematical chain (Cook,\allowbreak{} Karp,\allowbreak{} Tardos,\allowbreak{} Maurras,\allowbreak{} GLS,\allowbreak{} the membership result) is introduced as custom `axiom`s,\allowbreak{} confirmed by the kernel audit as the sole non-\allowbreak{}standard dependencies of the headline.\allowbreak{}
+\\{\small\textit{evidence:} \#print axioms:\allowbreak{} cook\_\allowbreak{}np\_\allowbreak{}completeness,\allowbreak{} karp\_\allowbreak{}stsp\_\allowbreak{}np\_\allowbreak{}complete,\allowbreak{} tardos\_\allowbreak{}strongly\_\allowbreak{}polynomial,\allowbreak{} maurras\_\allowbreak{}separation,\allowbreak{} gls\_\allowbreak{}optimisation,\allowbreak{} membership\_\allowbreak{}An\_\allowbreak{}of\_\allowbreak{}Pn}
 \end{itemize}
 
 \section{Limitations}

@@ -16,31 +16,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from vacuity.headline import bare_name  # noqa: E402
 from vacuity.scan import scan_repo  # noqa: E402
 
 CLEAN = "NO-VACUITY-SIGNAL"
-
-
-def bare_name(decl: str) -> str | None:
-    """Extract a theorem NAME from a label that may be a full signature.
-
-    Agents sometimes return ``headline_decl`` as ``theorem p_eq_np : P = NP := rfl``;
-    headline matching wants just ``p_eq_np`` (or a dotted FQN).
-    """
-    if not decl:
-        return None
-    m = re.search(r"\b(?:theorem|lemma|def|example)\s+([^\s:({\[]+)", decl)
-    if m:
-        return m.group(1)
-    tok = re.match(r"\s*([A-Za-z_][\w.'!]*)", decl)
-    return tok.group(1) if tok else None
 
 
 def main(argv: list[str] | None = None) -> int:

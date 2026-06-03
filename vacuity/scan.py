@@ -14,6 +14,7 @@ from .headline import claim_identifiers, complexity_context, find_headline_decls
 from .leanlex import Decl, mask_noncode, parse_decls, read_lean_files
 from .resolve import collect_def_bodies, collect_notation
 from .srcfaith import analyze_source_faithfulness
+from .texsource import tex_summary
 from .tokens import scan_tokens
 from .triviality import _conclusion_after_arrows, analyze_triviality
 
@@ -181,6 +182,16 @@ def scan_repo(
     if not headline_decls:
         notes.append("No headline theorem auto-detected; pass --theorem NAME to focus the verdict. "
                      "Findings below cover all declarations.")
+
+    if root.is_dir():
+        tex = tex_summary(root)
+        if tex["sources"]:
+            notes.append(
+                f"LaTeX source detected ({len(tex['sources'])} file(s), {len(tex['statements'])} "
+                "theorem environment(s)) — this is the source of truth for what each theorem "
+                "claims. Compare every Lean statement's hypotheses against the LaTeX (run "
+                "`scripts/tex_lean_compare.py`): the Lean must not add hypotheses the paper lacks "
+                "nor weaken the conclusion.")
 
     hl_names = []
     for d in headline_decls:

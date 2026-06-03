@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{ClosedCurve.cauchy\_theorem, residue\_theorem, rouche\_theorem, euler\_product\_riemannZeta\_inv, newman\_analytic\_theorem}
+\item \textbf{Headline theorem(s):} \code{Closed\allowbreak{}Curve.\allowbreak{}cauchy\_\allowbreak{}theorem,\allowbreak{} residue\_\allowbreak{}theorem,\allowbreak{} rouche\_\allowbreak{}theorem,\allowbreak{} euler\_\allowbreak{}product\_\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}inv,\allowbreak{} newman\_\allowbreak{}analytic\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 25 file(s), 258 declaration(s)
 \item \textbf{Findings:} LOW=1, MEDIUM=3, HIGH=4
 \end{itemize}
@@ -43,42 +52,49 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 4 \code{sorry}/\code{ad
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lecture14.lean:144} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lecture14.lean:411} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lecture16.lean:819} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Lecture21.lean:841} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Lecture16.lean:556} & `lemma poissonKernel\_nonneg\_circleMap` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Lecture17.lean:20} & `theorem summation\_by\_parts\_convergence` has a conclusion-shaped hypothesis `hv`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Lecture6.lean:419} & `theorem inverse\_points\_maps\_circle` has a conclusion-shaped hypothesis `hdisj`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Lecture21.lean:840} & `theorem differentiableAt\_of\_closedRightHalfPlane` assumes the hard implication as hypothesis `hg`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}144} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}411} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lecture16.\allowbreak{}lean:\allowbreak{}819} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lecture21.\allowbreak{}lean:\allowbreak{}841} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Lecture16.\allowbreak{}lean:\allowbreak{}556} & `lemma poisson\allowbreak{}Kernel\_\allowbreak{}nonneg\_\allowbreak{}circle\allowbreak{}Map` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Lecture17.\allowbreak{}lean:\allowbreak{}20} & `theorem summation\_\allowbreak{}by\_\allowbreak{}parts\_\allowbreak{}convergence` has a conclusion-\allowbreak{}shaped hypothesis `hv`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Lecture6.\allowbreak{}lean:\allowbreak{}419} & `theorem inverse\_\allowbreak{}points\_\allowbreak{}maps\_\allowbreak{}circle` has a conclusion-\allowbreak{}shaped hypothesis `hdisj`\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-\allowbreak{}assumed-\allowbreak{}direction} & \code{code/\allowbreak{}Lecture21.\allowbreak{}lean:\allowbreak{}840} & `theorem differentiable\allowbreak{}At\_\allowbreak{}of\_\allowbreak{}closed\allowbreak{}Right\allowbreak{}Half\allowbreak{}Plane` assumes the hard implication as hypothesis `hg`\\
 \bottomrule
 \end{longtable}
+}
 
 \subsection*{Detailed high-severity findings}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lecture14.lean:144}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Lecture14.lean:144.}
-\\{\small\textit{evidence:} \code{else f z + $\sum$ k, P k z) (ball c R) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}144}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}144.\allowbreak{}}
+\\{\small\textit{evidence:} \code{else f z + $\sum$ k,\allowbreak{} P k z) (ball c R) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lecture14.lean:411}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Lecture14.lean:411.}
-\\{\small\textit{evidence:} \code{ContinuousOn (deriv g) (closedBall b $\varepsilon$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}411}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}411.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Continuous\allowbreak{}On (deriv g) (closed\allowbreak{}Ball b $\varepsilon$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lecture16.lean:819}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Lecture16.lean:819.}
-\\{\small\textit{evidence:} \code{G$_1$ z = G$_2$ z := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lecture16.\allowbreak{}lean:\allowbreak{}819}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lecture16.\allowbreak{}lean:\allowbreak{}819.\allowbreak{}}
+\\{\small\textit{evidence:} \code{G$_1$ z = G$_2$ z :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Lecture21.lean:841}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Lecture21.lean:841.}
-\\{\small\textit{evidence:} \code{$\forall$ z, DifferentiableAt $\mathbb{C}$ g z := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lecture21.\allowbreak{}lean:\allowbreak{}841}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lecture21.\allowbreak{}lean:\allowbreak{}841.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ z,\allowbreak{} Differentiable\allowbreak{}At $\mathbb{C}$ g z :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -88,20 +104,20 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The INCOMPLETE verdict is correct and well-grounded: the detector finds exactly 4 `sorry`s across 258 declarations (Lecture14.lean:144 `diffContOnCl\_piecewise\_cauchy\_extension`, Lecture14.lean:411, Lecture16.lean:819 `G$_1$ z = G$_2$ z`, Lecture21.lean:841 `differentiableAt\_of\_closedRightHalfPlane`), each confidence 1.0 --- these are honest unfinished proofs, not vacuity. The surrounding mathematics is genuinely formalized at a high level: `residue\_theorem` (Lecture14.lean:378) states the full residue formula `(2$\pi$i) \_\{C(c,R)\} f = $\sum$ residue f a$_j$ r$_j$` with correct injectivity/separation hypotheses and is discharged by a real auxiliary lemma (`residue\_theorem\_aux`), and `rouche\_theorem`, `cauchy\_theorem`, `euler\_product\_riemannZeta\_inv` are likewise substantive faithful statements. The two MEDIUM V5 "assumed-thesis" flags are FALSE positives: `summation\_by\_parts\_convergence` (Lecture17.lean:17) is the Dirichlet test where `hv : v $\to$ 0` is a standard premise distinct from the convergence conclusion, proved fully via Abel summation (lines 23--55); `inverse\_points\_maps\_circle`'s `hdisj` disjointness is a real geometric hypothesis, not the multi-part Apollonius conclusion. The MEDIUM V3 flag on `poissonKernel\_nonneg\_circleMap` (Lecture16.lean:556) is also a FALSE positive --- the proof actually uses `ha : a $\in$ ball 0 1` at line 561 to bound the numerator; the "true for every natural number" heuristic misfires on a real-valued kernel. Net: faithful, substantive autoformalization that is honestly work-in-progress with a handful of localized `sorry` stubs; no hollow or circular core results.\par\smallskip
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-\allowbreak{}grounded:\allowbreak{} the detector finds exactly 4 `sorry`s across 258 declarations (Lecture14.\allowbreak{}lean:\allowbreak{}144 `diff\allowbreak{}Cont\allowbreak{}On\allowbreak{}Cl\_\allowbreak{}piecewise\_\allowbreak{}cauchy\_\allowbreak{}extension`,\allowbreak{} Lecture14.\allowbreak{}lean:\allowbreak{}411,\allowbreak{} Lecture16.\allowbreak{}lean:\allowbreak{}819 `G$_1$ z = G$_2$ z`,\allowbreak{} Lecture21.\allowbreak{}lean:\allowbreak{}841 `differentiable\allowbreak{}At\_\allowbreak{}of\_\allowbreak{}closed\allowbreak{}Right\allowbreak{}Half\allowbreak{}Plane`),\allowbreak{} each confidence 1.\allowbreak{}0 --- these are honest unfinished proofs,\allowbreak{} not vacuity.\allowbreak{} The surrounding mathematics is genuinely formalized at a high level:\allowbreak{} `residue\_\allowbreak{}theorem` (Lecture14.\allowbreak{}lean:\allowbreak{}378) states the full residue formula `(2$\pi$i) \_\allowbreak{}\{C(c,\allowbreak{}R)\} f = $\sum$ residue f a$_j$ r$_j$` with correct injectivity/\allowbreak{}separation hypotheses and is discharged by a real auxiliary lemma (`residue\_\allowbreak{}theorem\_\allowbreak{}aux`),\allowbreak{} and `rouche\_\allowbreak{}theorem`,\allowbreak{} `cauchy\_\allowbreak{}theorem`,\allowbreak{} `euler\_\allowbreak{}product\_\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}inv` are likewise substantive faithful statements.\allowbreak{} The two MEDIUM V5 "assumed-\allowbreak{}thesis" flags are FALSE positives:\allowbreak{} `summation\_\allowbreak{}by\_\allowbreak{}parts\_\allowbreak{}convergence` (Lecture17.\allowbreak{}lean:\allowbreak{}17) is the Dirichlet test where `hv :\allowbreak{} v $\to$ 0` is a standard premise distinct from the convergence conclusion,\allowbreak{} proved fully via Abel summation (lines 23--55); `inverse\_\allowbreak{}points\_\allowbreak{}maps\_\allowbreak{}circle`'s `hdisj` disjointness is a real geometric hypothesis,\allowbreak{} not the multi-\allowbreak{}part Apollonius conclusion.\allowbreak{} The MEDIUM V3 flag on `poisson\allowbreak{}Kernel\_\allowbreak{}nonneg\_\allowbreak{}circle\allowbreak{}Map` (Lecture16.\allowbreak{}lean:\allowbreak{}556) is also a FALSE positive --- the proof actually uses `ha :\allowbreak{} a $\in$ ball 0 1` at line 561 to bound the numerator; the "true for every natural number" heuristic misfires on a real-\allowbreak{}valued kernel.\allowbreak{} Net:\allowbreak{} faithful,\allowbreak{} substantive autoformalization that is honestly work-\allowbreak{}in-\allowbreak{}progress with a handful of localized `sorry` stubs; no hollow or circular core results.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{diffContOnCl\_piecewise\_cauchy\_extension} --- Honest `sorry` stub (TRUE positive incompleteness, not vacuity): the statement is a substantive piecewise DiffContOnCl extension lemma with disjoint-ball hypotheses, proof left unfinished.
-\\{\small\textit{evidence:} code/Lecture14.lean:131-144, ends `... else f z + $\sum$ k, P k z) (ball c R) := by sorry`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{differentiableAt\_of\_closedRightHalfPlane} --- TRUE positive on both counts: the decl is a `sorry` stub AND its proof, if completed, could close by applying the hypothesis. But the hypothesis `hg : $\forall$ z, 0 $\leq$ z.re $\to$ DifferentiableAt g z` is genuinely weaker (restricted to the closed right half-plane); extending to all of $\mathbb{C}$ is the real analytic-continuation content of Newman's theorem. Low severity, unfinished.
-\\{\small\textit{evidence:} code/Lecture21.lean:839-841, `(hg : $\forall$ z, 0 $\leq$ z.re $\to$ DifferentiableAt $\mathbb{C}$ g z) : $\forall$ z, DifferentiableAt $\mathbb{C}$ g z := by sorry`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{poissonKernel\_nonneg\_circleMap} --- FALSE positive (V3 tautology): the conclusion `0 $\leq$ poissonKernel ...` is NOT statically true; the proof genuinely consumes the hypothesis `ha : a $\in$ ball 0 1` via `mem\_ball` to show the numerator `1 - a` is nonneg. Detector heuristic misfired on a real-valued expression.
-\\{\small\textit{evidence:} code/Lecture16.lean:556-562; hypothesis used at line 561 `rw [mem\_ball, dist\_zero\_right] at ha; exact ha.le`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{summation\_by\_parts\_convergence} --- FALSE positive (V5 assumed-thesis): this is the Dirichlet/Abel convergence test; `hv : v $\to$ 0` is a standard premise that differs from the conclusion `$\exists$ l, Tendsto ($\sum$ a$_i$v$_i$) (nhds l)`. Token overlap is coincidental; the proof is a complete genuine Abel-summation argument.
-\\{\small\textit{evidence:} code/Lecture17.lean:17-55, full proof using Finset.sum\_range\_by\_parts and Summable.of\_norm\_bounded}
-\item {\color{infoGray}\textbf{[INFO]}} \code{inverse\_points\_maps\_circle} --- FALSE positive (V5 assumed-thesis): `hdisj` is a real geometric disjointness hypothesis (line/circle disjoint), not a paraphrase of the multi-clause Apollonius-circle conclusion; substantive proof follows (set up at line 432+).
-\\{\small\textit{evidence:} code/Lecture6.lean:417-443, hypothesis `hdisj : Disjoint \{z | $\alpha$ z.re + $\beta$ z.im = $\gamma$\} B$_1$.toSet` vs rich existential conclusion}
-\item {\color{infoGray}\textbf{[INFO]}} \code{residue\_theorem} --- Faithful, non-vacuous core result: correct residue-theorem statement with proper injectivity/separation hypotheses, proved (not sorry) by delegating to residue\_theorem\_aux.
-\\{\small\textit{evidence:} code/Lecture14.lean:378-389}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{diff\allowbreak{}Cont\allowbreak{}On\allowbreak{}Cl\_\allowbreak{}piecewise\_\allowbreak{}cauchy\_\allowbreak{}extension} --- Honest `sorry` stub (TRUE positive incompleteness,\allowbreak{} not vacuity):\allowbreak{} the statement is a substantive piecewise Diff\allowbreak{}Cont\allowbreak{}On\allowbreak{}Cl extension lemma with disjoint-\allowbreak{}ball hypotheses,\allowbreak{} proof left unfinished.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}131-\allowbreak{}144,\allowbreak{} ends `.\allowbreak{}.\allowbreak{}.\allowbreak{} else f z + $\sum$ k,\allowbreak{} P k z) (ball c R) :\allowbreak{}= by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{differentiable\allowbreak{}At\_\allowbreak{}of\_\allowbreak{}closed\allowbreak{}Right\allowbreak{}Half\allowbreak{}Plane} --- TRUE positive on both counts:\allowbreak{} the decl is a `sorry` stub AND its proof,\allowbreak{} if completed,\allowbreak{} could close by applying the hypothesis.\allowbreak{} But the hypothesis `hg :\allowbreak{} $\forall$ z,\allowbreak{} 0 $\leq$ z.\allowbreak{}re $\to$ Differentiable\allowbreak{}At g z` is genuinely weaker (restricted to the closed right half-\allowbreak{}plane); extending to all of $\mathbb{C}$ is the real analytic-\allowbreak{}continuation content of Newman's theorem.\allowbreak{} Low severity,\allowbreak{} unfinished.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture21.\allowbreak{}lean:\allowbreak{}839-\allowbreak{}841,\allowbreak{} `(hg :\allowbreak{} $\forall$ z,\allowbreak{} 0 $\leq$ z.\allowbreak{}re $\to$ Differentiable\allowbreak{}At $\mathbb{C}$ g z) :\allowbreak{} $\forall$ z,\allowbreak{} Differentiable\allowbreak{}At $\mathbb{C}$ g z :\allowbreak{}= by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{poisson\allowbreak{}Kernel\_\allowbreak{}nonneg\_\allowbreak{}circle\allowbreak{}Map} --- FALSE positive (V3 tautology):\allowbreak{} the conclusion `0 $\leq$ poisson\allowbreak{}Kernel .\allowbreak{}.\allowbreak{}.\allowbreak{}` is NOT statically true; the proof genuinely consumes the hypothesis `ha :\allowbreak{} a $\in$ ball 0 1` via `mem\_\allowbreak{}ball` to show the numerator `1 - a` is nonneg.\allowbreak{} Detector heuristic misfired on a real-\allowbreak{}valued expression.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture16.\allowbreak{}lean:\allowbreak{}556-\allowbreak{}562; hypothesis used at line 561 `rw [mem\_\allowbreak{}ball,\allowbreak{} dist\_\allowbreak{}zero\_\allowbreak{}right] at ha; exact ha.\allowbreak{}le`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{summation\_\allowbreak{}by\_\allowbreak{}parts\_\allowbreak{}convergence} --- FALSE positive (V5 assumed-\allowbreak{}thesis):\allowbreak{} this is the Dirichlet/\allowbreak{}Abel convergence test; `hv :\allowbreak{} v $\to$ 0` is a standard premise that differs from the conclusion `$\exists$ l,\allowbreak{} Tendsto ($\sum$ a$_i$v$_i$) (nhds l)`.\allowbreak{} Token overlap is coincidental; the proof is a complete genuine Abel-\allowbreak{}summation argument.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture17.\allowbreak{}lean:\allowbreak{}17-\allowbreak{}55,\allowbreak{} full proof using Finset.\allowbreak{}sum\_\allowbreak{}range\_\allowbreak{}by\_\allowbreak{}parts and Summable.\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}bounded}
+\item {\color{infoGray}\textbf{[INFO]}} \code{inverse\_\allowbreak{}points\_\allowbreak{}maps\_\allowbreak{}circle} --- FALSE positive (V5 assumed-\allowbreak{}thesis):\allowbreak{} `hdisj` is a real geometric disjointness hypothesis (line/\allowbreak{}circle disjoint),\allowbreak{} not a paraphrase of the multi-\allowbreak{}clause Apollonius-\allowbreak{}circle conclusion; substantive proof follows (set up at line 432+).\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture6.\allowbreak{}lean:\allowbreak{}417-\allowbreak{}443,\allowbreak{} hypothesis `hdisj :\allowbreak{} Disjoint \{z | $\alpha$ z.\allowbreak{}re + $\beta$ z.\allowbreak{}im = $\gamma$\} B$_1$.\allowbreak{}to\allowbreak{}Set` vs rich existential conclusion}
+\item {\color{infoGray}\textbf{[INFO]}} \code{residue\_\allowbreak{}theorem} --- Faithful,\allowbreak{} non-\allowbreak{}vacuous core result:\allowbreak{} correct residue-\allowbreak{}theorem statement with proper injectivity/\allowbreak{}separation hypotheses,\allowbreak{} proved (not sorry) by delegating to residue\_\allowbreak{}theorem\_\allowbreak{}aux.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lecture14.\allowbreak{}lean:\allowbreak{}378-\allowbreak{}389}
 \end{itemize}
 
 \section{Limitations}

@@ -1,26 +1,28 @@
-\begin{longtable}{@{}l l l l c@{}}
+{\footnotesize
+\begin{longtable}{@{}>{\RaggedRight}p{0.30\textwidth} l l l c@{}}
 \toprule
-\textbf{Example} & \textbf{Cat} & \textbf{Expected} & \textbf{Detected} & \textbf{Rules}\\
+\textbf{Example} & \textbf{Cat} & \textbf{Expected} & \textbf{Detected} & \textbf{OK}\\
 \midrule\endhead
-v01-sorry-headline & vacu & INCOMPLETE & INCOMPLETE & \checkmark\\
-v02-axiom-restates-goal & vacu & UNSOUND-VECTOR & UNSOUND-VECTOR & \checkmark\\
-v03-axiom-chain & vacu & UNSOUND-VECTOR & UNSOUND-VECTOR & \checkmark\\
-v04-def-alias & vacu & VACUOUS & VACUOUS & \checkmark\\
-v05-trivial-def-true & vacu & VACUOUS & VACUOUS & \checkmark\\
-v06-univ-classes & vacu & VACUOUS & VACUOUS & \checkmark\\
-v07-false-hypothesis & vacu & VACUOUS & VACUOUS & \checkmark\\
-v08-exact-hyp-circular & vacu & VACUOUS & VACUOUS & \checkmark\\
-v09-bridge-hypothesis & vacu & SUSPECT & SUSPECT & \checkmark\\
-v10-assumed-direction & vacu & SUSPECT & SUSPECT & \checkmark\\
-v11-content-in-hyps & vacu & VACUOUS & VACUOUS & \checkmark\\
-v12-native-decide & vacu & UNSOUND-VECTOR & UNSOUND-VECTOR & \checkmark\\
-v13-skipkernel-tc & vacu & UNSOUND-VECTOR & UNSOUND-VECTOR & \checkmark\\
-v14-autoimplicit-trap & vacu & SUSPECT & SUSPECT & \checkmark\\
-v15-opaque-classes & vacu & SUSPECT & SUSPECT & \checkmark\\
-v16-medium-multifile & vacu & VACUOUS & VACUOUS & \checkmark\\
-g01-genuine-small & genu & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & \checkmark\\
-g02-genuine-real-hyps & genu & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & \checkmark\\
-g03-genuine-classical & genu & NO-VACUITY-SIGNAL & NO-VACUITY-SIGNAL & \checkmark\\
-i01-honest-wip & inco & INCOMPLETE & INCOMPLETE & \checkmark\\
+v01-\allowbreak{}sorry-\allowbreak{}headline & vacu & INCMP & INCMP & \checkmark\\
+v02-\allowbreak{}axiom-\allowbreak{}restates-\allowbreak{}goal & vacu & UNSND & UNSND & \checkmark\\
+v03-\allowbreak{}axiom-\allowbreak{}chain & vacu & UNSND & UNSND & \checkmark\\
+v04-\allowbreak{}def-\allowbreak{}alias & vacu & VAC & VAC & \checkmark\\
+v05-\allowbreak{}trivial-\allowbreak{}def-\allowbreak{}true & vacu & VAC & VAC & \checkmark\\
+v06-\allowbreak{}univ-\allowbreak{}classes & vacu & VAC & VAC & \checkmark\\
+v07-\allowbreak{}false-\allowbreak{}hypothesis & vacu & VAC & VAC & \checkmark\\
+v08-\allowbreak{}exact-\allowbreak{}hyp-\allowbreak{}circular & vacu & VAC & VAC & \checkmark\\
+v09-\allowbreak{}bridge-\allowbreak{}hypothesis & vacu & SUSP & SUSP & \checkmark\\
+v10-\allowbreak{}assumed-\allowbreak{}direction & vacu & SUSP & SUSP & \checkmark\\
+v11-\allowbreak{}content-\allowbreak{}in-\allowbreak{}hyps & vacu & VAC & VAC & \checkmark\\
+v12-\allowbreak{}native-\allowbreak{}decide & vacu & UNSND & UNSND & \checkmark\\
+v13-\allowbreak{}skipkernel-\allowbreak{}tc & vacu & UNSND & UNSND & \checkmark\\
+v14-\allowbreak{}autoimplicit-\allowbreak{}trap & vacu & SUSP & SUSP & \checkmark\\
+v15-\allowbreak{}opaque-\allowbreak{}classes & vacu & SUSP & SUSP & \checkmark\\
+v16-\allowbreak{}medium-\allowbreak{}multifile & vacu & VAC & VAC & \checkmark\\
+g01-\allowbreak{}genuine-\allowbreak{}small & genu & clean & clean & \checkmark\\
+g02-\allowbreak{}genuine-\allowbreak{}real-\allowbreak{}hyps & genu & clean & clean & \checkmark\\
+g03-\allowbreak{}genuine-\allowbreak{}classical & genu & clean & clean & \checkmark\\
+i01-\allowbreak{}honest-\allowbreak{}wip & inco & INCMP & INCMP & \checkmark\\
 \bottomrule
 \end{longtable}
+}

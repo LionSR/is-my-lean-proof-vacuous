@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{(none auto-detected)}
+\item \textbf{Headline theorem(s):} \code{(none auto-\allowbreak{}detected)}
 \item \textbf{Scanned:} 134 file(s), 1520 declaration(s)
 \item \textbf{Findings:} LOW=311, MEDIUM=78, HIGH=45
 \end{itemize}
@@ -43,673 +52,229 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 45 \code{sorry}/\code{a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Lemma\_1\_5.lean:619} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_1.lean:31} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_3.lean:26} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_5.lean:71} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_5.lean:84} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter1/Problem\_1\_6.lean:52} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter10/Schwartz\_Repr.lean:102} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter10/Schwartz\_Repr.lean:119} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter11/AdvancedResults.lean:131} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter11/AdvancedResults.lean:191} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter12/MicrolocalAnalysis.lean:152} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter16/Props.lean:61} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter16/Props.lean:71} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_15.lean:345} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_18.lean:481} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter2/Thm\_2\_18.lean:511} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:427} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:747} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Cor\_3\_16.lean:967} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Problem\_3\_4.lean:256} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:39} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:724} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_11.lean:1073} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:275} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:334} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/Thm\_3\_15.lean:527} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Hoffman\_Wielandt.lean:27} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Holder\_Schatten.lean:153} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Background\_Weyl.lean:41} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Cor\_4\_9.lean:455} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Cor\_4\_9.lean:466} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_10.lean:1111} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_10.lean:1327} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_4.lean:173} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:268} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:283} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Thm\_4\_6.lean:1220} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:47} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:61} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:76} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_4.lean:92} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:23} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:29} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter5/Problem\_5\_5.lean:39} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/BuildVerification.lean:23} & `Rigollet.buildOk` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Ch1\_Bernstein\_Section.lean:99} & `theorem theorem\_1\_19\_tail` has a conclusion-shaped hypothesis `hsg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:55} & `lemma event\_containment\_net` has a conclusion-shaped hypothesis `hN\_net`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:59} & `lemma event\_containment\_net` has a conclusion-shaped hypothesis `h$\theta$\_exists`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter1/Thm\_1\_19.lean:80} & `theorem theorem\_1\_19\_tail\_bound` has a conclusion-shaped hypothesis `hsg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:67} & `opaque schwartzConvolution` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:108} & `opaque distribProduct` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:139} & `opaque distribProductSc` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/Chapter12/MicrolocalAnalysis.lean:144} & `opaque distribConvolutionSc` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Def\_2\_12.lean:30} & `lemma l1norm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Def\_2\_12.lean:42} & `lemma sqL2norm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Lemma\_2\_17.lean:56} & `lemma psd\_restricted'` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter2/Prop\_2\_1.lean:51} & `lemma dotProduct\_self\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_14.lean:625} & `theorem thm\_2\_14\_probabilistic` has a conclusion-shaped hypothesis `hBIC`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_14\_Bridge.lean:111} & `theorem theorem\_1\_19\_tail\_bound\_vec` has a conclusion-shaped hypothesis `hsg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:24} & `theorem theorem\_2\_15\_lasso\_slow\_rate` has a conclusion-shaped hypothesis `hY`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:94} & `theorem theorem\_2\_15\_lasso\_slow\_rate\_mse` has a conclusion-shaped hypothesis `hY`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:120} & `lemma union\_bound\_subgaussian\_cols` has a conclusion-shaped hypothesis `hSubG`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_15.lean:212} & `theorem theorem\_2\_15\_probabilistic` has a conclusion-shaped hypothesis `hLasso`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:39} & `lemma eq\_2\_18\_lasso\_basic\_inequality` has a conclusion-shaped hypothesis `hLasso`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:472} & `theorem tail\_integration\_lasso\_mse` has a conclusion-shaped hypothesis `hLasso`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:501} & `theorem lasso\_l1\_parametric\_tail\_bound` has a conclusion-shaped hypothesis `\_hLasso`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_18.lean:530} & `theorem tail\_integration\_lasso\_l1` has a conclusion-shaped hypothesis `hLasso`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:336} & `theorem exists\_onb\_pointwise\_bound\_with\_integrability` has a conclusion-shaped hypothesis `hsubG`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:402} & `theorem sup\_out\_onb\_expectation\_bound` has a conclusion-shaped hypothesis `hfund`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:562} & `theorem subG\_zero\_sigma\_integral\_le\_zero` has a conclusion-shaped hypothesis `hfund`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:979} & `theorem subG\_chi\_squared\_tail\_bound\_from\_thm\_1\_19` has a conclusion-shaped hypothesis `hfund`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_2.lean:1090} & `theorem subG\_squared\_norm\_high\_prob\_bound` has a conclusion-shaped hypothesis `hfund`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:45} & `theorem constrained\_fundamental\_inequality` has a conclusion-shaped hypothesis `hLS`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:90} & `theorem thm\_2\_4\_deterministic\_bound` has a conclusion-shaped hypothesis `hLS`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:615} & `theorem thm\_2\_4\_l1\_ball\_expectation` has a conclusion-shaped hypothesis `hmeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_4.lean:620} & `theorem thm\_2\_4\_l1\_ball\_expectation` has a conclusion-shaped hypothesis `hint\_mse`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter2/Thm\_2\_6.lean:31} & `theorem cor\_2\_8\_mse\_bound` has a conclusion-shaped hypothesis `hbound`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:504} & `theorem L2normSq\_aliasing\_bound` has a conclusion-shaped hypothesis `hSobolev`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:633} & `theorem L2normSq\_truncation\_sobolev\_bridge` has a conclusion-shaped hypothesis `hSobolev`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1417} & `theorem cor\_3\_16\_expectation\_from\_tail` has a conclusion-shaped hypothesis `hMeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1624} & `theorem cor\_3\_16\_expectation` has a conclusion-shaped hypothesis `hMeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_16.lean:1664} & `theorem cor\_3\_16` has a conclusion-shaped hypothesis `hMeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Cor\_3\_7.lean:215} & `theorem maurey\_three\_case\_bound` has a conclusion-shaped hypothesis `hR\_lower`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Def\_3\_10.lean:28} & `theorem sobolevCoeff\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Lemma\_3\_14.lean:499} & `lemma Q\_nonneg\_of\_sobolev` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Remark\_3\_1.lean:45} & `theorem MSE\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_11.lean:340} & `theorem fourier\_deriv\_identity` has a conclusion-shaped hypothesis `hIBP`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_15.lean:1188} & `theorem thm\_3\_15\_expectation\_from\_tail` has a conclusion-shaped hypothesis `hMeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_15.lean:1278} & `theorem thm\_3\_15` has a conclusion-shaped hypothesis `hMeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Thm\_3\_3.lean:98} & `lemma dotProduct\_self\_nonneg'` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_4.lean:32} & `lemma bic\_expansion` has a conclusion-shaped hypothesis `h`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_4.lean:361} & `theorem subG\_peeling\_dot\_bound` has a conclusion-shaped hypothesis `hBIC`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter3/Thm\_3\_5.lean:33} & `lemma sqNorm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_5.lean:588} & `theorem theorem\_3\_5\_lasso\_sparse\_oracle` has a conclusion-shaped hypothesis `hChain`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter3/Thm\_3\_5.lean:765} & `theorem tau\_to\_mse\_conversion\_split` has a conclusion-shaped hypothesis `\_hStageB\_split`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Background\_Holder\_Schatten.lean:96} & `lemma extended$\sigma$val\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Def\_4\_7.lean:74} & `theorem principalAngle\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Remark\_4\_5.lean:20} & `theorem frobeniusNormSq\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Remark\_4\_5.lean:45} & `theorem nuclearNorm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:122} & `lemma sparsePCARate\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:127} & `lemma matOpNorm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:189} & `lemma euclideanNorm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:193} & `lemma signInvariantDist\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_10.lean:2201} & `lemma sparsePCARate\_textbook\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:171} & `lemma svt\_frobenius\_eq\_sv\_sum` has a conclusion-shaped hypothesis `hstar\_basis`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:264} & `theorem theorem\_4\_3\_frobenius` has a conclusion-shaped hypothesis `hstar\_basis`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_3.lean:297} & `theorem theorem\_4\_3` has a conclusion-shaped hypothesis `hstar\_basis`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter4/Thm\_4\_4.lean:23} & `theorem frobeniusNormSq\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter4/Thm\_4\_6.lean:1276} & `lemma whitening\_matrix\_construction` has a conclusion-shaped hypothesis `hSubG`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_15.lean:192} & `theorem gsm\_sqDist\_bddAbove` has a conclusion-shaped hypothesis `hP`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_16.lean:148} & `lemma tendsto\_sqDist\_of\_tendsto` has a conclusion-shaped hypothesis `hY`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/Cor\_5\_16.lean:830} & `lemma gsm\_oracle\_inequality\_with\_width` has a conclusion-shaped hypothesis `hW\_bound`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Def\_5\_5.lean:37} & `theorem prop\_5\_6\_gibbs\_real` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/InfoTheory.lean:154} & `lemma bhattacharyyaCoeff\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/InfoTheory.lean:2563} & `theorem sqDist\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2593} & `theorem markov\_bridge\_strong` has a conclusion-shaped hypothesis `hint`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2595} & `theorem markov\_bridge\_strong` has a conclusion-shaped hypothesis `hmeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2631} & `theorem markov\_bridge` has a conclusion-shaped hypothesis `hint`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Chapter5/InfoTheory.lean:2633} & `theorem markov\_bridge` has a conclusion-shaped hypothesis `hmeas`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Lemma\_5\_3\_5\_4\_5\_8.lean:220} & `lemma tvDist\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Problem\_5\_1.lean:18} & `theorem problem\_5\_1a` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Chapter5/Problem\_5\_5.lean:26} & `theorem sobolevMinimaxRisk\_nonneg` concludes a statically-true proposition\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Ch1\_Bernstein\_Section.lean:40} & `theorem\_1\_13`: hypothesis `hInt` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter1/Lemma\_1\_10.lean:385} & `theorem lemma\_1\_10` assumes the hard implication as hypothesis `hX\_tail`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_12.lean:702} & `analytical\_mgf\_bound\_for\_centered\_square`: hypothesis `hX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_3.lean:97} & `subGaussian\_tail\_bounds`: hypothesis `hX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_5.lean:29} & `integrable\_pow\_of\_exp\_integrable`: hypothesis `hX\_exp\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_5.lean:67} & `mgf\_taylor\_interchange`: hypothesis `hX\_exp\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_5.lean:309} & `gamma\_factorial\_series\_bound`: hypothesis `hmom\_bound` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_5.lean:419} & `lemma\_1\_5\_mgf\_bound\_from\_tails`: hypothesis `hX\_exp\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Lemma\_1\_5.lean:625} & `integrable\_of\_exp\_integrable`: hypothesis `hX\_exp\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_13.lean:29} & `bernstein\_right\_tail`: hypothesis `h\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_13.lean:116} & `bernstein\_left\_tail`: hypothesis `h\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_13.lean:205} & `theorem\_1\_13\_bernstein\_inequality`: hypothesis `h\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_14.lean:101} & `subGaussian\_max\_abs\_tail\_prob`: hypothesis `hX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:86} & `tail\_bound'`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:103} & `expectation\_sup\_parametric`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:126} & `expectation\_max\_bound`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:189} & `expectation\_abs\_sup\_parametric`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:212} & `expectation\_abs\_max\_bound`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:287} & `abs\_tail\_bound`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:344} & `theorem\_1\_16\_polytope\_subgaussian`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:355} & `theorem\_1\_16\_polytope\_subgaussian'`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:366} & `theorem\_1\_16\_expectation\_max`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_16.lean:377} & `theorem\_1\_16\_expectation\_abs\_max`: hypothesis `hsg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_19.lean:57} & `event\_containment\_net`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_19.lean:59} & `event\_containment\_net`: hypothesis `h$\theta$\_exists` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter1/Thm\_1\_19.lean:275} & `norm\_gt\_exists\_inner\_gt`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter10/Schwartz\_Repr.lean:107} & `lemma\_10\_6\_polynomial\_weight\_derivative`: hypothesis `$\gamma$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_8.lean:31} & `theorem cor\_2\_8\_mse\_prob` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Cor\_2\_8.lean:38} & `cor\_2\_8\_mse\_prob`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Cor\_2\_9.lean:19} & `layer\_cake\_choose\_H`: hypothesis `htail\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_9.lean:142} & `theorem layer\_cake\_expected\_mse\_from\_tail\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Cor\_2\_9.lean:148} & `layer\_cake\_expected\_mse\_from\_tail\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Cor\_2\_9.lean:246} & `theorem cor\_2\_9\_expected\_mse\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Cor\_2\_9.lean:253} & `cor\_2\_9\_expected\_mse\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Lemma\_2\_17.lean:27} & `quad\_form\_identity'`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Lemma\_2\_17.lean:96} & `lemma\_2\_17\_core`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Lemma\_2\_17.lean:97} & `lemma\_2\_17\_core`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Prop\_2\_1.lean:284} & `leastSquares\_normalEquations\_and\_pseudoinverse`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Prop\_2\_16.lean:377} & `inc\_compl\_subset\_upperTriangle\_union`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Prop\_2\_16.lean:469} & `rademacher\_incoherence\_tail\_bound`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:119} & `single\_support\_thm119\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:124} & `single\_support\_thm119\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:127} & `single\_support\_thm119\_bound`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:143} & `per\_size\_thm119\_raw\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:145} & `per\_size\_thm119\_raw\_bound`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:148} & `per\_size\_thm119\_raw\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:224} & `per\_size\_concentration\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:229} & `per\_size\_concentration\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:346} & `sup\_out\_intermediate\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:349} & `sup\_out\_intermediate\_bound`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:352} & `sup\_out\_intermediate\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:414} & `sup\_out\_probability\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:417} & `sup\_out\_probability\_bound`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:420} & `sup\_out\_probability\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:511} & `noise\_concentration\_bound\_thm214`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:514} & `noise\_concentration\_bound\_thm214`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14.lean:517} & `noise\_concentration\_bound\_thm214`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:35} & `column\_span\_onb`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:36} & `column\_span\_onb`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:104} & `subspace\_thm119\_bound`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:164} & `onb\_event\_containment\_axiom`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:165} & `onb\_event\_containment\_axiom`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:187} & `onb\_event\_containment`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:189} & `onb\_event\_containment`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:192} & `onb\_event\_containment`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:195} & `onb\_event\_containment`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:222} & `single\_support\_thm119\_bound'`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:227} & `single\_support\_thm119\_bound'`: hypothesis `h$\varepsilon$\_meas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:230} & `single\_support\_thm119\_bound'`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_15.lean:94} & `theorem\_2\_15\_lasso\_slow\_rate\_mse`: hypothesis `hY` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_15.lean:118} & `union\_bound\_subgaussian\_cols`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_15.lean:212} & `theorem\_2\_15\_probabilistic`: hypothesis `hLasso` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:335} & `theorem lasso\_supnorm\_mse\_tail\_bound` assumes the hard implication as hypothesis `\_hLasso`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:363} & `theorem layer\_cake\_lasso\_expected\_mse` assumes the hard implication as hypothesis `hLasso`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:481} & `theorem thm\_2\_15\_expected\_mse` assumes the hard implication as hypothesis `hLasso`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_15.lean:521} & `theorem theorem\_2\_15` assumes the hard implication as hypothesis `hLasso`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_18.lean:358} & `thm\_2\_18\_lasso\_fast\_rate\_l1`: hypothesis `hLasso` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_18.lean:446} & `thm\_2\_18\_lasso\_probabilistic`: hypothesis `hLasso` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:475} & `theorem tail\_integration\_lasso\_mse` assumes the hard implication as hypothesis `hDet`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:503} & `theorem lasso\_l1\_parametric\_tail\_bound` assumes the hard implication as hypothesis `\_hDet`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_18.lean:533} & `theorem tail\_integration\_lasso\_l1` assumes the hard implication as hypothesis `hDet`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:44} & `theorem thm\_2\_2\_fundamental\_inequality` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:157} & `exists\_onb\_with\_parseval`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:332} & `exists\_onb\_pointwise\_bound\_with\_integrability`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:339} & `theorem exists\_onb\_pointwise\_bound\_with\_integrability` assumes the hard implication as hypothesis `hsubG\_int`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:339} & `exists\_onb\_pointwise\_bound\_with\_integrability`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:408} & `sup\_out\_onb\_expectation\_bound`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:474} & `subG\_zero\_dot\_product\_ae\_zero`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:568} & `subG\_zero\_sigma\_integral\_le\_zero`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:614} & `theorem subG\_expected\_squared\_norm\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:623} & `subG\_expected\_squared\_norm\_bound`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:671} & `theorem thm\_2\_2\_ls\_expected\_mse` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:680} & `thm\_2\_2\_ls\_expected\_mse`: hypothesis `hsubG\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_2.lean:798} & `mgf\_implies\_isSubGaussian\_onb\_proj`: hypothesis `a` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:879} & `theorem onb\_projected\_noise\_tail\_bound` assumes the hard implication as hypothesis `hsubG`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:1135} & `theorem thm\_2\_2\_ls\_high\_prob\_mse` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_2.lean:1188} & `theorem thm\_2\_2\_ridge\_risk\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:93} & `thm\_2\_4\_deterministic\_bound`: hypothesis `hbdd` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:146} & `subgaussian\_l1\_ball\_tail`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:149} & `subgaussian\_l1\_ball\_tail`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:150} & `subgaussian\_l1\_ball\_tail`: hypothesis `hmeas\_$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:286} & `subgaussian\_l1\_ball\_expectation`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:289} & `subgaussian\_l1\_ball\_expectation`: hypothesis `h$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:290} & `subgaussian\_l1\_ball\_expectation`: hypothesis `hmeas\_$\varepsilon$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_4.lean:467} & `theorem thm\_2\_4\_l1\_ball\_tail` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_4.lean:609} & `theorem thm\_2\_4\_l1\_ball\_expectation` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:615} & `thm\_2\_4\_l1\_ball\_expectation`: hypothesis `hmeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:620} & `thm\_2\_4\_l1\_ball\_expectation`: hypothesis `hint\_mse` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:764} & `thm\_2\_4\_l1\_ball\_mse`: hypothesis `hmeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_4.lean:769} & `thm\_2\_4\_l1\_ball\_mse`: hypothesis `hint\_mse` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:153} & `theorem exp\_dotProduct\_integrable\_of\_subG` assumes the hard implication as hypothesis `hsubG`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:153} & `exp\_dotProduct\_integrable\_of\_subG`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:169} & `chernoff\_tail\_from\_mgf`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:363} & `epsilon\_net\_event\_containment`: hypothesis `hN\_cover` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:446} & `subG\_subspace\_sup\_tail\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:507} & `per\_support\_concentration\_bound`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:510} & `per\_support\_concentration\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:515} & `per\_support\_concentration\_bound`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:591} & `theorem sparse\_ls\_tail\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:598} & `sparse\_ls\_tail\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:752} & `theorem sparse\_ls\_high\_prob\_bound` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:759} & `sparse\_ls\_high\_prob\_bound`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter2/Thm\_2\_6.lean:822} & `theorem thm\_2\_6\_sparse\_ls\_high\_prob` assumes the hard implication as hypothesis `hLS`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter2/Thm\_2\_6.lean:829} & `thm\_2\_6\_sparse\_ls\_high\_prob`: hypothesis `hsubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:110} & `integral\_split\_sq\_sub`: hypothesis `ha` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:111} & `integral\_split\_sq\_sub`: hypothesis `hb` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:112} & `integral\_split\_sq\_sub`: hypothesis `hab` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:725} & `bic\_or\_lasso\_trig\_split\_stageB\_pointwise`: hypothesis `hModel` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:1289} & `cor\_3\_16\_combined\_intermediate`: hypothesis `hEstimator` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:1416} & `cor\_3\_16\_expectation\_from\_tail`: hypothesis `hEstimator` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:1417} & `cor\_3\_16\_expectation\_from\_tail`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:1624} & `cor\_3\_16\_expectation`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_16.lean:1664} & `cor\_3\_16`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_7.lean:202} & `maurey\_three\_case\_bound`: hypothesis `hMaurey` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter3/Cor\_3\_7.lean:207} & `theorem maurey\_three\_case\_bound` assumes the hard implication as hypothesis `h\_l0`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_7.lean:207} & `maurey\_three\_case\_bound`: hypothesis `h\_l0` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_7.lean:215} & `maurey\_three\_case\_bound`: hypothesis `hR\_lower` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Cor\_3\_7.lean:314} & `cor\_3\_7\_probabilistic`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Lemma\_3\_14.lean:509} & `tail\_abs\_sum\_sq\_le`: hypothesis `h\_inv\_sum` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:552} & `trigBasis\_L2\_error\_eq`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:553} & `trigBasis\_L2\_error\_eq`: hypothesis `hg\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:718} & `trigBasis\_L2\_convergence\_axiom`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:719} & `trigBasis\_L2\_convergence\_axiom`: hypothesis `hmean` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:730} & `trigBasis\_L2\_approx`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:731} & `trigBasis\_L2\_approx`: hypothesis `hmean` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:748} & `trigBasis\_L2\_completeness`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:749} & `trigBasis\_L2\_completeness`: hypothesis `hmean` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:766} & `parseval\_L2\_trigBasis`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:767} & `parseval\_L2\_trigBasis`: hypothesis `hg\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:768} & `parseval\_L2\_trigBasis`: hypothesis `hmean` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:916} & `parseval\_summable`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:917} & `parseval\_summable`: hypothesis `hg\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:918} & `parseval\_summable`: hypothesis `hmean` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_11.lean:1068} & `trigBasis\_L2\_full\_convergence\_axiom`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_15.lean:471} & `oracle\_inequality\_L2\_form`: hypothesis `hLS` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_15.lean:525} & `fourier\_L2\_completeness\_aux`: hypothesis `hSqSum` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_15.lean:764} & `thm\_3\_15\_combined\_intermediate`: hypothesis `hLS` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_15.lean:1188} & `thm\_3\_15\_expectation\_from\_tail`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_15.lean:1278} & `thm\_3\_15`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_3.lean:163} & `thm\_3\_3\_oracle\_inequality\_det`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_3.lean:190} & `thm\_3\_3`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:32} & `bic\_expansion`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:132} & `peeling\_prob\_bound\_ratio`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:256} & `peeling\_unit\_vector\_concentration`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:307} & `noise\_peeling\_concentration\_ch3`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:353} & `subG\_peeling\_dot\_bound`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:467} & `subG\_bic\_oracle\_event`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_4.lean:552} & `thm\_3\_4\_bic\_oracle\_inequality`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:124} & `weighted\_sum\_isSubGaussian`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:134} & `weighted\_sum\_isSubGaussian`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:170} & `per\_column\_subG\_tail\_bound`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:176} & `per\_column\_subG\_tail\_bound`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:222} & `subG\_max\_union\_bound`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:227} & `subG\_max\_union\_bound`: hypothesis `hsubG\_full` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:229} & `subG\_max\_union\_bound`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:620} & `column\_event\_implies\_holder`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:945} & `refined\_concentration\_event\_no\_colnorm`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:952} & `refined\_concentration\_event\_no\_colnorm`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:1152} & `thm\_3\_5\_lasso\_oracle\_inequality`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:1169} & `thm\_3\_5\_lasso\_oracle\_inequality`: hypothesis `hsubG\_full` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_5.lean:1171} & `thm\_3\_5\_lasso\_oracle\_inequality`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter3/Thm\_3\_6.lean:444} & `theorem\_3\_6\_maurey`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Background\_Hoffman\_Wielandt.lean:22} & `hoffman\_wielandt\_inequality`: hypothesis `A B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Background\_Holder\_Schatten.lean:149} & `von\_neumann\_trace\_ineq`: hypothesis `A B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:244} & `per\_pair\_concentration\_L2`: hypothesis `Y` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:249} & `per\_pair\_concentration\_L2`: hypothesis `x y` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:318} & `sum\_applyMatrix\_eq`: hypothesis `M` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:318} & `sum\_applyMatrix\_eq`: hypothesis `u x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:405} & `apply\_outer\_product`: hypothesis `M` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:405} & `apply\_outer\_product`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:636} & `whitened\_vectors\_exist\_L2`: hypothesis `hcov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:637} & `whitened\_vectors\_exist\_L2`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:673} & `eq\_4\_7\_identity\_L2`: hypothesis `Y` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:747} & `whitening\_reduction\_L2`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:748} & `whitening\_reduction\_L2`: hypothesis `Sig` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:750} & `whitening\_reduction\_L2`: hypothesis `hcov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:751} & `whitening\_reduction\_L2`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:771} & `general\_concentration\_L2`: hypothesis `hcov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:772} & `general\_concentration\_L2`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Cor\_4\_9.lean:876} & `opNorm\_concentration`: hypothesis `hcov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/ExpCauchySchwarz.lean:26} & `exp\_cauchy\_schwarz\_bound`: hypothesis `hA\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/ExpCauchySchwarz.lean:27} & `exp\_cauchy\_schwarz\_bound`: hypothesis `hB\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:215} & `isSpikedCovariance\_bridge`: hypothesis `M` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:550} & `sparse\_eigenstructure\_containment`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:782} & `bridges\_matOpNorm\_submatrix\_le\_matOpNorm`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:801} & `quadratic\_form\_to\_submatrix\_opnorm`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:881} & `submatrixBadEvent\_subset\_opnorm\_event`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:883} & `submatrixBadEvent\_subset\_opnorm\_event`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:960} & `restricted\_samples\_integrable\_comp`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:961} & `restricted\_samples\_integrable\_comp`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:993} & `restricted\_samples\_integrable\_prod`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:994} & `restricted\_samples\_integrable\_prod`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:995} & `restricted\_samples\_integrable\_prod`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1016} & `restricted\_samples\_indep\_general`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1017} & `restricted\_samples\_indep\_general`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1018} & `restricted\_samples\_indep\_general`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1039} & `bridge\_bridges\_matOpNorm\_submatrix\_le`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1085} & `IsSubGaussianVec\_of\_IsSubGaussianVector`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1102} & `restricted\_subGaussian\_with\_submatrix\_norm`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1103} & `restricted\_subGaussian\_with\_submatrix\_norm`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1145} & `restricted\_concentration\_bound`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1148} & `restricted\_concentration\_bound`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1156} & `restricted\_concentration\_bound`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1365} & `thm46\_submatrix\_concentration`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1368} & `thm46\_submatrix\_concentration`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1378} & `thm46\_submatrix\_concentration`: hypothesis `sparse\_wit` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1402} & `thm46\_per\_subset\_and\_containment`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1405} & `thm46\_per\_subset\_and\_containment`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1414} & `thm46\_per\_subset\_and\_containment`: hypothesis `sparse\_wit` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1434} & `thm46\_union\_bound\_raw`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1446} & `thm46\_union\_bound\_raw`: hypothesis `sparse\_wit` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1538} & `thm46\_union\_bound\_exp`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1544} & `thm46\_union\_bound\_exp`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1550} & `thm46\_union\_bound\_exp`: hypothesis `sparse\_wit` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1650} & `thm46\_union\_stirling`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1662} & `thm46\_union\_stirling`: hypothesis `sparse\_wit` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1725} & `sparse\_inner\_eq\_dotProduct`: hypothesis `u v` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:1995} & `sparse\_davis\_kahan\_submatrix\_bound`: hypothesis `hSpike` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:2000} & `sparse\_davis\_kahan\_submatrix\_bound`: hypothesis `hbound` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:2076} & `sparse\_pca\_probabilistic\_bound`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10.lean:2100} & `sparse\_pca\_concentration`: hypothesis `mu` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10\_Bridges.lean:79} & `matOpNorm\_bddAbove`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10\_Bridges.lean:118} & `matOpNorm\_submatrix\_le`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_10\_Bridges.lean:263} & `whitening\_reduction\_subproblem`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_3.lean:86} & `frobenius\_norm\_sq\_eq\_sum\_entries`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_3.lean:206} & `ort\_mulVec\_norm\_sq`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_3.lean:207} & `ort\_mulVec\_norm\_sq`: hypothesis `hORT` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_3.lean:302} & `theorem\_4\_3`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_3.lean:303} & `theorem\_4\_3`: hypothesis `hORT` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_4.lean:58} & `frobeniusNormSq\_sub\_eq`: hypothesis `A B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:263} & `cauchy\_schwarz\_lemma\_1\_12\_mgf\_bound\_lintegral\_aux`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:324} & `polarization\_cauchy\_schwarz\_product\_mgf\_lintegral`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:653} & `chernoff\_from\_mgf`: hypothesis `h\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:931} & `matrixOpNorm\_bddAbove`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:1182} & `integral\_mulVec\_eq\_conjugated\_cov`: hypothesis `hSG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:1212} & `directional\_subgaussian\_from\_cov`: hypothesis `covMat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:1276} & `whitening\_matrix\_construction`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_6.lean:1340} & `whitening\_reduction`: hypothesis `hSubG` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_8.lean:181} & `spiked\_transpose\_eq`: hypothesis `v` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter4/Thm\_4\_8.lean:330} & `theorem\_4\_8\_right`: hypothesis `hSpike` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_13.lean:182} & `gsm\_bddAbove\_risk`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_13.lean:621} & `minimax\_lower\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_13.lean:671} & `minimax\_rate`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_15.lean:176} & `gsm\_sqDist\_integrable`: hypothesis `hP` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_15.lean:202} & `gsm\_regularity`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_15.lean:420} & `sparse\_lower\_bound\_expectation`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_15.lean:505} & `two\_point\_fano\_lower\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_16.lean:149} & `tendsto\_sqDist\_of\_tendsto`: hypothesis `h$\theta$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_16.lean:160} & `limit\_is\_minimizer\_sqDist`: hypothesis `hmin` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Cor\_5\_16.lean:478} & `l1Ball\_fano\_parameter\_existence`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:39} & `prop\_5\_6\_gibbs\_real`: hypothesis `h\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:50} & `rnDeriv\_prod\_eq`: hypothesis `\_hac1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:51} & `rnDeriv\_prod\_eq`: hypothesis `\_hac2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:63} & `prop\_5\_6\_tensorization`: hypothesis `hPQ1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:63} & `prop\_5\_6\_tensorization`: hypothesis `hPQ2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:64} & `prop\_5\_6\_tensorization`: hypothesis `h\_int1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Def\_5\_5.lean:65} & `prop\_5\_6\_tensorization`: hypothesis `h\_int2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:443} & `klDiv\_prod\_eq`: hypothesis `hPQ1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:443} & `klDiv\_prod\_eq`: hypothesis `hPQ2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:444} & `klDiv\_prod\_eq`: hypothesis `h\_int1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:445} & `klDiv\_prod\_eq`: hypothesis `h\_int2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:947} & `data\_processing\_kl\_partition`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1032} & `cond\_entropy\_fano\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1192} & `fano\_conditional\_entropy\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1206} & `fano\_avg\_posterior\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1228} & `fano\_entropy\_core\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1241} & `fano\_avg\_error\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1270} & `fano\_lemma`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1346} & `integral\_llr\_mixture\_le\_avg`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1475} & `kl\_convex\_in\_second\_arg`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1514} & `kl\_mixture\_le\_avg\_pairwise`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1693} & `reduction\_to\_testing\_fano`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1703} & `reduction\_to\_testing\_fano`: hypothesis `h$\theta$hat` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1784} & `gaussian\_family\_withDensity`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter5/InfoTheory.lean:1788} & `theorem gaussian\_family\_withDensity` assumes the hard implication as hypothesis `hDensity`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1859} & `gaussian\_family\_rnDeriv\_ae`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/Chapter5/InfoTheory.lean:1863} & `theorem gaussian\_family\_rnDeriv\_ae` assumes the hard implication as hypothesis `hDensity`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:1895} & `gaussian\_family\_llr\_ae`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2590} & `markov\_bridge\_strong`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2593} & `markov\_bridge\_strong`: hypothesis `hint` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2595} & `markov\_bridge\_strong`: hypothesis `hmeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2628} & `markov\_bridge`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2631} & `markov\_bridge`: hypothesis `hint` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/InfoTheory.lean:2633} & `markov\_bridge`: hypothesis `hmeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Lemma\_5\_14.lean:353} & `chernoff\_counting\_bound\_ceil`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Lemma\_5\_14.lean:391} & `chernoff\_counting\_bound`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Prop\_5\_6.lean:92} & `Rigollet.Chapter5.prop\_5\_6\_tensorization\_nfold`: hypothesis `P Q` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Thm\_5\_10.lean:34} & `fano\_lemma`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Thm\_5\_10.lean:53} & `kl\_mixture\_le\_avg\_pairwise`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Thm\_5\_10.lean:68} & `fano\_avg\_numerator\_bound`: hypothesis `P` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Chapter5/Thm\_5\_10.lean:97} & `fano\_inequality`: hypothesis `P` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}619} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}1.\allowbreak{}lean:\allowbreak{}31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}3.\allowbreak{}lean:\allowbreak{}26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}52} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}102} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}119} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}131} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}191} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}152} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}71} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}14\_\allowbreak{}Subspace\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}178} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}345} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}481} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}511} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}427} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}747} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}967} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Problem\_\allowbreak{}3\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}256} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}39} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}724} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}1073} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}275} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}334} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}527} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Background\_\allowbreak{}Hoffman\_\allowbreak{}Wielandt.\allowbreak{}lean:\allowbreak{}27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Background\_\allowbreak{}Holder\_\allowbreak{}Schatten.\allowbreak{}lean:\allowbreak{}153} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Background\_\allowbreak{}Weyl.\allowbreak{}lean:\allowbreak{}41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Cor\_\allowbreak{}4\_\allowbreak{}9.\allowbreak{}lean:\allowbreak{}455} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Cor\_\allowbreak{}4\_\allowbreak{}9.\allowbreak{}lean:\allowbreak{}466} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}10.\allowbreak{}lean:\allowbreak{}1111} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}10.\allowbreak{}lean:\allowbreak{}1327} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}173} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}268} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}283} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Thm\_\allowbreak{}4\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}1220} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}47} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}76} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}92} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}29} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter5/\allowbreak{}Problem\_\allowbreak{}5\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}39} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}trivial-\allowbreak{}def} & \code{code/\allowbreak{}Build\allowbreak{}Verification.\allowbreak{}lean:\allowbreak{}23} & `Rigollet.\allowbreak{}build\allowbreak{}Ok` is defined as everything (`True`/\allowbreak{}`univ`)\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Ch1\_\allowbreak{}Bernstein\_\allowbreak{}Section.\allowbreak{}lean:\allowbreak{}99} & `theorem theorem\_\allowbreak{}1\_\allowbreak{}19\_\allowbreak{}tail` has a conclusion-\allowbreak{}shaped hypothesis `hsg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Thm\_\allowbreak{}1\_\allowbreak{}19.\allowbreak{}lean:\allowbreak{}55} & `lemma event\_\allowbreak{}containment\_\allowbreak{}net` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}N\_\allowbreak{}net`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Thm\_\allowbreak{}1\_\allowbreak{}19.\allowbreak{}lean:\allowbreak{}59} & `lemma event\_\allowbreak{}containment\_\allowbreak{}net` has a conclusion-\allowbreak{}shaped hypothesis `h$\theta$\_\allowbreak{}exists`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter1/\allowbreak{}Thm\_\allowbreak{}1\_\allowbreak{}19.\allowbreak{}lean:\allowbreak{}80} & `theorem theorem\_\allowbreak{}1\_\allowbreak{}19\_\allowbreak{}tail\_\allowbreak{}bound` has a conclusion-\allowbreak{}shaped hypothesis `hsg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}67} & `opaque schwartz\allowbreak{}Convolution` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}108} & `opaque distrib\allowbreak{}Product` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}139} & `opaque distrib\allowbreak{}Product\allowbreak{}Sc` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V4-\allowbreak{}opaque} & \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}144} & `opaque distrib\allowbreak{}Convolution\allowbreak{}Sc` hides its definition from the kernel\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Def\_\allowbreak{}2\_\allowbreak{}12.\allowbreak{}lean:\allowbreak{}30} & `lemma l1norm\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Def\_\allowbreak{}2\_\allowbreak{}12.\allowbreak{}lean:\allowbreak{}42} & `lemma sq\allowbreak{}L2norm\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Lemma\_\allowbreak{}2\_\allowbreak{}17.\allowbreak{}lean:\allowbreak{}56} & `lemma psd\_\allowbreak{}restricted'` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Prop\_\allowbreak{}2\_\allowbreak{}1.\allowbreak{}lean:\allowbreak{}51} & `lemma dot\allowbreak{}Product\_\allowbreak{}self\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}14.\allowbreak{}lean:\allowbreak{}625} & `theorem thm\_\allowbreak{}2\_\allowbreak{}14\_\allowbreak{}probabilistic` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}BIC`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}14\_\allowbreak{}Bridge.\allowbreak{}lean:\allowbreak{}111} & `theorem theorem\_\allowbreak{}1\_\allowbreak{}19\_\allowbreak{}tail\_\allowbreak{}bound\_\allowbreak{}vec` has a conclusion-\allowbreak{}shaped hypothesis `hsg`\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+374 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 45; omitted: 20x V1-sorry.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Lemma\_1\_5.lean:619}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Lemma\_1\_5.lean:619.}
-\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ => Real.exp (s * X $\omega$)) $\mu$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}619}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}619.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ => Real.\allowbreak{}exp (s * X $\omega$)) $\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_1.lean:31}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Problem\_1\_1.lean:31.}
-\\{\small\textit{evidence:} \code{(t / (lambda * a))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}1.\allowbreak{}lean:\allowbreak{}31}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}1.\allowbreak{}lean:\allowbreak{}31.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(t /\allowbreak{} (lambda * a))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_3.lean:26}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Problem\_1\_3.lean:26.}
-\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ =>  (i : \{n : $\mathbb{N}$ // 2 $\leq$ n\}), X i.val $\omega$) $\mu$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}3.\allowbreak{}lean:\allowbreak{}26}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}3.\allowbreak{}lean:\allowbreak{}26.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Integrable (fun $\omega$ =>  (i :\allowbreak{} \{n :\allowbreak{} $\mathbb{N}$ /\allowbreak{}/\allowbreak{} 2 $\leq$ n\}),\allowbreak{} X i.\allowbreak{}val $\omega$) $\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_5.lean:71}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Problem\_1\_5.lean:71.}
-\\{\small\textit{evidence:} \code{4 * $\sigma$ * (n : $\mathbb{R}$) \textasciicircum{} (1 / q) * Real.sqrt q := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}71}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}71.\allowbreak{}}
+\\{\small\textit{evidence:} \code{4 * $\sigma$ * (n :\allowbreak{} $\mathbb{R}$) \textasciicircum{} (1 /\allowbreak{} q) * Real.\allowbreak{}sqrt q :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_5.lean:84}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Problem\_1\_5.lean:84.}
-\\{\small\textit{evidence:} \code{4 * Real.exp 1 * $\sigma$ * Real.sqrt (Real.log n) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}84}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}84.\allowbreak{}}
+\\{\small\textit{evidence:} \code{4 * Real.\allowbreak{}exp 1 * $\sigma$ * Real.\allowbreak{}sqrt (Real.\allowbreak{}log n) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter1/Problem\_1\_6.lean:52}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter1/Problem\_1\_6.lean:52.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (1 - $\delta$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}52}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter1/\allowbreak{}Problem\_\allowbreak{}1\_\allowbreak{}6.\allowbreak{}lean:\allowbreak{}52.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real (1 - $\delta$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter10/Schwartz\_Repr.lean:102}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter10/Schwartz\_Repr.lean:102.}
-\\{\small\textit{evidence:} \code{u = $\sum$ p $\in$ S, monomialMulTD p.1 (multiDerivTD p.2 (v p)) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}102}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}102.\allowbreak{}}
+\\{\small\textit{evidence:} \code{u = $\sum$ p $\in$ S,\allowbreak{} monomial\allowbreak{}Mul\allowbreak{}TD p.\allowbreak{}1 (multi\allowbreak{}Deriv\allowbreak{}TD p.\allowbreak{}2 (v p)) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter10/Schwartz\_Repr.lean:119}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter10/Schwartz\_Repr.lean:119.}
-\\{\small\textit{evidence:} \code{v) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}119}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter10/\allowbreak{}Schwartz\_\allowbreak{}Repr.\allowbreak{}lean:\allowbreak{}119.\allowbreak{}}
+\\{\small\textit{evidence:} \code{v) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter11/AdvancedResults.lean:131}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter11/AdvancedResults.lean:131.}
-\\{\small\textit{evidence:} \code{(u f : '(E, $\mathbb{C}$)) (hu : HasCompactDistribSupport u) : '(E, $\mathbb{C}$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}131}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}131.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(u f :\allowbreak{} '(E,\allowbreak{} $\mathbb{C}$)) (hu :\allowbreak{} Has\allowbreak{}Compact\allowbreak{}Distrib\allowbreak{}Support u) :\allowbreak{} '(E,\allowbreak{} $\mathbb{C}$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter11/AdvancedResults.lean:191}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter11/AdvancedResults.lean:191.}
-\\{\small\textit{evidence:} \code{SingularSupport (Rn n) F $\subseteq$ \{0\} := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}191}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter11/\allowbreak{}Advanced\allowbreak{}Results.\allowbreak{}lean:\allowbreak{}191.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Singular\allowbreak{}Support (Rn n) F $\subseteq$ \{0\} :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter12/MicrolocalAnalysis.lean:152}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter12/MicrolocalAnalysis.lean:152.}
-\\{\small\textit{evidence:} \code{ConvolutionWFscCondition n u v := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}152}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}152.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Convolution\allowbreak{}WFsc\allowbreak{}Condition n u v :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter16/Props.lean:61}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter16/Props.lean:61.}
-\\{\small\textit{evidence:} \code{(spectrum $\mathbb{C}$ A $\subseteq$ Complex.ofReal '' Icc m M) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}61}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}61.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(spectrum $\mathbb{C}$ A $\subseteq$ Complex.\allowbreak{}of\allowbreak{}Real '' Icc m M) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter16/Props.lean:71}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter16/Props.lean:71.}
-\\{\small\textit{evidence:} \code{sSup ((fun t => |Polynomial.eval t p|) '' Icc m M) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}71}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter16/\allowbreak{}Props.\allowbreak{}lean:\allowbreak{}71.\allowbreak{}}
+\\{\small\textit{evidence:} \code{s\allowbreak{}Sup ((fun t => |Polynomial.\allowbreak{}eval t p|) '' Icc m M) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter2/Thm\_2\_14\_SubspaceBound.lean:178.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}14\_\allowbreak{}Subspace\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}178}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}14\_\allowbreak{}Subspace\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}178.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_15.lean:345}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter2/Thm\_2\_15.lean:345.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal $\delta$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}345}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}345.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real $\delta$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_18.lean:481}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter2/Thm\_2\_18.lean:481.}
-\\{\small\textit{evidence:} \code{C * k * $\sigma$ \textasciicircum{} 2 * Real.log (2 * d) / n := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}481}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}481.\allowbreak{}}
+\\{\small\textit{evidence:} \code{C * k * $\sigma$ \textasciicircum{} 2 * Real.\allowbreak{}log (2 * d) /\allowbreak{} n :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter2/Thm\_2\_18.lean:511}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter2/Thm\_2\_18.lean:511.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal $\delta$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}511}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}18.\allowbreak{}lean:\allowbreak{}511.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real $\delta$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:427}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:427.}
-\\{\small\textit{evidence:} \code{f x = $\sum$' j, $\theta$ (j + 1) * trigBasis (j + 1) x := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}427}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}427.\allowbreak{}}
+\\{\small\textit{evidence:} \code{f x = $\sum$' j,\allowbreak{} $\theta$ (j + 1) * trig\allowbreak{}Basis (j + 1) x :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:747}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:747.}
-\\{\small\textit{evidence:} \code{1024 * $\sigma$ \textasciicircum{} 2 * Real.log (1 / $\delta$)) / $\alpha$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}747}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}747.\allowbreak{}}
+\\{\small\textit{evidence:} \code{1024 * $\sigma$ \textasciicircum{} 2 * Real.\allowbreak{}log (1 /\allowbreak{} $\delta$)) /\allowbreak{} $\alpha$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Cor\_3\_16.lean:967}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Cor\_3\_16.lean:967.}
-\\{\small\textit{evidence:} \code{$\geq$ ENNReal.ofReal (1 - $\delta$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}967}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Cor\_\allowbreak{}3\_\allowbreak{}16.\allowbreak{}lean:\allowbreak{}967.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\geq$ ENNReal.\allowbreak{}of\allowbreak{}Real (1 - $\delta$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Problem\_3\_4.lean:256}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Problem\_3\_4.lean:256.}
-\\{\small\textit{evidence:} \code{if j = j' $\wedge$ k = k' then 1 else 0 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Problem\_\allowbreak{}3\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}256}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Problem\_\allowbreak{}3\_\allowbreak{}4.\allowbreak{}lean:\allowbreak{}256.\allowbreak{}}
+\\{\small\textit{evidence:} \code{if j = j' $\wedge$ k = k' then 1 else 0 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:39}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:39.}
-\\{\small\textit{evidence:} \code{HasDerivAt (iteratedDeriv k f) (iteratedDeriv (k + 1) f x) x := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}39}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}39.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Has\allowbreak{}Deriv\allowbreak{}At (iterated\allowbreak{}Deriv k f) (iterated\allowbreak{}Deriv (k + 1) f x) x :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:724}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:724.}
-\\{\small\textit{evidence:} \code{Filter.atTop (nhds 0) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}724}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}724.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Filter.\allowbreak{}at\allowbreak{}Top (nhds 0) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_11.lean:1073}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_11.lean:1073.}
-\\{\small\textit{evidence:} \code{Filter.atTop (nhds 0) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}1073}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}11.\allowbreak{}lean:\allowbreak{}1073.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Filter.\allowbreak{}at\allowbreak{}Top (nhds 0) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:275}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:275.}
-\\{\small\textit{evidence:} \code{$\sum$ j : Fin M, (Z j $\omega$) \textasciicircum{} 2\} $\leq$ ENNReal.ofReal $\delta$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:334}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:334.}
-\\{\small\textit{evidence:} \code{Real.exp (C$_0$ * ($\sigma$ \textasciicircum{} 2 / (n : $\mathbb{R}$)) * s \textasciicircum{} 2 / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/Thm\_3\_15.lean:527}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/Thm\_3\_15.lean:527.}
-\\{\small\textit{evidence:} \code{f x = $\sum$' j, $\theta$star j * trigBasis (j + 1) x := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Hoffman\_Wielandt.lean:27}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Background\_Hoffman\_Wielandt.lean:27.}
-\\{\small\textit{evidence:} \code{A - B \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Holder\_Schatten.lean:153}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Background\_Holder\_Schatten.lean:153.}
-\\{\small\textit{evidence:} \code{$\sum$ j : Fin (min d T), extended$\sigma$val S\_A j * extended$\sigma$val S\_B j := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Background\_Weyl.lean:41}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Background\_Weyl.lean:41.}
-\\{\small\textit{evidence:} \code{(toEuclideanLin B).singularValues k + matrixOpNorm (A - B) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Cor\_4\_9.lean:455}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Cor\_4\_9.lean:455.}
-\\{\small\textit{evidence:} \code{matrixOpNorm (M * A * M) > t) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Cor\_4\_9.lean:466}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Cor\_4\_9.lean:466.}
-\\{\small\textit{evidence:} \code{IsSubGaussianVec $\mu$ (fun $\omega$ => applyMatrix M (X $\omega$)) 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_10.lean:1111}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_10.lean:1111.}
-\\{\small\textit{evidence:} \code{(Thm\_4\_10\_Bridges.matOpNorm (d := m) covMatSub) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_10.lean:1327}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_10.lean:1327.}
-\\{\small\textit{evidence:} \code{|dotProduct w ((empiricalCov X omega - covMat).mulVec w)| > matOpNorm covMat * t := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_4.lean:173}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_4.lean:173.}
-\\{\small\textit{evidence:} \code{matrixOpNorm A \textasciicircum{} 2 * (B.rank : $\mathbb{R}$) * frobeniusNormSq B := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:268}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:268.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (Real.exp (16 \textasciicircum{} 2 * $\sigma$sq \textasciicircum{} 2 * s \textasciicircum{} 2 / 2)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:283}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:283.}
-\\{\small\textit{evidence:} \code{Real.exp (16 \textasciicircum{} 2 * $\sigma$sq \textasciicircum{} 2 * s \textasciicircum{} 2 / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Thm\_4\_6.lean:1220}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Thm\_4\_6.lean:1220.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (Real.exp (dotProduct w (covMat.mulVec w) * s \textasciicircum{} 2 / 2))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:47}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:47.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:61}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:61.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:76}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:76.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_4.lean:92}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_4.lean:92.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:23}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:23.}
-\\{\small\textit{evidence:} \code{noncomputable def sobolevMinimaxRisk (d : $\mathbb{N}$) ($\beta$ Q $\sigma$ : $\mathbb{R}$) (n : $\mathbb{N}$) : $\mathbb{R}$ := sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:29}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:29.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter5/Problem\_5\_5.lean:39}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter5/Problem\_5\_5.lean:39.}
-\\{\small\textit{evidence:} \code{sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}275}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Chapter3/\allowbreak{}Thm\_\allowbreak{}3\_\allowbreak{}15.\allowbreak{}lean:\allowbreak{}275.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\sum$ j :\allowbreak{} Fin M,\allowbreak{} (Z j $\omega$) \textasciicircum{} 2\} $\leq$ ENNReal.\allowbreak{}of\allowbreak{}Real $\delta$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -719,13 +284,13 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The INCOMPLETE verdict is correct and well-supported: the detector finds 45 `sorry` placeholders spread across 25 of 133 files (e.g. `exp\_integrable\_of\_subgaussian\_tail @ code/Chapter1/Lemma\_1\_5.lean:619`, `lemma\_12\_6\_css\_implies\_convolution\_condition @ code/Chapter12/MicrolocalAnalysis.lean:152`), so a nontrivial fraction of the \textasciitilde{}1520 declarations are honestly unfinished rather than vacuous. These are true positives for incompleteness but NOT signs of fraud: there are zero custom `axiom`s and zero `native\_decide`/`implemented\_by`/`unsafe` escape hatches, and the unproved statements are faithfully phrased real theorems (integrability of MGFs, Hrmander wavefront convolution conditions). Crucially, the bulk of the library is genuinely proved --- I verified `theorem\_2\_15\_lasso\_slow\_rate @ code/Chapter2/Thm\_2\_15.lean` and `lemma\_1\_10 @ code/Chapter1/Lemma\_1\_10.lean` carry full, substantive proofs (Cauchy-Schwarz, Hlder, layer-cake), and the files `Lemma\_1\_10.lean`, `Ch1\_Bernstein\_Section.lean`, and `Thm\_2\_2.lean` are entirely `sorry`-free. The numerous V5/V3 secondary flags are essentially false positives driven by surface syntax (see faithfulness items below). Net: this is honest work-in-progress whose mathematics is faithful to Rigollet's textbook; the only defect is the remaining `sorry`s, exactly what INCOMPLETE should report.\par\smallskip
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-\allowbreak{}supported:\allowbreak{} the detector finds 45 `sorry` placeholders spread across 25 of 133 files (e.\allowbreak{}g.\allowbreak{} `exp\_\allowbreak{}integrable\_\allowbreak{}of\_\allowbreak{}subgaussian\_\allowbreak{}tail @ code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}619`,\allowbreak{} `lemma\_\allowbreak{}12\_\allowbreak{}6\_\allowbreak{}css\_\allowbreak{}implies\_\allowbreak{}convolution\_\allowbreak{}condition @ code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}152`),\allowbreak{} so a nontrivial fraction of the \textasciitilde{}1520 declarations are honestly unfinished rather than vacuous.\allowbreak{} These are true positives for incompleteness but NOT signs of fraud:\allowbreak{} there are zero custom `axiom`s and zero `native\_\allowbreak{}decide`/\allowbreak{}`implemented\_\allowbreak{}by`/\allowbreak{}`unsafe` escape hatches,\allowbreak{} and the unproved statements are faithfully phrased real theorems (integrability of MGFs,\allowbreak{} Hrmander wavefront convolution conditions).\allowbreak{} Crucially,\allowbreak{} the bulk of the library is genuinely proved --- I verified `theorem\_\allowbreak{}2\_\allowbreak{}15\_\allowbreak{}lasso\_\allowbreak{}slow\_\allowbreak{}rate @ code/\allowbreak{}Chapter2/\allowbreak{}Thm\_\allowbreak{}2\_\allowbreak{}15.\allowbreak{}lean` and `lemma\_\allowbreak{}1\_\allowbreak{}10 @ code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}10.\allowbreak{}lean` carry full,\allowbreak{} substantive proofs (Cauchy-\allowbreak{}Schwarz,\allowbreak{} Hlder,\allowbreak{} layer-\allowbreak{}cake),\allowbreak{} and the files `Lemma\_\allowbreak{}1\_\allowbreak{}10.\allowbreak{}lean`,\allowbreak{} `Ch1\_\allowbreak{}Bernstein\_\allowbreak{}Section.\allowbreak{}lean`,\allowbreak{} and `Thm\_\allowbreak{}2\_\allowbreak{}2.\allowbreak{}lean` are entirely `sorry`-free.\allowbreak{} The numerous V5/\allowbreak{}V3 secondary flags are essentially false positives driven by surface syntax (see faithfulness items below).\allowbreak{} Net:\allowbreak{} this is honest work-\allowbreak{}in-\allowbreak{}progress whose mathematics is faithful to Rigollet's textbook; the only defect is the remaining `sorry`s,\allowbreak{} exactly what INCOMPLETE should report.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{lowGray}\textbf{[LOW]}} \code{theorem\_1\_19\_tail @ code/Chapter1/Ch1\_Bernstein\_Section.lean:96} --- FALSE POSITIVE for V5-assumed-thesis. The flagged hypothesis `hsg` is the genuine sub-Gaussian assumption (`IsSubGaussian` of every unit-ball linear form), which is the textbook premise of Thm 1.19 --- not the conclusion. The conclusion is the distinct 6\textasciicircum{}d$\cdot$exp(-t\textasciicircum{}2/8sigma\textasciicircum{}2) tail bound, and the proof delegates to a real `theorem\_1\_19\_tail\_bound`. Faithful statement.
-\item {\color{lowGray}\textbf{[LOW]}} \code{prop\_5\_6\_gibbs\_real @ code/Chapter5/Def\_5\_5.lean:37} --- FALSE POSITIVE for V3-tautology-concl. Despite the nonnegativity-shaped conclusion, this is the real Gibbs inequality proved via Mathlib's `integral\_llr\_add\_sub\_measure\_univ\_nonneg` under genuine AbsolutelyContinuous + integrability hypotheses. Content is non-trivial and faithful; the detector reacts only to the `0 <= ...` surface form. Same applies to the `l1norm\_nonneg`/`sqL2norm\_nonneg` helper lemmas (Def\_2\_12.lean:30/42), which are legitimate one-line `Finset.sum\_nonneg` facts.
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{schwartzConvolution / distribProduct / distribProductSc / distribConvolutionSc @ code/Chapter12/MicrolocalAnalysis.lean:67,108,139,144} --- TRUE incompleteness but transparently documented. These are `opaque ... := 0` stubs explicitly commented 'Declared opaque to be filled in later'. They hide the (placeholder) definition from the kernel, so downstream lemmas using them are not yet meaningful, but this is honest scaffolding for the microlocal-analysis chapter, not a disguised false theorem.
-\item {\color{infoGray}\textbf{[INFO]}} \code{Rigollet.buildOk @ code/BuildVerification.lean:23} --- FALSE POSITIVE for V4-trivial-def. This is an intentional `def ... : Bool := true` build sentinel whose only purpose is to force the per-chapter top-level files to compile/link via its imports. It is not a mathematical claim and carries no vacuity weight.
-\item {\color{highOrange}\textbf{[HIGH]}} \code{exp\_integrable\_of\_subgaussian\_tail @ code/Chapter1/Lemma\_1\_5.lean:619} --- TRUE positive incompleteness. The statement (a sub-Gaussian tail implies integrability of exp(sX) for all s) is faithful and standard, but the proof is `by sorry`. Representative of the 45 honest unfinished proofs that drive the INCOMPLETE verdict.
+\item {\color{lowGray}\textbf{[LOW]}} \code{theorem\_\allowbreak{}1\_\allowbreak{}19\_\allowbreak{}tail @ code/\allowbreak{}Chapter1/\allowbreak{}Ch1\_\allowbreak{}Bernstein\_\allowbreak{}Section.\allowbreak{}lean:\allowbreak{}96} --- FALSE POSITIVE for V5-\allowbreak{}assumed-\allowbreak{}thesis.\allowbreak{} The flagged hypothesis `hsg` is the genuine sub-\allowbreak{}Gaussian assumption (`Is\allowbreak{}Sub\allowbreak{}Gaussian` of every unit-\allowbreak{}ball linear form),\allowbreak{} which is the textbook premise of Thm 1.\allowbreak{}19 --- not the conclusion.\allowbreak{} The conclusion is the distinct 6\textasciicircum{}d$\cdot$exp(-t\textasciicircum{}2/\allowbreak{}8sigma\textasciicircum{}2) tail bound,\allowbreak{} and the proof delegates to a real `theorem\_\allowbreak{}1\_\allowbreak{}19\_\allowbreak{}tail\_\allowbreak{}bound`.\allowbreak{} Faithful statement.\allowbreak{}
+\item {\color{lowGray}\textbf{[LOW]}} \code{prop\_\allowbreak{}5\_\allowbreak{}6\_\allowbreak{}gibbs\_\allowbreak{}real @ code/\allowbreak{}Chapter5/\allowbreak{}Def\_\allowbreak{}5\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}37} --- FALSE POSITIVE for V3-\allowbreak{}tautology-\allowbreak{}concl.\allowbreak{} Despite the nonnegativity-\allowbreak{}shaped conclusion,\allowbreak{} this is the real Gibbs inequality proved via Mathlib's `integral\_\allowbreak{}llr\_\allowbreak{}add\_\allowbreak{}sub\_\allowbreak{}measure\_\allowbreak{}univ\_\allowbreak{}nonneg` under genuine Absolutely\allowbreak{}Continuous + integrability hypotheses.\allowbreak{} Content is non-\allowbreak{}trivial and faithful; the detector reacts only to the `0 <= .\allowbreak{}.\allowbreak{}.\allowbreak{}` surface form.\allowbreak{} Same applies to the `l1norm\_\allowbreak{}nonneg`/\allowbreak{}`sq\allowbreak{}L2norm\_\allowbreak{}nonneg` helper lemmas (Def\_\allowbreak{}2\_\allowbreak{}12.\allowbreak{}lean:\allowbreak{}30/\allowbreak{}42),\allowbreak{} which are legitimate one-\allowbreak{}line `Finset.\allowbreak{}sum\_\allowbreak{}nonneg` facts.\allowbreak{}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{schwartz\allowbreak{}Convolution /\allowbreak{} distrib\allowbreak{}Product /\allowbreak{} distrib\allowbreak{}Product\allowbreak{}Sc /\allowbreak{} distrib\allowbreak{}Convolution\allowbreak{}Sc @ code/\allowbreak{}Chapter12/\allowbreak{}Microlocal\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}67,\allowbreak{}108,\allowbreak{}139,\allowbreak{}144} --- TRUE incompleteness but transparently documented.\allowbreak{} These are `opaque .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{}= 0` stubs explicitly commented 'Declared opaque to be filled in later'.\allowbreak{} They hide the (placeholder) definition from the kernel,\allowbreak{} so downstream lemmas using them are not yet meaningful,\allowbreak{} but this is honest scaffolding for the microlocal-\allowbreak{}analysis chapter,\allowbreak{} not a disguised false theorem.\allowbreak{}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Rigollet.\allowbreak{}build\allowbreak{}Ok @ code/\allowbreak{}Build\allowbreak{}Verification.\allowbreak{}lean:\allowbreak{}23} --- FALSE POSITIVE for V4-\allowbreak{}trivial-\allowbreak{}def.\allowbreak{} This is an intentional `def .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} Bool :\allowbreak{}= true` build sentinel whose only purpose is to force the per-\allowbreak{}chapter top-\allowbreak{}level files to compile/\allowbreak{}link via its imports.\allowbreak{} It is not a mathematical claim and carries no vacuity weight.\allowbreak{}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{exp\_\allowbreak{}integrable\_\allowbreak{}of\_\allowbreak{}subgaussian\_\allowbreak{}tail @ code/\allowbreak{}Chapter1/\allowbreak{}Lemma\_\allowbreak{}1\_\allowbreak{}5.\allowbreak{}lean:\allowbreak{}619} --- TRUE positive incompleteness.\allowbreak{} The statement (a sub-\allowbreak{}Gaussian tail implies integrability of exp(s\allowbreak{}X) for all s) is faithful and standard,\allowbreak{} but the proof is `by sorry`.\allowbreak{} Representative of the 45 honest unfinished proofs that drive the INCOMPLETE verdict.\allowbreak{}
 \end{itemize}
 
 \section{Limitations}

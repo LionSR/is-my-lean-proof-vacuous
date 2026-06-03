@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{CharacterTheory.mainTheorem, CommutativeAlgebra.hilbert\_nullstellensatz\_base, CommutativeAlgebra.hilbert\_nullstellensatz\_weak\_ker, CommutativeAlgebra.hilbert\_nullstellensatz\_weak, Factorization.fermat\_last\_theorem, Lagrange.lagrange\_theorem, NoetherianRings.hilbert\_basis\_theorem, SpectralTheorem.spectral\_theorem, SylowTheorems.cauchy\_theorem}
+\item \textbf{Headline theorem(s):} \code{Character\allowbreak{}Theory.\allowbreak{}main\allowbreak{}Theorem,\allowbreak{} Commutative\allowbreak{}Algebra.\allowbreak{}hilbert\_\allowbreak{}nullstellensatz\_\allowbreak{}base,\allowbreak{} Commutative\allowbreak{}Algebra.\allowbreak{}hilbert\_\allowbreak{}nullstellensatz\_\allowbreak{}weak\_\allowbreak{}ker,\allowbreak{} Commutative\allowbreak{}Algebra.\allowbreak{}hilbert\_\allowbreak{}nullstellensatz\_\allowbreak{}weak,\allowbreak{} Factorization.\allowbreak{}fermat\_\allowbreak{}last\_\allowbreak{}theorem,\allowbreak{} Lagrange.\allowbreak{}lagrange\_\allowbreak{}theorem,\allowbreak{} Noetherian\allowbreak{}Rings.\allowbreak{}hilbert\_\allowbreak{}basis\_\allowbreak{}theorem,\allowbreak{} Spectral\allowbreak{}Theorem.\allowbreak{}spectral\_\allowbreak{}theorem,\allowbreak{} Sylow\allowbreak{}Theorems.\allowbreak{}cauchy\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 60 file(s), 277 declaration(s)
 \item \textbf{Findings:} HIGH=13
 \end{itemize}
@@ -42,91 +51,107 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AbelianGroups.lean:32} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:350} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:613} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Characters.lean:996} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DehnInvariant.lean:50} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Factorization.lean:266} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/JordanForm.lean:94} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QuadraticFields.lean:36} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/QuadraticFields.lean:40} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:49} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:448} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:459} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SimpleGroups.lean:980} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Abelian\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}350} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}613} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}996} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Dehn\allowbreak{}Invariant.\allowbreak{}lean:\allowbreak{}50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Factorization.\allowbreak{}lean:\allowbreak{}266} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Jordan\allowbreak{}Form.\allowbreak{}lean:\allowbreak{}94} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}36} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}49} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}448} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}459} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}980} & `sorry` placeholder in source\\
 \bottomrule
 \end{longtable}
+}
 
 \subsection*{Detailed high-severity findings}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AbelianGroups.lean:32}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AbelianGroups.lean:32.}
-\\{\small\textit{evidence:} \code{Nonempty (( i : , ZMod (p i \textasciicircum{} e i)) + ( i : Fin k, ZMod (d i))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Abelian\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}32}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Abelian\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}32.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Nonempty (( i :\allowbreak{} ,\allowbreak{} ZMod (p i \textasciicircum{} e i)) + ( i :\allowbreak{} Fin k,\allowbreak{} ZMod (d i))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:350}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Characters.lean:350.}
-\\{\small\textit{evidence:} \code{f = 0 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}350}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}350.\allowbreak{}}
+\\{\small\textit{evidence:} \code{f = 0 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:613}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Characters.lean:613.}
-\\{\small\textit{evidence:} \code{(Representation.directSum ( := (i : ) $\times$ Fin (d i)) (fun p => $\rho$ p.1))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}613}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}613.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(Representation.\allowbreak{}direct\allowbreak{}Sum ( :\allowbreak{}= (i :\allowbreak{} ) $\times$ Fin (d i)) (fun p => $\rho$ p.\allowbreak{}1))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Characters.lean:996}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Characters.lean:996.}
-\\{\small\textit{evidence:} \code{(wedderburnIrrep k G e i).IsIrreducible := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}996}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}996.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(wedderburn\allowbreak{}Irrep k G e i).\allowbreak{}Is\allowbreak{}Irreducible :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DehnInvariant.lean:50}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DehnInvariant.lean:50.}
-\\{\small\textit{evidence:} \code{theorem arccos\_one\_third\_div\_pi\_irrational : Irrational (arccos (1 / 3) / $\pi$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Dehn\allowbreak{}Invariant.\allowbreak{}lean:\allowbreak{}50}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Dehn\allowbreak{}Invariant.\allowbreak{}lean:\allowbreak{}50.\allowbreak{}}
+\\{\small\textit{evidence:} \code{theorem arccos\_\allowbreak{}one\_\allowbreak{}third\_\allowbreak{}div\_\allowbreak{}pi\_\allowbreak{}irrational :\allowbreak{} Irrational (arccos (1 /\allowbreak{} 3) /\allowbreak{} $\pi$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Factorization.lean:266}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Factorization.lean:266.}
-\\{\small\textit{evidence:} \code{a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Factorization.\allowbreak{}lean:\allowbreak{}266}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Factorization.\allowbreak{}lean:\allowbreak{}266.\allowbreak{}}
+\\{\small\textit{evidence:} \code{a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/JordanForm.lean:94}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/JordanForm.lean:94.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Jordan\allowbreak{}Form.\allowbreak{}lean:\allowbreak{}94}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Jordan\allowbreak{}Form.\allowbreak{}lean:\allowbreak{}94.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QuadraticFields.lean:36}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/QuadraticFields.lean:36.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}36}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}36.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/QuadraticFields.lean:40}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/QuadraticFields.lean:40.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}40}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}40.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:49}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SimpleGroups.lean:49.}
-\\{\small\textit{evidence:} \code{($\exists$ S : Submodule $\mathbb{R}$ (Matrix (Fin m) (Fin m) $\mathbb{R}$), (S : Set \_) = lieAlgebraSet m G) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}49}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}49.\allowbreak{}}
+\\{\small\textit{evidence:} \code{($\exists$ S :\allowbreak{} Submodule $\mathbb{R}$ (Matrix (Fin m) (Fin m) $\mathbb{R}$),\allowbreak{} (S :\allowbreak{} Set \_\allowbreak{}) = lie\allowbreak{}Algebra\allowbreak{}Set m G) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:448}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SimpleGroups.lean:448.}
-\\{\small\textit{evidence:} \code{theorem longitude\_iso : Function.Bijective longitudeMap := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}448}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}448.\allowbreak{}}
+\\{\small\textit{evidence:} \code{theorem longitude\_\allowbreak{}iso :\allowbreak{} Function.\allowbreak{}Bijective longitude\allowbreak{}Map :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:459}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SimpleGroups.lean:459.}
-\\{\small\textit{evidence:} \code{$\forall$ t : $\mathbb{R}$, |t| $\leq$ 2 $\to$ $\exists$ Q $\in$ N, Matrix.trace (Q : Matrix (Fin 2) (Fin 2) $\mathbb{C}$) = t := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}459}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}459.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ t :\allowbreak{} $\mathbb{R}$,\allowbreak{} |t| $\leq$ 2 $\to$ $\exists$ Q $\in$ N,\allowbreak{} Matrix.\allowbreak{}trace (Q :\allowbreak{} Matrix (Fin 2) (Fin 2) $\mathbb{C}$) = t :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SimpleGroups.lean:980}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SimpleGroups.lean:980.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}980}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Simple\allowbreak{}Groups.\allowbreak{}lean:\allowbreak{}980.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
@@ -137,18 +162,18 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent INCOMPLETE is the correct verdict: the detector finds exactly 13 `sorry` placeholders across 7 of 60 files (277 decls), with no custom `axiom`, no `admit`, and no hollow/trivially-true substitutes --- confirmed by `grep` (13 `sorry`, 0 axioms, 0 admit). The strongest evidence is honest unfinished work on hard theorems: `fermat\_last\_theorem` (code/Factorization.lean:266) states the genuine FLT (`a\textasciicircum{}n + b\textasciicircum{}n $\neq$ c\textasciicircum{}n` for `2 < n`, all nonzero) and is closed `by sorry`; `mainTheorem` (code/Characters.lean:998) carries a faithful, non-trivial character-theory statement (Schur orthonormality, `finrank  |G|`, sum-of-squares = |G|) but is transitively unsound because its first conjunct delegates to `mainTheorem\_characters\_span` (code/Characters.lean:350), which is `by sorry`; and `classNumber\_QSqrtNeg5` (code/QuadraticFields.lean:30) proves `= 2` by `omega` over two `sorry`ed bounds (lines 36, 40). These are TRUE positives for incompleteness --- the surrounding statements are mathematically faithful, not weakened or vacuous, so the gap is missing proof, not a hollow theorem. Notably, sibling headline theorems are genuinely complete via real Mathlib lemmas --- `lagrange\_theorem` (code/Lagrange.lean:24, via `Subgroup.card\_subgroup\_dvd\_card`), `cauchy\_theorem` (code/SylowTheorems.lean:95, via `exists\_prime\_orderOf\_dvd\_card`), and the Nullstellensatz chain (code/CommutativeAlgebra.lean:19--43) --- so this folder is partly-finished, honest WIP rather than vacuity, and the kernel axiom audit was not run (static layers only).\par\smallskip
+\par\smallskip\noindent INCOMPLETE is the correct verdict:\allowbreak{} the detector finds exactly 13 `sorry` placeholders across 7 of 60 files (277 decls),\allowbreak{} with no custom `axiom`,\allowbreak{} no `admit`,\allowbreak{} and no hollow/\allowbreak{}trivially-\allowbreak{}true substitutes --- confirmed by `grep` (13 `sorry`,\allowbreak{} 0 axioms,\allowbreak{} 0 admit).\allowbreak{} The strongest evidence is honest unfinished work on hard theorems:\allowbreak{} `fermat\_\allowbreak{}last\_\allowbreak{}theorem` (code/\allowbreak{}Factorization.\allowbreak{}lean:\allowbreak{}266) states the genuine FLT (`a\textasciicircum{}n + b\textasciicircum{}n $\neq$ c\textasciicircum{}n` for `2 < n`,\allowbreak{} all nonzero) and is closed `by sorry`; `main\allowbreak{}Theorem` (code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}998) carries a faithful,\allowbreak{} non-\allowbreak{}trivial character-\allowbreak{}theory statement (Schur orthonormality,\allowbreak{} `finrank  |G|`,\allowbreak{} sum-\allowbreak{}of-\allowbreak{}squares = |G|) but is transitively unsound because its first conjunct delegates to `main\allowbreak{}Theorem\_\allowbreak{}characters\_\allowbreak{}span` (code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}350),\allowbreak{} which is `by sorry`; and `class\allowbreak{}Number\_\allowbreak{}QSqrt\allowbreak{}Neg5` (code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}30) proves `= 2` by `omega` over two `sorry`ed bounds (lines 36,\allowbreak{} 40).\allowbreak{} These are TRUE positives for incompleteness --- the surrounding statements are mathematically faithful,\allowbreak{} not weakened or vacuous,\allowbreak{} so the gap is missing proof,\allowbreak{} not a hollow theorem.\allowbreak{} Notably,\allowbreak{} sibling headline theorems are genuinely complete via real Mathlib lemmas --- `lagrange\_\allowbreak{}theorem` (code/\allowbreak{}Lagrange.\allowbreak{}lean:\allowbreak{}24,\allowbreak{} via `Subgroup.\allowbreak{}card\_\allowbreak{}subgroup\_\allowbreak{}dvd\_\allowbreak{}card`),\allowbreak{} `cauchy\_\allowbreak{}theorem` (code/\allowbreak{}Sylow\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}95,\allowbreak{} via `exists\_\allowbreak{}prime\_\allowbreak{}order\allowbreak{}Of\_\allowbreak{}dvd\_\allowbreak{}card`),\allowbreak{} and the Nullstellensatz chain (code/\allowbreak{}Commutative\allowbreak{}Algebra.\allowbreak{}lean:\allowbreak{}19--43) --- so this folder is partly-\allowbreak{}finished,\allowbreak{} honest WIP rather than vacuity,\allowbreak{} and the kernel axiom audit was not run (static layers only).\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{fermat\_last\_theorem} --- Statement is the faithful, full FLT (2 < n, a/b/c nonzero, a\textasciicircum{}n+b\textasciicircum{}n $\neq$ c\textasciicircum{}n) --- not weakened or vacuous --- but the proof is `by sorry`. Honest incompleteness, true positive.
-\\{\small\textit{evidence:} code/Factorization.lean:264-266: `a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n := by sorry`}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{Characters.mainTheorem} --- Rich, faithful character-theory statement (orthonormality, finrank  |G|,  d\_i\textasciicircum{}2 = |G|) assembled from sublemmas, but transitively depends on a `sorry`ed sublemma, so the headline theorem is not actually proved.
-\\{\small\textit{evidence:} code/Characters.lean:998 assembles via `mainTheorem\_characters\_span` whose body is `f = 0 := by sorry` at code/Characters.lean:350}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{classNumber\_QSqrtNeg5} --- Final result `classNumber = 2` is closed by `omega`, but both supporting inequalities ($\geq$2 and $\leq$2) are `sorry`, so the conclusion rests entirely on unproven bounds. Downstream `classGroup\_QSqrtNeg5\_iso` inherits this gap.
-\\{\small\textit{evidence:} code/QuadraticFields.lean:30-41: `h1 : ... $\geq$ 2 := by sorry`, `h2 : ... $\leq$ 2 := by sorry`, then `omega`}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{arccos\_one\_third\_div\_pi\_irrational} --- Faithful statement of a genuinely hard irrationality result (key to Dehn-invariant arguments); body is `by sorry`. True-positive incompleteness, not a hollow statement.
-\\{\small\textit{evidence:} code/DehnInvariant.lean:50: `theorem arccos\_one\_third\_div\_pi\_irrational : Irrational (arccos (1 / 3) / $\pi$) := by sorry`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{lagrange\_theorem / cauchy\_theorem / hilbert\_nullstellensatz\_*} --- Listed among headline\_decls but are genuinely COMPLETE via real Mathlib lemmas --- not false positives of incompleteness. Confirms the folder is partial WIP, with faithful statements where proved.
-\\{\small\textit{evidence:} code/Lagrange.lean:24-27 (Subgroup.card\_subgroup\_dvd\_card); code/SylowTheorems.lean:95-97 (exists\_prime\_orderOf\_dvd\_card); code/CommutativeAlgebra.lean:19-37}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{fermat\_\allowbreak{}last\_\allowbreak{}theorem} --- Statement is the faithful,\allowbreak{} full FLT (2 < n,\allowbreak{} a/\allowbreak{}b/\allowbreak{}c nonzero,\allowbreak{} a\textasciicircum{}n+b\textasciicircum{}n $\neq$ c\textasciicircum{}n) --- not weakened or vacuous --- but the proof is `by sorry`.\allowbreak{} Honest incompleteness,\allowbreak{} true positive.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Factorization.\allowbreak{}lean:\allowbreak{}264-\allowbreak{}266:\allowbreak{} `a \textasciicircum{} n + b \textasciicircum{} n $\neq$ c \textasciicircum{} n :\allowbreak{}= by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{Characters.\allowbreak{}main\allowbreak{}Theorem} --- Rich,\allowbreak{} faithful character-\allowbreak{}theory statement (orthonormality,\allowbreak{} finrank  |G|,\allowbreak{}  d\_\allowbreak{}i\textasciicircum{}2 = |G|) assembled from sublemmas,\allowbreak{} but transitively depends on a `sorry`ed sublemma,\allowbreak{} so the headline theorem is not actually proved.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}998 assembles via `main\allowbreak{}Theorem\_\allowbreak{}characters\_\allowbreak{}span` whose body is `f = 0 :\allowbreak{}= by sorry` at code/\allowbreak{}Characters.\allowbreak{}lean:\allowbreak{}350}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{class\allowbreak{}Number\_\allowbreak{}QSqrt\allowbreak{}Neg5} --- Final result `class\allowbreak{}Number = 2` is closed by `omega`,\allowbreak{} but both supporting inequalities ($\geq$2 and $\leq$2) are `sorry`,\allowbreak{} so the conclusion rests entirely on unproven bounds.\allowbreak{} Downstream `class\allowbreak{}Group\_\allowbreak{}QSqrt\allowbreak{}Neg5\_\allowbreak{}iso` inherits this gap.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Quadratic\allowbreak{}Fields.\allowbreak{}lean:\allowbreak{}30-\allowbreak{}41:\allowbreak{} `h1 :\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{} $\geq$ 2 :\allowbreak{}= by sorry`,\allowbreak{} `h2 :\allowbreak{} .\allowbreak{}.\allowbreak{}.\allowbreak{} $\leq$ 2 :\allowbreak{}= by sorry`,\allowbreak{} then `omega`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{arccos\_\allowbreak{}one\_\allowbreak{}third\_\allowbreak{}div\_\allowbreak{}pi\_\allowbreak{}irrational} --- Faithful statement of a genuinely hard irrationality result (key to Dehn-\allowbreak{}invariant arguments); body is `by sorry`.\allowbreak{} True-\allowbreak{}positive incompleteness,\allowbreak{} not a hollow statement.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Dehn\allowbreak{}Invariant.\allowbreak{}lean:\allowbreak{}50:\allowbreak{} `theorem arccos\_\allowbreak{}one\_\allowbreak{}third\_\allowbreak{}div\_\allowbreak{}pi\_\allowbreak{}irrational :\allowbreak{} Irrational (arccos (1 /\allowbreak{} 3) /\allowbreak{} $\pi$) :\allowbreak{}= by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{lagrange\_\allowbreak{}theorem /\allowbreak{} cauchy\_\allowbreak{}theorem /\allowbreak{} hilbert\_\allowbreak{}nullstellensatz\_\allowbreak{}*} --- Listed among headline\_\allowbreak{}decls but are genuinely COMPLETE via real Mathlib lemmas --- not false positives of incompleteness.\allowbreak{} Confirms the folder is partial WIP,\allowbreak{} with faithful statements where proved.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Lagrange.\allowbreak{}lean:\allowbreak{}24-\allowbreak{}27 (Subgroup.\allowbreak{}card\_\allowbreak{}subgroup\_\allowbreak{}dvd\_\allowbreak{}card); code/\allowbreak{}Sylow\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}95-\allowbreak{}97 (exists\_\allowbreak{}prime\_\allowbreak{}order\allowbreak{}Of\_\allowbreak{}dvd\_\allowbreak{}card); code/\allowbreak{}Commutative\allowbreak{}Algebra.\allowbreak{}lean:\allowbreak{}19-\allowbreak{}37}
 \end{itemize}
 
 \section{Limitations}

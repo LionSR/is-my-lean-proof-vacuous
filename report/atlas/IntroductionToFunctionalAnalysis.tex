@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{BaireCategory.baire\_category\_theorem, HahnBanach.hahn\_banach\_theorem, HilbertSpace.parseval\_identity\_hilbertBasis, HilbertSpace.separable\_hilbert\_isomorphic\_ell2, HilbertSpace.separable\_of\_countable\_hilbertBasis, MeasureTheory.riemann\_lebesgue\_agree, MeasureTheory.dominated\_convergence\_theorem, OpenMapping.open\_mapping\_theorem}
+\item \textbf{Headline theorem(s):} \code{Baire\allowbreak{}Category.\allowbreak{}baire\_\allowbreak{}category\_\allowbreak{}theorem,\allowbreak{} Hahn\allowbreak{}Banach.\allowbreak{}hahn\_\allowbreak{}banach\_\allowbreak{}theorem,\allowbreak{} Hilbert\allowbreak{}Space.\allowbreak{}parseval\_\allowbreak{}identity\_\allowbreak{}hilbert\allowbreak{}Basis,\allowbreak{} Hilbert\allowbreak{}Space.\allowbreak{}separable\_\allowbreak{}hilbert\_\allowbreak{}isomorphic\_\allowbreak{}ell2,\allowbreak{} Hilbert\allowbreak{}Space.\allowbreak{}separable\_\allowbreak{}of\_\allowbreak{}countable\_\allowbreak{}hilbert\allowbreak{}Basis,\allowbreak{} Measure\allowbreak{}Theory.\allowbreak{}riemann\_\allowbreak{}lebesgue\_\allowbreak{}agree,\allowbreak{} Measure\allowbreak{}Theory.\allowbreak{}dominated\_\allowbreak{}convergence\_\allowbreak{}theorem,\allowbreak{} Open\allowbreak{}Mapping.\allowbreak{}open\_\allowbreak{}mapping\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 15 file(s), 113 declaration(s)
 \item \textbf{Findings:} LOW=20, MEDIUM=5, HIGH=3
 \end{itemize}
@@ -43,57 +52,63 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 3 \code{sorry}/\code{ad
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LpSpaces.lean:219} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpectralTheory.lean:217} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpectralTheory.lean:780} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:277} & `theorem fejerKernel\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HilbertSpace.lean:115} & `theorem inner\_tendsto\_of\_tendsto` has a conclusion-shaped hypothesis `hx`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HilbertSpace.lean:116} & `theorem inner\_tendsto\_of\_tendsto` has a conclusion-shaped hypothesis `hy`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Integration.lean:87} & `theorem monotone\_convergence\_lintegral\_tendsto` has a conclusion-shaped hypothesis `h\_lim`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LpSpaces.lean:215} & `theorem continuous\_vanishing\_endpoints\_dense\_in\_Lp` has a conclusion-shaped hypothesis `hf`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:373} & `fourier\_integral\_convolution`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:402} & `cesaroMean\_eq\_fejer\_convolution`: hypothesis `x` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:492} & `cesaroMean\_uniform\_bound`: hypothesis `f` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierSeries.lean:494} & `cesaroMean\_uniform\_bound`: hypothesis `h$\delta$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HilbertSpace.lean:115} & `inner\_tendsto\_of\_tendsto`: hypothesis `hx` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HilbertSpace.lean:116} & `inner\_tendsto\_of\_tendsto`: hypothesis `hy` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration.lean:87} & `monotone\_convergence\_lintegral\_tendsto`: hypothesis `h\_lim` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration.lean:152} & `dominated\_convergence\_theorem`: hypothesis `h\_lim` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LpSpaces.lean:215} & `continuous\_vanishing\_endpoints\_dense\_in\_Lp`: hypothesis `hf` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:666} & `greens\_operator\_eigendecomposition`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:668} & `greens\_operator\_eigendecomposition`: hypothesis `hA\_sa` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:774} & `sturm\_liouville\_existence`: hypothesis `V` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:774} & `sturm\_liouville\_existence`: hypothesis `hV` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:775} & `sturm\_liouville\_existence`: hypothesis `f` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:788} & `sturm\_liouville\_uniqueness`: hypothesis `V` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:788} & `sturm\_liouville\_uniqueness`: hypothesis `hV` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:789} & `sturm\_liouville\_uniqueness`: hypothesis `f` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:883} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `V` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:883} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `hV` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpectralTheory.lean:884} & `sturm\_liouville\_existence\_uniqueness`: hypothesis `f` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}219} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}217} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}780} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}277} & `theorem fejer\allowbreak{}Kernel\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}115} & `theorem inner\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `hx`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}116} & `theorem inner\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `hy`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Integration.\allowbreak{}lean:\allowbreak{}87} & `theorem monotone\_\allowbreak{}convergence\_\allowbreak{}lintegral\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `h\_\allowbreak{}lim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}215} & `theorem continuous\_\allowbreak{}vanishing\_\allowbreak{}endpoints\_\allowbreak{}dense\_\allowbreak{}in\_\allowbreak{}Lp` has a conclusion-\allowbreak{}shaped hypothesis `hf`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}373} & `fourier\_\allowbreak{}integral\_\allowbreak{}convolution`:\allowbreak{} hypothesis `x` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}402} & `cesaro\allowbreak{}Mean\_\allowbreak{}eq\_\allowbreak{}fejer\_\allowbreak{}convolution`:\allowbreak{} hypothesis `x` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}492} & `cesaro\allowbreak{}Mean\_\allowbreak{}uniform\_\allowbreak{}bound`:\allowbreak{} hypothesis `f` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}494} & `cesaro\allowbreak{}Mean\_\allowbreak{}uniform\_\allowbreak{}bound`:\allowbreak{} hypothesis `h$\delta$` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}115} & `inner\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto`:\allowbreak{} hypothesis `hx` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}116} & `inner\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto`:\allowbreak{} hypothesis `hy` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Integration.\allowbreak{}lean:\allowbreak{}87} & `monotone\_\allowbreak{}convergence\_\allowbreak{}lintegral\_\allowbreak{}tendsto`:\allowbreak{} hypothesis `h\_\allowbreak{}lim` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Integration.\allowbreak{}lean:\allowbreak{}152} & `dominated\_\allowbreak{}convergence\_\allowbreak{}theorem`:\allowbreak{} hypothesis `h\_\allowbreak{}lim` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}215} & `continuous\_\allowbreak{}vanishing\_\allowbreak{}endpoints\_\allowbreak{}dense\_\allowbreak{}in\_\allowbreak{}Lp`:\allowbreak{} hypothesis `hf` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}666} & `greens\_\allowbreak{}operator\_\allowbreak{}eigendecomposition`:\allowbreak{} hypothesis `A` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}668} & `greens\_\allowbreak{}operator\_\allowbreak{}eigendecomposition`:\allowbreak{} hypothesis `h\allowbreak{}A\_\allowbreak{}sa` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}774} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence`:\allowbreak{} hypothesis `V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}774} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence`:\allowbreak{} hypothesis `h\allowbreak{}V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}775} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence`:\allowbreak{} hypothesis `f` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}788} & `sturm\_\allowbreak{}liouville\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}788} & `sturm\_\allowbreak{}liouville\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `h\allowbreak{}V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}789} & `sturm\_\allowbreak{}liouville\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `f` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}883} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}883} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `h\allowbreak{}V` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}884} & `sturm\_\allowbreak{}liouville\_\allowbreak{}existence\_\allowbreak{}uniqueness`:\allowbreak{} hypothesis `f` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
 \bottomrule
 \end{longtable}
+}
 
 \subsection*{Detailed high-severity findings}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LpSpaces.lean:219}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LpSpaces.lean:219.}
-\\{\small\textit{evidence:} \code{eLpNorm (f - g) p (volume.restrict (Set.Icc a b)) < $\varepsilon$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}219}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}219.\allowbreak{}}
+\\{\small\textit{evidence:} \code{e\allowbreak{}Lp\allowbreak{}Norm (f - g) p (volume.\allowbreak{}restrict (Set.\allowbreak{}Icc a b)) < $\varepsilon$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpectralTheory.lean:217}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpectralTheory.lean:217.}
-\\{\small\textit{evidence:} \code{inner ( := ) (T x) x) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}217}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}217.\allowbreak{}}
+\\{\small\textit{evidence:} \code{inner ( :\allowbreak{}= ) (T x) x) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpectralTheory.lean:780}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpectralTheory.lean:780.}
-\\{\small\textit{evidence:} \code{u 0 = 0 $\wedge$ u 1 = 0 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}780}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}780.\allowbreak{}}
+\\{\small\textit{evidence:} \code{u 0 = 0 $\wedge$ u 1 = 0 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -103,20 +118,20 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The INCOMPLETE verdict is correct and well-founded: three genuine `sorry` placeholders remain, at LpSpaces.lean:219 (`continuous\_vanishing\_endpoints\_dense\_in\_Lp`), SpectralTheory.lean:217 (`compact\_selfAdjoint\_maximum\_principle`), and SpectralTheory.lean:780 (`sturm\_liouville\_existence`). These are TRUE positives in the only sense that matters --- the proofs are honestly unfinished, not vacuous --- and they sit on hard, faithfully-stated theorems (Lp density of continuous functions vanishing at endpoints, the ordered-eigenvalue max-principle with the correct sup\_\{u=1, u$\bot$span\} |$\langle$Au,u$\rangle$| formula, and Sturm-Liouville Dirichlet existence), exactly the kind of result one expects to defer. The MEDIUM findings are FALSE positives: `fejerKernel\_nonneg` (FourierSeries.lean:277) is flagged as a tautology, but `0 $\leq$ (fejerKernel N x).re` is a real-valued claim discharged via `mul\_nonneg` of `(1+N)` and `normSq\_nonneg` over a real expression, not a free natural-number bound. Likewise the three V5 "assumed-thesis" hits (HilbertSpace.lean:113, Integration.lean:85, LpSpaces.lean:213) merely share filter/membership tokens (Tendsto/nhds/MemLp) while the hypotheses constrain different objects than the conclusions, and they carry real Mathlib proofs (`hx.inner hy`, `tendsto\_atTop\_iSup`). Overall the formalizations look faithful to the underlying functional analysis with no hollow or trivially-true statements; the folder is honest work-in-progress, with completeness gated only by the three deferred proofs.\par\smallskip
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-\allowbreak{}founded:\allowbreak{} three genuine `sorry` placeholders remain,\allowbreak{} at Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}219 (`continuous\_\allowbreak{}vanishing\_\allowbreak{}endpoints\_\allowbreak{}dense\_\allowbreak{}in\_\allowbreak{}Lp`),\allowbreak{} Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}217 (`compact\_\allowbreak{}self\allowbreak{}Adjoint\_\allowbreak{}maximum\_\allowbreak{}principle`),\allowbreak{} and Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}780 (`sturm\_\allowbreak{}liouville\_\allowbreak{}existence`).\allowbreak{} These are TRUE positives in the only sense that matters --- the proofs are honestly unfinished,\allowbreak{} not vacuous --- and they sit on hard,\allowbreak{} faithfully-\allowbreak{}stated theorems (Lp density of continuous functions vanishing at endpoints,\allowbreak{} the ordered-\allowbreak{}eigenvalue max-\allowbreak{}principle with the correct sup\_\allowbreak{}\{u=1,\allowbreak{} u$\bot$span\} |$\langle$Au,\allowbreak{}u$\rangle$| formula,\allowbreak{} and Sturm-\allowbreak{}Liouville Dirichlet existence),\allowbreak{} exactly the kind of result one expects to defer.\allowbreak{} The MEDIUM findings are FALSE positives:\allowbreak{} `fejer\allowbreak{}Kernel\_\allowbreak{}nonneg` (Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}277) is flagged as a tautology,\allowbreak{} but `0 $\leq$ (fejer\allowbreak{}Kernel N x).\allowbreak{}re` is a real-\allowbreak{}valued claim discharged via `mul\_\allowbreak{}nonneg` of `(1+N)` and `norm\allowbreak{}Sq\_\allowbreak{}nonneg` over a real expression,\allowbreak{} not a free natural-\allowbreak{}number bound.\allowbreak{} Likewise the three V5 "assumed-\allowbreak{}thesis" hits (Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}113,\allowbreak{} Integration.\allowbreak{}lean:\allowbreak{}85,\allowbreak{} Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}213) merely share filter/\allowbreak{}membership tokens (Tendsto/\allowbreak{}nhds/\allowbreak{}Mem\allowbreak{}Lp) while the hypotheses constrain different objects than the conclusions,\allowbreak{} and they carry real Mathlib proofs (`hx.\allowbreak{}inner hy`,\allowbreak{} `tendsto\_\allowbreak{}at\allowbreak{}Top\_\allowbreak{}i\allowbreak{}Sup`).\allowbreak{} Overall the formalizations look faithful to the underlying functional analysis with no hollow or trivially-\allowbreak{}true statements; the folder is honest work-\allowbreak{}in-\allowbreak{}progress,\allowbreak{} with completeness gated only by the three deferred proofs.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{infoGray}\textbf{[INFO]}} \code{compact\_selfAdjoint\_maximum\_principle} --- Faithful, hard statement left as `sorry` (honest incompleteness). The conclusion correctly encodes ordered eigenvalues |s\_\{n+1\}|<=|s\_n|, orthonormal eigenvectors, decay to 0, and the variational sup-formula |s\_n| = sup over x=1, x $\bot$ span(u\_0..u\_\{n-1\}) of |$\langle$Tx,x$\rangle$|.
-\\{\small\textit{evidence:} SpectralTheory.lean:206-217, `:= by sorry`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{sturm\_liouville\_existence} --- Faithful boundary-value-problem existence statement (-u''+Vu=f on [0,1], u(0)=u(1)=0) left unproved with `sorry`; not vacuous, just unfinished.
-\\{\small\textit{evidence:} SpectralTheory.lean:773-780}
-\item {\color{lowGray}\textbf{[LOW]}} \code{continuous\_vanishing\_endpoints\_dense\_in\_Lp} --- Faithful Lp density statement deferred via `sorry`. The V5 'assumed-thesis' flag on `hf : MemLp f p ...` is a FALSE positive: hf merely asserts f is in Lp; the conclusion asserts existence of a continuous approximant g with f-g\_p<$\varepsilon$ --- different content, no circularity.
-\\{\small\textit{evidence:} LpSpaces.lean:213-219}
-\item {\color{lowGray}\textbf{[LOW]}} \code{fejerKernel\_nonneg} --- FALSE positive (V3 tautology). `0 <= (fejerKernel N x).re` is a real-valued positivity claim proved from `mul\_nonneg` of `(1+N)` and `normSq\_nonneg`, not a free 0<=nat fact; the detector misreads `.re` as a natural number.
-\\{\small\textit{evidence:} FourierSeries.lean:277-288, proof uses `mul\_conj`, `mul\_nonneg`, `normSq\_nonneg`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{inner\_tendsto\_of\_tendsto} --- FALSE positive (V5). Standard continuity of the inner product, fully proved by `hx.inner hy`. Hypotheses concern convergence of input sequences x\_n->a, y\_n->b; conclusion concerns $\langle$x\_n,y\_n$\rangle$->$\langle$a,b$\rangle$ --- token overlap is incidental, not self-assumption.
-\\{\small\textit{evidence:} HilbertSpace.lean:113-118, term `hx.inner hy`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{monotone\_convergence\_lintegral\_tendsto} --- FALSE positive (V5). Faithful MCT limit form, fully proved via `tendsto\_nhds\_unique`/`tendsto\_atTop\_iSup`. The `h\_lim` pointwise-convergence hypothesis is genuine input, not a paraphrase of the integral-convergence goal.
-\\{\small\textit{evidence:} Integration.lean:85-96}
+\item {\color{infoGray}\textbf{[INFO]}} \code{compact\_\allowbreak{}self\allowbreak{}Adjoint\_\allowbreak{}maximum\_\allowbreak{}principle} --- Faithful,\allowbreak{} hard statement left as `sorry` (honest incompleteness).\allowbreak{} The conclusion correctly encodes ordered eigenvalues |s\_\allowbreak{}\{n+1\}|<=|s\_\allowbreak{}n|,\allowbreak{} orthonormal eigenvectors,\allowbreak{} decay to 0,\allowbreak{} and the variational sup-\allowbreak{}formula |s\_\allowbreak{}n| = sup over x=1,\allowbreak{} x $\bot$ span(u\_\allowbreak{}0.\allowbreak{}.\allowbreak{}u\_\allowbreak{}\{n-\allowbreak{}1\}) of |$\langle$Tx,\allowbreak{}x$\rangle$|.\allowbreak{}
+\\{\small\textit{evidence:} Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}206-\allowbreak{}217,\allowbreak{} `:\allowbreak{}= by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{sturm\_\allowbreak{}liouville\_\allowbreak{}existence} --- Faithful boundary-\allowbreak{}value-\allowbreak{}problem existence statement (-u''+Vu=f on [0,\allowbreak{}1],\allowbreak{} u(0)=u(1)=0) left unproved with `sorry`; not vacuous,\allowbreak{} just unfinished.\allowbreak{}
+\\{\small\textit{evidence:} Spectral\allowbreak{}Theory.\allowbreak{}lean:\allowbreak{}773-\allowbreak{}780}
+\item {\color{lowGray}\textbf{[LOW]}} \code{continuous\_\allowbreak{}vanishing\_\allowbreak{}endpoints\_\allowbreak{}dense\_\allowbreak{}in\_\allowbreak{}Lp} --- Faithful Lp density statement deferred via `sorry`.\allowbreak{} The V5 'assumed-\allowbreak{}thesis' flag on `hf :\allowbreak{} Mem\allowbreak{}Lp f p .\allowbreak{}.\allowbreak{}.\allowbreak{}` is a FALSE positive:\allowbreak{} hf merely asserts f is in Lp; the conclusion asserts existence of a continuous approximant g with f-\allowbreak{}g\_\allowbreak{}p<$\varepsilon$ --- different content,\allowbreak{} no circularity.\allowbreak{}
+\\{\small\textit{evidence:} Lp\allowbreak{}Spaces.\allowbreak{}lean:\allowbreak{}213-\allowbreak{}219}
+\item {\color{lowGray}\textbf{[LOW]}} \code{fejer\allowbreak{}Kernel\_\allowbreak{}nonneg} --- FALSE positive (V3 tautology).\allowbreak{} `0 <= (fejer\allowbreak{}Kernel N x).\allowbreak{}re` is a real-\allowbreak{}valued positivity claim proved from `mul\_\allowbreak{}nonneg` of `(1+N)` and `norm\allowbreak{}Sq\_\allowbreak{}nonneg`,\allowbreak{} not a free 0<=nat fact; the detector misreads `.\allowbreak{}re` as a natural number.\allowbreak{}
+\\{\small\textit{evidence:} Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}277-\allowbreak{}288,\allowbreak{} proof uses `mul\_\allowbreak{}conj`,\allowbreak{} `mul\_\allowbreak{}nonneg`,\allowbreak{} `norm\allowbreak{}Sq\_\allowbreak{}nonneg`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{inner\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto} --- FALSE positive (V5).\allowbreak{} Standard continuity of the inner product,\allowbreak{} fully proved by `hx.\allowbreak{}inner hy`.\allowbreak{} Hypotheses concern convergence of input sequences x\_\allowbreak{}n->a,\allowbreak{} y\_\allowbreak{}n->b; conclusion concerns $\langle$x\_\allowbreak{}n,\allowbreak{}y\_\allowbreak{}n$\rangle$->$\langle$a,\allowbreak{}b$\rangle$ --- token overlap is incidental,\allowbreak{} not self-\allowbreak{}assumption.\allowbreak{}
+\\{\small\textit{evidence:} Hilbert\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}113-\allowbreak{}118,\allowbreak{} term `hx.\allowbreak{}inner hy`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{monotone\_\allowbreak{}convergence\_\allowbreak{}lintegral\_\allowbreak{}tendsto} --- FALSE positive (V5).\allowbreak{} Faithful MCT limit form,\allowbreak{} fully proved via `tendsto\_\allowbreak{}nhds\_\allowbreak{}unique`/\allowbreak{}`tendsto\_\allowbreak{}at\allowbreak{}Top\_\allowbreak{}i\allowbreak{}Sup`.\allowbreak{} The `h\_\allowbreak{}lim` pointwise-\allowbreak{}convergence hypothesis is genuine input,\allowbreak{} not a paraphrase of the integral-\allowbreak{}convergence goal.\allowbreak{}
+\\{\small\textit{evidence:} Integration.\allowbreak{}lean:\allowbreak{}85-\allowbreak{}96}
 \end{itemize}
 
 \section{Limitations}

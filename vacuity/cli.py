@@ -8,15 +8,9 @@ import sys
 from pathlib import Path
 
 from .findings import Severity, Verdict
+from .palette import confidence_band, glyph
 from .scan import scan_repo
 
-_SEV_GLYPH = {
-    Severity.CRITICAL: "✖ CRIT",
-    Severity.HIGH: "▲ HIGH",
-    Severity.MEDIUM: "● MED ",
-    Severity.LOW: "· LOW ",
-    Severity.INFO: "  info",
-}
 _VERDICT_BANNER = {
     "VACUOUS": "VACUOUS — does not establish the claim",
     "UNSOUND-VECTOR": "UNSOUND — relies on a soundness escape hatch",
@@ -42,8 +36,7 @@ def render_text(v: Verdict) -> str:
         if f.severity == Severity.INFO and f.rule != "AX-clean":
             continue
         loc = f"{f.file}:{f.line}" if f.file else ""
-        head = f"[{_SEV_GLYPH[f.severity]}] {f.rule}  {loc}"
-        out.append(head)
+        out.append(f"[{glyph(f.severity)}] {f.rule}  (conf: {confidence_band(f.confidence)})  {loc}")
         out.append(f"        {f.title}")
         if f.decl:
             out.append(f"        decl: {f.decl}")

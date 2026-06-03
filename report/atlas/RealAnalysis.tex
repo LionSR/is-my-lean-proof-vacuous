@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{ContinuousFunctions.extreme\_value\_theorem, ContinuousFunctions.intermediate\_value\_theorem, fermats\_theorem, mean\_value\_theorem, taylor\_theorem, Integration.riemannSum\_eq\_zero\_of\_n\_eq\_zero, Integration.riemann\_lebesgue, Integration.riemannSum\_eq\_fiber, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_mul, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul\_of\_commonRefinement, Integration.riemannSum\_sub\_le\_modulusOfContinuity\_add\_mul, Integration.riemannSum\_cauchySeq\_of\_mesh\_tendsto, Integration.riemannSum\_sub\_tendsto\_zero, Integration.riemann\_integral\_convergence, RealNumbers.real\_numbers\_theorem, Sequences.squeeze\_theorem}
+\item \textbf{Headline theorem(s):} \code{Continuous\allowbreak{}Functions.\allowbreak{}extreme\_\allowbreak{}value\_\allowbreak{}theorem,\allowbreak{} Continuous\allowbreak{}Functions.\allowbreak{}intermediate\_\allowbreak{}value\_\allowbreak{}theorem,\allowbreak{} fermats\_\allowbreak{}theorem,\allowbreak{} mean\_\allowbreak{}value\_\allowbreak{}theorem,\allowbreak{} taylor\_\allowbreak{}theorem,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}n\_\allowbreak{}eq\_\allowbreak{}zero,\allowbreak{} Integration.\allowbreak{}riemann\_\allowbreak{}lebesgue,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}eq\_\allowbreak{}fiber,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}modulus\allowbreak{}Of\allowbreak{}Continuity\_\allowbreak{}mul,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}modulus\allowbreak{}Of\allowbreak{}Continuity\_\allowbreak{}add\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}common\allowbreak{}Refinement,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}modulus\allowbreak{}Of\allowbreak{}Continuity\_\allowbreak{}add\_\allowbreak{}mul,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}cauchy\allowbreak{}Seq\_\allowbreak{}of\_\allowbreak{}mesh\_\allowbreak{}tendsto,\allowbreak{} Integration.\allowbreak{}riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}tendsto\_\allowbreak{}zero,\allowbreak{} Integration.\allowbreak{}riemann\_\allowbreak{}integral\_\allowbreak{}convergence,\allowbreak{} Real\allowbreak{}Numbers.\allowbreak{}real\_\allowbreak{}numbers\_\allowbreak{}theorem,\allowbreak{} \ldots{} (+1 more)}
 \item \textbf{Scanned:} 32 file(s), 127 declaration(s)
 \item \textbf{Findings:} LOW=11, MEDIUM=3, HIGH=3
 \end{itemize}
@@ -43,46 +52,52 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RealNumbers/Basic.lean:27} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/Sequences/Basic.lean:32} & `theorem squeeze\_theorem` has a conclusion-shaped hypothesis `ha`\\
-{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/Sequences/Basic.lean:33} & `theorem squeeze\_theorem` has a conclusion-shaped hypothesis `hb`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Integration/ModulusContinuity.lean:96} & `lemma Partition.succ\_sub\_castSucc\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Sequences/Subsequences.lean:29} & `theorem subseq\_tendsto` has a conclusion-shaped hypothesis `hx`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Series/ConvergenceTests.lean:116} & `theorem alternating\_series\_test` has a conclusion-shaped hypothesis `hlim`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/Basic.lean:38} & `weierstrass\_m\_test`: hypothesis `hMsum` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/InterchangeLimits.lean:22} & `uniform\_limit\_derivative`: hypothesis `hderiv` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/InterchangeLimits.lean:25} & `uniform\_limit\_derivative`: hypothesis `hfg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FunctionSequences/WeierstrassApprox.lean:17} & `weierstrass\_approximation`: hypothesis `f` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/FTC.lean:113} & `change\_of\_variables`: hypothesis `h$\varphi$\_pos` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/ModulusContinuity.lean:562} & `riemannSum\_sub\_tendsto\_zero`: hypothesis `hmesh$_1$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Integration/ModulusContinuity.lean:563} & `riemannSum\_sub\_tendsto\_zero`: hypothesis `hmesh$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Basic.lean:32} & `squeeze\_theorem`: hypothesis `ha` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Basic.lean:33} & `squeeze\_theorem`: hypothesis `hb` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Sequences/Subsequences.lean:29} & `subseq\_tendsto`: hypothesis `hx` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Series/ConvergenceTests.lean:116} & `alternating\_series\_test`: hypothesis `hlim` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}32} & `theorem squeeze\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `ha`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}33} & `theorem squeeze\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `hb`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Integration/\allowbreak{}Modulus\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}96} & `lemma Partition.\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}cast\allowbreak{}Succ\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Sequences/\allowbreak{}Subsequences.\allowbreak{}lean:\allowbreak{}29} & `theorem subseq\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `hx`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Series/\allowbreak{}Convergence\allowbreak{}Tests.\allowbreak{}lean:\allowbreak{}116} & `theorem alternating\_\allowbreak{}series\_\allowbreak{}test` has a conclusion-\allowbreak{}shaped hypothesis `hlim`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Function\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}38} & `weierstrass\_\allowbreak{}m\_\allowbreak{}test`:\allowbreak{} hypothesis `h\allowbreak{}Msum` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Function\allowbreak{}Sequences/\allowbreak{}Interchange\allowbreak{}Limits.\allowbreak{}lean:\allowbreak{}22} & `uniform\_\allowbreak{}limit\_\allowbreak{}derivative`:\allowbreak{} hypothesis `hderiv` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Function\allowbreak{}Sequences/\allowbreak{}Interchange\allowbreak{}Limits.\allowbreak{}lean:\allowbreak{}25} & `uniform\_\allowbreak{}limit\_\allowbreak{}derivative`:\allowbreak{} hypothesis `hfg` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Function\allowbreak{}Sequences/\allowbreak{}Weierstrass\allowbreak{}Approx.\allowbreak{}lean:\allowbreak{}17} & `weierstrass\_\allowbreak{}approximation`:\allowbreak{} hypothesis `f` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Integration/\allowbreak{}FTC.\allowbreak{}lean:\allowbreak{}113} & `change\_\allowbreak{}of\_\allowbreak{}variables`:\allowbreak{} hypothesis `h$\varphi$\_\allowbreak{}pos` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Integration/\allowbreak{}Modulus\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}562} & `riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}tendsto\_\allowbreak{}zero`:\allowbreak{} hypothesis `hmesh$_1$` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Integration/\allowbreak{}Modulus\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}563} & `riemann\allowbreak{}Sum\_\allowbreak{}sub\_\allowbreak{}tendsto\_\allowbreak{}zero`:\allowbreak{} hypothesis `hmesh$_2$` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}32} & `squeeze\_\allowbreak{}theorem`:\allowbreak{} hypothesis `ha` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}33} & `squeeze\_\allowbreak{}theorem`:\allowbreak{} hypothesis `hb` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Sequences/\allowbreak{}Subsequences.\allowbreak{}lean:\allowbreak{}29} & `subseq\_\allowbreak{}tendsto`:\allowbreak{} hypothesis `hx` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Series/\allowbreak{}Convergence\allowbreak{}Tests.\allowbreak{}lean:\allowbreak{}116} & `alternating\_\allowbreak{}series\_\allowbreak{}test`:\allowbreak{} hypothesis `hlim` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
 \bottomrule
 \end{longtable}
+}
 
 \subsection*{Detailed high-severity findings}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RealNumbers/Basic.lean:27}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RealNumbers/Basic.lean:27.}
-\\{\small\textit{evidence:} \code{Nonempty (F +*o $\mathbb{R}$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}27}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}27.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Nonempty (F +*o $\mathbb{R}$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/Sequences/Basic.lean:32}\\
-`theorem squeeze\_theorem` has a conclusion-shaped hypothesis `ha`\\
-{\small Hypothesis `ha` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(ha : Filter.Tendsto a Filter.atTop (nhds L))}}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \conftag{confMed}{conf: medium}~ \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}32}\\
+\textbf{`theorem squeeze\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `ha`}\\
+{\small\itshape What this means: A hypothesis is (a paraphrase of) the conclusion:\allowbreak{} the theorem assumes what it should prove.\allowbreak{}}\\
+{\small Hypothesis `ha` shares 3/\allowbreak{}3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(ha :\allowbreak{} Filter.\allowbreak{}Tendsto a Filter.\allowbreak{}at\allowbreak{}Top (nhds L))}}
 \\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
-\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/Sequences/Basic.lean:33}\\
-`theorem squeeze\_theorem` has a conclusion-shaped hypothesis `hb`\\
-{\small Hypothesis `hb` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(hb : Filter.Tendsto b Filter.atTop (nhds L))}}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \conftag{confMed}{conf: medium}~ \code{code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}33}\\
+\textbf{`theorem squeeze\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `hb`}\\
+{\small\itshape What this means: A hypothesis is (a paraphrase of) the conclusion:\allowbreak{} the theorem assumes what it should prove.\allowbreak{}}\\
+{\small Hypothesis `hb` shares 3/\allowbreak{}3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(hb :\allowbreak{} Filter.\allowbreak{}Tendsto b Filter.\allowbreak{}at\allowbreak{}Top (nhds L))}}
 \\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
 \end{itemize}
 
@@ -92,20 +107,20 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The SUSPECT verdict rests on six findings, but on inspection all are false positives or honest incompleteness rather than vacuity. The only genuine red flag is the single `sorry` at `RealNumbers/Basic.lean:27` in `real\_uniqueness\_up\_to\_iso` (uniqueness of $\mathbb{R}$ up to ordered-ring iso) --- this is honest unfinished work, not a vacuous statement, and it is the lone `sorry` in the 127-decl folder. The three V5 "assumed-thesis" hits (`squeeze\_theorem` @ Sequences/Basic.lean:30, `subseq\_tendsto` @ Subsequences.lean:28, `alternating\_series\_test` @ ConvergenceTests.lean:113) are textbook false positives: the token-overlap heuristic flags hypotheses like `Tendsto a \ldots{} (nhds L)` as paraphrases of the conclusion `Tendsto x \ldots{} (nhds L)`, but `a`/`b`/`$\varphi$`/`x` are *different* sequences, so the hypotheses are the correct, non-circular premises of the real theorems (e.g. squeeze closes via `tendsto\_of\_tendsto\_of\_tendsto\_of\_le\_of\_le`). The V3 "tautology" flag on `Partition.succ\_sub\_castSucc\_nonneg` @ ModulusContinuity.lean:96 is wrong: `0 $\leq$ P.points i.succ - P.points i.castSucc` is NOT statically true (real subtraction can be negative) --- it genuinely uses the partition's `ordered.monotone` hypothesis. Overall the statements look faithful to the underlying mathematics (Bolzano--Weierstrass, Leibniz/alternating-series, LUB property of $\mathbb{R}$, modulus of continuity), with real Mathlib lemmas discharging the proofs, so I do not agree the folder warrants a SUSPECT label --- INCOMPLETE would be more accurate given the single sorry.\par\smallskip
+\par\smallskip\noindent The SUSPECT verdict rests on six findings,\allowbreak{} but on inspection all are false positives or honest incompleteness rather than vacuity.\allowbreak{} The only genuine red flag is the single `sorry` at `Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}27` in `real\_\allowbreak{}uniqueness\_\allowbreak{}up\_\allowbreak{}to\_\allowbreak{}iso` (uniqueness of $\mathbb{R}$ up to ordered-\allowbreak{}ring iso) --- this is honest unfinished work,\allowbreak{} not a vacuous statement,\allowbreak{} and it is the lone `sorry` in the 127-\allowbreak{}decl folder.\allowbreak{} The three V5 "assumed-\allowbreak{}thesis" hits (`squeeze\_\allowbreak{}theorem` @ Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}30,\allowbreak{} `subseq\_\allowbreak{}tendsto` @ Subsequences.\allowbreak{}lean:\allowbreak{}28,\allowbreak{} `alternating\_\allowbreak{}series\_\allowbreak{}test` @ Convergence\allowbreak{}Tests.\allowbreak{}lean:\allowbreak{}113) are textbook false positives:\allowbreak{} the token-\allowbreak{}overlap heuristic flags hypotheses like `Tendsto a \ldots{} (nhds L)` as paraphrases of the conclusion `Tendsto x \ldots{} (nhds L)`,\allowbreak{} but `a`/\allowbreak{}`b`/\allowbreak{}`$\varphi$`/\allowbreak{}`x` are *different* sequences,\allowbreak{} so the hypotheses are the correct,\allowbreak{} non-\allowbreak{}circular premises of the real theorems (e.\allowbreak{}g.\allowbreak{} squeeze closes via `tendsto\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}le`).\allowbreak{} The V3 "tautology" flag on `Partition.\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}cast\allowbreak{}Succ\_\allowbreak{}nonneg` @ Modulus\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}96 is wrong:\allowbreak{} `0 $\leq$ P.\allowbreak{}points i.\allowbreak{}succ - P.\allowbreak{}points i.\allowbreak{}cast\allowbreak{}Succ` is NOT statically true (real subtraction can be negative) --- it genuinely uses the partition's `ordered.\allowbreak{}monotone` hypothesis.\allowbreak{} Overall the statements look faithful to the underlying mathematics (Bolzano--Weierstrass,\allowbreak{} Leibniz/\allowbreak{}alternating-\allowbreak{}series,\allowbreak{} LUB property of $\mathbb{R}$,\allowbreak{} modulus of continuity),\allowbreak{} with real Mathlib lemmas discharging the proofs,\allowbreak{} so I do not agree the folder warrants a SUSPECT label --- INCOMPLETE would be more accurate given the single sorry.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{real\_uniqueness\_up\_to\_iso} --- Uniqueness of the reals up to ordered-ring isomorphism is stated faithfully (Nonempty (F +*o $\mathbb{R}$) for a conditionally complete linear strict ordered field F) but proved by `sorry`. Honest unfinished work, not vacuity; it is the only sorry in the folder.
-\\{\small\textit{evidence:} code/RealNumbers/Basic.lean:27 --- `Nonempty (F +*o $\mathbb{R}$) := by sorry`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{squeeze\_theorem} --- FALSE POSITIVE for V5. Hypotheses ha/hb assert convergence of sequences a and b (the bounding sequences), not of x; the conclusion is convergence of x. Non-circular and faithful; proof uses tendsto\_of\_tendsto\_of\_tendsto\_of\_le\_of\_le.
-\\{\small\textit{evidence:} code/Sequences/Basic.lean:30-35}
-\item {\color{infoGray}\textbf{[INFO]}} \code{subseq\_tendsto} --- FALSE POSITIVE for V5. Hypothesis hx is convergence of the full sequence x; conclusion is convergence of the subsequence x $\circ$ $\varphi$. Standard, correct statement proved by hx.comp h$\varphi$.tendsto\_atTop.
-\\{\small\textit{evidence:} code/Sequences/Subsequences.lean:28-31}
-\item {\color{infoGray}\textbf{[INFO]}} \code{alternating\_series\_test} --- FALSE POSITIVE for V5. hlim asserts x $\to$ 0 (the term sequence); conclusion asserts the partial sums of $\sum$(-1)\textasciicircum{}i x i converge to some l. These are different statements; this is Leibniz's test, faithfully stated and proved via Antitone.tendsto\_alternating\_series\_of\_tendsto\_zero.
-\\{\small\textit{evidence:} code/Series/ConvergenceTests.lean:113-120}
-\item {\color{infoGray}\textbf{[INFO]}} \code{Partition.succ\_sub\_castSucc\_nonneg} --- FALSE POSITIVE for V3-tautology. Over $\mathbb{R}$, 0 $\leq$ P.points i.succ - P.points i.castSucc is NOT statically true; it depends on the partition being ordered. Proof genuinely uses P.ordered.monotone, so the premise is load-bearing.
-\\{\small\textit{evidence:} code/Integration/ModulusContinuity.lean:96-98 --- `sub\_nonneg.mpr (P.ordered.monotone Fin.castSucc\_lt\_succ.le)`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{real\_numbers\_theorem} --- Faithful and non-vacuous: bundles IsStrictOrderedRing $\mathbb{R}$, injectivity of $\mathbb{Q}$$\to$$\mathbb{R}$, and the LUB property, all discharged with real witnesses (Real.isLUB\_sSup). Headline-flagged but substantive.
-\\{\small\textit{evidence:} code/RealNumbers/Basic.lean:16-20}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{real\_\allowbreak{}uniqueness\_\allowbreak{}up\_\allowbreak{}to\_\allowbreak{}iso} --- Uniqueness of the reals up to ordered-\allowbreak{}ring isomorphism is stated faithfully (Nonempty (F +*o $\mathbb{R}$) for a conditionally complete linear strict ordered field F) but proved by `sorry`.\allowbreak{} Honest unfinished work,\allowbreak{} not vacuity; it is the only sorry in the folder.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}27 --- `Nonempty (F +*o $\mathbb{R}$) :\allowbreak{}= by sorry`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{squeeze\_\allowbreak{}theorem} --- FALSE POSITIVE for V5.\allowbreak{} Hypotheses ha/\allowbreak{}hb assert convergence of sequences a and b (the bounding sequences),\allowbreak{} not of x; the conclusion is convergence of x.\allowbreak{} Non-\allowbreak{}circular and faithful; proof uses tendsto\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}le.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Sequences/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}30-\allowbreak{}35}
+\item {\color{infoGray}\textbf{[INFO]}} \code{subseq\_\allowbreak{}tendsto} --- FALSE POSITIVE for V5.\allowbreak{} Hypothesis hx is convergence of the full sequence x; conclusion is convergence of the subsequence x $\circ$ $\varphi$.\allowbreak{} Standard,\allowbreak{} correct statement proved by hx.\allowbreak{}comp h$\varphi$.\allowbreak{}tendsto\_\allowbreak{}at\allowbreak{}Top.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Sequences/\allowbreak{}Subsequences.\allowbreak{}lean:\allowbreak{}28-\allowbreak{}31}
+\item {\color{infoGray}\textbf{[INFO]}} \code{alternating\_\allowbreak{}series\_\allowbreak{}test} --- FALSE POSITIVE for V5.\allowbreak{} hlim asserts x $\to$ 0 (the term sequence); conclusion asserts the partial sums of $\sum$(-1)\textasciicircum{}i x i converge to some l.\allowbreak{} These are different statements; this is Leibniz's test,\allowbreak{} faithfully stated and proved via Antitone.\allowbreak{}tendsto\_\allowbreak{}alternating\_\allowbreak{}series\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}zero.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Series/\allowbreak{}Convergence\allowbreak{}Tests.\allowbreak{}lean:\allowbreak{}113-\allowbreak{}120}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Partition.\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}cast\allowbreak{}Succ\_\allowbreak{}nonneg} --- FALSE POSITIVE for V3-\allowbreak{}tautology.\allowbreak{} Over $\mathbb{R}$,\allowbreak{} 0 $\leq$ P.\allowbreak{}points i.\allowbreak{}succ - P.\allowbreak{}points i.\allowbreak{}cast\allowbreak{}Succ is NOT statically true; it depends on the partition being ordered.\allowbreak{} Proof genuinely uses P.\allowbreak{}ordered.\allowbreak{}monotone,\allowbreak{} so the premise is load-\allowbreak{}bearing.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Integration/\allowbreak{}Modulus\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}96-\allowbreak{}98 --- `sub\_\allowbreak{}nonneg.\allowbreak{}mpr (P.\allowbreak{}ordered.\allowbreak{}monotone Fin.\allowbreak{}cast\allowbreak{}Succ\_\allowbreak{}lt\_\allowbreak{}succ.\allowbreak{}le)`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{real\_\allowbreak{}numbers\_\allowbreak{}theorem} --- Faithful and non-\allowbreak{}vacuous:\allowbreak{} bundles Is\allowbreak{}Strict\allowbreak{}Ordered\allowbreak{}Ring $\mathbb{R}$,\allowbreak{} injectivity of $\mathbb{Q}$$\to$$\mathbb{R}$,\allowbreak{} and the LUB property,\allowbreak{} all discharged with real witnesses (Real.\allowbreak{}is\allowbreak{}LUB\_\allowbreak{}s\allowbreak{}Sup).\allowbreak{} Headline-\allowbreak{}flagged but substantive.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Real\allowbreak{}Numbers/\allowbreak{}Basic.\allowbreak{}lean:\allowbreak{}16-\allowbreak{}20}
 \end{itemize}
 
 \section{Limitations}

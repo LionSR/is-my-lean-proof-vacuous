@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{CentralLimitTheorem.central\_limit\_theorem, FourierOrthonormalBasis.fourier\_hilbertBasis}
+\item \textbf{Headline theorem(s):} \code{Central\allowbreak{}Limit\allowbreak{}Theorem.\allowbreak{}central\_\allowbreak{}limit\_\allowbreak{}theorem,\allowbreak{} Fourier\allowbreak{}Orthonormal\allowbreak{}Basis.\allowbreak{}fourier\_\allowbreak{}hilbert\allowbreak{}Basis}
 \item \textbf{Scanned:} 11 file(s), 351 declaration(s)
 \item \textbf{Findings:} LOW=9, MEDIUM=15, HIGH=13
 \end{itemize}
@@ -43,116 +52,132 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 13 \code{sorry}/\code{a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:959} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1246} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1326} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1356} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:1667} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:2558} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:2868} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:3356} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:3618} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4059} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4149} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BrownianMotion.lean:4235} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FourierIntegrals.lean:43} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1027} & `lemma R\_beta\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1085} & `lemma rhs\_integrand\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1096} & `lemma rhs\_full\_integrand\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1106} & `lemma rhs\_integral\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/BrownianMotion.lean:1117} & `lemma weightedGradientIntegral\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:2733} & `theorem indep\_marginal\_tendstoInDistribution\_product` has a conclusion-shaped hypothesis `hmarg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:2865} & `theorem slutsky\_deterministic\_perturbation` has a conclusion-shaped hypothesis `hX`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:3673} & `theorem tendsto\_integral\_prod\_of\_L2\_limit` has a conclusion-shaped hypothesis `hS\_lim`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/BrownianMotion.lean:3675} & `theorem tendsto\_integral\_prod\_of\_L2\_limit` has a conclusion-shaped hypothesis `hT\_lim`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FiniteMeasures.lean:172} & `theorem schwartz\_weak\_convergence\_of\_fourierTransform\_tendsto` has a conclusion-shaped hypothesis `hconv`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierIntegrals.lean:71} & `lemma fejerKernelBase\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierIntegrals.lean:453} & `theorem fourier\_schwartz\_approx\_tendsto` has a conclusion-shaped hypothesis `hfj`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:367} & `lemma periodicL1Norm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/FourierSeries.lean:407} & `lemma fejerKernel\_nonneg\_aux` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/FourierSeries.lean:793} & `lemma fubini\_conv\_eq` has a conclusion-shaped hypothesis `hint`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2369} & `sum\_independent\_gaussians`: hypothesis `hgauss` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2550} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hm\_atTop` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2552} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hm\_ratio` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2554} & `variable\_block\_CLT\_tendstoInDistribution`: hypothesis `hY` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2576} & `increment\_tendstoInDistribution\_gaussianReal`: hypothesis `hY` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2800} & `brownian\_fdd\_convergence\_discrete`: hypothesis `hZ` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:2892} & `brownian\_fdd\_convergence`: hypothesis `hZ` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:3901} & `hasSum\_cos\_div\_sq`: hypothesis `h$\theta$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BrownianMotion.lean:4359} & `gradient\_submean\_bound`: hypothesis `hC\_star` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}959} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1246} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1326} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1356} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1667} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2558} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2868} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3356} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3618} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4059} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4149} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4235} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}43} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1027} & `lemma R\_\allowbreak{}beta\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1085} & `lemma rhs\_\allowbreak{}integrand\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1096} & `lemma rhs\_\allowbreak{}full\_\allowbreak{}integrand\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1106} & `lemma rhs\_\allowbreak{}integral\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1117} & `lemma weighted\allowbreak{}Gradient\allowbreak{}Integral\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2733} & `theorem indep\_\allowbreak{}marginal\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}product` has a conclusion-\allowbreak{}shaped hypothesis `hmarg`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2865} & `theorem slutsky\_\allowbreak{}deterministic\_\allowbreak{}perturbation` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}X`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3673} & `theorem tendsto\_\allowbreak{}integral\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}L2\_\allowbreak{}limit` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}S\_\allowbreak{}lim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3675} & `theorem tendsto\_\allowbreak{}integral\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}L2\_\allowbreak{}limit` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}T\_\allowbreak{}lim`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Finite\allowbreak{}Measures.\allowbreak{}lean:\allowbreak{}172} & `theorem schwartz\_\allowbreak{}weak\_\allowbreak{}convergence\_\allowbreak{}of\_\allowbreak{}fourier\allowbreak{}Transform\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `hconv`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}71} & `lemma fejer\allowbreak{}Kernel\allowbreak{}Base\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}453} & `theorem fourier\_\allowbreak{}schwartz\_\allowbreak{}approx\_\allowbreak{}tendsto` has a conclusion-\allowbreak{}shaped hypothesis `hfj`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}367} & `lemma periodic\allowbreak{}L1Norm\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}407} & `lemma fejer\allowbreak{}Kernel\_\allowbreak{}nonneg\_\allowbreak{}aux` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}793} & `lemma fubini\_\allowbreak{}conv\_\allowbreak{}eq` has a conclusion-\allowbreak{}shaped hypothesis `hint`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2369} & `sum\_\allowbreak{}independent\_\allowbreak{}gaussians`:\allowbreak{} hypothesis `hgauss` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2550} & `variable\_\allowbreak{}block\_\allowbreak{}CLT\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution`:\allowbreak{} hypothesis `hm\_\allowbreak{}at\allowbreak{}Top` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2552} & `variable\_\allowbreak{}block\_\allowbreak{}CLT\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution`:\allowbreak{} hypothesis `hm\_\allowbreak{}ratio` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2554} & `variable\_\allowbreak{}block\_\allowbreak{}CLT\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution`:\allowbreak{} hypothesis `h\allowbreak{}Y` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2576} & `increment\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}gaussian\allowbreak{}Real`:\allowbreak{} hypothesis `h\allowbreak{}Y` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2800} & `brownian\_\allowbreak{}fdd\_\allowbreak{}convergence\_\allowbreak{}discrete`:\allowbreak{} hypothesis `h\allowbreak{}Z` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2892} & `brownian\_\allowbreak{}fdd\_\allowbreak{}convergence`:\allowbreak{} hypothesis `h\allowbreak{}Z` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3901} & `has\allowbreak{}Sum\_\allowbreak{}cos\_\allowbreak{}div\_\allowbreak{}sq`:\allowbreak{} hypothesis `h$\theta$` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4359} & `gradient\_\allowbreak{}submean\_\allowbreak{}bound`:\allowbreak{} hypothesis `h\allowbreak{}C\_\allowbreak{}star` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
 \bottomrule
 \end{longtable}
+}
 
 \subsection*{Detailed high-severity findings}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:959}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:959.}
-\\{\small\textit{evidence:} \code{Integrable (weightedGradientIntegral a $\beta$) P := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}959}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}959.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Integrable (weighted\allowbreak{}Gradient\allowbreak{}Integral a $\beta$) P :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1246}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:1246.}
-\\{\small\textit{evidence:} \code{(P.prod (volume.restrict (Ioc 0 (2 * Real.pi)))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1246}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1246.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(P.\allowbreak{}prod (volume.\allowbreak{}restrict (Ioc 0 (2 * Real.\allowbreak{}pi)))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1326}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:1326.}
-\\{\small\textit{evidence:} \code{(P.prod (volume.restrict (Ioc 0 1))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1326}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1326.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(P.\allowbreak{}prod (volume.\allowbreak{}restrict (Ioc 0 1))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1356}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:1356.}
-\\{\small\textit{evidence:} \code{12 * ($\sum$' j : $\mathbb{N}$, z \textasciicircum{} (2 * j)) \textasciicircum{} 2 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1356}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1356.\allowbreak{}}
+\\{\small\textit{evidence:} \code{12 * ($\sum$' j :\allowbreak{} $\mathbb{N}$,\allowbreak{} z \textasciicircum{} (2 * j)) \textasciicircum{} 2 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:1667}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:1667.}
-\\{\small\textit{evidence:} \code{12 * ($\sum$' j : $\mathbb{N}$, z \textasciicircum{} (2 * j)) \textasciicircum{} 2 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1667}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1667.\allowbreak{}}
+\\{\small\textit{evidence:} \code{12 * ($\sum$' j :\allowbreak{} $\mathbb{N}$,\allowbreak{} z \textasciicircum{} (2 * j)) \textasciicircum{} 2 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:2558}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:2558.}
-\\{\small\textit{evidence:} \code{atTop Y (fun \_ => P) P' := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2558}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2558.\allowbreak{}}
+\\{\small\textit{evidence:} \code{at\allowbreak{}Top Y (fun \_\allowbreak{} => P) P' :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:2868}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:2868.}
-\\{\small\textit{evidence:} \code{TendstoInDistribution Y atTop Z (fun \_ => P) P' := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2868}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2868.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Tendsto\allowbreak{}In\allowbreak{}Distribution Y at\allowbreak{}Top Z (fun \_\allowbreak{} => P) P' :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:3356}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:3356.}
-\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P, Summable (fun k => wienerBasisCoeff s k * a k $\omega$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3356}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3356.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P,\allowbreak{} Summable (fun k => wiener\allowbreak{}Basis\allowbreak{}Coeff s k * a k $\omega$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:3618}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:3618.}
-\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P, Summable (fun k => $\alpha$ k * a k $\omega$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3618}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}3618.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P,\allowbreak{} Summable (fun k => $\alpha$ k * a k $\omega$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4059}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:4059.}
-\\{\small\textit{evidence:} \code{powerSeriesDeriv a (r * Complex.exp (t * Complex.I)) $\omega$ \textasciicircum{} 2 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4059}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4059.\allowbreak{}}
+\\{\small\textit{evidence:} \code{power\allowbreak{}Series\allowbreak{}Deriv a (r * Complex.\allowbreak{}exp (t * Complex.\allowbreak{}I)) $\omega$ \textasciicircum{} 2 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4149}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:4149.}
-\\{\small\textit{evidence:} \code{$\sum$' k : $\mathbb{N}$, (a (k + 1) $\omega$ : $\mathbb{C}$) \textasciicircum{} 2 $\leq$ 4 * Real.sqrt ((|C| + 1) / (2 * Real.pi)) + 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4149}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4149.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\sum$' k :\allowbreak{} $\mathbb{N}$,\allowbreak{} (a (k + 1) $\omega$ :\allowbreak{} $\mathbb{C}$) \textasciicircum{} 2 $\leq$ 4 * Real.\allowbreak{}sqrt ((|C| + 1) /\allowbreak{} (2 * Real.\allowbreak{}pi)) + 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BrownianMotion.lean:4235}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BrownianMotion.lean:4235.}
-\\{\small\textit{evidence:} \code{max 1 (|C\_star| + 1) / 2 * (1 - z) \textasciicircum{} min (($\beta$ - 1) / 4) 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4235}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}4235.\allowbreak{}}
+\\{\small\textit{evidence:} \code{max 1 (|C\_\allowbreak{}star| + 1) /\allowbreak{} 2 * (1 - z) \textasciicircum{} min (($\beta$ - 1) /\allowbreak{} 4) 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FourierIntegrals.lean:43}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/FourierIntegrals.lean:43.}
-\\{\small\textit{evidence:} \code{([>] (0 : $\mathbb{R}$)) ( 0) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}43}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}43.\allowbreak{}}
+\\{\small\textit{evidence:} \code{([>] (0 :\allowbreak{} $\mathbb{R}$)) ( 0) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -162,20 +187,20 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The INCOMPLETE verdict is correct: the V1-sorry rule fires on 13 genuine `sorry` placeholders, all concentrated in code/BrownianMotion.lean (12, e.g. `integrable\_weightedGradientIntegral` @ BrownianMotion.lean:959, plus :1246, :1326, :3356, :4149) and one in code/FourierIntegrals.lean:43 --- these are true positives and represent honest unfinished proofs, not vacuity (no `admit`, no axiomatized cheats, no `True`-shaped goals). Crucially, the two named headline declarations are NOT actually broken: `CentralLimitTheorem.central\_limit\_theorem` (@ CentralLimitTheorem.lean:118) discharges to Mathlib's real CLT `tendstoInDistribution\_inv\_sqrt\_mul\_sum\_sub`, and `FourierOrthonormalBasis.fourier\_hilbertBasis` (@ FourierOrthonormalBasis.lean:19) is a one-line packaging of Mathlib's `fourierBasis`; both live in `sorry`-free files and compile, so the headline-decl association is a labeling artifact rather than evidence those statements are unproved. The MEDIUM findings are essentially all false positives: the V3-tautology-concl hits (`R\_beta\_nonneg` @1027, `rhs\_integral\_nonneg` @1106, `fejerKernel\_nonneg\_aux` @ FourierSeries.lean:407) are substantive non-negativity-of-integral lemmas with real `integral\_nonneg`/`positivity` proofs that feed downstream summability arguments, and the V5-assumed-thesis hits (`indep\_marginal\_tendstoInDistribution\_product` @2726, `slutsky\_deterministic\_perturbation` @2865) take standard convergence/independence hypotheses and do nontrivial measure-theoretic work, not circular assumption of the goal. Overall the formalized statements look faithful to the intended mathematics (CLT, Fourier Hilbert basis, Fejr kernels, Wiener/Brownian power-series machinery); the folder is a partially-completed development whose Brownian-motion module still has open obligations.\par\smallskip
+\par\smallskip\noindent The INCOMPLETE verdict is correct:\allowbreak{} the V1-\allowbreak{}sorry rule fires on 13 genuine `sorry` placeholders,\allowbreak{} all concentrated in code/\allowbreak{}Brownian\allowbreak{}Motion.\allowbreak{}lean (12,\allowbreak{} e.\allowbreak{}g.\allowbreak{} `integrable\_\allowbreak{}weighted\allowbreak{}Gradient\allowbreak{}Integral` @ Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}959,\allowbreak{} plus :\allowbreak{}1246,\allowbreak{} :\allowbreak{}1326,\allowbreak{} :\allowbreak{}3356,\allowbreak{} :\allowbreak{}4149) and one in code/\allowbreak{}Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}43 --- these are true positives and represent honest unfinished proofs,\allowbreak{} not vacuity (no `admit`,\allowbreak{} no axiomatized cheats,\allowbreak{} no `True`-shaped goals).\allowbreak{} Crucially,\allowbreak{} the two named headline declarations are NOT actually broken:\allowbreak{} `Central\allowbreak{}Limit\allowbreak{}Theorem.\allowbreak{}central\_\allowbreak{}limit\_\allowbreak{}theorem` (@ Central\allowbreak{}Limit\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}118) discharges to Mathlib's real CLT `tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}inv\_\allowbreak{}sqrt\_\allowbreak{}mul\_\allowbreak{}sum\_\allowbreak{}sub`,\allowbreak{} and `Fourier\allowbreak{}Orthonormal\allowbreak{}Basis.\allowbreak{}fourier\_\allowbreak{}hilbert\allowbreak{}Basis` (@ Fourier\allowbreak{}Orthonormal\allowbreak{}Basis.\allowbreak{}lean:\allowbreak{}19) is a one-\allowbreak{}line packaging of Mathlib's `fourier\allowbreak{}Basis`; both live in `sorry`-free files and compile,\allowbreak{} so the headline-\allowbreak{}decl association is a labeling artifact rather than evidence those statements are unproved.\allowbreak{} The MEDIUM findings are essentially all false positives:\allowbreak{} the V3-\allowbreak{}tautology-\allowbreak{}concl hits (`R\_\allowbreak{}beta\_\allowbreak{}nonneg` @1027,\allowbreak{} `rhs\_\allowbreak{}integral\_\allowbreak{}nonneg` @1106,\allowbreak{} `fejer\allowbreak{}Kernel\_\allowbreak{}nonneg\_\allowbreak{}aux` @ Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}407) are substantive non-\allowbreak{}negativity-\allowbreak{}of-\allowbreak{}integral lemmas with real `integral\_\allowbreak{}nonneg`/\allowbreak{}`positivity` proofs that feed downstream summability arguments,\allowbreak{} and the V5-\allowbreak{}assumed-\allowbreak{}thesis hits (`indep\_\allowbreak{}marginal\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}product` @2726,\allowbreak{} `slutsky\_\allowbreak{}deterministic\_\allowbreak{}perturbation` @2865) take standard convergence/\allowbreak{}independence hypotheses and do nontrivial measure-\allowbreak{}theoretic work,\allowbreak{} not circular assumption of the goal.\allowbreak{} Overall the formalized statements look faithful to the intended mathematics (CLT,\allowbreak{} Fourier Hilbert basis,\allowbreak{} Fejr kernels,\allowbreak{} Wiener/\allowbreak{}Brownian power-\allowbreak{}series machinery); the folder is a partially-\allowbreak{}completed development whose Brownian-\allowbreak{}motion module still has open obligations.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{infoGray}\textbf{[INFO]}} \code{central\_limit\_theorem} --- FALSE POSITIVE as headline\_decl: fully proved, faithful Lindeberg-Levy CLT; proof closes via Mathlib's tendstoInDistribution\_inv\_sqrt\_mul\_sum\_sub with proper i.i.d., independence, (2+alpha)-moment, and Gaussian-law hypotheses. Not sorry-affected.
-\\{\small\textit{evidence:} CentralLimitTheorem.lean:118-129; file has 0 sorrys}
-\item {\color{infoGray}\textbf{[INFO]}} \code{fourier\_hilbertBasis} --- FALSE POSITIVE as headline\_decl: complete and faithful; existence of a HilbertBasis on L\textasciicircum{}2(AddCircle) equal to fourierLp, proved by Mathlib's fourierBasis/coe\_fourierBasis. Substantive, not hollow.
-\\{\small\textit{evidence:} FourierOrthonormalBasis.lean:19-22; file has 0 sorrys}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{integrable\_weightedGradientIntegral} --- TRUE POSITIVE incompleteness: genuine open obligation stating L\textasciicircum{}1-integrability of the weighted gradient integral for IID standard Gaussians; statement is faithful but proof is `:= by sorry`.
-\\{\small\textit{evidence:} BrownianMotion.lean:959 `Integrable (weightedGradientIntegral a $\beta$) P := by sorry`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{R\_beta\_nonneg} --- FALSE POSITIVE for V3-tautology: `0 $\leq$ R\_beta $\beta$ m` is a real non-negativity-of-integral lemma (proved via intervalIntegral.integral\_nonneg) used in summable\_beta\_integrals; not vacuously true.
-\\{\small\textit{evidence:} BrownianMotion.lean:1027-1031; used at :1065,:1081}
-\item {\color{lowGray}\textbf{[LOW]}} \code{indep\_marginal\_tendstoInDistribution\_product} --- FALSE POSITIVE for V5-assumed-thesis: hypotheses are marginal convergence + independence; conclusion is joint convergence in distribution, derived via product-measure (Measure.pi) reasoning --- a legitimate implication, not assuming the thesis.
-\\{\small\textit{evidence:} BrownianMotion.lean:2726-2754}
-\item {\color{lowGray}\textbf{[LOW]}} \code{fejerKernel\_nonneg / fejerKernelBase\_nonneg} --- FALSE POSITIVE for V3-tautology: standard non-negativity of the Fejr kernel, mathematically meaningful supporting facts with real proofs.
-\\{\small\textit{evidence:} FourierSeries.lean:407; FourierIntegrals.lean:71}
+\item {\color{infoGray}\textbf{[INFO]}} \code{central\_\allowbreak{}limit\_\allowbreak{}theorem} --- FALSE POSITIVE as headline\_\allowbreak{}decl:\allowbreak{} fully proved,\allowbreak{} faithful Lindeberg-\allowbreak{}Levy CLT; proof closes via Mathlib's tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}inv\_\allowbreak{}sqrt\_\allowbreak{}mul\_\allowbreak{}sum\_\allowbreak{}sub with proper i.\allowbreak{}i.\allowbreak{}d.\allowbreak{},\allowbreak{} independence,\allowbreak{} (2+alpha)-moment,\allowbreak{} and Gaussian-\allowbreak{}law hypotheses.\allowbreak{} Not sorry-\allowbreak{}affected.\allowbreak{}
+\\{\small\textit{evidence:} Central\allowbreak{}Limit\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}118-\allowbreak{}129; file has 0 sorrys}
+\item {\color{infoGray}\textbf{[INFO]}} \code{fourier\_\allowbreak{}hilbert\allowbreak{}Basis} --- FALSE POSITIVE as headline\_\allowbreak{}decl:\allowbreak{} complete and faithful; existence of a Hilbert\allowbreak{}Basis on L\textasciicircum{}2(Add\allowbreak{}Circle) equal to fourier\allowbreak{}Lp,\allowbreak{} proved by Mathlib's fourier\allowbreak{}Basis/\allowbreak{}coe\_\allowbreak{}fourier\allowbreak{}Basis.\allowbreak{} Substantive,\allowbreak{} not hollow.\allowbreak{}
+\\{\small\textit{evidence:} Fourier\allowbreak{}Orthonormal\allowbreak{}Basis.\allowbreak{}lean:\allowbreak{}19-\allowbreak{}22; file has 0 sorrys}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{integrable\_\allowbreak{}weighted\allowbreak{}Gradient\allowbreak{}Integral} --- TRUE POSITIVE incompleteness:\allowbreak{} genuine open obligation stating L\textasciicircum{}1-\allowbreak{}integrability of the weighted gradient integral for IID standard Gaussians; statement is faithful but proof is `:\allowbreak{}= by sorry`.\allowbreak{}
+\\{\small\textit{evidence:} Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}959 `Integrable (weighted\allowbreak{}Gradient\allowbreak{}Integral a $\beta$) P :\allowbreak{}= by sorry`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{R\_\allowbreak{}beta\_\allowbreak{}nonneg} --- FALSE POSITIVE for V3-\allowbreak{}tautology:\allowbreak{} `0 $\leq$ R\_\allowbreak{}beta $\beta$ m` is a real non-\allowbreak{}negativity-\allowbreak{}of-\allowbreak{}integral lemma (proved via interval\allowbreak{}Integral.\allowbreak{}integral\_\allowbreak{}nonneg) used in summable\_\allowbreak{}beta\_\allowbreak{}integrals; not vacuously true.\allowbreak{}
+\\{\small\textit{evidence:} Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}1027-\allowbreak{}1031; used at :\allowbreak{}1065,\allowbreak{}:\allowbreak{}1081}
+\item {\color{lowGray}\textbf{[LOW]}} \code{indep\_\allowbreak{}marginal\_\allowbreak{}tendsto\allowbreak{}In\allowbreak{}Distribution\_\allowbreak{}product} --- FALSE POSITIVE for V5-\allowbreak{}assumed-\allowbreak{}thesis:\allowbreak{} hypotheses are marginal convergence + independence; conclusion is joint convergence in distribution,\allowbreak{} derived via product-\allowbreak{}measure (Measure.\allowbreak{}pi) reasoning --- a legitimate implication,\allowbreak{} not assuming the thesis.\allowbreak{}
+\\{\small\textit{evidence:} Brownian\allowbreak{}Motion.\allowbreak{}lean:\allowbreak{}2726-\allowbreak{}2754}
+\item {\color{lowGray}\textbf{[LOW]}} \code{fejer\allowbreak{}Kernel\_\allowbreak{}nonneg /\allowbreak{} fejer\allowbreak{}Kernel\allowbreak{}Base\_\allowbreak{}nonneg} --- FALSE POSITIVE for V3-\allowbreak{}tautology:\allowbreak{} standard non-\allowbreak{}negativity of the Fejr kernel,\allowbreak{} mathematically meaningful supporting facts with real proofs.\allowbreak{}
+\\{\small\textit{evidence:} Fourier\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}407; Fourier\allowbreak{}Integrals.\allowbreak{}lean:\allowbreak{}71}
 \end{itemize}
 
 \section{Limitations}

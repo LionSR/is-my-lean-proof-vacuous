@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{time\_hierarchy\_theorem, SpaceComplexity.space\_hierarchy\_theorem, RecursionTheorem.recursion\_theorem, TuringMachine.recursion\_theorem, TuringMachine.fixed\_point\_theorem, TuringMachine.A\_TM\_not\_decidable\_via\_recursion\_theorem}
+\item \textbf{Headline theorem(s):} \code{time\_\allowbreak{}hierarchy\_\allowbreak{}theorem,\allowbreak{} Space\allowbreak{}Complexity.\allowbreak{}space\_\allowbreak{}hierarchy\_\allowbreak{}theorem,\allowbreak{} Recursion\allowbreak{}Theorem.\allowbreak{}recursion\_\allowbreak{}theorem,\allowbreak{} Turing\allowbreak{}Machine.\allowbreak{}recursion\_\allowbreak{}theorem,\allowbreak{} Turing\allowbreak{}Machine.\allowbreak{}fixed\_\allowbreak{}point\_\allowbreak{}theorem,\allowbreak{} Turing\allowbreak{}Machine.\allowbreak{}A\_\allowbreak{}TM\_\allowbreak{}not\_\allowbreak{}decidable\_\allowbreak{}via\_\allowbreak{}recursion\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 44 file(s), 946 declaration(s)
 \item \textbf{Findings:} LOW=33, MEDIUM=1, HIGH=73
 \end{itemize}
@@ -43,486 +52,229 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BPP.lean:177} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CFLInterRegular.lean:17} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Clique.lean:343} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Complexity.lean:172} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ContextFree.lean:83} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:159} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:162} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:698} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:757} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:763} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:779} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:1028} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Decidability.lean:1217} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:74} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:351} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:652} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:677} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:686} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HierarchyTheorems.lean:706} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/InteractiveProofs.lean:138} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/InteractiveProofs.lean:147} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LadderNSPACE.lean:148} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LadderNSPACE.lean:156} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LadderNSPACE.lean:212} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LogSpace.lean:85} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LogSpace.lean:337} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NLStrictPSPACE.lean:132} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:149} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:156} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:292} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:345} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:459} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:496} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:551} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:711} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/NPCompleteness.lean:1677} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Probabilistic.lean:177} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Probabilistic.lean:324} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Probabilistic.lean:448} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Reductions.lean:47} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/SelfReference.lean:238} & `theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `hf\_maps\_to\_valid`\\
-{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/SelfReference.lean:240} & `theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `ht\_computable`\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SharpSATCoNPHard.lean:211} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SharpSATInIP.lean:256} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SharpSATInIP.lean:273} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:150} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:563} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:747} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1315} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1333} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1614} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1653} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1667} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SpaceComplexity.lean:1673} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:13} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:16} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:19} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:23} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:32} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:35} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:38} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:78} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:81} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:86} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:89} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:102} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:107} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:110} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:118} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TMCodingInstance.lean:129} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TuringMachines.lean:330} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TuringMachines.lean:377} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CFGtoPDA.lean:394} & `lemma pushing\_stepCount\_split` has a conclusion-shaped hypothesis `h`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:137} & `derivesIn'\_snoc`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:197} & `leftmost\_step\_n`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:338} & `StepCount.to\_reaches`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:394} & `pushing\_stepCount\_split`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/CFGtoPDA.lean:457} & `pushing\_needs\_steps`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Complexity.lean:171} & `inP\_preimage\_of\_isPolyTimeComputableFunction`: hypothesis `hB` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Complexity.lean:177} & `inP\_of\_polyReducible\_inP`: hypothesis `hB` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ConfigReachability.lean:56} & `exists\_branch\_of\_reflTransGen`: hypothesis `hreach` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:420} & `cnf\_derivesIn\_cost`: hypothesis `hd` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:711} & `map\_terminal\_split`: hypothesis `w` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1205} & `tree\_pump`: hypothesis `hh` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1278} & `cnf\_pumping\_core`: hypothesis `s` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ContextFree.lean:1279} & `cnf\_pumping\_core`: hypothesis `hlen` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:129} & `parallel\_simulation`: hypothesis `M$_1$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:129} & `parallel\_simulation`: hypothesis `M$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Decidability.lean:130} & `parallel\_simulation`: hypothesis `hcov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HierarchyTheorems.lean:318} & `diagLang\_ne`: hypothesis `h\_inj` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NLStrictPSPACE.lean:78} & `isAsympBoundedBy\_trans\_isAsympDominated`: hypothesis `hhf` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:501} & `PolyReducible.trans`: hypothesis `hAB` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:501} & `PolyReducible.trans`: hypothesis `hBC` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/NPCompleteness.lean:845} & `conjoinClauses\_is3CNF`: hypothesis `h3` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:171} & `degreeOf\_indicator\_term\_le`: hypothesis `S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:234} & `arithmetize\_eq\_of\_equiv`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyEquivProb.lean:298} & `equiv\_robp\_agreement\_prob\_eq\_one`: hypothesis `hequiv` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolyTimeReducibility.lean:21} & `inP\_of\_polyTimeReducible`: hypothesis `hB` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Probabilistic.lean:316} & `amplification\_lemma\_exp`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Probabilistic.lean:435} & `eqROBP\_soundness\_bound`: hypothesis `extractPt` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/RecursionTheorem.lean:85} & `recursion\_theorem\_language`: hypothesis `t` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATCoNPHard.lean:135} & `PolyReducible.compl\_left`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATInIP.lean:219} & `acceptProb\_ge\_of\_all\_accept`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SharpSATInIP.lean:235} & `acceptProb\_le\_of\_all\_reject`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpaceComplexity.lean:724} & `NTM.canYield\_of\_le`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SpaceComplexity.lean:1313} & `buildTQBFFormula\_correct`: hypothesis `hSpace` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}BPP.\allowbreak{}lean:\allowbreak{}177} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}CFLInter\allowbreak{}Regular.\allowbreak{}lean:\allowbreak{}17} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Clique.\allowbreak{}lean:\allowbreak{}343} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}172} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Context\allowbreak{}Free.\allowbreak{}lean:\allowbreak{}83} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}159} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}162} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}698} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}757} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}763} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}779} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1028} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1217} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}74} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}351} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}652} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}677} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}686} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}706} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}138} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}147} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}148} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}156} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}212} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Log\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}85} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Log\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}337} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NLStrict\allowbreak{}PSPACE.\allowbreak{}lean:\allowbreak{}132} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}149} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}156} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}292} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}345} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}459} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}496} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}551} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}711} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}NPCompleteness.\allowbreak{}lean:\allowbreak{}1677} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Probabilistic.\allowbreak{}lean:\allowbreak{}177} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Probabilistic.\allowbreak{}lean:\allowbreak{}324} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Probabilistic.\allowbreak{}lean:\allowbreak{}448} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Reductions.\allowbreak{}lean:\allowbreak{}47} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Self\allowbreak{}Reference.\allowbreak{}lean:\allowbreak{}238} & `theorem fixed\_\allowbreak{}point\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `hf\_\allowbreak{}maps\_\allowbreak{}to\_\allowbreak{}valid`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Self\allowbreak{}Reference.\allowbreak{}lean:\allowbreak{}240} & `theorem fixed\_\allowbreak{}point\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `ht\_\allowbreak{}computable`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sharp\allowbreak{}SATCo\allowbreak{}NPHard.\allowbreak{}lean:\allowbreak{}211} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sharp\allowbreak{}SATIn\allowbreak{}IP.\allowbreak{}lean:\allowbreak{}256} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sharp\allowbreak{}SATIn\allowbreak{}IP.\allowbreak{}lean:\allowbreak{}273} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}150} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}563} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}747} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1315} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1333} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1614} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1653} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1667} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Space\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}1673} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}13} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}16} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}19} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}35} & `sorry` placeholder in source\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+47 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 73; omitted: 46x V1-sorry, 2x V5-assumed-thesis.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BPP.lean:177}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BPP.lean:177.}
-\\{\small\textit{evidence:} \code{InBPP A := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}BPP.\allowbreak{}lean:\allowbreak{}177}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}BPP.\allowbreak{}lean:\allowbreak{}177.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}BPP A :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CFLInterRegular.lean:17}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CFLInterRegular.lean:17.}
-\\{\small\textit{evidence:} \code{theorem pda\_language\_isContextFree \{$\alpha$ : Type u\} \{$\sigma$ : Type*\} \{$\gamma$ : Type*\} (M : PDA $\alpha$ $\sigma$ $\gamma$) : Language.IsContextFree M.language := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}CFLInter\allowbreak{}Regular.\allowbreak{}lean:\allowbreak{}17}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}CFLInter\allowbreak{}Regular.\allowbreak{}lean:\allowbreak{}17.\allowbreak{}}
+\\{\small\textit{evidence:} \code{theorem pda\_\allowbreak{}language\_\allowbreak{}is\allowbreak{}Context\allowbreak{}Free \{$\alpha$ :\allowbreak{} Type u\} \{$\sigma$ :\allowbreak{} Type*\} \{$\gamma$ :\allowbreak{} Type*\} (M :\allowbreak{} PDA $\alpha$ $\sigma$ $\gamma$) :\allowbreak{} Language.\allowbreak{}Is\allowbreak{}Context\allowbreak{}Free M.\allowbreak{}language :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Clique.lean:343}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Clique.lean:343.}
-\\{\small\textit{evidence:} \code{TuringMachine.IsPolyTimeComputableFunction threeSATToCliqueEnc := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Clique.\allowbreak{}lean:\allowbreak{}343}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Clique.\allowbreak{}lean:\allowbreak{}343.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Turing\allowbreak{}Machine.\allowbreak{}Is\allowbreak{}Poly\allowbreak{}Time\allowbreak{}Computable\allowbreak{}Function three\allowbreak{}SATTo\allowbreak{}Clique\allowbreak{}Enc :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Complexity.lean:172}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Complexity.lean:172.}
-\\{\small\textit{evidence:} \code{InP \{w | f w $\in$ B\} := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}172}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Complexity.\allowbreak{}lean:\allowbreak{}172.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}P \{w | f w $\in$ B\} :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ContextFree.lean:83}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ContextFree.lean:83.}
-\\{\small\textit{evidence:} \code{$\exists$ g' : ContextFreeGrammar T, IsCNF g' $\wedge$ g'.language = g.language := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Context\allowbreak{}Free.\allowbreak{}lean:\allowbreak{}83}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Context\allowbreak{}Free.\allowbreak{}lean:\allowbreak{}83.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ g' :\allowbreak{} Context\allowbreak{}Free\allowbreak{}Grammar T,\allowbreak{} Is\allowbreak{}CNF g' $\wedge$ g'.\allowbreak{}language = g.\allowbreak{}language :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:159}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:159.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}159}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}159.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:162}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:162.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}162}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}162.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:698}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:698.}
-\\{\small\textit{evidence:} \code{$\exists$ d : LBADesc , enc.encode d = s $\wedge$ d.accepts) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}698}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}698.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ d :\allowbreak{} LBADesc ,\allowbreak{} enc.\allowbreak{}encode d = s $\wedge$ d.\allowbreak{}accepts) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:757}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:757.}
-\\{\small\textit{evidence:} \code{$\exists$ bd : ELBA.LBAMachineDesc , bd.language = $\emptyset$ $\leftrightarrow$ $\neg$d.accepts := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}757}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}757.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ bd :\allowbreak{} ELBA.\allowbreak{}LBAMachine\allowbreak{}Desc ,\allowbreak{} bd.\allowbreak{}language = $\emptyset$ $\leftrightarrow$ $\neg$d.\allowbreak{}accepts :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:763}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:763.}
-\\{\small\textit{evidence:} \code{$\exists$ bd : ELBA.LBAMachineDesc , bd.language = $\emptyset$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}763}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}763.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ bd :\allowbreak{} ELBA.\allowbreak{}LBAMachine\allowbreak{}Desc ,\allowbreak{} bd.\allowbreak{}language = $\emptyset$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:779}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:779.}
-\\{\small\textit{evidence:} \code{TuringMachine.IsComputableFunction f := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}779}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}779.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Turing\allowbreak{}Machine.\allowbreak{}Is\allowbreak{}Computable\allowbreak{}Function f :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:1028}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:1028.}
-\\{\small\textit{evidence:} \code{$\exists$ g : ContextFreeGrammar , f w = cfgEnc.encode g $\wedge$ g.language = Set.univ) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1028}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1028.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ g :\allowbreak{} Context\allowbreak{}Free\allowbreak{}Grammar ,\allowbreak{} f w = cfg\allowbreak{}Enc.\allowbreak{}encode g $\wedge$ g.\allowbreak{}language = Set.\allowbreak{}univ) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Decidability.lean:1217}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Decidability.lean:1217.}
-\\{\small\textit{evidence:} \code{pcpEnc.encode ([] : PostCorrespondence.PCPInstance )) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1217}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Decidability.\allowbreak{}lean:\allowbreak{}1217.\allowbreak{}}
+\\{\small\textit{evidence:} \code{pcp\allowbreak{}Enc.\allowbreak{}encode ([] :\allowbreak{} Post\allowbreak{}Correspondence.\allowbreak{}PCPInstance )) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:74}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:74.}
-\\{\small\textit{evidence:} \code{(enc Q' M $\in$ sim.language $\leftrightarrow$ enc Q' M $\in$ M.language) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}74}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}74.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(enc Q' M $\in$ sim.\allowbreak{}language $\leftrightarrow$ enc Q' M $\in$ M.\allowbreak{}language) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:351}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:351.}
-\\{\small\textit{evidence:} \code{$\exists$ (d : SpaceComplexity.TMDesc ), d.machine.language = M.language) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}351}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}351.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ (d :\allowbreak{} Space\allowbreak{}Complexity.\allowbreak{}TMDesc ),\allowbreak{} d.\allowbreak{}machine.\allowbreak{}language = M.\allowbreak{}language) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:652}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:652.}
-\\{\small\textit{evidence:} \code{\{ : Type\} (A : Set (List )) : OracleComputation.InPSPACE A $\to$ OracleComputation.InNPSPACE A := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}652}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}652.\allowbreak{}}
+\\{\small\textit{evidence:} \code{\{ :\allowbreak{} Type\} (A :\allowbreak{} Set (List )) :\allowbreak{} Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}PSPACE A $\to$ Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}NPSPACE A :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:677}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:677.}
-\\{\small\textit{evidence:} \code{OracleComputation.InNPSPACE B := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}677}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}677.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}NPSPACE B :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:686}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:686.}
-\\{\small\textit{evidence:} \code{OracleComputation.InPWithOracle A B := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}686}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}686.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}PWith\allowbreak{}Oracle A B :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HierarchyTheorems.lean:706}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HierarchyTheorems.lean:706.}
-\\{\small\textit{evidence:} \code{OracleComputation.InPWithOracle A B $\to$ OracleComputation.InNPWithOracle A B := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}706}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}706.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}PWith\allowbreak{}Oracle A B $\to$ Oracle\allowbreak{}Computation.\allowbreak{}In\allowbreak{}NPWith\allowbreak{}Oracle A B :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/InteractiveProofs.lean:138}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/InteractiveProofs.lean:138.}
-\\{\small\textit{evidence:} \code{InPSPACE A := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}138}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}138.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}PSPACE A :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/InteractiveProofs.lean:147}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/InteractiveProofs.lean:147.}
-\\{\small\textit{evidence:} \code{InIP A := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}147}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Interactive\allowbreak{}Proofs.\allowbreak{}lean:\allowbreak{}147.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}IP A :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LadderNSPACE.lean:148}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LadderNSPACE.lean:148.}
-\\{\small\textit{evidence:} \code{(ladderNTM B).language = LADDER\_DFA\_Lang B := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}148}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}148.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(ladder\allowbreak{}NTM B).\allowbreak{}language = LADDER\_\allowbreak{}DFA\_\allowbreak{}Lang B :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LadderNSPACE.lean:156}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LadderNSPACE.lean:156.}
-\\{\small\textit{evidence:} \code{$\exists$ g : $\mathbb{N}$ $\to$ $\mathbb{N}$, IsAsympBoundedBy g id $\wedge$ (ladderNTM B).RunsInSpace g := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}156}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}156.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ g :\allowbreak{} $\mathbb{N}$ $\to$ $\mathbb{N}$,\allowbreak{} Is\allowbreak{}Asymp\allowbreak{}Bounded\allowbreak{}By g id $\wedge$ (ladder\allowbreak{}NTM B).\allowbreak{}Runs\allowbreak{}In\allowbreak{}Space g :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LadderNSPACE.lean:212}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LadderNSPACE.lean:212.}
-\\{\small\textit{evidence:} \code{InNSPACE id (LADDER\_DFA\_Uniform enc) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}212}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Ladder\allowbreak{}NSPACE.\allowbreak{}lean:\allowbreak{}212.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}NSPACE id (LADDER\_\allowbreak{}DFA\_\allowbreak{}Uniform enc) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LogSpace.lean:85}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LogSpace.lean:85.}
-\\{\small\textit{evidence:} \code{(A : Set (List )) (hA : InNSPACE f A) : InNSPACE f A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LogSpace.lean:337}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LogSpace.lean:337.}
-\\{\small\textit{evidence:} \code{$\exists$ K : $\mathbb{N}$, 0 < K $\wedge$ T.runsInTime (fun n => K * 2 \textasciicircum{} (K * g n)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NLStrictPSPACE.lean:132}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NLStrictPSPACE.lean:132.}
-\\{\small\textit{evidence:} \code{SpaceConstructible (fun n => n + 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:149}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:149.}
-\\{\small\textit{evidence:} \code{Nonempty (Tableau M w) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:156}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:156.}
-\\{\small\textit{evidence:} \code{M.accepts w := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:292}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:292.}
-\\{\small\textit{evidence:} \code{(buildTableauFormula M k w).Satisfiable $\leftrightarrow$ M.accepts w := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:345}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:345.}
-\\{\small\textit{evidence:} \code{theorem satNTM\_decides : satNTM.decides SATLang := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:459}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:459.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (cookLevinReductionFn M k) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:496}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:496.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (g $\circ$ f) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:551}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:551.}
-\\{\small\textit{evidence:} \code{theorem threeSATNTM\_decides : threeSATNTM.decides ThreeSATLang := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:711}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:711.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction satTo3SATFn := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/NPCompleteness.lean:1677}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/NPCompleteness.lean:1677.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (hampathReductionFn M k) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Probabilistic.lean:177}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Probabilistic.lean:177.}
-\\{\small\textit{evidence:} \code{InBPPWithError ($\varepsilon$ \textasciicircum{} 2 * (3 - 2 * $\varepsilon$)) A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Probabilistic.lean:324}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Probabilistic.lean:324.}
-\\{\small\textit{evidence:} \code{(w $\notin$ A $\to$ M.acceptProb w (t' w.length) $\leq$ (1 : $\mathbb{Q}$) / ((2 : $\mathbb{Q}$) \textasciicircum{} p w.length)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Probabilistic.lean:448}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Probabilistic.lean:448.}
-\\{\small\textit{evidence:} \code{(2 : $\mathbb{Q}$) \textasciicircum{} (eqROBP\_numBits w.length) $\leq$ 1 / 3 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Reductions.lean:47}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Reductions.lean:47.}
-\\{\small\textit{evidence:} \code{($\forall$ w, S.accepts w $\leftrightarrow$ R.accepts (f w)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/SelfReference.lean:238}\\
-`theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `hf\_maps\_to\_valid`\\
-{\small Hypothesis `hf\_maps\_to\_valid` shares 4/5 salient tokens with the conclusion (80\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(hf\_maps\_to\_valid : $\forall$ M : C.TMIndex, $\exists$ S : C.TMIndex, C.decode (f (C.encode M)) = some S)}}
-\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
-\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/SelfReference.lean:240}\\
-`theorem fixed\_point\_theorem` has a conclusion-shaped hypothesis `ht\_computable`\\
-{\small Hypothesis `ht\_computable` shares 4/5 salient tokens with the conclusion (80\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(ht\_computable : $\forall$ (t : C.TMIndex $\to$ C.TMIndex), ($\forall$ M, C.decode (f (C.encode M)) = some (t M)) $\to$ C.IsC)}}
-\\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SharpSATCoNPHard.lean:211}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SharpSATCoNPHard.lean:211.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (unsatToSharpSAT enc) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SharpSATInIP.lean:256}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SharpSATInIP.lean:256.}
-\\{\small\textit{evidence:} \code{(w.length * enc.bitsPerField) coins w.length = true := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SharpSATInIP.lean:273}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SharpSATInIP.lean:273.}
-\\{\small\textit{evidence:} \code{$\leq$ 2 \textasciicircum{} (w.length * enc.bitsPerField) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:150}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:150.}
-\\{\small\textit{evidence:} \code{InNSPACE f A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:563}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:563.}
-\\{\small\textit{evidence:} \code{theorem SpaceComplexity.NTIME\_subset\_SPACE \{ : Type\} (t : $\mathbb{N}$ $\to$ $\mathbb{N}$) (A : Set (List )) (ht : $\forall$ n, n $\leq$ t n) : TuringMachine.InNTIME t A $\to$ SpaceComplexity.InSPACE t A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:747}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:747.}
-\\{\small\textit{evidence:} \code{SpaceComplexity.TMSpaceUsed M w n $\leq$ (g w.length) \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1315}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1315.}
-\\{\small\textit{evidence:} \code{(buildTQBFFormula M w spacebound).IsTrue $\leftrightarrow$ M.accepts w := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1333}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1333.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (fun w => enc.encode (buildTQBFFormula M w (g w.length))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1614}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1614.}
-\\{\small\textit{evidence:} \code{$\exists$ g : $\mathbb{N}$ $\to$ $\mathbb{N}$, IsAsympBoundedBy g id $\wedge$ (ggNTM enc).RunsInSpace g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1653}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1653.}
-\\{\small\textit{evidence:} \code{($\psi$.IsFullyQuantified $\wedge$ $\psi$.IsTrue) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1667}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1667.}
-\\{\small\textit{evidence:} \code{IsPolyTimeComputableFunction (ggReductionFn qenc genc) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SpaceComplexity.lean:1673}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SpaceComplexity.lean:1673.}
-\\{\small\textit{evidence:} \code{$\forall$ p : Digraph genc.V $\times$ genc.V, genc.encode p $\neq$ [] := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:13}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:13.}
-\\{\small\textit{evidence:} \code{noncomputable instance TMCodingInstance.stdEncode : $\mathbb{N}$ $\to$ List Bool := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:16}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:16.}
-\\{\small\textit{evidence:} \code{noncomputable instance TMCodingInstance.stdDecode : List Bool $\to$ Option $\mathbb{N}$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:19}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:19.}
-\\{\small\textit{evidence:} \code{$\forall$ n : $\mathbb{N}$, TMCodingInstance.stdDecode (TMCodingInstance.stdEncode n) = some n := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:23}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:23.}
-\\{\small\textit{evidence:} \code{noncomputable instance TMCodingInstance.stdBehavior : $\mathbb{N}$ $\to$ List Bool $\to$ RecursionTheorem.TMResult := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:32}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:32.}
-\\{\small\textit{evidence:} \code{noncomputable instance TMCodingInstance.stdPair : List Bool $\to$ List Bool $\to$ List Bool := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:35}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:35.}
-\\{\small\textit{evidence:} \code{$\forall$ a b c d, TMCodingInstance.stdPair a b = TMCodingInstance.stdPair c d $\to$ a = c $\wedge$ b = d := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:38}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:38.}
-\\{\small\textit{evidence:} \code{noncomputable instance TMCodingInstance.stdSmn : $\mathbb{N}$ $\to$ $\mathbb{N}$ $\to$ $\mathbb{N}$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:45.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdBehavior e (TMCodingInstance.stdPair w (TMCodingInstance.stdEncode x)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:78}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:78.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdBehavior (h x) w := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:81}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:81.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdIsComputable (fun x => TMCodingInstance.stdSmn x x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:86}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:86.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdIsComputable (f $\circ$ g) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:89}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:89.}
-\\{\small\textit{evidence:} \code{$\forall$ (e : $\mathbb{N}$), TMCodingInstance.stdIsComputable (TMCodingInstance.stdSmn e) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:102}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:102.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdIsComputableLang (fun x => TMCodingInstance.stdSmn x x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:107}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:107.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdIsComputableLang (f $\circ$ g) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:110}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:110.}
-\\{\small\textit{evidence:} \code{$\forall$ (e : $\mathbb{N}$), TMCodingInstance.stdIsComputableLang (TMCodingInstance.stdSmn e) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:118}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:118.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdLanguageOf M' $\neq$ TMCodingInstance.stdLanguageOf M := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TMCodingInstance.lean:129}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TMCodingInstance.lean:129.}
-\\{\small\textit{evidence:} \code{TMCodingInstance.stdIsComputableLang t := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TuringMachines.lean:330}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TuringMachines.lean:330.}
-\\{\small\textit{evidence:} \code{\{ : Type\} \{A : Set (List )\} (h : IsTuringEnumerable A) : IsTuringRecognizable A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TuringMachines.lean:377}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TuringMachines.lean:377.}
-\\{\small\textit{evidence:} \code{theorem deciding\_akbk\_nlogn : IsDecidableInTime lang\_akbk nlogn := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Log\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}85}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Log\allowbreak{}Space.\allowbreak{}lean:\allowbreak{}85.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(A :\allowbreak{} Set (List )) (h\allowbreak{}A :\allowbreak{} In\allowbreak{}NSPACE f A) :\allowbreak{} In\allowbreak{}NSPACE f A :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -532,18 +284,18 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent SUSPECT is the right call.\par\smallskip
+\par\smallskip\noindent SUSPECT is the right call.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{universal\_simulation\_overhead} --- Key technical lemma powering time\_hierarchy\_theorem is proved entirely by `sorry`; the time hierarchy theorem's diagonalization is real but depends on this unproven existence claim, so the headline result is not actually established.
-\\{\small\textit{evidence:} code/HierarchyTheorems.lean:66-74 --- full statement ends `(enc Q' M $\in$ sim.language $\leftrightarrow$ enc Q' M $\in$ M.language) := by sorry`}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{TMCodingInstance (stdEncode/stdDecode/...)} --- The only concrete instance meant to discharge the abstract TMCoding interface defines and proves every field with `sorry`, including the basic encode/decode functions; thus recursion\_theorem, fixed\_point\_theorem and MIN\_TM\_not\_recognizable are never connected to a real computability model.
-\\{\small\textit{evidence:} code/TMCodingInstance.lean:13,16,19,23,32,35,38,45,78,81,86,89,102,107,110,118,129 --- 17 `:= by sorry` definitions/proofs out of 177 lines}
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{recursion\_theorem / fixed\_point\_theorem} --- Statements are faithful to Sipser and the proofs are valid Lean, but the entire mathematical depth (s-m-n property, representability, computability closure) is assumed as fields of the `TMCoding` structure rather than proved --- an interface-relative result, vacuous until instantiated (which it never honestly is).
-\\{\small\textit{evidence:} code/SelfReference.lean:177-203 (TMCoding fields smn\_spec/representable/isComputable\_*), proof at 205-227 uses C.representable and C.isComputable\_smn\_diag directly}
-\item {\color{infoGray}\textbf{[INFO]}} \code{fixed\_point\_theorem hypotheses hf\_maps\_to\_valid / ht\_computable} --- FALSE POSITIVE for the V5 'assumed-thesis' rule: the high token overlap is incidental --- these are legitimate well-definedness (codomain lands in valid encodings) and computability side-conditions, not paraphrases of the existence conclusion, so the proof is not circular.
-\\{\small\textit{evidence:} code/SelfReference.lean:238-244; proof at 247-254 derives t via choice and invokes recursion\_theorem --- hypotheses feed the construction, they are not the goal}
-\item {\color{infoGray}\textbf{[INFO]}} \code{pushing\_stepCount\_split (h)} --- FALSE POSITIVE: the flagged hypothesis `h : StepCount (toPDA g) n ...` is the standard inductive premise of a step-count splitting lemma, not the conclusion restated; benign.
-\\{\small\textit{evidence:} code/CFGtoPDA.lean:394, MEDIUM V5 hit at 56\% token overlap}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{universal\_\allowbreak{}simulation\_\allowbreak{}overhead} --- Key technical lemma powering time\_\allowbreak{}hierarchy\_\allowbreak{}theorem is proved entirely by `sorry`; the time hierarchy theorem's diagonalization is real but depends on this unproven existence claim,\allowbreak{} so the headline result is not actually established.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Hierarchy\allowbreak{}Theorems.\allowbreak{}lean:\allowbreak{}66-\allowbreak{}74 --- full statement ends `(enc Q' M $\in$ sim.\allowbreak{}language $\leftrightarrow$ enc Q' M $\in$ M.\allowbreak{}language) :\allowbreak{}= by sorry`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{TMCoding\allowbreak{}Instance (std\allowbreak{}Encode/\allowbreak{}std\allowbreak{}Decode/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})} --- The only concrete instance meant to discharge the abstract TMCoding interface defines and proves every field with `sorry`,\allowbreak{} including the basic encode/\allowbreak{}decode functions; thus recursion\_\allowbreak{}theorem,\allowbreak{} fixed\_\allowbreak{}point\_\allowbreak{}theorem and MIN\_\allowbreak{}TM\_\allowbreak{}not\_\allowbreak{}recognizable are never connected to a real computability model.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}TMCoding\allowbreak{}Instance.\allowbreak{}lean:\allowbreak{}13,\allowbreak{}16,\allowbreak{}19,\allowbreak{}23,\allowbreak{}32,\allowbreak{}35,\allowbreak{}38,\allowbreak{}45,\allowbreak{}78,\allowbreak{}81,\allowbreak{}86,\allowbreak{}89,\allowbreak{}102,\allowbreak{}107,\allowbreak{}110,\allowbreak{}118,\allowbreak{}129 --- 17 `:\allowbreak{}= by sorry` definitions/\allowbreak{}proofs out of 177 lines}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{recursion\_\allowbreak{}theorem /\allowbreak{} fixed\_\allowbreak{}point\_\allowbreak{}theorem} --- Statements are faithful to Sipser and the proofs are valid Lean,\allowbreak{} but the entire mathematical depth (s-\allowbreak{}m-\allowbreak{}n property,\allowbreak{} representability,\allowbreak{} computability closure) is assumed as fields of the `TMCoding` structure rather than proved --- an interface-\allowbreak{}relative result,\allowbreak{} vacuous until instantiated (which it never honestly is).\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Self\allowbreak{}Reference.\allowbreak{}lean:\allowbreak{}177-\allowbreak{}203 (TMCoding fields smn\_\allowbreak{}spec/\allowbreak{}representable/\allowbreak{}is\allowbreak{}Computable\_\allowbreak{}*),\allowbreak{} proof at 205-\allowbreak{}227 uses C.\allowbreak{}representable and C.\allowbreak{}is\allowbreak{}Computable\_\allowbreak{}smn\_\allowbreak{}diag directly}
+\item {\color{infoGray}\textbf{[INFO]}} \code{fixed\_\allowbreak{}point\_\allowbreak{}theorem hypotheses hf\_\allowbreak{}maps\_\allowbreak{}to\_\allowbreak{}valid /\allowbreak{} ht\_\allowbreak{}computable} --- FALSE POSITIVE for the V5 'assumed-\allowbreak{}thesis' rule:\allowbreak{} the high token overlap is incidental --- these are legitimate well-\allowbreak{}definedness (codomain lands in valid encodings) and computability side-\allowbreak{}conditions,\allowbreak{} not paraphrases of the existence conclusion,\allowbreak{} so the proof is not circular.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Self\allowbreak{}Reference.\allowbreak{}lean:\allowbreak{}238-\allowbreak{}244; proof at 247-\allowbreak{}254 derives t via choice and invokes recursion\_\allowbreak{}theorem --- hypotheses feed the construction,\allowbreak{} they are not the goal}
+\item {\color{infoGray}\textbf{[INFO]}} \code{pushing\_\allowbreak{}step\allowbreak{}Count\_\allowbreak{}split (h)} --- FALSE POSITIVE:\allowbreak{} the flagged hypothesis `h :\allowbreak{} Step\allowbreak{}Count (to\allowbreak{}PDA g) n .\allowbreak{}.\allowbreak{}.\allowbreak{}` is the standard inductive premise of a step-\allowbreak{}count splitting lemma,\allowbreak{} not the conclusion restated; benign.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}CFGto\allowbreak{}PDA.\allowbreak{}lean:\allowbreak{}394,\allowbreak{} MEDIUM V5 hit at 56\% token overlap}
 \end{itemize}
 
 \section{Limitations}

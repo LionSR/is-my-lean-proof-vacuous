@@ -4,11 +4,15 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{listings}
 \usepackage[hidelinks]{hyperref}
 \usepackage{parskip}
+\sloppy
+\setlength{\emergencystretch}{3em}
 
 \definecolor{critRed}{HTML}{B00020}
 \definecolor{highOrange}{HTML}{C8500A}
@@ -194,7 +198,9 @@ not reproducible as published.
 As a second, very different real-world test we ran the per-folder scanner
 (\code{scripts/scan\_tree.py}) over \code{facebookresearch/atlas-lean} (ATLAS) ---
 26 undergraduate/graduate textbooks autoformalized by LLMs, 2{,}653 Lean files,
-$\sim$43k declarations, advertised as 92.7\% proved. One verdict per textbook:
+$\sim$43k declarations, advertised as 92.7\% proved. One verdict per textbook
+(verdicts abbreviated: \textbf{VAC}=VACUOUS, \textbf{UNSND}=UNSOUND-VECTOR,
+\textbf{SUSP}=SUSPECT, \textbf{INCMP}=INCOMPLETE, \textbf{clean}=NO-VACUITY-SIGNAL):
 
 \input{tables/atlas.tex}
 

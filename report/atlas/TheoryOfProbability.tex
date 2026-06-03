@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ Strong vacuity tripwires fired; manual review of the headline statement is requi
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{ballot\_theorem, birkhoff\_ergodic\_theorem, ProbabilityTheory.bochner\_theorem, central\_limit\_theorem, caratheodory\_extension\_theorem, cramer\_theorem, domain\_of\_attraction\_theorem, dominated\_convergence\_theorem, fubini\_theorem, kolmogorov\_continuity\_theorem, StochasticMatrix.kolmogorov\_cycle\_theorem, kolmogorov\_three\_series\_theorem, monotone\_convergence\_theorem, pi\_lambda\_theorem, prokhorov\_theorem}
+\item \textbf{Headline theorem(s):} \code{ballot\_\allowbreak{}theorem,\allowbreak{} birkhoff\_\allowbreak{}ergodic\_\allowbreak{}theorem,\allowbreak{} Probability\allowbreak{}Theory.\allowbreak{}bochner\_\allowbreak{}theorem,\allowbreak{} central\_\allowbreak{}limit\_\allowbreak{}theorem,\allowbreak{} caratheodory\_\allowbreak{}extension\_\allowbreak{}theorem,\allowbreak{} cramer\_\allowbreak{}theorem,\allowbreak{} domain\_\allowbreak{}of\_\allowbreak{}attraction\_\allowbreak{}theorem,\allowbreak{} dominated\_\allowbreak{}convergence\_\allowbreak{}theorem,\allowbreak{} fubini\_\allowbreak{}theorem,\allowbreak{} kolmogorov\_\allowbreak{}continuity\_\allowbreak{}theorem,\allowbreak{} Stochastic\allowbreak{}Matrix.\allowbreak{}kolmogorov\_\allowbreak{}cycle\_\allowbreak{}theorem,\allowbreak{} kolmogorov\_\allowbreak{}three\_\allowbreak{}series\_\allowbreak{}theorem,\allowbreak{} monotone\_\allowbreak{}convergence\_\allowbreak{}theorem,\allowbreak{} pi\_\allowbreak{}lambda\_\allowbreak{}theorem,\allowbreak{} prokhorov\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 111 file(s), 499 declaration(s)
 \item \textbf{Findings:} LOW=49, MEDIUM=11, HIGH=45
 \end{itemize}
@@ -43,344 +52,229 @@ This artifact is judged \textbf{SUSPECT}: strong heuristic tripwires fired and a
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BackwardsMartingales.lean:141} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BallotTheorem.lean:72} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BerryEsseen.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BirkhoffErgodic.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BirkhoffErgodic.lean:57} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Blumenthal01.lean:69} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BochnerTheorem.lean:46} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BochnerTheorem.lean:53} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CramerTheorem.lean:65} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DomainAttraction.lean:90} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DomainAttraction.lean:105} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DomainAttraction.lean:114} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DomainAttraction.lean:135} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V5-assumed-thesis} & \code{code/DominatedConvergence.lean:26} & `theorem dominated\_convergence\_theorem` has a conclusion-shaped hypothesis `h\_lim`\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ExpectationEquivalence.lean:60} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ExpectationEquivalence.lean:73} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GeneralOptionalStopping.lean:114} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HewittSavage.lean:56} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KolmogorovContinuity.lean:37} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KolmogorovThreeSeries.lean:184} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergFeller.lean:43} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergFeller.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LindebergFeller.lean:70} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalCLTLattice.lean:61} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MarkovPropertyBM.lean:69} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MarkovPropertyChain.lean:121} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MartingaleLpConvergence.lean:31} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OptionalStoppingAlt.lean:107} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OptionalStoppingAlt.lean:121} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PoissonConvergence.lean:179} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProbMeasuresRd.lean:124} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RandomWalkDichotomyProof.lean:31} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RegularVariation.lean:34} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RegularVariation.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RegularVariation.lean:58} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SkorokhodRepresentation.lean:28} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SqMartingaleConvergence.lean:43} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SqMartingaleMaximal.lean:41} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SqMartingaleMaximal.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StoppedSumSqUI.lean:32} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StrongMarkovBM.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StrongMarkovBMGoal98.lean:78} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StrongMarkovBMGoal98.lean:130} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TightnessCompactness.lean:22} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/WaldSecondEquation.lean:257} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/HellySelection.lean:30} & `lemma IsDistributionFunction.nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/KolmogorovCycle.lean:83} & `lemma matPow\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/MarkovChainFDD.lean:73} & `lemma comap\_inter\_preimage` has a conclusion-shaped hypothesis `hC`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/PairwiseIndepSLLN.lean:338} & `lemma partialSumIndicators\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/PairwiseIndepSLLN.lean:384} & `lemma ES\_subseq\_ratio\_tendsto\_one` has a conclusion-shaped hypothesis `hES\_top`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/PoissonConvergence.lean:195} & `theorem poisson\_convergence` has a conclusion-shaped hypothesis `hSumTendsto`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SubmartingaleUIConvergence.lean:26} & `lemma tendsto\_integral\_norm\_zero\_of\_tendsto\_eLpNorm` has a conclusion-shaped hypothesis `h`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SubmartingaleUIConvergence.lean:49} & `lemma tendsto\_eLpNorm\_of\_tendsto\_integral\_norm\_zero` has a conclusion-shaped hypothesis `h`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:86} & `lemma scheffe\_lemma` has a conclusion-shaped hypothesis `hnorm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:124} & `lemma tendsto\_eLpNorm\_of\_tendsto\_eLpNorm\_sub` has a conclusion-shaped hypothesis `h`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/UIConvergenceEquiv.lean:201} & `theorem L1\_convergence\_imp\_norm\_convergence` has a conclusion-shaped hypothesis `hL1`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/Blumenthal01.lean:30} & `germSigmaAlgebraZero\_eq\_iInf`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/DominatedConvergence.lean:26} & `dominated\_convergence\_theorem`: hypothesis `h\_lim` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/KolmogorovThreeSeries.lean:206} & `theorem ae\_tendsto\_of\_ae\_eventually\_eq\_and\_ae\_tendsto` assumes the hard implication as hypothesis `hf`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KolmogorovThreeSeries.lean:206} & `ae\_tendsto\_of\_ae\_eventually\_eq\_and\_ae\_tendsto`: hypothesis `hf` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/KolmogorovThreeSeries.lean:331} & `lemma ae\_tendsto\_truncatedRV\_of\_bdd` assumes the hard implication as hypothesis `hY\_tend`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KolmogorovThreeSeries.lean:331} & `ae\_tendsto\_truncatedRV\_of\_bdd`: hypothesis `hY\_tend` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LindebergFeller.lean:65} & `lindeberg\_charFun\_product\_tendsto`: hypothesis `hvar` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/LindebergFeller.lean:88} & `lindeberg\_feller\_clt\_triangular`: hypothesis `hvar` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:71} & `comap\_inter\_preimage`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:72} & `comap\_inter\_preimage`: hypothesis `C` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/MarkovChainFDD.lean:92} & `lemma lintegral\_measurable\_extension` assumes the hard implication as hypothesis `hmarkov`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/MarkovChainFDD.lean:148} & `theorem markov\_chain\_fdd\_aux` assumes the hard implication as hypothesis `hmarkov`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovChainFDD.lean:272} & `markov\_chain\_finite\_dimensional\_distributions`: hypothesis `hmarkov` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MarkovPropertyBM.lean:85} & `markov\_property\_condExp`: hypothesis `hg\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MonotoneConvergence.lean:24} & `monotone\_convergence\_theorem`: hypothesis `hf\_lim` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:163} & `sllnSubseq\_spec`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:215} & `ES\_sllnSubseq\_pos`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:255} & `chebyshev\_subseq\_bound`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:303} & `summable\_chebyshev\_subseq`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:368} & `ES\_sllnSubseq\_upper\_bound`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PairwiseIndepSLLN.lean:384} & `ES\_subseq\_ratio\_tendsto\_one`: hypothesis `hES\_top` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PiLambdaSystem.lean:20} & `pi\_lambda\_theorem`: hypothesis `hS` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:174} & `elem\_symm\_poly\_tendsto\_poisson`: hypothesis `hSumTendsto` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:191} & `poisson\_convergence`: hypothesis `hBernoulli` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:193} & `poisson\_convergence`: hypothesis `hMeas` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PoissonConvergence.lean:195} & `poisson\_convergence`: hypothesis `hSumTendsto` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SkorokhodRepresentation.lean:21} & `skorokhod\_representation`: hypothesis `hconv` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovBM.lean:39} & `strong\_markov\_property\_bm`: hypothesis `hB\_indep` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:31} & `identDistrib\_tail`: hypothesis `hX\_id` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:125} & `strong\_markov\_iid\_identDistrib`: hypothesis `hX\_id` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:272} & `strong\_markov\_iid\_iIndepFun`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:275} & `strong\_markov\_iid\_iIndepFun`: hypothesis `hfX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:395} & `strong\_markov\_iid\_indep\_past`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:398} & `strong\_markov\_iid\_indep\_past`: hypothesis `hfX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:552} & `strong\_markov\_iid`: hypothesis `hX\_id` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:553} & `strong\_markov\_iid`: hypothesis `hX\_ind` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/StrongMarkovIID.lean:556} & `strong\_markov\_iid`: hypothesis `hfX` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubmartingaleUIConvergence.lean:26} & `tendsto\_integral\_norm\_zero\_of\_tendsto\_eLpNorm`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SubmartingaleUIConvergence.lean:65} & `eLpNorm\_bound\_of\_L1\_tendsto`: hypothesis `hL1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:21} & `ennreal\_tendsto\_zero\_of\_squeeze`: hypothesis `ha` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:38} & `scheffe\_hn\_tendsto\_ae`: hypothesis `hae` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:85} & `scheffe\_lemma`: hypothesis `hae` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:86} & `scheffe\_lemma`: hypothesis `hnorm` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:124} & `tendsto\_eLpNorm\_of\_tendsto\_eLpNorm\_sub`: hypothesis `h` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:155} & `eLpNorm\_uniformly\_bounded\_of\_tendsto\_eLpNorm\_sub`: hypothesis `hL1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:200} & `L1\_convergence\_imp\_norm\_convergence`: hypothesis `hg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:201} & `L1\_convergence\_imp\_norm\_convergence`: hypothesis `hL1` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/UIConvergenceEquiv.lean:295} & `ui\_L1\_norm\_convergence\_tfae`: hypothesis `hfg` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/WaldSecondEquation.lean:104} & `wald\_cross\_terms\_zero`: hypothesis `haesm` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Backwards\allowbreak{}Martingales.\allowbreak{}lean:\allowbreak{}141} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ballot\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}72} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Berry\allowbreak{}Esseen.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Blumenthal01.\allowbreak{}lean:\allowbreak{}69} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}46} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}53} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cramer\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}65} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}90} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}105} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}114} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}135} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Dominated\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}26} & `theorem dominated\_\allowbreak{}convergence\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `h\_\allowbreak{}lim`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}60} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}73} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}General\allowbreak{}Optional\allowbreak{}Stopping.\allowbreak{}lean:\allowbreak{}114} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Hewitt\allowbreak{}Savage.\allowbreak{}lean:\allowbreak{}56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Kolmogorov\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}37} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Kolmogorov\allowbreak{}Three\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}184} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}70} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Local\allowbreak{}CLTLattice.\allowbreak{}lean:\allowbreak{}61} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Markov\allowbreak{}Property\allowbreak{}BM.\allowbreak{}lean:\allowbreak{}69} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Markov\allowbreak{}Property\allowbreak{}Chain.\allowbreak{}lean:\allowbreak{}121} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Martingale\allowbreak{}Lp\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Optional\allowbreak{}Stopping\allowbreak{}Alt.\allowbreak{}lean:\allowbreak{}107} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Optional\allowbreak{}Stopping\allowbreak{}Alt.\allowbreak{}lean:\allowbreak{}121} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Poisson\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}179} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Prob\allowbreak{}Measures\allowbreak{}Rd.\allowbreak{}lean:\allowbreak{}124} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Random\allowbreak{}Walk\allowbreak{}Dichotomy\allowbreak{}Proof.\allowbreak{}lean:\allowbreak{}31} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Regular\allowbreak{}Variation.\allowbreak{}lean:\allowbreak{}34} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Regular\allowbreak{}Variation.\allowbreak{}lean:\allowbreak{}45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Regular\allowbreak{}Variation.\allowbreak{}lean:\allowbreak{}58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Skorokhod\allowbreak{}Representation.\allowbreak{}lean:\allowbreak{}28} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sq\allowbreak{}Martingale\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sq\allowbreak{}Martingale\allowbreak{}Maximal.\allowbreak{}lean:\allowbreak{}41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Sq\allowbreak{}Martingale\allowbreak{}Maximal.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Stopped\allowbreak{}Sum\allowbreak{}Sq\allowbreak{}UI.\allowbreak{}lean:\allowbreak{}32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Strong\allowbreak{}Markov\allowbreak{}BM.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Strong\allowbreak{}Markov\allowbreak{}BMGoal98.\allowbreak{}lean:\allowbreak{}78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Strong\allowbreak{}Markov\allowbreak{}BMGoal98.\allowbreak{}lean:\allowbreak{}130} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Tightness\allowbreak{}Compactness.\allowbreak{}lean:\allowbreak{}22} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Wald\allowbreak{}Second\allowbreak{}Equation.\allowbreak{}lean:\allowbreak{}257} & `sorry` placeholder in source\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Helly\allowbreak{}Selection.\allowbreak{}lean:\allowbreak{}30} & `lemma Is\allowbreak{}Distribution\allowbreak{}Function.\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Kolmogorov\allowbreak{}Cycle.\allowbreak{}lean:\allowbreak{}83} & `lemma mat\allowbreak{}Pow\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Markov\allowbreak{}Chain\allowbreak{}FDD.\allowbreak{}lean:\allowbreak{}73} & `lemma comap\_\allowbreak{}inter\_\allowbreak{}preimage` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}C`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V3-\allowbreak{}tautology-\allowbreak{}concl} & \code{code/\allowbreak{}Pairwise\allowbreak{}Indep\allowbreak{}SLLN.\allowbreak{}lean:\allowbreak{}338} & `lemma partial\allowbreak{}Sum\allowbreak{}Indicators\_\allowbreak{}nonneg` concludes a statically-\allowbreak{}true proposition\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Pairwise\allowbreak{}Indep\allowbreak{}SLLN.\allowbreak{}lean:\allowbreak{}384} & `lemma ES\_\allowbreak{}subseq\_\allowbreak{}ratio\_\allowbreak{}tendsto\_\allowbreak{}one` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}ES\_\allowbreak{}top`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Poisson\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}195} & `theorem poisson\_\allowbreak{}convergence` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}Sum\allowbreak{}Tendsto`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Submartingale\allowbreak{}UIConvergence.\allowbreak{}lean:\allowbreak{}26} & `lemma tendsto\_\allowbreak{}integral\_\allowbreak{}norm\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}e\allowbreak{}Lp\allowbreak{}Norm` has a conclusion-\allowbreak{}shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}Submartingale\allowbreak{}UIConvergence.\allowbreak{}lean:\allowbreak{}49} & `lemma tendsto\_\allowbreak{}e\allowbreak{}Lp\allowbreak{}Norm\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}integral\_\allowbreak{}norm\_\allowbreak{}zero` has a conclusion-\allowbreak{}shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}UIConvergence\allowbreak{}Equiv.\allowbreak{}lean:\allowbreak{}86} & `lemma scheffe\_\allowbreak{}lemma` has a conclusion-\allowbreak{}shaped hypothesis `hnorm`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}UIConvergence\allowbreak{}Equiv.\allowbreak{}lean:\allowbreak{}124} & `lemma tendsto\_\allowbreak{}e\allowbreak{}Lp\allowbreak{}Norm\_\allowbreak{}of\_\allowbreak{}tendsto\_\allowbreak{}e\allowbreak{}Lp\allowbreak{}Norm\_\allowbreak{}sub` has a conclusion-\allowbreak{}shaped hypothesis `h`\\
+{\color{medAmber}\textbf{MEDI}} & \code{V5-\allowbreak{}assumed-\allowbreak{}thesis} & \code{code/\allowbreak{}UIConvergence\allowbreak{}Equiv.\allowbreak{}lean:\allowbreak{}201} & `theorem L1\_\allowbreak{}convergence\_\allowbreak{}imp\_\allowbreak{}norm\_\allowbreak{}convergence` has a conclusion-\allowbreak{}shaped hypothesis `h\allowbreak{}L1`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Blumenthal01.\allowbreak{}lean:\allowbreak{}30} & `germ\allowbreak{}Sigma\allowbreak{}Algebra\allowbreak{}Zero\_\allowbreak{}eq\_\allowbreak{}i\allowbreak{}Inf`:\allowbreak{} hypothesis `` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Dominated\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}26} & `dominated\_\allowbreak{}convergence\_\allowbreak{}theorem`:\allowbreak{} hypothesis `h\_\allowbreak{}lim` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
+{\color{lowGray}\textbf{LOW}} & \code{V5-\allowbreak{}assumed-\allowbreak{}direction} & \code{code/\allowbreak{}Kolmogorov\allowbreak{}Three\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}206} & `theorem ae\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}ae\_\allowbreak{}eventually\_\allowbreak{}eq\_\allowbreak{}and\_\allowbreak{}ae\_\allowbreak{}tendsto` assumes the hard implication as hypothesis `hf`\\
+{\color{lowGray}\textbf{LOW}} & \code{V6-\allowbreak{}extra-\allowbreak{}hyp} & \code{code/\allowbreak{}Kolmogorov\allowbreak{}Three\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}206} & `ae\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}ae\_\allowbreak{}eventually\_\allowbreak{}eq\_\allowbreak{}and\_\allowbreak{}ae\_\allowbreak{}tendsto`:\allowbreak{} hypothesis `hf` may be extra w.\allowbreak{}r.\allowbreak{}t.\allowbreak{} the source\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+45 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 45; omitted: 20x V1-sorry.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BackwardsMartingales.lean:141}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BackwardsMartingales.lean:141.}
-\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$$\mu$, Tendsto (fun n => ($\mu$[g | m n]) $\omega$) atTop ( (h $\omega$)) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Backwards\allowbreak{}Martingales.\allowbreak{}lean:\allowbreak{}141}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Backwards\allowbreak{}Martingales.\allowbreak{}lean:\allowbreak{}141.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$$\mu$,\allowbreak{} Tendsto (fun n => ($\mu$[g | m n]) $\omega$) at\allowbreak{}Top ( (h $\omega$)) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BallotTheorem.lean:72}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BallotTheorem.lean:72.}
-\\{\small\textit{evidence:} \code{ballotCount a b = (favorableSequences a b).card := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Ballot\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}72}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Ballot\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}72.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ballot\allowbreak{}Count a b = (favorable\allowbreak{}Sequences a b).\allowbreak{}card :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BerryEsseen.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BerryEsseen.lean:54.}
-\\{\small\textit{evidence:} \code{((Real.sqrt ( $\omega$, (X 0 $\omega$) \textasciicircum{} 2 $\partial$P)) \textasciicircum{} 3 * Real.sqrt (n)) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Berry\allowbreak{}Esseen.\allowbreak{}lean:\allowbreak{}54}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Berry\allowbreak{}Esseen.\allowbreak{}lean:\allowbreak{}54.\allowbreak{}}
+\\{\small\textit{evidence:} \code{((Real.\allowbreak{}sqrt ( $\omega$,\allowbreak{} (X 0 $\omega$) \textasciicircum{} 2 $\partial$P)) \textasciicircum{} 3 * Real.\allowbreak{}sqrt (n)) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BirkhoffErgodic.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BirkhoffErgodic.lean:45.}
-\\{\small\textit{evidence:} \code{( ($\mu$[g | invariantMeasurableSpace m$_0$ T] $\omega$)) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}45}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}45.\allowbreak{}}
+\\{\small\textit{evidence:} \code{( ($\mu$[g | invariant\allowbreak{}Measurable\allowbreak{}Space m$_0$ T] $\omega$)) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BirkhoffErgodic.lean:57}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BirkhoffErgodic.lean:57.}
-\\{\small\textit{evidence:} \code{atTop ( 0) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}57}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}57.\allowbreak{}}
+\\{\small\textit{evidence:} \code{at\allowbreak{}Top ( 0) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Blumenthal01.lean:69}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Blumenthal01.lean:69.}
-\\{\small\textit{evidence:} \code{Indep ( s) (germSigmaAlgebraZero ) $\mu$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Blumenthal01.\allowbreak{}lean:\allowbreak{}69}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Blumenthal01.\allowbreak{}lean:\allowbreak{}69.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Indep ( s) (germ\allowbreak{}Sigma\allowbreak{}Algebra\allowbreak{}Zero ) $\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BochnerTheorem.lean:46}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BochnerTheorem.lean:46.}
-\\{\small\textit{evidence:} \code{IsCharacteristicFun $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ IsPositiveDefinite $\varphi$ $\wedge$ $\varphi$ 0 = 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}46}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}46.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Is\allowbreak{}Characteristic\allowbreak{}Fun $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ Is\allowbreak{}Positive\allowbreak{}Definite $\varphi$ $\wedge$ $\varphi$ 0 = 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BochnerTheorem.lean:53}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BochnerTheorem.lean:53.}
-\\{\small\textit{evidence:} \code{IsCharacteristicFunReal $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ IsPositiveDefiniteReal $\varphi$ $\wedge$ $\varphi$ 0 = 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}53}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}53.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Is\allowbreak{}Characteristic\allowbreak{}Fun\allowbreak{}Real $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ Is\allowbreak{}Positive\allowbreak{}Definite\allowbreak{}Real $\varphi$ $\wedge$ $\varphi$ 0 = 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CramerTheorem.lean:65}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CramerTheorem.lean:65.}
-\\{\small\textit{evidence:} \code{IsConvexRateFunction (cramerRateFunction (X 0) $\mu$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Cramer\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}65}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Cramer\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}65.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Is\allowbreak{}Convex\allowbreak{}Rate\allowbreak{}Function (cramer\allowbreak{}Rate\allowbreak{}Function (X 0) $\mu$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DomainAttraction.lean:90}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DomainAttraction.lean:90.}
-\\{\small\textit{evidence:} \code{$\exists$ $\alpha$ : $\mathbb{R}$, IsStable G $\alpha$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}90}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}90.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ $\alpha$ :\allowbreak{} $\mathbb{R}$,\allowbreak{} Is\allowbreak{}Stable G $\alpha$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DomainAttraction.lean:105}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DomainAttraction.lean:105.}
-\\{\small\textit{evidence:} \code{InDomainOfAttractionIndex $\mu$ $\alpha$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}105}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}105.\allowbreak{}}
+\\{\small\textit{evidence:} \code{In\allowbreak{}Domain\allowbreak{}Of\allowbreak{}Attraction\allowbreak{}Index $\mu$ $\alpha$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DomainAttraction.lean:114}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DomainAttraction.lean:114.}
-\\{\small\textit{evidence:} \code{IsRegularlyVarying (combinedTail $\mu$) (-$\alpha$) $\wedge$ $\exists$ p : $\mathbb{R}$, HasTailBalance $\mu$ p := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}114}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}114.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Is\allowbreak{}Regularly\allowbreak{}Varying (combined\allowbreak{}Tail $\mu$) (-$\alpha$) $\wedge$ $\exists$ p :\allowbreak{} $\mathbb{R}$,\allowbreak{} Has\allowbreak{}Tail\allowbreak{}Balance $\mu$ p :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DomainAttraction.lean:135}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DomainAttraction.lean:135.}
-\\{\small\textit{evidence:} \code{IsSlowlyVarying (fun x =>  y in Set.Icc (-x) x, y \textasciicircum{} 2 $\partial$$\mu$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}135}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}135.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Is\allowbreak{}Slowly\allowbreak{}Varying (fun x =>  y in Set.\allowbreak{}Icc (-x) x,\allowbreak{} y \textasciicircum{} 2 $\partial$$\mu$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \code{code/DominatedConvergence.lean:26}\\
-`theorem dominated\_convergence\_theorem` has a conclusion-shaped hypothesis `h\_lim`\\
-{\small Hypothesis `h\_lim` shares 3/3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.}
-\\{\small\textit{evidence:} \code{(h\_lim : $\forall$ a $\partial$$\mu$, Tendsto (fun n => F n a) atTop (nhds (f a)))}}
+\item {\color{highOrange}\textbf{[HIGH] V5-assumed-thesis}} \conftag{confMed}{conf: medium}~ \code{code/\allowbreak{}Dominated\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}26}\\
+\textbf{`theorem dominated\_\allowbreak{}convergence\_\allowbreak{}theorem` has a conclusion-\allowbreak{}shaped hypothesis `h\_\allowbreak{}lim`}\\
+{\small\itshape What this means: A hypothesis is (a paraphrase of) the conclusion:\allowbreak{} the theorem assumes what it should prove.\allowbreak{}}\\
+{\small Hypothesis `h\_\allowbreak{}lim` shares 3/\allowbreak{}3 salient tokens with the conclusion (100\%); the theorem may assume (a paraphrase of) its own thesis.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(h\_\allowbreak{}lim :\allowbreak{} $\forall$ a $\partial$$\mu$,\allowbreak{} Tendsto (fun n => F n a) at\allowbreak{}Top (nhds (f a)))}}
 \\{\small$\hookrightarrow$ If the hypothesis is the same statement as the goal, the proof is circular.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ExpectationEquivalence.lean:60}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ExpectationEquivalence.lean:60.}
-\\{\small\textit{evidence:} \code{$\mu$[Z | .rightCont s] =[$\mu$] $\mu$[Z |  s] := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}60}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}60.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\mu$[Z | .\allowbreak{}right\allowbreak{}Cont s] =[$\mu$] $\mu$[Z |  s] :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ExpectationEquivalence.lean:73}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ExpectationEquivalence.lean:73.}
-\\{\small\textit{evidence:} \code{.IsRightContinuous := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}73}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Expectation\allowbreak{}Equivalence.\allowbreak{}lean:\allowbreak{}73.\allowbreak{}}
+\\{\small\textit{evidence:} \code{.\allowbreak{}Is\allowbreak{}Right\allowbreak{}Continuous :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GeneralOptionalStopping.lean:114}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GeneralOptionalStopping.lean:114.}
-\\{\small\textit{evidence:} \code{ $\omega$, stoppedValueExtended f $\tau$ $\omega$ $\partial$$\mu$ $\leq$  $\omega$, limUnder atTop (fun n => f n $\omega$) $\partial$$\mu$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}General\allowbreak{}Optional\allowbreak{}Stopping.\allowbreak{}lean:\allowbreak{}114}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}General\allowbreak{}Optional\allowbreak{}Stopping.\allowbreak{}lean:\allowbreak{}114.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ $\omega$,\allowbreak{} stopped\allowbreak{}Value\allowbreak{}Extended f $\tau$ $\omega$ $\partial$$\mu$ $\leq$  $\omega$,\allowbreak{} lim\allowbreak{}Under at\allowbreak{}Top (fun n => f n $\omega$) $\partial$$\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HewittSavage.lean:56}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HewittSavage.lean:56.}
-\\{\small\textit{evidence:} \code{$\mu$ E = 0 $\vee$ $\mu$ E = 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Hewitt\allowbreak{}Savage.\allowbreak{}lean:\allowbreak{}56}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Hewitt\allowbreak{}Savage.\allowbreak{}lean:\allowbreak{}56.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\mu$ E = 0 $\vee$ $\mu$ E = 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KolmogorovContinuity.lean:37}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KolmogorovContinuity.lean:37.}
-\\{\small\textit{evidence:} \code{|Y q $\omega$ - Y r $\omega$| $\leq$ C * |q - r| \textasciicircum{} $\gamma$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Kolmogorov\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}37}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Kolmogorov\allowbreak{}Continuity.\allowbreak{}lean:\allowbreak{}37.\allowbreak{}}
+\\{\small\textit{evidence:} \code{|Y q $\omega$ - Y r $\omega$| $\leq$ C * |q - r| \textasciicircum{} $\gamma$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KolmogorovThreeSeries.lean:184}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KolmogorovThreeSeries.lean:184.}
-\\{\small\textit{evidence:} \code{variance (fun $\omega$ => (X n $\omega$) * Set.indicator \{$\omega$ | |X n $\omega$| $\leq$ A\} 1 $\omega$) $\mu$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Kolmogorov\allowbreak{}Three\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}184}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Kolmogorov\allowbreak{}Three\allowbreak{}Series.\allowbreak{}lean:\allowbreak{}184.\allowbreak{}}
+\\{\small\textit{evidence:} \code{variance (fun $\omega$ => (X n $\omega$) * Set.\allowbreak{}indicator \{$\omega$ | |X n $\omega$| $\leq$ A\} 1 $\omega$) $\mu$) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergFeller.lean:43}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LindebergFeller.lean:43.}
-\\{\small\textit{evidence:} \code{exp (x * I) - 1 - x * I $\leq$ x \textasciicircum{} 2 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}43}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}43.\allowbreak{}}
+\\{\small\textit{evidence:} \code{exp (x * I) - 1 - x * I $\leq$ x \textasciicircum{} 2 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergFeller.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LindebergFeller.lean:54.}
-\\{\small\textit{evidence:} \code{charFun ($\mu$.map X) t - 1 $\leq$ t \textasciicircum{} 2 *  $\omega$, (X $\omega$) \textasciicircum{} 2 $\partial$$\mu$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}54}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}54.\allowbreak{}}
+\\{\small\textit{evidence:} \code{char\allowbreak{}Fun ($\mu$.\allowbreak{}map X) t - 1 $\leq$ t \textasciicircum{} 2 *  $\omega$,\allowbreak{} (X $\omega$) \textasciicircum{} 2 $\partial$$\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LindebergFeller.lean:70}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LindebergFeller.lean:70.}
-\\{\small\textit{evidence:} \code{atTop ( (exp (-(($\sigma$ \textasciicircum{} 2) * t \textasciicircum{} 2 / 2)))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}70}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Lindeberg\allowbreak{}Feller.\allowbreak{}lean:\allowbreak{}70.\allowbreak{}}
+\\{\small\textit{evidence:} \code{at\allowbreak{}Top ( (exp (-(($\sigma$ \textasciicircum{} 2) * t \textasciicircum{} 2 /\allowbreak{} 2)))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalCLTLattice.lean:61}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalCLTLattice.lean:61.}
-\\{\small\textit{evidence:} \code{gaussianDensity $\sigma$ x| < $\varepsilon$ := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Local\allowbreak{}CLTLattice.\allowbreak{}lean:\allowbreak{}61}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Local\allowbreak{}CLTLattice.\allowbreak{}lean:\allowbreak{}61.\allowbreak{}}
+\\{\small\textit{evidence:} \code{gaussian\allowbreak{}Density $\sigma$ x| < $\varepsilon$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MarkovPropertyBM.lean:69}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MarkovPropertyBM.lean:69.}
-\\{\small\textit{evidence:} \code{ $\omega$ in A, pathExpectation B $\mu$ s Y (B s $\omega$) $\partial$$\mu$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MarkovPropertyChain.lean:121}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MarkovPropertyChain.lean:121.}
-\\{\small\textit{evidence:} \code{ $\omega$, Y $\omega$ $\partial$(MarkovChainPathMeasure S (Measure.dirac (x$_0$ $\langle$n, Finset.mem\_Iic.mpr le\_rfl$\rangle$)) $\kappa$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MartingaleLpConvergence.lean:31}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MartingaleLpConvergence.lean:31.}
-\\{\small\textit{evidence:} \code{UnifIntegrable f p $\mu$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OptionalStoppingAlt.lean:107}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OptionalStoppingAlt.lean:107.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OptionalStoppingAlt.lean:121}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OptionalStoppingAlt.lean:121.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PoissonConvergence.lean:179}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PoissonConvergence.lean:179.}
-\\{\small\textit{evidence:} \code{atTop ( (poissonPMFReal lam j)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProbMeasuresRd.lean:124}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProbMeasuresRd.lean:124.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (rectangleValue F a b) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RandomWalkDichotomyProof.lean:31}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RandomWalkDichotomyProof.lean:31.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RegularVariation.lean:34}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RegularVariation.lean:34.}
-\\{\small\textit{evidence:} \code{Tendsto (fun n => n * f (a n)) atTop ( 1) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RegularVariation.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RegularVariation.lean:45.}
-\\{\small\textit{evidence:} \code{(x \textasciicircum{} 2 * combinedTail $\mu$ x)) atTop ( (2 / (2 - $\alpha$))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RegularVariation.lean:58}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RegularVariation.lean:58.}
-\\{\small\textit{evidence:} \code{(x * combinedTail $\mu$ x)) atTop ( (p * $\alpha$ * c \textasciicircum{} (1 - $\alpha$) / (1 - $\alpha$))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SkorokhodRepresentation.lean:28}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SkorokhodRepresentation.lean:28.}
-\\{\small\textit{evidence:} \code{$\forall$ $\omega$ $\partial$P, Filter.Tendsto (fun n $\mapsto$ Y n $\omega$) Filter.atTop ( (Z $\omega$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SqMartingaleConvergence.lean:43}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SqMartingaleConvergence.lean:43.}
-\\{\small\textit{evidence:} \code{$\exists$ (R : NNReal), $\forall$ n, eLpNorm (g n) 1 $\mu$ $\leq$ R := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SqMartingaleMaximal.lean:41}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SqMartingaleMaximal.lean:41.}
-\\{\small\textit{evidence:} \code{4 *  $\omega$, predictableQuadraticVariation $\mu$  f n $\omega$ $\partial$$\mu$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SqMartingaleMaximal.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SqMartingaleMaximal.lean:54.}
-\\{\small\textit{evidence:} \code{4 *  $\omega$,  n, ENNReal.ofReal (predictableQuadraticVariation $\mu$  f n $\omega$) $\partial$$\mu$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StoppedSumSqUI.lean:32}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StoppedSumSqUI.lean:32.}
-\\{\small\textit{evidence:} \code{(fun k => ($\sum$ i $\in$ Finset.range k, X i $\omega$) \textasciicircum{} 2)) $\mu$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StrongMarkovBM.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StrongMarkovBM.lean:54.}
-\\{\small\textit{evidence:} \code{($\forall$ $\omega$ $\partial$$\mu$, Continuous (fun t => stoppedShiftedProcess B T t $\omega$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StrongMarkovBMGoal98.lean:78}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StrongMarkovBMGoal98.lean:78.}
-\\{\small\textit{evidence:} \code{ $\omega$ in A, bmExpectation B P Y (S $\omega$).toNNReal (B ((S $\omega$).toNNReal) $\omega$) $\partial$(P x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StrongMarkovBMGoal98.lean:130}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StrongMarkovBMGoal98.lean:130.}
-\\{\small\textit{evidence:} \code{(fun $\omega$ => B ((S $\omega$).toNNReal) $\omega$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TightnessCompactness.lean:22}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TightnessCompactness.lean:22.}
-\\{\small\textit{evidence:} \code{$\exists$ $\nu$ : ProbabilityMeasure $\mathbb{R}$, Filter.Tendsto ($\mu$ $\circ$ f $\circ$ g) Filter.atTop (nhds $\nu$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/WaldSecondEquation.lean:257}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/WaldSecondEquation.lean:257.}
-\\{\small\textit{evidence:} \code{( $\omega$, (X 0 $\omega$) \textasciicircum{} 2 $\partial$$\mu$) * ( $\omega$, (T $\omega$ : $\mathbb{R}$) $\partial$$\mu$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Markov\allowbreak{}Property\allowbreak{}BM.\allowbreak{}lean:\allowbreak{}69}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Markov\allowbreak{}Property\allowbreak{}BM.\allowbreak{}lean:\allowbreak{}69.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ $\omega$ in A,\allowbreak{} path\allowbreak{}Expectation B $\mu$ s Y (B s $\omega$) $\partial$$\mu$ :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -390,24 +284,24 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The SUSPECT label is driven almost entirely by the V1-sorry rule (44 of the 64 findings; severity HIGH x45), and that core signal is a TRUE positive of *incompleteness*, not vacuity: 31 of 110 files contain `sorry`, and many headline statements are bare stubs of the form `decl := by sorry` --- e.g. `ProbabilityTheory.bochner\_theorem` @ code/BochnerTheorem.lean:53, `cramer\_theorem`-related `IsConvexRateFunction ... := by sorry` @ code/CramerTheorem.lean:65, `birkhoff\_ergodic\_theorem` @ code/BirkhoffErgodic.lean:45/57, and `domain\_of\_attraction\_theorem` @ code/DomainAttraction.lean:90/105/114. Crucially the *statements* of these stubs look faithful to the real mathematics (Bochner is correctly phrased as the iff of continuity + positive-definiteness + $\varphi$(0)=1 with a genuine `IsPositiveDefinite` definition; CLT is stated with proper i.i.d./finite-variance hypotheses and convergence in distribution to the standard normal), so this is honest unfinished work flagged by the proof-text `sorry`, not hollow or trivially-true theorems. Counterbalancing the stubs, several headline results are fully proved with zero sorry and are substantive rather than vacuous: `central\_limit\_theorem` (CLT.lean), `monotone\_convergence\_theorem`, `caratheodory\_extension\_theorem`, `pi\_lambda\_theorem`, `fubini\_theorem` (honest wrapper over Mathlib's `integral\_prod`), and `ballot\_theorem` @ code/BallotTheorem.lean which carries a real \textasciitilde{}40-line induction (only the auxiliary `ballotCount\_eq\_card\_favorableSequences` is sorry'd). The remaining non-sorry findings are largely FALSE positives. Overall the verdict holds as a flag for review, but the right characterization is INCOMPLETE/honest-WIP: faithful statements, a mix of genuinely proved and openly-unproved theorems, with no evidence of cheating (no vacuous hypotheses smuggling the conclusion, no `True`-style hollow goals).\par\smallskip
+\par\smallskip\noindent The SUSPECT label is driven almost entirely by the V1-\allowbreak{}sorry rule (44 of the 64 findings; severity HIGH x45),\allowbreak{} and that core signal is a TRUE positive of *incompleteness*,\allowbreak{} not vacuity:\allowbreak{} 31 of 110 files contain `sorry`,\allowbreak{} and many headline statements are bare stubs of the form `decl :\allowbreak{}= by sorry` --- e.\allowbreak{}g.\allowbreak{} `Probability\allowbreak{}Theory.\allowbreak{}bochner\_\allowbreak{}theorem` @ code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}53,\allowbreak{} `cramer\_\allowbreak{}theorem`-related `Is\allowbreak{}Convex\allowbreak{}Rate\allowbreak{}Function .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{}= by sorry` @ code/\allowbreak{}Cramer\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}65,\allowbreak{} `birkhoff\_\allowbreak{}ergodic\_\allowbreak{}theorem` @ code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}45/\allowbreak{}57,\allowbreak{} and `domain\_\allowbreak{}of\_\allowbreak{}attraction\_\allowbreak{}theorem` @ code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}90/\allowbreak{}105/\allowbreak{}114.\allowbreak{} Crucially the *statements* of these stubs look faithful to the real mathematics (Bochner is correctly phrased as the iff of continuity + positive-\allowbreak{}definiteness + $\varphi$(0)=1 with a genuine `Is\allowbreak{}Positive\allowbreak{}Definite` definition; CLT is stated with proper i.\allowbreak{}i.\allowbreak{}d.\allowbreak{}/\allowbreak{}finite-\allowbreak{}variance hypotheses and convergence in distribution to the standard normal),\allowbreak{} so this is honest unfinished work flagged by the proof-\allowbreak{}text `sorry`,\allowbreak{} not hollow or trivially-\allowbreak{}true theorems.\allowbreak{} Counterbalancing the stubs,\allowbreak{} several headline results are fully proved with zero sorry and are substantive rather than vacuous:\allowbreak{} `central\_\allowbreak{}limit\_\allowbreak{}theorem` (CLT.\allowbreak{}lean),\allowbreak{} `monotone\_\allowbreak{}convergence\_\allowbreak{}theorem`,\allowbreak{} `caratheodory\_\allowbreak{}extension\_\allowbreak{}theorem`,\allowbreak{} `pi\_\allowbreak{}lambda\_\allowbreak{}theorem`,\allowbreak{} `fubini\_\allowbreak{}theorem` (honest wrapper over Mathlib's `integral\_\allowbreak{}prod`),\allowbreak{} and `ballot\_\allowbreak{}theorem` @ code/\allowbreak{}Ballot\allowbreak{}Theorem.\allowbreak{}lean which carries a real \textasciitilde{}40-\allowbreak{}line induction (only the auxiliary `ballot\allowbreak{}Count\_\allowbreak{}eq\_\allowbreak{}card\_\allowbreak{}favorable\allowbreak{}Sequences` is sorry'd).\allowbreak{} The remaining non-\allowbreak{}sorry findings are largely FALSE positives.\allowbreak{} Overall the verdict holds as a flag for review,\allowbreak{} but the right characterization is INCOMPLETE/\allowbreak{}honest-\allowbreak{}WIP:\allowbreak{} faithful statements,\allowbreak{} a mix of genuinely proved and openly-\allowbreak{}unproved theorems,\allowbreak{} with no evidence of cheating (no vacuous hypotheses smuggling the conclusion,\allowbreak{} no `True`-style hollow goals).\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{ProbabilityTheory.bochner\_theorem} --- TRUE positive incompleteness, not vacuity. Statement is faithful (iff with continuity, IsPositiveDefinite, $\varphi$(0)=1, backed by a real IsPositiveDefinite def via the Hermitian-form nonnegativity), but the proof is a bare `:= by sorry` stub.
-\\{\small\textit{evidence:} IsCharacteristicFunReal $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ IsPositiveDefiniteReal $\varphi$ $\wedge$ $\varphi$ 0 = 1 := by sorry @ code/BochnerTheorem.lean:53 (also :46)}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{birkhoff\_ergodic\_theorem / cramer\_theorem / domain\_of\_attraction\_theorem} --- TRUE positive incompleteness. Faithfully-stated headline theorems left as `sorry` stubs; honest WIP, no smuggled conclusion.
-\\{\small\textit{evidence:} `... := by sorry` @ code/BirkhoffErgodic.lean:45,57; code/CramerTheorem.lean:65; code/DomainAttraction.lean:90,105,114}
-\item {\color{lowGray}\textbf{[LOW]}} \code{dominated\_convergence\_theorem} --- FALSE positive for V5-assumed-thesis. The flagged `h\_lim` is the legitimate pointwise-a.e. convergence hypothesis of DCT, not an assumed conclusion; the theorem is fully proved as a faithful wrapper over Mathlib's tendsto\_integral\_of\_dominated\_convergence.
-\\{\small\textit{evidence:} theorem dominated\_convergence\_theorem ... := tendsto\_integral\_of\_dominated\_convergence bound ... @ code/DominatedConvergence.lean:17-29}
-\item {\color{lowGray}\textbf{[LOW]}} \code{scheffe\_lemma} --- FALSE positive for V5-assumed-thesis. `hnorm : f n$_1$ $\to$ g$_1$` is a real hypothesis of Scheffe's lemma; the proof is a genuine \textasciitilde{}25-line liminf/squeeze argument, not vacuous.
-\\{\small\textit{evidence:} lemma scheffe\_lemma ... (hnorm : Tendsto (fun n => eLpNorm (f n) 1 $\mu$) ...) : Tendsto (fun n => eLpNorm (f n - g) 1 $\mu$) atTop ( 0) := by ... @ code/UIConvergenceEquiv.lean:86}
-\item {\color{lowGray}\textbf{[LOW]}} \code{IsDistributionFunction.nonneg} --- FALSE positive for V3-tautology-concl. `0 $\leq$ F x` is a non-trivial consequence derived from the CDF's tendsto\_atBot and monotonicity, with a real proof; not a hollow tautology.
-\\{\small\textit{evidence:} lemma ... : 0 $\leq$ F x := le\_of\_tendsto hF.tendsto\_atBot (...) @ code/HellySelection.lean:30}
-\item {\color{lowGray}\textbf{[LOW]}} \code{matPow\_nonneg} --- FALSE positive for V3-tautology-concl. Entrywise nonnegativity of stochastic-matrix powers is proved by induction (sum\_nonneg/mul\_nonneg), a genuine helper lemma.
-\\{\small\textit{evidence:} lemma matPow\_nonneg ... 0 $\leq$ P.matPow n i j := by induction ... @ code/KolmogorovCycle.lean:83}
-\item {\color{infoGray}\textbf{[INFO]}} \code{ballot\_theorem} --- Strong NEGATIVE evidence against vacuity: a faithfully stated combinatorial Bertrand ballot theorem with a substantial completed induction proof (only an auxiliary card-equality lemma is sorry'd).
-\\{\small\textit{evidence:} theorem ballot\_theorem (a b : $\mathbb{N}$) (hab : a > b) : ballotCount a b * (a + b) = (a - b) * Nat.choose (a + b) a := by induction ... @ code/BallotTheorem.lean (sorry only at line 72 in ballotCount\_eq\_card\_favorableSequences)}
-\item {\color{infoGray}\textbf{[INFO]}} \code{central\_limit\_theorem / fubini\_theorem / monotone\_convergence\_theorem} --- NEGATIVE evidence against vacuity: headline theorems with faithful statements and complete (sorry-free) proofs; CLT in particular has a real multi-step argument.
-\\{\small\textit{evidence:} sorry-count=0 in CLT.lean, FubiniTheorem.lean, MonotoneConvergence.lean; e.g. central\_limit\_theorem @ code/CLT.lean:40 with full proof body}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{Probability\allowbreak{}Theory.\allowbreak{}bochner\_\allowbreak{}theorem} --- TRUE positive incompleteness,\allowbreak{} not vacuity.\allowbreak{} Statement is faithful (iff with continuity,\allowbreak{} Is\allowbreak{}Positive\allowbreak{}Definite,\allowbreak{} $\varphi$(0)=1,\allowbreak{} backed by a real Is\allowbreak{}Positive\allowbreak{}Definite def via the Hermitian-\allowbreak{}form nonnegativity),\allowbreak{} but the proof is a bare `:\allowbreak{}= by sorry` stub.\allowbreak{}
+\\{\small\textit{evidence:} Is\allowbreak{}Characteristic\allowbreak{}Fun\allowbreak{}Real $\varphi$ $\leftrightarrow$ Continuous $\varphi$ $\wedge$ Is\allowbreak{}Positive\allowbreak{}Definite\allowbreak{}Real $\varphi$ $\wedge$ $\varphi$ 0 = 1 :\allowbreak{}= by sorry @ code/\allowbreak{}Bochner\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}53 (also :\allowbreak{}46)}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{birkhoff\_\allowbreak{}ergodic\_\allowbreak{}theorem /\allowbreak{} cramer\_\allowbreak{}theorem /\allowbreak{} domain\_\allowbreak{}of\_\allowbreak{}attraction\_\allowbreak{}theorem} --- TRUE positive incompleteness.\allowbreak{} Faithfully-\allowbreak{}stated headline theorems left as `sorry` stubs; honest WIP,\allowbreak{} no smuggled conclusion.\allowbreak{}
+\\{\small\textit{evidence:} `.\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{}= by sorry` @ code/\allowbreak{}Birkhoff\allowbreak{}Ergodic.\allowbreak{}lean:\allowbreak{}45,\allowbreak{}57; code/\allowbreak{}Cramer\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}65; code/\allowbreak{}Domain\allowbreak{}Attraction.\allowbreak{}lean:\allowbreak{}90,\allowbreak{}105,\allowbreak{}114}
+\item {\color{lowGray}\textbf{[LOW]}} \code{dominated\_\allowbreak{}convergence\_\allowbreak{}theorem} --- FALSE positive for V5-\allowbreak{}assumed-\allowbreak{}thesis.\allowbreak{} The flagged `h\_\allowbreak{}lim` is the legitimate pointwise-\allowbreak{}a.\allowbreak{}e.\allowbreak{} convergence hypothesis of DCT,\allowbreak{} not an assumed conclusion; the theorem is fully proved as a faithful wrapper over Mathlib's tendsto\_\allowbreak{}integral\_\allowbreak{}of\_\allowbreak{}dominated\_\allowbreak{}convergence.\allowbreak{}
+\\{\small\textit{evidence:} theorem dominated\_\allowbreak{}convergence\_\allowbreak{}theorem .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{}= tendsto\_\allowbreak{}integral\_\allowbreak{}of\_\allowbreak{}dominated\_\allowbreak{}convergence bound .\allowbreak{}.\allowbreak{}.\allowbreak{} @ code/\allowbreak{}Dominated\allowbreak{}Convergence.\allowbreak{}lean:\allowbreak{}17-\allowbreak{}29}
+\item {\color{lowGray}\textbf{[LOW]}} \code{scheffe\_\allowbreak{}lemma} --- FALSE positive for V5-\allowbreak{}assumed-\allowbreak{}thesis.\allowbreak{} `hnorm :\allowbreak{} f n$_1$ $\to$ g$_1$` is a real hypothesis of Scheffe's lemma; the proof is a genuine \textasciitilde{}25-\allowbreak{}line liminf/\allowbreak{}squeeze argument,\allowbreak{} not vacuous.\allowbreak{}
+\\{\small\textit{evidence:} lemma scheffe\_\allowbreak{}lemma .\allowbreak{}.\allowbreak{}.\allowbreak{} (hnorm :\allowbreak{} Tendsto (fun n => e\allowbreak{}Lp\allowbreak{}Norm (f n) 1 $\mu$) .\allowbreak{}.\allowbreak{}.\allowbreak{}) :\allowbreak{} Tendsto (fun n => e\allowbreak{}Lp\allowbreak{}Norm (f n - g) 1 $\mu$) at\allowbreak{}Top ( 0) :\allowbreak{}= by .\allowbreak{}.\allowbreak{}.\allowbreak{} @ code/\allowbreak{}UIConvergence\allowbreak{}Equiv.\allowbreak{}lean:\allowbreak{}86}
+\item {\color{lowGray}\textbf{[LOW]}} \code{Is\allowbreak{}Distribution\allowbreak{}Function.\allowbreak{}nonneg} --- FALSE positive for V3-\allowbreak{}tautology-\allowbreak{}concl.\allowbreak{} `0 $\leq$ F x` is a non-\allowbreak{}trivial consequence derived from the CDF's tendsto\_\allowbreak{}at\allowbreak{}Bot and monotonicity,\allowbreak{} with a real proof; not a hollow tautology.\allowbreak{}
+\\{\small\textit{evidence:} lemma .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} 0 $\leq$ F x :\allowbreak{}= le\_\allowbreak{}of\_\allowbreak{}tendsto h\allowbreak{}F.\allowbreak{}tendsto\_\allowbreak{}at\allowbreak{}Bot (.\allowbreak{}.\allowbreak{}.\allowbreak{}) @ code/\allowbreak{}Helly\allowbreak{}Selection.\allowbreak{}lean:\allowbreak{}30}
+\item {\color{lowGray}\textbf{[LOW]}} \code{mat\allowbreak{}Pow\_\allowbreak{}nonneg} --- FALSE positive for V3-\allowbreak{}tautology-\allowbreak{}concl.\allowbreak{} Entrywise nonnegativity of stochastic-\allowbreak{}matrix powers is proved by induction (sum\_\allowbreak{}nonneg/\allowbreak{}mul\_\allowbreak{}nonneg),\allowbreak{} a genuine helper lemma.\allowbreak{}
+\\{\small\textit{evidence:} lemma mat\allowbreak{}Pow\_\allowbreak{}nonneg .\allowbreak{}.\allowbreak{}.\allowbreak{} 0 $\leq$ P.\allowbreak{}mat\allowbreak{}Pow n i j :\allowbreak{}= by induction .\allowbreak{}.\allowbreak{}.\allowbreak{} @ code/\allowbreak{}Kolmogorov\allowbreak{}Cycle.\allowbreak{}lean:\allowbreak{}83}
+\item {\color{infoGray}\textbf{[INFO]}} \code{ballot\_\allowbreak{}theorem} --- Strong NEGATIVE evidence against vacuity:\allowbreak{} a faithfully stated combinatorial Bertrand ballot theorem with a substantial completed induction proof (only an auxiliary card-\allowbreak{}equality lemma is sorry'd).\allowbreak{}
+\\{\small\textit{evidence:} theorem ballot\_\allowbreak{}theorem (a b :\allowbreak{} $\mathbb{N}$) (hab :\allowbreak{} a > b) :\allowbreak{} ballot\allowbreak{}Count a b * (a + b) = (a - b) * Nat.\allowbreak{}choose (a + b) a :\allowbreak{}= by induction .\allowbreak{}.\allowbreak{}.\allowbreak{} @ code/\allowbreak{}Ballot\allowbreak{}Theorem.\allowbreak{}lean (sorry only at line 72 in ballot\allowbreak{}Count\_\allowbreak{}eq\_\allowbreak{}card\_\allowbreak{}favorable\allowbreak{}Sequences)}
+\item {\color{infoGray}\textbf{[INFO]}} \code{central\_\allowbreak{}limit\_\allowbreak{}theorem /\allowbreak{} fubini\_\allowbreak{}theorem /\allowbreak{} monotone\_\allowbreak{}convergence\_\allowbreak{}theorem} --- NEGATIVE evidence against vacuity:\allowbreak{} headline theorems with faithful statements and complete (sorry-\allowbreak{}free) proofs; CLT in particular has a real multi-\allowbreak{}step argument.\allowbreak{}
+\\{\small\textit{evidence:} sorry-\allowbreak{}count=0 in CLT.\allowbreak{}lean,\allowbreak{} Fubini\allowbreak{}Theorem.\allowbreak{}lean,\allowbreak{} Monotone\allowbreak{}Convergence.\allowbreak{}lean; e.\allowbreak{}g.\allowbreak{} central\_\allowbreak{}limit\_\allowbreak{}theorem @ code/\allowbreak{}CLT.\allowbreak{}lean:\allowbreak{}40 with full proof body}
 \end{itemize}
 
 \section{Limitations}

@@ -19,6 +19,13 @@ description: >-
 interesting cases are designed to look correct. Reason carefully and prefer the
 deterministic scripts over ad-hoc greps — they already encode the patterns.
 
+**Field-general.** This works for any area of mathematics, not just complexity
+theory. The deterministic layer detects field-agnostic patterns; for Layer 2 you
+bring *general* mathematical knowledge — apply it to whatever the repo is about
+(analysis, topology, algebraic geometry, …). Don't assume the domain. The only
+complexity-specific code is an optional `P`/`NP` escalator that never gates the
+general checks.
+
 ## The mission and the trust model
 
 A Lean proof is only as meaningful as **(a) what it assumes** and **(b) what it
@@ -112,6 +119,10 @@ The scripts cannot judge whether the statement *means* the claimed theorem. Do i
      "Summable" vs a source saying "converges" is the same hypothesis, not extra).
      List, per headline theorem: hypotheses in the source, hypotheses added by the
      formalization, and a verdict on whether each addition is justified.
+   - *If the repo ships LaTeX* (a paper or blueprint `.tex`), it is the source of
+     truth. Run `python3 scripts/tex_lean_compare.py <REPO> [--lean-subdir SUB]` to
+     pair each LaTeX theorem environment with its Lean counterpart, then diff the
+     hypotheses and conclusion. The scan emits a note when LaTeX is present.
 
 ### Step 4 — synthesize + report
 ```bash

@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof relies on a soundness escape hatch (custom axiom / native\_decide / un
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{Section19.riemannZeta\_analyticAt, Section19.riemannZeta\_meromorphicAt\_one, Section19.riemannZeta\_order\_witness, ArtinUnramified.hilbert\_theorem\_90, ArtinUnramified.herbrand\_unit\_theorem, ostrowski\_theorem, weak\_approximation\_theorem, cauchy\_theorem, liouville\_theorem, morera\_theorem, DirichletLFunction.dirichletLFunction\_modOne\_eq\_riemannZeta, thm\_15\_12\_dirichlet\_unit\_theorem, FunctionalEquation.completedRiemannZeta\_ne\_zero\_of\_one\_le\_re, FunctionalEquation.completedRiemannZeta\_zero\_re\_in\_critical\_strip, GeometryOfNumbers.hermite\_theorem, FracIdealsCoprime.approx\_theorem, GlobalCFT.completeness\_theorem, GlobalCFT.hilbertClassField\_ker\_eq\_rayGroup, GlobalCFT.hilbertClassField\_maximal, globalCFT\_main\_theorem, Ideles.waterhouse\_theorem, Chapter16.meromorphicAt\_riemannZeta\_one, Chapter16.meromorphicAt\_riemannZeta, RiemannZetaFunction.riemannZeta\_eq\_tsum\_one\_div\_nat\_cpow, RiemannZetaFunction.riemannZeta\_eulerProduct\_hasProd, RiemannZetaFunction.riemannZeta\_ne\_zero\_of\_one\_lt\_re, RiemannZetaFunction.riemannZeta\_eulerProduct\_and\_nonvanishing, RiemannZetaFunction.riemannZeta\_differentiableAt, RiemannZetaFunction.riemannZeta\_residue\_eq\_one, RiemannZetaFunction.riemannZeta\_meromorphic\_with\_residue, RiemannZetaFunction.riemannZeta\_ne\_zero\_of\_one\_le\_re, RiemannStieltjes.stieltjes\_eq\_riemann}
+\item \textbf{Headline theorem(s):} \code{Section19.\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}analytic\allowbreak{}At,\allowbreak{} Section19.\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}meromorphic\allowbreak{}At\_\allowbreak{}one,\allowbreak{} Section19.\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}order\_\allowbreak{}witness,\allowbreak{} Artin\allowbreak{}Unramified.\allowbreak{}hilbert\_\allowbreak{}theorem\_\allowbreak{}90,\allowbreak{} Artin\allowbreak{}Unramified.\allowbreak{}herbrand\_\allowbreak{}unit\_\allowbreak{}theorem,\allowbreak{} ostrowski\_\allowbreak{}theorem,\allowbreak{} weak\_\allowbreak{}approximation\_\allowbreak{}theorem,\allowbreak{} cauchy\_\allowbreak{}theorem,\allowbreak{} liouville\_\allowbreak{}theorem,\allowbreak{} morera\_\allowbreak{}theorem,\allowbreak{} Dirichlet\allowbreak{}LFunction.\allowbreak{}dirichlet\allowbreak{}LFunction\_\allowbreak{}mod\allowbreak{}One\_\allowbreak{}eq\_\allowbreak{}riemann\allowbreak{}Zeta,\allowbreak{} thm\_\allowbreak{}15\_\allowbreak{}12\_\allowbreak{}dirichlet\_\allowbreak{}unit\_\allowbreak{}theorem,\allowbreak{} Functional\allowbreak{}Equation.\allowbreak{}completed\allowbreak{}Riemann\allowbreak{}Zeta\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}one\_\allowbreak{}le\_\allowbreak{}re,\allowbreak{} Functional\allowbreak{}Equation.\allowbreak{}completed\allowbreak{}Riemann\allowbreak{}Zeta\_\allowbreak{}zero\_\allowbreak{}re\_\allowbreak{}in\_\allowbreak{}critical\_\allowbreak{}strip,\allowbreak{} Geometry\allowbreak{}Of\allowbreak{}Numbers.\allowbreak{}hermite\_\allowbreak{}theorem,\allowbreak{} \ldots{} (+17 more)}
 \item \textbf{Scanned:} 155 file(s), 3386 declaration(s)
 \item \textbf{Findings:} LOW=2, MEDIUM=44, HIGH=177
 \end{itemize}
@@ -43,1122 +52,229 @@ This artifact is judged \textbf{UNSOUND-VECTOR}: it compiles only via a soundnes
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Adeles.lean:756} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Adeles.lean:1071} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Adeles.lean:1266} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Adeles.lean:1276} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Adeles.lean:1374} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:834} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:1368} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:1559} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:2273} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:2299} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:2620} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/AnalyticClassNumber.lean:2712} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArithmeticFunctions.lean:27} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:454} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:548} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:593} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:876} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:881} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:886} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:894} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:1321} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:1331} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:1810} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2102} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2285} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2306} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2385} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2386} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ArtinUnramified.lean:2387} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CDVRExtensions.lean:219} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CDVRExtensions.lean:252} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22Conductor.lean:44} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22Conductor.lean:124} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22Conductor.lean:133} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22Conductor.lean:269} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22WeberLFunction.lean:184} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ch22WeberLFunction.lean:207} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter3/DedekindProperties.lean:74} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Chapter4/Theorem440.lean:95} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ComplexAnalysis.lean:319} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ComplexAnalysis.lean:340} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ComplexAnalysis.lean:381} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ConductorOrders.lean:637} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ConductorOrders.lean:822} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ConductorOrders.lean:871} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Cor1126.lean:160} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Cor1126.lean:166} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Cor1828.lean:33} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CyclotomicRamification.lean:94} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DedekindCriterion.lean:41} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:548} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:581} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1188} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1276} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1446} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1500} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1592} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:1799} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DifferentDiscriminant.lean:2171} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DirichletUnits.lean:189} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GeometryOfNumbers.lean:455} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:897} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1527} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1543} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1676} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1897} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1918} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1933} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:1994} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:2229} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:2235} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:2278} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalCFT.lean:2633} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:209} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:981} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:1239} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:1255} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:1267} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:1330} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GlobalFields.lean:1342} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-native\_decide} & \code{code/GroupCounts.lean:86} & `native\_decide` trusts the compiler\\
-{\color{highOrange}\textbf{HIGH}} & \code{V2-native\_decide} & \code{code/GroupCounts.lean:247} & `native\_decide` trusts the compiler\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/HenselFactorization.lean:37} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:92} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:99} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:107} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:130} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:672} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:919} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdealNorms.lean:1107} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdeleNorm.lean:98} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/IdeleNorm.lean:304} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ideles.lean:346} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ideles.lean:362} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ideles.lean:428} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Ideles.lean:1461} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:213} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:223} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:232} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:434} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:589} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:682} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:747} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:750} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:810} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1159} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1316} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1326} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1509} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1582} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1617} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:1675} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:2951} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:3018} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:3094} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:3121} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:3185} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeber.lean:3197} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeberLocal2.lean:80} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeberLocal2.lean:100} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KroneckerWeberLocal2.lean:248} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalExtensions.lean:894} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalExtensions.lean:1342} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalExtensions.lean:1955} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalFields.lean:679} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalFields.lean:1016} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalFields.lean:1064} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalFields.lean:1071} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalGlobal.lean:432} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalGlobal.lean:448} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalGlobal.lean:466} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalGlobal.lean:776} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LocalGlobal.lean:809} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PNT.lean:925} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProductFormula.lean:165} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProductFormula.lean:424} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProductFormula.lean:511} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop1824.lean:125} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop2219.lean:76} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop2219.lean:156} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop226.lean:64} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop226.lean:76} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Prop255.lean:108} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RamificationTypes.lean:674} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RamificationTypes.lean:1040} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RamificationTypes.lean:1065} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RamificationTypes.lean:2154} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:2814} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:2828} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:3665} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:3768} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:4303} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:4334} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:4499} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:4557} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:4613} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:5476} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/RayClassFields.lean:5578} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StieltjesIntegral.lean:185} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/StieltjesIntegral.lean:325} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:175} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:177} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:182} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:185} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:188} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:190} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:193} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:207} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:218} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:221} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:223} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:226} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:230} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:234} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:238} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:502} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TateCohomology.lean:699} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Adeles.lean:87} & `lemma placeNorm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Adeles.lean:578} & `lemma coveringBound\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:487} & `theorem norm\_valuation\_identity` has a conclusion-shaped hypothesis `h\_unif\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:488} & `theorem norm\_valuation\_identity` has a conclusion-shaped hypothesis `h\_unit\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:511} & `theorem valuation\_formula` has a conclusion-shaped hypothesis `h\_unif\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:512} & `theorem valuation\_formula` has a conclusion-shaped hypothesis `h\_unit\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:535} & `theorem valuation\_eq\_inv\_residueDeg\_mul\_norm\_valuation` has a conclusion-shaped hypothesis `h\_unif\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/CDVRExtensions.lean:536} & `theorem valuation\_eq\_inv\_residueDeg\_mul\_norm\_valuation` has a conclusion-shaped hypothesis `h\_unit\_norm`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/ComplexAnalysis.lean:316} & `opaque ParameterizedCurve.curveInterior` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V-opt-checkBinderAnnotations} & \code{code/Cor2344.lean:55} & `set\_option checkBinderAnnotations false`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-refl-concl} & \code{code/DedekindExtensions.lean:279} & `example ` concludes a reflexive equality\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-content-in-hyps} & \code{code/DedekindExtensions.lean:279} & `example ` has a trivial conclusion but 1 substantive hypothesis(es)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/DifferentDiscriminant.lean:506} & `theorem trace\_completion\_compat` has a conclusion-shaped hypothesis `he`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/DifferentDiscriminant.lean:579} & `theorem completion\_dual\_span` has a conclusion-shaped hypothesis `hx`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-trivial-def} & \code{code/GaloisExtensions.lean:23} & `IsLeftGModule` is defined as everything (`True`/`univ`)\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GaloisExtensions.lean:1086} & `theorem artinSymbol\_eq\_one\_iff\_decompositionGroup\_trivial` has a conclusion-shaped hypothesis `hmem`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GaloisExtensions.lean:1087} & `theorem artinSymbol\_eq\_one\_iff\_decompositionGroup\_trivial` has a conclusion-shaped hypothesis `hgen`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalCFT.lean:615} & `theorem equiv\_moduli\_closed\_under\_gcd` has a conclusion-shaped hypothesis `h$_1$`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalCFT.lean:617} & `theorem equiv\_moduli\_closed\_under\_gcd` has a conclusion-shaped hypothesis `h$_2$`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-opaque} & \code{code/GlobalCFT.lean:838} & `opaque orderOfVanishingPrimitive` hides its definition from the kernel\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/GlobalCFT.lean:948} & `theorem dirichletDensityCongruence\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalCFT.lean:2334} & `theorem dirichletDensity\_disjoint\_union` has a conclusion-shaped hypothesis `hdA`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalCFT.lean:2335} & `theorem dirichletDensity\_disjoint\_union` has a conclusion-shaped hypothesis `hdB`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalFields.lean:812} & `theorem thm\_5\_35\_11\_23\_degree\_identity\_finrank` has a conclusion-shaped hypothesis `instAlg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/GlobalFields.lean:814} & `theorem thm\_5\_35\_11\_23\_degree\_identity\_finrank` has a conclusion-shaped hypothesis `instST`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/HenselFactorization.lean:31} & `theorem hensel\_lemma\_III` has a conclusion-shaped hypothesis `hfact`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/KrasnerLemma.lean:39} & `lemma L1norm\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/KroneckerWeber.lean:534} & `theorem lemma\_20\_5\_consequence` has a conclusion-shaped hypothesis `hlem205`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/Lem225.lean:74} & `theorem lemma\_22\_5\_sufficiency` has a conclusion-shaped hypothesis `hcond`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalExtensions.lean:1702} & `theorem hensel\_primroot\_order\_dvd` has a conclusion-shaped hypothesis `h$\zeta$`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalExtensions.lean:1788} & `theorem teichmuller\_order\_dvd` has a conclusion-shaped hypothesis `h$\zeta$`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalGlobal.lean:454} & `theorem adicCompletion\_root\_exists` has a conclusion-shaped hypothesis `hg\_map\_irr`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalGlobal.lean:1232} & `lemma algEquiv\_tmul\_one\_component` has a conclusion-shaped hypothesis `he`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalGlobal.lean:1249} & `lemma norm\_pi\_eq\_prod` has a conclusion-shaped hypothesis `he`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/LocalGlobal.lean:1340} & `lemma trace\_pi\_eq\_sum` has a conclusion-shaped hypothesis `he`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V-opt-checkBinderAnnotations} & \code{code/Prop2219.lean:58} & `set\_option checkBinderAnnotations false`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V-opt-checkBinderAnnotations} & \code{code/Prop2219.lean:149} & `set\_option checkBinderAnnotations false`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Prop2221.lean:33} & `theorem coset\_density\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/RamificationTypes.lean:69} & `theorem tamelyRamified\_tower\_iff` has a conclusion-shaped hypothesis `hmul`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RayClassFields.lean:3547} & `theorem partialDedekindZeta\_poleOrder\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RayClassFields.lean:3583} & `theorem hasPolarDensity\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/RayClassFields.lean:4193} & `theorem proposition\_21\_14c\_additive\_case2` has a conclusion-shaped hypothesis `hU`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/RayClassFields.lean:4275} & `theorem proposition\_21\_14c\_additive\_case3` has a conclusion-shaped hypothesis `hU`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/RayClassFields.lean:4466} & `theorem polar\_density\_nonneg` concludes a statically-true proposition\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/AnalyticClassNumber.lean:2718} & `lemma conductor\_reduction\_at\_ramified\_prime` assumes the hard implication as hypothesis `ih`\\
-{\color{lowGray}\textbf{LOW}} & \code{V5-assumed-direction} & \code{code/ThetaFunction.lean:25} & `lemma periodic\_strip\_to\_global` assumes the hard implication as hypothesis `hC`\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}756} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1071} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1266} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1276} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1374} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}834} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1368} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1559} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2273} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2299} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2620} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2712} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Arithmetic\allowbreak{}Functions.\allowbreak{}lean:\allowbreak{}27} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}454} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}548} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}593} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}876} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}881} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}886} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}894} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1321} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1331} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1810} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2102} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2285} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2306} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2385} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2386} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2387} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}CDVRExtensions.\allowbreak{}lean:\allowbreak{}219} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}CDVRExtensions.\allowbreak{}lean:\allowbreak{}252} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Conductor.\allowbreak{}lean:\allowbreak{}44} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Conductor.\allowbreak{}lean:\allowbreak{}124} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Conductor.\allowbreak{}lean:\allowbreak{}133} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Conductor.\allowbreak{}lean:\allowbreak{}269} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Weber\allowbreak{}LFunction.\allowbreak{}lean:\allowbreak{}184} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Ch22Weber\allowbreak{}LFunction.\allowbreak{}lean:\allowbreak{}207} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter3/\allowbreak{}Dedekind\allowbreak{}Properties.\allowbreak{}lean:\allowbreak{}74} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Chapter4/\allowbreak{}Theorem440.\allowbreak{}lean:\allowbreak{}95} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}319} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}340} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}381} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Conductor\allowbreak{}Orders.\allowbreak{}lean:\allowbreak{}637} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Conductor\allowbreak{}Orders.\allowbreak{}lean:\allowbreak{}822} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Conductor\allowbreak{}Orders.\allowbreak{}lean:\allowbreak{}871} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cor1126.\allowbreak{}lean:\allowbreak{}160} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cor1126.\allowbreak{}lean:\allowbreak{}166} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cor1828.\allowbreak{}lean:\allowbreak{}33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cyclotomic\allowbreak{}Ramification.\allowbreak{}lean:\allowbreak{}94} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Dedekind\allowbreak{}Criterion.\allowbreak{}lean:\allowbreak{}41} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}548} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}581} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1188} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1276} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1446} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1500} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1592} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}1799} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Different\allowbreak{}Discriminant.\allowbreak{}lean:\allowbreak{}2171} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Dirichlet\allowbreak{}Units.\allowbreak{}lean:\allowbreak{}189} & `sorry` placeholder in source\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+163 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 177; omitted: 150x V1-sorry, 2x V2-native\_decide.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Adeles.lean:756}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Adeles.lean:756.}
-\\{\small\textit{evidence:} \code{Function.Bijective (tensorCompletionToFiberProd K L v) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}756}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}756.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Function.\allowbreak{}Bijective (tensor\allowbreak{}Completion\allowbreak{}To\allowbreak{}Fiber\allowbreak{}Prod K L v) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Adeles.lean:1071}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Adeles.lean:1071.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1071}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1071.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Adeles.lean:1266}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Adeles.lean:1266.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1266}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1266.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Adeles.lean:1276}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Adeles.lean:1276.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1276}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1276.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Adeles.lean:1374}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Adeles.lean:1374.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1374}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}1374.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:834}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:834.}
-\\{\small\textit{evidence:} \code{=O[atTop] (fun s : $\mathbb{R}$ $\mapsto$ s \textasciicircum{} ((1 : $\mathbb{R}$) - 1 / (Module.finrank $\mathbb{Q}$ K : $\mathbb{R}$))) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}834}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}834.\allowbreak{}}
+\\{\small\textit{evidence:} \code{=O[at\allowbreak{}Top] (fun s :\allowbreak{} $\mathbb{R}$ $\mapsto$ s \textasciicircum{} ((1 :\allowbreak{} $\mathbb{R}$) - 1 /\allowbreak{} (Module.\allowbreak{}finrank $\mathbb{Q}$ K :\allowbreak{} $\mathbb{R}$))) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:1368}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:1368.}
-\\{\small\textit{evidence:} \code{(fun s => (s - 1) * NumberField.dedekindZeta K s) =[nhds 1] g := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1368}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1368.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(fun s => (s - 1) * Number\allowbreak{}Field.\allowbreak{}dedekind\allowbreak{}Zeta K s) =[nhds 1] g :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:1559}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:1559.}
-\\{\small\textit{evidence:} \code{Ideal.ramificationIdx (Ideal.span \{(p : $\mathbb{Z}$)\}) P := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1559}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}1559.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Ideal.\allowbreak{}ramification\allowbreak{}Idx (Ideal.\allowbreak{}span \{(p :\allowbreak{} $\mathbb{Z}$)\}) P :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:2273}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:2273.}
-\\{\small\textit{evidence:} \code{@Fintype.card H (Fintype.ofFinite H) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2273}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2273.\allowbreak{}}
+\\{\small\textit{evidence:} \code{@Fintype.\allowbreak{}card H (Fintype.\allowbreak{}of\allowbreak{}Finite H) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:2299}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:2299.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2299}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2299.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:2620}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:2620.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2620}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2620.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/AnalyticClassNumber.lean:2712}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/AnalyticClassNumber.lean:2712.}
-\\{\small\textit{evidence:} \code{$\prod$ $\chi$ : H', LSeries (fun n => ($\chi$ : DirichletCharacter $\mathbb{C}$ m') n) s := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2712}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Analytic\allowbreak{}Class\allowbreak{}Number.\allowbreak{}lean:\allowbreak{}2712.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\prod$ $\chi$ :\allowbreak{} H',\allowbreak{} LSeries (fun n => ($\chi$ :\allowbreak{} Dirichlet\allowbreak{}Character $\mathbb{C}$ m') n) s :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArithmeticFunctions.lean:27}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArithmeticFunctions.lean:27.}
-\\{\small\textit{evidence:} \code{(fun n : $\mathbb{N}$ $\mapsto$ 1 / Real.log (n : $\mathbb{R}$)) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Arithmetic\allowbreak{}Functions.\allowbreak{}lean:\allowbreak{}27}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Arithmetic\allowbreak{}Functions.\allowbreak{}lean:\allowbreak{}27.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(fun n :\allowbreak{} $\mathbb{N}$ $\mapsto$ 1 /\allowbreak{} Real.\allowbreak{}log (n :\allowbreak{} $\mathbb{R}$)) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:454}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:454.}
-\\{\small\textit{evidence:} \code{e\_inf K L  (normIntegerUnits K L).index * Module.finrank K L := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}454}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}454.\allowbreak{}}
+\\{\small\textit{evidence:} \code{e\_\allowbreak{}inf K L  (norm\allowbreak{}Integer\allowbreak{}Units K L).\allowbreak{}index * Module.\allowbreak{}finrank K L :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:548}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:548.}
-\\{\small\textit{evidence:} \code{Nat.card (classGroupFixed K L) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}548}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}548.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Nat.\allowbreak{}card (class\allowbreak{}Group\allowbreak{}Fixed K L) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:593}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:593.}
-\\{\small\textit{evidence:} \code{e$_0$ K L * classNumber K := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}593}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}593.\allowbreak{}}
+\\{\small\textit{evidence:} \code{e$_0$ K L * class\allowbreak{}Number K :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:876}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:876.}
-\\{\small\textit{evidence:} \code{[Algebra K L] [IsGalois K L] [FiniteDimensional K L] [IsCyclic (L [K] L)] : $\mathbb{N}$ := sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}876}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}876.\allowbreak{}}
+\\{\small\textit{evidence:} \code{[Algebra K L] [Is\allowbreak{}Galois K L] [Finite\allowbreak{}Dimensional K L] [Is\allowbreak{}Cyclic (L [K] L)] :\allowbreak{} $\mathbb{N}$ :\allowbreak{}= sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:881}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:881.}
-\\{\small\textit{evidence:} \code{0 < CyclicExtensionData.h0\_ClL\_ax K L := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}881}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}881.\allowbreak{}}
+\\{\small\textit{evidence:} \code{0 < Cyclic\allowbreak{}Extension\allowbreak{}Data.\allowbreak{}h0\_\allowbreak{}Cl\allowbreak{}L\_\allowbreak{}ax K L :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:886}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:886.}
-\\{\small\textit{evidence:} \code{CyclicExtensionData.norm\_index\_IK\_ax K L $\leq$ Module.finrank K L := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}886}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}886.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Cyclic\allowbreak{}Extension\allowbreak{}Data.\allowbreak{}norm\_\allowbreak{}index\_\allowbreak{}IK\_\allowbreak{}ax K L $\leq$ Module.\allowbreak{}finrank K L :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:894}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:894.}
-\\{\small\textit{evidence:} \code{CyclicExtensionData.h0\_ClL\_ax K L * normUnitsIndex K L * Module.finrank K L := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}894}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}894.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Cyclic\allowbreak{}Extension\allowbreak{}Data.\allowbreak{}h0\_\allowbreak{}Cl\allowbreak{}L\_\allowbreak{}ax K L * norm\allowbreak{}Units\allowbreak{}Index K L * Module.\allowbreak{}finrank K L :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:1321}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:1321.}
-\\{\small\textit{evidence:} \code{$\exists$ (a b : $\mathbb{Z}$), (a $\neq$ 0 $\vee$ b $\neq$ 0) $\wedge$ $\forall$ w, a * m w = b * n w := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1321}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1321.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ (a b :\allowbreak{} $\mathbb{Z}$),\allowbreak{} (a $\neq$ 0 $\vee$ b $\neq$ 0) $\wedge$ $\forall$ w,\allowbreak{} a * m w = b * n w :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:1331}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:1331.}
-\\{\small\textit{evidence:} \code{$\exists$ k : $\mathbb{Z}$, k $\neq$ 0 $\wedge$ $\prod$ w : InfinitePlace L, $\beta$ w \textasciicircum{} k = 1 := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1331}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1331.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ k :\allowbreak{} $\mathbb{Z}$,\allowbreak{} k $\neq$ 0 $\wedge$ $\prod$ w :\allowbreak{} Infinite\allowbreak{}Place L,\allowbreak{} $\beta$ w \textasciicircum{} k = 1 :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:1810}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:1810.}
-\\{\small\textit{evidence:} \code{Nat.card (tateMinus1Units K L) * e\_inf K L := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1810}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}1810.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Nat.\allowbreak{}card (tate\allowbreak{}Minus1Units K L) * e\_\allowbreak{}inf K L :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2102}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2102.}
-\\{\small\textit{evidence:} \code{TateCohomologyAllTrivial d.G d.M := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2102}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2102.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Tate\allowbreak{}Cohomology\allowbreak{}All\allowbreak{}Trivial d.\allowbreak{}G d.\allowbreak{}M :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2285}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2285.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2285}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}2285.\allowbreak{}}
 \\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2306}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2306.}
-\\{\small\textit{evidence:} \code{0 < (idealNormMonoidHom K L).range.index := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2385}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2385.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2386}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2386.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ArtinUnramified.lean:2387}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ArtinUnramified.lean:2387.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CDVRExtensions.lean:219}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CDVRExtensions.lean:219.}
-\\{\small\textit{evidence:} \code{(a : A) : algebraMap A K a $\leq$ 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CDVRExtensions.lean:252}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CDVRExtensions.lean:252.}
-\\{\small\textit{evidence:} \code{$\exists$ g : Polynomial A, g.map (algebraMap A K) = f := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22Conductor.lean:44}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22Conductor.lean:44.}
-\\{\small\textit{evidence:} \code{$\exists$ n, HigherUnitsInNormGroup K L hK n := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22Conductor.lean:124}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22Conductor.lean:124.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22Conductor.lean:133}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22Conductor.lean:133.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22Conductor.lean:269}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22Conductor.lean:269.}
-\\{\small\textit{evidence:} \code{conductorModulus K L = GlobalCFT.extensionConductor K L := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22WeberLFunction.lean:184}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22WeberLFunction.lean:184.}
-\\{\small\textit{evidence:} \code{(h : IsCoprime  .finitePartIdeal) : FracIdealsCoprime K  := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ch22WeberLFunction.lean:207}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ch22WeberLFunction.lean:207.}
-\\{\small\textit{evidence:} \code{($\prod$' ( : Prime' K), weberEulerFactor $\chi$  s) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter3/DedekindProperties.lean:74}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter3/DedekindProperties.lean:74.}
-\\{\small\textit{evidence:} \code{theorem primeFactorization\_to\_integrallyClosed (A : Type*) [CommRing A] [IsDomain A] : CondPrimeFactorization A $\to$ CondIntegrallyClosed A := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Chapter4/Theorem440.lean:95}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Chapter4/Theorem440.lean:95.}
-\\{\small\textit{evidence:} \code{IsEtaleAlgebra K B := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ComplexAnalysis.lean:319}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ComplexAnalysis.lean:319.}
-\\{\small\textit{evidence:} \code{Disjoint $\gamma$.curveInterior $\gamma$.image := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ComplexAnalysis.lean:340}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ComplexAnalysis.lean:340.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ComplexAnalysis.lean:381}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ComplexAnalysis.lean:381.}
-\\{\small\textit{evidence:} \code{contourIntegral f $\gamma$ = 2 * Real.pi * I * $\sum$ z $\in$ poles, complexResidue f z := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ConductorOrders.lean:637}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ConductorOrders.lean:637.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ConductorOrders.lean:822}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ConductorOrders.lean:822.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ConductorOrders.lean:871}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ConductorOrders.lean:871.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Cor1126.lean:160}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Cor1126.lean:160.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Cor1126.lean:166}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Cor1126.lean:166.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Cor1828.lean:33}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Cor1828.lean:33.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CyclotomicRamification.lean:94}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CyclotomicRamification.lean:94.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DedekindCriterion.lean:41}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DedekindCriterion.lean:41.}
-\\{\small\textit{evidence:} \code{Polynomial.map (Int.castRingHom (ZMod p)) w\} : Set ((ZMod p)[X])) = $\top$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:548}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:548.}
-\\{\small\textit{evidence:} \code{Submodule.span Ahat (Set.range (algebraMap B Bhat)) = $\top$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:581}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:581.}
-\\{\small\textit{evidence:} \code{(FractionalIdeal.dual A K (1 : FractionalIdeal (nonZeroDivisors B) L))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1188}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1188.}
-\\{\small\textit{evidence:} \code{ (x : B) (\_ : Algebra.adjoin K \{algebraMap B L x\} = $\top$), conductor A x = $\top$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1276}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1276.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1446}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1446.}
-\\{\small\textit{evidence:} \code{algebraMap K Khat k = $\prod$  : , d  := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1500}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1500.}
-\\{\small\textit{evidence:} \code{Ahat  (algebraMap K Khat d) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1592}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1592.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:1799}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:1799.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DifferentDiscriminant.lean:2171}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DifferentDiscriminant.lean:2171.}
-\\{\small\textit{evidence:} \code{extensionDiscriminant A K L B := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DirichletUnits.lean:189}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DirichletUnits.lean:189.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GeometryOfNumbers.lean:455}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GeometryOfNumbers.lean:455.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:897}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:897.}
-\\{\small\textit{evidence:} \code{(-(1 - E : $\mathbb{Z}$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1527}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1527.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1543}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1543.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1676}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1676.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1897}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1897.}
-\\{\small\textit{evidence:} \code{@IsRayClassField K M \_ \_ \_ \_ \_ \_  $\wedge$ Nonempty (L $\to$[K] M) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1918}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1918.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1933}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1933.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:1994}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:1994.}
-\\{\small\textit{evidence:} \code{$\exists$! i : $\theta$.I, $\theta$.normSubgroup i = H := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:2229}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:2229.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:2235}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:2235.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:2278}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:2278.}
-\\{\small\textit{evidence:} \code{((Subgroup.zpowers $\sigma$).index * orderOf $\sigma$ : $\mathbb{Q}$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalCFT.lean:2633}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalCFT.lean:2633.}
-\\{\small\textit{evidence:} \code{GlobalArtinFunctoriality $\theta$K $\theta$L := sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:209}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:209.}
-\\{\small\textit{evidence:} \code{(completionEmbedding v w.val w.prop).toAlgebra.toModule := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:981}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:981.}
-\\{\small\textit{evidence:} \code{RingHom.ker (canonicalMap\_finite (L := L) v) = $\bot$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:1239}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:1239.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:1255}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:1255.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:1267}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:1267.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:1330}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:1330.}
-\\{\small\textit{evidence:} \code{q  Polynomial.map (algebraMap K (v.adicCompletion K)) (minpoly K $\alpha$) \}) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GlobalFields.lean:1342}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GlobalFields.lean:1342.}
-\\{\small\textit{evidence:} \code{Nonempty (w.adicCompletion L +* AdjoinRoot (e $\langle$w, hw$\rangle$).val) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V2-native\_decide}} \code{code/GroupCounts.lean:86}\\
-`native\_decide` trusts the compiler\\
-{\small `native\_decide` occurs at code/GroupCounts.lean:86.}
-\\{\small\textit{evidence:} \code{native\_decide}}
-\\{\small$\hookrightarrow$ `native\_decide` adds the `Lean.ofReduceBool` axiom and trusts compiled code; a wrong @[implemented\_by]/@[extern] can make it prove falsehoods. Verify the decidability instance is the real one.}
-\item {\color{highOrange}\textbf{[HIGH] V2-native\_decide}} \code{code/GroupCounts.lean:247}\\
-`native\_decide` trusts the compiler\\
-{\small `native\_decide` occurs at code/GroupCounts.lean:247.}
-\\{\small\textit{evidence:} \code{native\_decide}}
-\\{\small$\hookrightarrow$ `native\_decide` adds the `Lean.ofReduceBool` axiom and trusts compiled code; a wrong @[implemented\_by]/@[extern] can make it prove falsehoods. Verify the decidability instance is the real one.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/HenselFactorization.lean:37}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/HenselFactorization.lean:37.}
-\\{\small\textit{evidence:} \code{g.natDegree = g\_bar.natDegree := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:92}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:92.}
-\\{\small\textit{evidence:} \code{(FractionalIdeal.spanSingleton A (algebraMap A K (LinearMap.det $\varphi$)))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:99}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:99.}
-\\{\small\textit{evidence:} \code{$\exists$ ($\varphi$ : V $\to$[A] V), $\forall$ (x : V), x $\in$ M $\leftrightarrow$ $\varphi$ x $\in$ N := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:107}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:107.}
-\\{\small\textit{evidence:} \code{algebraMap A K (LinearMap.det $\varphi$) $\neq$ 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:130}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:130.}
-\\{\small\textit{evidence:} \code{FractionalIdeal.count K v (($\prod$ i : Fin n, J i : Ideal A) : FractionalIdeal A K) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:672}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:672.}
-\\{\small\textit{evidence:} \code{((Ideal.span \{Algebra.intNorm A B b\}) : FractionalIdeal A K) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:919}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:919.}
-\\{\small\textit{evidence:} \code{algebraMap A K (LinearMap.det $\varphi$) $\neq$ 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdealNorms.lean:1107}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdealNorms.lean:1107.}
-\\{\small\textit{evidence:} \code{Submodule.span A (Algebra.norm K '' (I : Set L)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdeleNorm.lean:98}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdeleNorm.lean:98.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/IdeleNorm.lean:304}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/IdeleNorm.lean:304.}
-\\{\small\textit{evidence:} \code{algebraMap K (v.adicCompletion K) (Algebra.norm K x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ideles.lean:346}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ideles.lean:346.}
-\\{\small\textit{evidence:} \code{IsOpen \{x : IsDedekindDomain.FiniteAdeleRing ( K) K | IsUnit x\} := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ideles.lean:362}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ideles.lean:362.}
-\\{\small\textit{evidence:} \code{Set (NumberField.AdeleRing ( K) K)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ideles.lean:428}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ideles.lean:428.}
-\\{\small\textit{evidence:} \code{\{x : FiniteAdeleRing ( K) K | IsUnit x\} := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Ideles.lean:1461}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Ideles.lean:1461.}
-\\{\small\textit{evidence:} \code{(\_ : IsGalois k' K'), Nonempty (G * (K' [k'] K')) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:213}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:213.}
-\\{\small\textit{evidence:} \code{$\exists$ (u : (integralClosure $\mathbb{Z}$\_[p] L)), (u : L) = -(geom\_sum\_prod $\zeta$ p) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:223}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:223.}
-\\{\small\textit{evidence:} \code{(u : integralClosure $\mathbb{Z}$\_[p] L) - 1 $\in$ IsLocalRing.maximalIdeal (integralClosure $\mathbb{Z}$\_[p] L) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:232}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:232.}
-\\{\small\textit{evidence:} \code{$\neg$ (ringChar (IsLocalRing.ResidueField (integralClosure $\mathbb{Z}$\_[p] L))  (p - 1)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:434}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:434.}
-\\{\small\textit{evidence:} \code{Nonempty (K $\to$[$\mathbb{Q}$\_[p]] CyclotomicField (k * n * p) $\mathbb{Q}$\_[p]) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:589}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:589.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:682}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:682.}
-\\{\small\textit{evidence:} \code{CyclotomicField (p \textasciicircum{} (r + 1)) $\mathbb{Q}$\_[p]) * (ZMod (p \textasciicircum{} (r + 1)))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:747}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:747.}
-\\{\small\textit{evidence:} \code{CyclotomicField (p \textasciicircum{} (p \textasciicircum{} r) - 1) $\mathbb{Q}$\_[p]) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:750}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:750.}
-\\{\small\textit{evidence:} \code{Module.finrank $\mathbb{Q}$\_[p] (CyclotomicField (p \textasciicircum{} (p \textasciicircum{} r) - 1) $\mathbb{Q}$\_[p]) = p \textasciicircum{} r := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:810}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:810.}
-\\{\small\textit{evidence:} \code{Nonempty ((L [$\mathbb{Q}$\_[p]] L) * GM $\times$ GN $\times$ Multiplicative (ZMod (p \textasciicircum{} s))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1159}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1159.}
-\\{\small\textit{evidence:} \code{Multiplicative (ZMod (2\textasciicircum{}r) $\times$ ZMod (2\textasciicircum{}r) $\times$ ZMod (2\textasciicircum{}s)))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1316}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1316.}
-\\{\small\textit{evidence:} \code{H$_1$  H$_2$ = $\bot$ $\wedge$ 1 < Nat.card H$_1$ $\wedge$ 1 < Nat.card H$_2$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1326}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1326.}
-\\{\small\textit{evidence:} \code{LiesInCyclotomicExtension $\mathbb{Q}$\_[p] K := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1509}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1509.}
-\\{\small\textit{evidence:} \code{(algebraMap (.adicCompletion K) (.adicCompletion L))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1582}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1582.}
-\\{\small\textit{evidence:} \code{FiniteDimensional (.adicCompletion K) (.adicCompletion L) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1617}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1617.}
-\\{\small\textit{evidence:} \code{Function.Surjective (adicCompletionTensorLift (K := K) (L := L)  ) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:1675}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:1675.}
-\\{\small\textit{evidence:} \code{IsIntegralClosure (.adicCompletionIntegers L) (.adicCompletionIntegers K) (.adicCompletion L) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:2951}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:2951.}
-\\{\small\textit{evidence:} \code{($\forall$  : primesOver, ( : IsDedekindDomain.HeightOneSpectrum B).adicCompletion L)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:3018}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:3018.}
-\\{\small\textit{evidence:} \code{inst = instAlgebraAdicCompletionOfLiesOver (L := L) K   h\_over\_ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:3094}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:3094.}
-\\{\small\textit{evidence:} \code{exact sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:3121}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:3121.}
-\\{\small\textit{evidence:} \code{exact sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:3185}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:3185.}
-\\{\small\textit{evidence:} \code{@IsCyclotomicExtension \{m\} $\mathbb{Q}$ L\_m \_ hFL.toCommRing hAL := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeber.lean:3197}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeber.lean:3197.}
-\\{\small\textit{evidence:} \code{Nonempty (@AlgHom $\mathbb{Q}$ K L\_m \_ \_ \_ \_ hAL) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeberLocal2.lean:80}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeberLocal2.lean:80.}
-\\{\small\textit{evidence:} \code{Nat.card \{L : IntermediateField $\mathbb{Q}$\_[2] K // Module.finrank $\mathbb{Q}$\_[2] L = 2\} $\leq$ 7 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeberLocal2.lean:100}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeberLocal2.lean:100.}
-\\{\small\textit{evidence:} \code{IsCyclic (L [$\mathbb{Q}$\_[2]] L)\} $\leq$ 12 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KroneckerWeberLocal2.lean:248}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KroneckerWeberLocal2.lean:248.}
-\\{\small\textit{evidence:} \code{Multiplicative (ZMod (2 \textasciicircum{} r) $\times$ ZMod (2 \textasciicircum{} r) $\times$ ZMod (2 \textasciicircum{} s)))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalExtensions.lean:894}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalExtensions.lean:894.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalExtensions.lean:1342}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalExtensions.lean:1342.}
-\\{\small\textit{evidence:} \code{Algebra.FormallyUnramified A (integralClosure A L) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalExtensions.lean:1955}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalExtensions.lean:1955.}
-\\{\small\textit{evidence:} \code{$\langle$sorry$\rangle$}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalFields.lean:679}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalFields.lean:679.}
-\\{\small\textit{evidence:} \code{ContinuousSMul (LaurentSeries (GaloisField p n)) L := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalFields.lean:1016}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalFields.lean:1016.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalFields.lean:1064}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalFields.lean:1064.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalFields.lean:1071}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalFields.lean:1071.}
-\\{\small\textit{evidence:} \code{(.comp (algebraMap $\mathbb{Q}$ L)) (2 : $\mathbb{Q}$) = 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalGlobal.lean:432}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalGlobal.lean:432.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalGlobal.lean:448}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalGlobal.lean:448.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalGlobal.lean:466}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalGlobal.lean:466.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalGlobal.lean:776}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalGlobal.lean:776.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LocalGlobal.lean:809}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LocalGlobal.lean:809.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PNT.lean:925}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PNT.lean:925.}
-\\{\small\textit{evidence:} \code{ u in (Real.pi/2)..(3*Real.pi/2), left\_semicircle\_integrand g f r $\tau$ u) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProductFormula.lean:165}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProductFormula.lean:165.}
-\\{\small\textit{evidence:} \code{(reps.card : NNReal) * (g : K) = 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProductFormula.lean:424}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProductFormula.lean:424.}
-\\{\small\textit{evidence:} \code{$\mu$ (f '' S) = ENNReal.ofReal (normAbsVal\_v (LinearMap.det f)) * $\mu$ S := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProductFormula.lean:511}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProductFormula.lean:511.}
-\\{\small\textit{evidence:} \code{FiniteDimensional (RatFunc Fq) K) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop1824.lean:125}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop1824.lean:125.}
-\\{\small\textit{evidence:} \code{StieltjesIntegrable g f a b := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop2219.lean:76}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop2219.lean:76.}
-\\{\small\textit{evidence:} \code{Bornology.IsBounded S := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop2219.lean:156}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop2219.lean:156.}
-\\{\small\textit{evidence:} \code{C * (t : $\mathbb{R}$) \textasciicircum{} ((1 : $\mathbb{R}$) - 1 / (Module.finrank $\mathbb{Q}$ K : $\mathbb{R}$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop226.lean:64}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop226.lean:64.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop226.lean:76}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop226.lean:76.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Prop255.lean:108}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Prop255.lean:108.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RamificationTypes.lean:674}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RamificationTypes.lean:674.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RamificationTypes.lean:1040}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RamificationTypes.lean:1040.}
-\\{\small\textit{evidence:} \code{($\alpha$$_0$ : L) $\neq$ 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RamificationTypes.lean:1065}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RamificationTypes.lean:1065.}
-\\{\small\textit{evidence:} \code{((u : A) - 1 $\in$ IsLocalRing.maximalIdeal A) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RamificationTypes.lean:2154}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RamificationTypes.lean:2154.}
-\\{\small\textit{evidence:} \code{(Ideal.Quotient.mk (IsLocalRing.maximalIdeal B)) (algebraMap (integralClosure A E') B $\gamma$) = $\alpha$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:2814}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:2814.}
-\\{\small\textit{evidence:} \code{(fun s => (s - 1) * NumberField.dedekindZeta K s) =[nhds 1] g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:2828}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:2828.}
-\\{\small\textit{evidence:} \code{(fun s => (s - (1 : $\mathbb{C}$)) * partialDedekindZeta K S s) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:3665}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:3665.}
-\\{\small\textit{evidence:} \code{HasDirichletDensity K S $\rho$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:3768}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:3768.}
-\\{\small\textit{evidence:} \code{meromorphicOrderAt (partialDedekindZeta K Set.univ) 1 = ((-1 : $\mathbb{Z}$) : WithTop $\mathbb{Z}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:4303}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:4303.}
-\\{\small\textit{evidence:} \code{ContinuousAt (partialDedekindZeta K T) 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:4334}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:4334.}
-\\{\small\textit{evidence:} \code{(1 - (Ideal.absNorm ( : Prime' K).asIdeal : $\mathbb{C}$) \textasciicircum{} (-(1 : $\mathbb{C}$))) - 1) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:4499}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:4499.}
-\\{\small\textit{evidence:} \code{partialDedekindZeta L T := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:4557}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:4557.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:4613}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:4613.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:5476}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:5476.}
-\\{\small\textit{evidence:} \code{((choosePrimeOver K L ).comap (algebraMap ( F\_field) ( L))) := sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/RayClassFields.lean:5578}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/RayClassFields.lean:5578.}
-\\{\small\textit{evidence:} \code{Modulus K := sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StieltjesIntegral.lean:185}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StieltjesIntegral.lean:185.}
-\\{\small\textit{evidence:} \code{stieltjesIntegral f g a b =  x in a..b, f x * g' x := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/StieltjesIntegral.lean:325}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/StieltjesIntegral.lean:325.}
-\\{\small\textit{evidence:} \code{stieltjesSum PT$_1$ f g - stieltjesSum PT$_2$ f g < $\varepsilon$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:175}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:175.}
-\\{\small\textit{evidence:} \code{(A : Rep k G) (n : $\mathbb{Z}$) : Type u := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:177}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:177.}
-\\{\small\textit{evidence:} \code{(A : Rep k G) (n : $\mathbb{Z}$) : AddCommGroup (tateHnGen k G A n) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:182}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:182.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A n + tateHn k G A n) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:185}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:185.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A 0 + tateH0 A) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:188}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:188.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A (-1) + tateMinus1 A) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:190}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:190.}
-\\{\small\textit{evidence:} \code{\{A B : Rep k G\} (f : A  B) (n : $\mathbb{Z}$) : tateHnGen k G A n $\to$+ tateHnGen k G B n := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:193}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:193.}
-\\{\small\textit{evidence:} \code{tateHnGen k G S.X$_3$ n $\to$+ tateHnGen k G S.X$_1$ (n + 1) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:207}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:207.}
-\\{\small\textit{evidence:} \code{tateHnGen.connectingMap hS' n (tateHnGen.inducedMap f$_3$ n x)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:218}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:218.}
-\\{\small\textit{evidence:} \code{\{A : Rep k G\} \{n : $\mathbb{Z}$\} (x : tateHnGen k G A n) : tateHnGen.inducedMap ( A) n x = x := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:221}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:221.}
-\\{\small\textit{evidence:} \code{tateHnGen.inducedMap (f  g) n x = tateHnGen.inducedMap g n (tateHnGen.inducedMap f n x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:223}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:223.}
-\\{\small\textit{evidence:} \code{\{A B : Rep k G\} \{n : $\mathbb{Z}$\} (x : tateHnGen k G A n) : tateHnGen.inducedMap (0 : A  B) n x = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:226}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:226.}
-\\{\small\textit{evidence:} \code{tateHnGen.inducedMap (f + g) n x = tateHnGen.inducedMap f n x + tateHnGen.inducedMap g n x := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:230}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:230.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A n + tateHnGen k G A (n + 2)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:234}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:234.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A ((n + 1)) + (groupCohomology A (n + 1))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:238}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:238.}
-\\{\small\textit{evidence:} \code{Nonempty (tateHnGen k G A (-((m + 2) : $\mathbb{Z}$)) + (groupHomology A (m + 1))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:502}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:502.}
-\\{\small\textit{evidence:} \code{Function.Exact f$_2$ f$_3$ $\wedge$ Function.Exact f$_3$ f$_4$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TateCohomology.lean:699}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TateCohomology.lean:699.}
-\\{\small\textit{evidence:} \code{Nonempty (M  Rep.ind ($\bot$ : Subgroup G).subtype B) := by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -1168,24 +284,24 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The UNSOUND-VECTOR label is technically correct but mild: of 3386 decls the only true soundness escape hatches are two `native\_decide` calls (GroupCounts.lean:86 `subgroupCarriersIdx2\_card = 15`, :247 `surjKernelsMul\_card = 28`) plus two `opaque` constants (ComplexAnalysis.lean:316 `ParameterizedCurve.curveInterior`, GlobalCFT.lean:838 `orderOfVanishingPrimitive`); there are zero custom `axiom`s (axiom\_audit null, confirmed by grep). The two `native\_decide` uses are legitimate finite-group counting (the canonical correct way to discharge such decidable computations, flagged only because it trusts the compiler) and are effectively false positives for vacuity. The genuine concerns are the `opaque` declarations, which introduce uninterpreted constants that `sorry`-stubbed lemmas like `curveInterior\_disjoint\_image` (ComplexAnalysis.lean:319) then lean on, and `abbrev IsLeftGModule := True` (GaloisExtensions.lean:23), a hollow typeclass any consumer satisfies for free. The dominant signal, though, is incompleteness not unsoundness: 175 of 177 HIGH findings are plain `sorry` (e.g. `cauchy\_theorem` ComplexAnalysis.lean:325 has a faithful statement but a `sorry`-stubbed antiderivative-existence at :340), and the 28 V5-assumed-thesis hits are honest hypothesis-as-input lemmas, not disguised conclusions. Faithfulness is broadly good --- the headline RiemannZeta results are correct, fully-proven wrappers over real Mathlib lemmas (RiemannZeta.lean:25-35) --- so this reads as honest work-in-progress with a few `opaque`/`True` shortcuts rather than a vacuous or fraudulent corpus.\par\smallskip
+\par\smallskip\noindent The UNSOUND-\allowbreak{}VECTOR label is technically correct but mild:\allowbreak{} of 3386 decls the only true soundness escape hatches are two `native\_\allowbreak{}decide` calls (Group\allowbreak{}Counts.\allowbreak{}lean:\allowbreak{}86 `subgroup\allowbreak{}Carriers\allowbreak{}Idx2\_\allowbreak{}card = 15`,\allowbreak{} :\allowbreak{}247 `surj\allowbreak{}Kernels\allowbreak{}Mul\_\allowbreak{}card = 28`) plus two `opaque` constants (Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}316 `Parameterized\allowbreak{}Curve.\allowbreak{}curve\allowbreak{}Interior`,\allowbreak{} Global\allowbreak{}CFT.\allowbreak{}lean:\allowbreak{}838 `order\allowbreak{}Of\allowbreak{}Vanishing\allowbreak{}Primitive`); there are zero custom `axiom`s (axiom\_\allowbreak{}audit null,\allowbreak{} confirmed by grep).\allowbreak{} The two `native\_\allowbreak{}decide` uses are legitimate finite-\allowbreak{}group counting (the canonical correct way to discharge such decidable computations,\allowbreak{} flagged only because it trusts the compiler) and are effectively false positives for vacuity.\allowbreak{} The genuine concerns are the `opaque` declarations,\allowbreak{} which introduce uninterpreted constants that `sorry`-stubbed lemmas like `curve\allowbreak{}Interior\_\allowbreak{}disjoint\_\allowbreak{}image` (Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}319) then lean on,\allowbreak{} and `abbrev Is\allowbreak{}Left\allowbreak{}GModule :\allowbreak{}= True` (Galois\allowbreak{}Extensions.\allowbreak{}lean:\allowbreak{}23),\allowbreak{} a hollow typeclass any consumer satisfies for free.\allowbreak{} The dominant signal,\allowbreak{} though,\allowbreak{} is incompleteness not unsoundness:\allowbreak{} 175 of 177 HIGH findings are plain `sorry` (e.\allowbreak{}g.\allowbreak{} `cauchy\_\allowbreak{}theorem` Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}325 has a faithful statement but a `sorry`-stubbed antiderivative-\allowbreak{}existence at :\allowbreak{}340),\allowbreak{} and the 28 V5-\allowbreak{}assumed-\allowbreak{}thesis hits are honest hypothesis-\allowbreak{}as-\allowbreak{}input lemmas,\allowbreak{} not disguised conclusions.\allowbreak{} Faithfulness is broadly good --- the headline Riemann\allowbreak{}Zeta results are correct,\allowbreak{} fully-\allowbreak{}proven wrappers over real Mathlib lemmas (Riemann\allowbreak{}Zeta.\allowbreak{}lean:\allowbreak{}25-\allowbreak{}35) --- so this reads as honest work-\allowbreak{}in-\allowbreak{}progress with a few `opaque`/\allowbreak{}`True` shortcuts rather than a vacuous or fraudulent corpus.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{GaloisExtensions.IsLeftGModule} --- Hollow typeclass: `abbrev IsLeftGModule (G M) [...] : Prop := True`. Any theorem taking this as a hypothesis gets it for free; the abstraction carries no mathematical content (substance is supplied separately by the [DistribMulAction G M] instance).
-\\{\small\textit{evidence:} code/GaloisExtensions.lean:23-24 `abbrev IsLeftGModule ... : Prop := True`}
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{ComplexAnalysis.ParameterizedCurve.curveInterior} --- `opaque` uninterpreted constant standing in for the curve interior; the only property relating it to the curve (`curveInterior\_disjoint\_image`) is itself `sorry`, so any later result quantifying over its unconstrained value is unfalsifiable.
-\\{\small\textit{evidence:} code/ComplexAnalysis.lean:316 `opaque ... curveInterior ... : Set $\mathbb{C}$`; :318-319 disjointness lemma is `sorry`}
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{GlobalCFT.orderOfVanishingPrimitive} --- `opaque` natural-number constant used as the order of vanishing of a primitive L-function; introduced rather than defined/proved, so downstream statements about it are uninterpreted.
-\\{\small\textit{evidence:} code/GlobalCFT.lean:838-840 `opaque orderOfVanishingPrimitive ... : $\mathbb{N}$`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{GroupCounts.subgroupCarriersIdx2\_card} --- FALSE POSITIVE for vacuity: `native\_decide` proving a finite count (15 index-2 subgroup carriers) is the standard, faithful discharge of a decidable finite computation; flagged only because native\_decide trusts the compiler, not because the statement is hollow.
-\\{\small\textit{evidence:} code/GroupCounts.lean:85-86 `theorem subgroupCarriersIdx2\_card : subgroupCarriersIdx2.card = 15 := by native\_decide`}
-\item {\color{infoGray}\textbf{[INFO]}} \code{Adeles.placeNorm\_nonneg} --- FALSE POSITIVE (V3-tautology-concl): `0 $\leq$ placeNorm v x` is a genuine fact with a real proof via the absolute value's `nonneg`; the `0 $\leq$ \_` shape is flagged heuristically but the lemma is non-vacuous and faithful.
-\\{\small\textit{evidence:} code/Adeles.lean:87-90 proof discharges via `(adicAbv K vi).nonneg` and `w.1.nonneg`}
-\item {\color{lowGray}\textbf{[LOW]}} \code{DedekindExtensions anonymous example} --- TRUE POSITIVE but harmless: an anonymous `example` of the form `dualLattice ... = dualLattice ... := rfl`, a reflexivity placeholder proving nothing. Not a named or load-bearing result.
-\\{\small\textit{evidence:} code/DedekindExtensions.lean:279-283 `example ... : dualLattice A K V $\varphi$ M = dualLattice A K V $\varphi$ M := rfl`}
-\item {\color{highOrange}\textbf{[HIGH]}} \code{ArtinUnramified CyclicExtensionData.\_ax fields} --- Honest incompleteness, not vacuity: class-number/Herbrand data (`h0\_ClL\_ax`, `norm\_index\_IK\_ax`) are introduced and their positivity/divisibility lemmas left as `sorry`, then bundled into the structure. Statements look faithful to the cyclic-extension class-number formula but are unproven.
-\\{\small\textit{evidence:} code/ArtinUnramified.lean:881,886,894 multiple `:= by sorry`; :911-916 fields wired from `\_ax` constants}
-\item {\color{infoGray}\textbf{[INFO]}} \code{RiemannZetaFunction headline decls} --- Faithful and sound: thin wrappers re-exporting genuine Mathlib theorems (Euler product, nonvanishing for Re>1, differentiability). Listed in headline\_decls by file association, not because of any vacuity defect.
-\\{\small\textit{evidence:} code/RiemannZeta.lean:25-35 bodies are `\_root\_.riemannZeta\_ne\_zero\_of\_one\_lt\_re hs`, `differentiableAt\_riemannZeta hs`, etc.}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{Galois\allowbreak{}Extensions.\allowbreak{}Is\allowbreak{}Left\allowbreak{}GModule} --- Hollow typeclass:\allowbreak{} `abbrev Is\allowbreak{}Left\allowbreak{}GModule (G M) [.\allowbreak{}.\allowbreak{}.\allowbreak{}] :\allowbreak{} Prop :\allowbreak{}= True`.\allowbreak{} Any theorem taking this as a hypothesis gets it for free; the abstraction carries no mathematical content (substance is supplied separately by the [Distrib\allowbreak{}Mul\allowbreak{}Action G M] instance).\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Galois\allowbreak{}Extensions.\allowbreak{}lean:\allowbreak{}23-\allowbreak{}24 `abbrev Is\allowbreak{}Left\allowbreak{}GModule .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} Prop :\allowbreak{}= True`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{Complex\allowbreak{}Analysis.\allowbreak{}Parameterized\allowbreak{}Curve.\allowbreak{}curve\allowbreak{}Interior} --- `opaque` uninterpreted constant standing in for the curve interior; the only property relating it to the curve (`curve\allowbreak{}Interior\_\allowbreak{}disjoint\_\allowbreak{}image`) is itself `sorry`,\allowbreak{} so any later result quantifying over its unconstrained value is unfalsifiable.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Complex\allowbreak{}Analysis.\allowbreak{}lean:\allowbreak{}316 `opaque .\allowbreak{}.\allowbreak{}.\allowbreak{} curve\allowbreak{}Interior .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} Set $\mathbb{C}$`; :\allowbreak{}318-\allowbreak{}319 disjointness lemma is `sorry`}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{Global\allowbreak{}CFT.\allowbreak{}order\allowbreak{}Of\allowbreak{}Vanishing\allowbreak{}Primitive} --- `opaque` natural-\allowbreak{}number constant used as the order of vanishing of a primitive L-\allowbreak{}function; introduced rather than defined/\allowbreak{}proved,\allowbreak{} so downstream statements about it are uninterpreted.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Global\allowbreak{}CFT.\allowbreak{}lean:\allowbreak{}838-\allowbreak{}840 `opaque order\allowbreak{}Of\allowbreak{}Vanishing\allowbreak{}Primitive .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} $\mathbb{N}$`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{Group\allowbreak{}Counts.\allowbreak{}subgroup\allowbreak{}Carriers\allowbreak{}Idx2\_\allowbreak{}card} --- FALSE POSITIVE for vacuity:\allowbreak{} `native\_\allowbreak{}decide` proving a finite count (15 index-\allowbreak{}2 subgroup carriers) is the standard,\allowbreak{} faithful discharge of a decidable finite computation; flagged only because native\_\allowbreak{}decide trusts the compiler,\allowbreak{} not because the statement is hollow.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Group\allowbreak{}Counts.\allowbreak{}lean:\allowbreak{}85-\allowbreak{}86 `theorem subgroup\allowbreak{}Carriers\allowbreak{}Idx2\_\allowbreak{}card :\allowbreak{} subgroup\allowbreak{}Carriers\allowbreak{}Idx2.\allowbreak{}card = 15 :\allowbreak{}= by native\_\allowbreak{}decide`}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Adeles.\allowbreak{}place\allowbreak{}Norm\_\allowbreak{}nonneg} --- FALSE POSITIVE (V3-\allowbreak{}tautology-\allowbreak{}concl):\allowbreak{} `0 $\leq$ place\allowbreak{}Norm v x` is a genuine fact with a real proof via the absolute value's `nonneg`; the `0 $\leq$ \_\allowbreak{}` shape is flagged heuristically but the lemma is non-\allowbreak{}vacuous and faithful.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Adeles.\allowbreak{}lean:\allowbreak{}87-\allowbreak{}90 proof discharges via `(adic\allowbreak{}Abv K vi).\allowbreak{}nonneg` and `w.\allowbreak{}1.\allowbreak{}nonneg`}
+\item {\color{lowGray}\textbf{[LOW]}} \code{Dedekind\allowbreak{}Extensions anonymous example} --- TRUE POSITIVE but harmless:\allowbreak{} an anonymous `example` of the form `dual\allowbreak{}Lattice .\allowbreak{}.\allowbreak{}.\allowbreak{} = dual\allowbreak{}Lattice .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{}= rfl`,\allowbreak{} a reflexivity placeholder proving nothing.\allowbreak{} Not a named or load-\allowbreak{}bearing result.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Dedekind\allowbreak{}Extensions.\allowbreak{}lean:\allowbreak{}279-\allowbreak{}283 `example .\allowbreak{}.\allowbreak{}.\allowbreak{} :\allowbreak{} dual\allowbreak{}Lattice A K V $\varphi$ M = dual\allowbreak{}Lattice A K V $\varphi$ M :\allowbreak{}= rfl`}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{Artin\allowbreak{}Unramified Cyclic\allowbreak{}Extension\allowbreak{}Data.\allowbreak{}\_\allowbreak{}ax fields} --- Honest incompleteness,\allowbreak{} not vacuity:\allowbreak{} class-\allowbreak{}number/\allowbreak{}Herbrand data (`h0\_\allowbreak{}Cl\allowbreak{}L\_\allowbreak{}ax`,\allowbreak{} `norm\_\allowbreak{}index\_\allowbreak{}IK\_\allowbreak{}ax`) are introduced and their positivity/\allowbreak{}divisibility lemmas left as `sorry`,\allowbreak{} then bundled into the structure.\allowbreak{} Statements look faithful to the cyclic-\allowbreak{}extension class-\allowbreak{}number formula but are unproven.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Artin\allowbreak{}Unramified.\allowbreak{}lean:\allowbreak{}881,\allowbreak{}886,\allowbreak{}894 multiple `:\allowbreak{}= by sorry`; :\allowbreak{}911-\allowbreak{}916 fields wired from `\_\allowbreak{}ax` constants}
+\item {\color{infoGray}\textbf{[INFO]}} \code{Riemann\allowbreak{}Zeta\allowbreak{}Function headline decls} --- Faithful and sound:\allowbreak{} thin wrappers re-\allowbreak{}exporting genuine Mathlib theorems (Euler product,\allowbreak{} nonvanishing for Re>1,\allowbreak{} differentiability).\allowbreak{} Listed in headline\_\allowbreak{}decls by file association,\allowbreak{} not because of any vacuity defect.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Riemann\allowbreak{}Zeta.\allowbreak{}lean:\allowbreak{}25-\allowbreak{}35 bodies are `\_\allowbreak{}root\_\allowbreak{}.\allowbreak{}riemann\allowbreak{}Zeta\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}one\_\allowbreak{}lt\_\allowbreak{}re hs`,\allowbreak{} `differentiable\allowbreak{}At\_\allowbreak{}riemann\allowbreak{}Zeta hs`,\allowbreak{} etc.\allowbreak{}}
 \end{itemize}
 
 \section{Limitations}

@@ -10,18 +10,15 @@ from __future__ import annotations
 
 import re
 
-_SEV_COLOR = {
-    "CRITICAL": "critRed",
-    "HIGH": "highOrange",
-    "MEDIUM": "medAmber",
-    "LOW": "lowGray",
-    "INFO": "infoGray",
-}
+from .palette import SEVERITY, conf_tex, confidence_band, latex_color_defs, sev_tex
+
+# Severity / verdict colours both derive from the single palette (no duplicate maps).
+_SEV_COLOR = {label: name for label, (_hex, name, _g) in SEVERITY.items()}
 _VERDICT_COLOR = {
-    "VACUOUS": "critRed",
-    "UNSOUND-VECTOR": "highOrange",
-    "SUSPECT": "medAmber",
-    "INCOMPLETE": "lowGray",
+    "VACUOUS": sev_tex("CRITICAL"),
+    "UNSOUND-VECTOR": sev_tex("HIGH"),
+    "SUSPECT": sev_tex("MEDIUM"),
+    "INCOMPLETE": sev_tex("LOW"),
     "NO-VACUITY-SIGNAL": "okGreen",
 }
 _VERDICT_GLOSS = {
@@ -39,23 +36,95 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \usepackage{parskip}
-\definecolor{critRed}{HTML}{B00020}
-\definecolor{highOrange}{HTML}{C8500A}
-\definecolor{medAmber}{HTML}{9A7B00}
-\definecolor{lowGray}{HTML}{555555}
-\definecolor{infoGray}{HTML}{777777}
-\definecolor{okGreen}{HTML}{1B7F3B}
-\definecolor{panelbg}{HTML}{F4F4F6}
+""" + latex_color_defs() + r"""
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
 \setlength{\headheight}{14pt}
 """
+
+# Plain-English explanation of each rule family — shown so a non-specialist
+# understands *what the issue means*, not just its terse id.
+RULE_EXPLAIN = {
+    "V1-sorry": "An unfinished proof: `sorry` is a placeholder Lean accepts but does not prove.",
+    "V1-admit": "An unfinished proof: `admit` closes a goal without proving it.",
+    "AX-sorry": "The kernel confirms a `sorry` is in this theorem's proof — it is genuinely not proved.",
+    "V2-axiom": "A custom `axiom` asserts something as true with no proof; the result is assumed, not derived.",
+    "AX-custom": "The kernel used a project-declared axiom to accept this theorem — the content is assumed.",
+    "V2-native_decide": "`native_decide` trusts compiled code instead of the kernel; a wrong instance could prove a falsehood.",
+    "AX-compiler": "The proof trusts the compiler (native_decide), not the kernel.",
+    "V2-class-laundering": "The hard fact is hidden in a typeclass field and pulled in via an instance argument never actually built — an axiom in disguise.",
+    "V2-unsafe": "`unsafe`/low-level casts bypass the type system and cannot soundly back a proof.",
+    "V-opt-debug.skipKernelTC": "The kernel type-checker is switched off, so the kernel never actually verified the proof.",
+    "V-opt-autoImplicit": "With autoImplicit on, an undefined name silently becomes a variable, which can change what the statement says.",
+    "V6-autoimplicit-undef": "The statement names things that are defined nowhere; under autoImplicit they are silent variables, so it asserts nothing about the real objects.",
+    "V3-trivial-concl": "The goal reduces to `True` — it holds no matter what, so proving it establishes nothing.",
+    "V3-refl-concl": "The goal is `x = x`, true by reflexivity; it says nothing.",
+    "V3-tautology-concl": "The goal is provably true without using any hypothesis (a tautology dressed up as a result).",
+    "V3-false-hyp": "A premise can never hold, so the implication is *vacuously* true and proves nothing about reality.",
+    "V4-trivial-def": "A key term is defined as everything/nothing (`True`/`univ`/`False`), so statements about it are trivial.",
+    "V4-alias": "Two terms are defined to be the same thing, so any claim relating them holds by `rfl`.",
+    "V4-alias-indirect": "Two terms reduce to the same definition after unfolding — a hidden alias (or duplicate).",
+    "V4-opaque": "A term is `opaque`, so the kernel cannot unfold it; statements about it may be impossible to refute.",
+    "V5-exact-hyp": "The proof just returns a hypothesis whose type is the goal — it assumes its own conclusion.",
+    "V5-assumed-thesis": "A hypothesis is (a paraphrase of) the conclusion: the theorem assumes what it should prove.",
+    "V5-assumed-direction": "The hard implication is taken as a hypothesis and merely applied; the difficult direction is assumed.",
+    "V5-bridge-named": "A hypothesis named like a crux/oracle carries the real content as an assumption.",
+    "V5-content-in-hyps": "The conclusion is trivial while the real content sits in assumed premises — content parked in the hypotheses.",
+    "V6-extra-hyp": "The formal statement carries a hypothesis the source statement does not — a candidate extra premise that weakens the claim.",
+}
+
+
+def _conf_tag(confidence) -> str:
+    """A small coloured confidence tag, e.g. {\\color{confHigh}[conf: high]}."""
+    band = confidence_band(confidence)
+    return r"\conftag{" + conf_tex(band) + r"}{conf: " + band + r"}"
+
+
+def _breakable(esc: str) -> str:
+    """Insert break points so long identifiers/paths wrap (runs on *escaped* text).
+
+    Breaks after separators and at camelCase humps. Safe against the escaped LaTeX
+    commands latex_escape emits (``\\textbackslash``, ``$\\mathbb{N}$`` …) because none
+    contains a lower-then-upper boundary or a bare separator inside the command name.
+    """
+    for sep in (r"\_", "/", ".", ":", ","):
+        esc = esc.replace(sep, sep + r"\allowbreak{}")
+    # break hyphens *between alphanumerics* (rule ids like V5-assumed-direction) but
+    # not the `---` em-dash ligature, then at camelCase humps.
+    esc = re.sub(r"(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])", r"-\\allowbreak{}", esc)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", esc)
+
+
+def code(raw: str) -> str:
+    """Escaped, *breakable* monospace — long paths/identifiers wrap at separators."""
+    return r"\code{" + _breakable(latex_escape(raw)) + r"}"
+
+
+def prose(raw: str) -> str:
+    """Escaped prose that still wraps long snake_case / dotted identifiers."""
+    return _breakable(latex_escape(raw))
+
+
+def rule_explanation(rule: str) -> str:
+    """Plain-English meaning of a rule id (longest known prefix match)."""
+    if rule in RULE_EXPLAIN:
+        return RULE_EXPLAIN[rule]
+    for key, text in RULE_EXPLAIN.items():
+        if rule.startswith(key.split("-")[0] + "-"):
+            return text
+    return ""
 
 
 def latex_escape(s: str) -> str:
@@ -111,12 +180,24 @@ def verdict_banner(label: str, headline: str) -> str:
     )
 
 
-def findings_table(findings: list[dict], *, limit: int | None = None) -> str:
-    rows = findings if limit is None else findings[:limit]
+def _loc(f: dict) -> str:
+    loc = f.get("file", "")
+    if f.get("line"):
+        loc += f":{f['line']}"
+    return loc
+
+
+def findings_table(findings: list[dict], *, limit: int | None = 60) -> str:
+    rows = findings if (limit is None or len(findings) <= limit) else findings[:limit]
+    omitted = 0 if (limit is None or len(findings) <= limit) else len(findings) - limit
     if not rows:
         return r"\textit{No findings at or above the reporting threshold.}" + "\n"
+    # Fixed wrapping columns (sum < \textwidth) at footnotesize so nothing overflows.
     out = [
-        r"\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}",
+        r"\renewcommand{\arraystretch}{1.2}",
+        r"{\footnotesize",
+        r"\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} "
+        r">{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}",
         r"\toprule",
         r"\textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\",
         r"\midrule\endhead",
@@ -124,35 +205,46 @@ def findings_table(findings: list[dict], *, limit: int | None = None) -> str:
     for f in rows:
         sev = f.get("severity_label", "")
         color = _SEV_COLOR.get(sev, "lowGray")
-        loc = f.get("file", "")
-        if f.get("line"):
-            loc += f":{f['line']}"
         out.append(
             r"{\color{" + color + r"}\textbf{" + latex_escape(sev[:4]) + r"}} & "
-            + r"\code{" + latex_escape(f.get("rule", "")) + r"} & "
-            + r"\code{" + latex_escape(loc) + r"} & "
-            + latex_escape(f.get("title", "")) + r"\\"
+            + code(f.get("rule", "")) + r" & "
+            + code(_loc(f)) + r" & "
+            + prose(f.get("title", "")) + r"\\"
         )
-    out += [r"\bottomrule", r"\end{longtable}"]
+    out += [r"\bottomrule", r"\end{longtable}", r"}"]
+    if omitted:
+        out.append(r"\textit{\small (\,+" + str(omitted) + r" further findings of lower or equal "
+                   r"severity omitted from this table; all are in the JSON.)}")
     return "\n".join(out) + "\n"
 
 
-def _detail_block(findings: list[dict], *, severities=("CRITICAL", "HIGH")) -> str:
+def _detail_block(findings: list[dict], *, severities=("CRITICAL", "HIGH"), limit: int = 25) -> str:
     sel = [f for f in findings if f.get("severity_label") in severities]
     if not sel:
         return ""
-    out = [r"\subsection*{Detailed high-severity findings}", r"\begin{itemize}[leftmargin=1.2em]"]
-    for f in sel:
+    # Show at most ``limit`` (so a folder with hundreds of identical `sorry`s does not
+    # produce a 60-page report); note how many of each rule were omitted.
+    from collections import Counter
+    shown, rest = sel[:limit], sel[limit:]
+    out = [r"\subsection*{Detailed high-severity findings}"]
+    if rest:
+        omitted = Counter(f.get("rule", "") for f in rest)
+        out.append(r"\textit{\small Showing the " + str(len(shown)) + r" highest-severity of "
+                   + str(len(sel)) + r"; omitted: "
+                   + latex_escape(", ".join(f"{n}x {r}" for r, n in omitted.most_common(8))) + r".}")
+    out.append(r"\begin{itemize}[leftmargin=1.2em]")
+    for f in shown:
         color = _SEV_COLOR.get(f.get("severity_label", ""), "lowGray")
-        loc = f.get("file", "")
-        if f.get("line"):
-            loc += f":{f['line']}"
         out.append(r"\item {\color{" + color + r"}\textbf{[" + latex_escape(f.get("severity_label", "")) +
-                   r"] " + latex_escape(f.get("rule", "")) + r"}} \code{" + latex_escape(loc) + r"}\\")
-        out.append(latex_escape(f.get("title", "")) + r"\\")
-        out.append(r"{\small " + latex_escape(f.get("detail", "")) + r"}")
+                   r"] " + latex_escape(f.get("rule", "")) + r"}} " + _conf_tag(f.get("confidence")) +
+                   r"~ " + code(_loc(f)) + r"\\")
+        out.append(r"\textbf{" + prose(f.get("title", "")) + r"}\\")
+        explain = rule_explanation(f.get("rule", ""))
+        if explain:
+            out.append(r"{\small\itshape What this means: " + prose(explain) + r"}\\")
+        out.append(r"{\small " + prose(f.get("detail", "")) + r"}")
         if f.get("evidence"):
-            out.append(r"\\{\small\textit{evidence:} \code{" + latex_escape(f.get("evidence", "")) + r"}}")
+            out.append(r"\\{\small\textit{evidence:} " + code(f.get("evidence", "")) + r"}")
         if f.get("suggestion"):
             out.append(r"\\{\small$\hookrightarrow$ " + latex_escape(f.get("suggestion", "")) + r"}")
     out.append(r"\end{itemize}")
@@ -165,7 +257,9 @@ def _axiom_section(audit: dict | None) -> str:
     if not audit.get("ran"):
         return (r"\textit{Kernel axiom audit did not run: " +
                 latex_escape((audit.get("error") or "")[:400]) + r"}" + "\n")
-    out = [r"\begin{longtable}{@{}l l p{0.5\textwidth}@{}}", r"\toprule",
+    out = [r"{\footnotesize",
+           r"\begin{longtable}{@{}>{\RaggedRight}p{0.30\textwidth} l "
+           r">{\RaggedRight}p{0.48\textwidth}@{}}", r"\toprule",
            r"\textbf{Theorem} & \textbf{Status} & \textbf{Axiom closure}\\", r"\midrule\endhead"]
     for name, info in audit.get("targets", {}).items():
         if info.get("sorry"):
@@ -176,9 +270,9 @@ def _axiom_section(audit: dict | None) -> str:
             status = r"{\color{highOrange}\textbf{compiler}}"
         else:
             status = r"{\color{okGreen}\textbf{clean}}"
-        out.append(r"\code{" + latex_escape(name) + r"} & " + status + r" & \code{" +
-                   latex_escape(", ".join(info.get("axioms", [])) or "none") + r"}\\")
-    out += [r"\bottomrule", r"\end{longtable}"]
+        out.append(code(name) + r" & " + status + r" & "
+                   + code(", ".join(info.get("axioms", [])) or "none") + r"\\")
+    out += [r"\bottomrule", r"\end{longtable}", r"}"]
     return "\n".join(out) + "\n"
 
 
@@ -191,10 +285,10 @@ def _faithfulness_section(faith: list[dict] | None) -> str:
         sev = f.get("severity", "MEDIUM").upper()
         color = _SEV_COLOR.get(sev, "medAmber")
         out.append(r"\item {\color{" + color + r"}\textbf{[" + latex_escape(sev) + r"]}} "
-                   + r"\code{" + latex_escape(f.get("term", f.get("decl", ""))) + r"} --- "
-                   + latex_escape(f.get("finding", "")))
+                   + code(f.get("term", f.get("decl", ""))) + r" --- "
+                   + prose(f.get("finding", "")))
         if f.get("evidence"):
-            out.append(r"\\{\small\textit{evidence:} " + latex_escape(f.get("evidence", "")) + r"}")
+            out.append(r"\\{\small\textit{evidence:} " + prose(f.get("evidence", "")) + r"}")
     out.append(r"\end{itemize}")
     return "\n".join(out) + "\n"
 
@@ -296,7 +390,11 @@ def render_repo_report(
 ) -> str:
     counts = verdict.get("counts", {})
     counts_str = ", ".join(f"{k}={v}" for k, v in counts.items() if v)
-    hl = ", ".join(verdict.get("headline_decls", [])) or "(none auto-detected)"
+    hl_list = verdict.get("headline_decls", [])
+    hl_extra = max(0, len(hl_list) - 15)
+    hl = ", ".join(hl_list[:15]) or "(none auto-detected)"
+    if hl_extra:
+        hl += f", … (+{hl_extra} more)"
     # faithfulness may be a bare list of findings, or {review: "...", findings: [...]}
     review_prose, faith_findings = "", faithfulness
     if isinstance(faithfulness, dict):
@@ -312,7 +410,7 @@ def render_repo_report(
         verdict_banner(verdict.get("label", ""), verdict.get("headline", "")),
         r"\section*{At a glance}",
         r"\begin{itemize}[leftmargin=1.2em,nosep]",
-        r"\item \textbf{Headline theorem(s):} \code{" + latex_escape(hl) + r"}",
+        r"\item \textbf{Headline theorem(s):} " + code(hl),
         r"\item \textbf{Scanned:} " + latex_escape(str(verdict.get("scanned_files", 0))) +
         r" file(s), " + latex_escape(str(verdict.get("scanned_decls", 0))) + r" declaration(s)",
         r"\item \textbf{Findings:} " + latex_escape(counts_str or "none"),
@@ -330,7 +428,7 @@ def render_repo_report(
         r"\section{Faithfulness review (Layer 2)}",
         r"Whether the statement, fully unfolded, expresses the intended claim. A clean "
         r"build never establishes this --- it must be checked by reading the definitions.",
-        (r"\par\smallskip\noindent " + latex_escape(review_prose) + r"\par\smallskip"
+        (r"\par\smallskip\noindent " + prose(review_prose) + r"\par\smallskip"
          if review_prose else ""),
         _faithfulness_section(faith_findings),
         r"\section{Limitations}",

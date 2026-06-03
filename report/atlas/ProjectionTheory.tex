@@ -5,6 +5,8 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
@@ -14,9 +16,16 @@
 \definecolor{medAmber}{HTML}{9A7B00}
 \definecolor{lowGray}{HTML}{555555}
 \definecolor{infoGray}{HTML}{777777}
+\definecolor{confHigh}{HTML}{1B7F3B}
+\definecolor{confMed}{HTML}{9A7B00}
+\definecolor{confLow}{HTML}{888888}
 \definecolor{okGreen}{HTML}{1B7F3B}
 \definecolor{panelbg}{HTML}{F4F4F6}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\conftag}[2]{{\footnotesize\color{#1}[#2]}}
+% wrap long paths / identifiers gracefully instead of overflowing the margin
+\sloppy
+\setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
 \rhead{\small Lean vacuity report}\lhead{\small\leftmark}
 \cfoot{\thepage}
@@ -33,7 +42,7 @@ The proof is honestly unfinished (`sorry`/`admit`); it is not yet a proof.\vspac
 
 \section*{At a glance}
 \begin{itemize}[leftmargin=1.2em,nosep]
-\item \textbf{Headline theorem(s):} \code{ABCSumProduct.abc\_sum\_product\_theorem, BeckTheorem.beck\_theorem, ContinuumBeck.continuum\_beck\_theorem, FreimanRuzsa.freiman\_ruzsa\_theorem, ProjectionTheory.gsw\_theorem, HamSandwich.ham\_sandwich\_theorem, Oppenheim.oppenheim\_conjecture, ProjectionSmoothing.fourier\_slice\_theorem}
+\item \textbf{Headline theorem(s):} \code{ABCSum\allowbreak{}Product.\allowbreak{}abc\_\allowbreak{}sum\_\allowbreak{}product\_\allowbreak{}theorem,\allowbreak{} Beck\allowbreak{}Theorem.\allowbreak{}beck\_\allowbreak{}theorem,\allowbreak{} Continuum\allowbreak{}Beck.\allowbreak{}continuum\_\allowbreak{}beck\_\allowbreak{}theorem,\allowbreak{} Freiman\allowbreak{}Ruzsa.\allowbreak{}freiman\_\allowbreak{}ruzsa\_\allowbreak{}theorem,\allowbreak{} Projection\allowbreak{}Theory.\allowbreak{}gsw\_\allowbreak{}theorem,\allowbreak{} Ham\allowbreak{}Sandwich.\allowbreak{}ham\_\allowbreak{}sandwich\_\allowbreak{}theorem,\allowbreak{} Oppenheim.\allowbreak{}oppenheim\_\allowbreak{}conjecture,\allowbreak{} Projection\allowbreak{}Smoothing.\allowbreak{}fourier\_\allowbreak{}slice\_\allowbreak{}theorem}
 \item \textbf{Scanned:} 116 file(s), 722 declaration(s)
 \item \textbf{Findings:} LOW=62, MEDIUM=16, HIGH=107
 \end{itemize}
@@ -43,734 +52,229 @@ This artifact is judged \textbf{INCOMPLETE}: it contains 107 \code{sorry}/\code{
 \par\smallskip \textit{Scope: static layers (tokens, aliasing, triviality, bridges) ran; the kernel `\#print axioms` audit did \textbackslash{}emph\{not\} run (static-only). Faithfulness of the statement to the intended claim is addressed in the Layer-2 review below.}
 
 \section{Findings}
-\begin{longtable}{@{}l l l p{0.46\textwidth}@{}}
+\renewcommand{\arraystretch}{1.2}
+{\footnotesize
+\begin{longtable}{@{}l >{\RaggedRight}p{0.16\textwidth} >{\RaggedRight}p{0.26\textwidth} >{\RaggedRight}p{0.40\textwidth}@{}}
 \toprule
 \textbf{Sev} & \textbf{Rule} & \textbf{Location} & \textbf{Finding}\\
 \midrule\endhead
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ABCSumProduct.lean:55} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BKT2Robust.lean:30} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BKTTheorem.lean:32} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BSGVar.lean:33} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BSGVariant.lean:35} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BandlimitedBound.lean:56} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BeckLemma.lean:46} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BeckTheorem.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BeckTheorem.lean:56} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BeckTheorem.lean:70} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BombieriVinogradov.lean:39} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BorsukUlam.lean:32} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainCorollary.lean:50} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainKatzTao.lean:23} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainLemma2.lean:59} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainProjection.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/BourgainProjectionRestated.lean:66} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CellDecomposition.lean:43} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/CellDecomposition.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ContinuumBeck.lean:69} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DilatedSumsetExpansion.lean:35} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DirichletPrimesAP.lean:50} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/DoubleCountingRealCor.lean:84} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/EpsilonImprovement.lean:26} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/EpsilonImprovement.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/EuclideanProjectionBound.lean:55} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FiniteFieldProjection.lean:37} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FreimanRuzsa.lean:45} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FreimanRuzsa.lean:58} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/FurstenbergCorollary.lean:58} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GGGHMW.lean:66} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GSW.lean:50} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/GSW.lean:166} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/KeyLemmaBSG.lean:59} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LMWY.lean:78} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LargeSieveAvg.lean:23} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LargeSieveCorollary.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LargeSieveMultConv.lean:57} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LargeSieveSize.lean:40} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LinnikLargeSieve.lean:63} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/LinnikLargeSieve.lean:153} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:114} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:121} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:139} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:358} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:401} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:453} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemma2R.lean:531} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:169} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:176} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:183} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:275} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:286} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:295} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:371} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:380} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:457} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:557} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:582} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/MainLemmaReal.lean:714} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Marstrand.lean:36} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OSRW.lean:35} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OSRWSharp.lean:76} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Oppenheim.lean:37} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrponenShmerkin2021.lean:28} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:86} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:99} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:115} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:229} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:235} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:241} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/OrthogonalityTubes.lean:381} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ParsevalHighFreq.lean:68} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PlunneckeLemma.lean:30} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PolyKGrowth.lean:26} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PolynomialHamSandwich.lean:82} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/PolynomialHamSandwich.lean:94} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:41} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:55} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:69} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:88} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:162} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:178} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:210} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:238} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:314} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:335} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:343} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:362} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:373} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/ProjectionSmoothing.lean:443} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergExpansion.lean:276} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergExpansion.lean:376} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergExpansion.lean:441} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergExpansion.lean:491} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergExpansion.lean:501} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SelbergSpectralGap.lean:58} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SiegelWalfisz.lean:28} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Submultiplicative.lean:57} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SubmultiplicativeProjective.lean:54} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SzemerediTrotter.lean:168} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SzemerediTrotterProjection.lean:116} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/SzemerediTrotterProjection.lean:173} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TheoremOS.lean:36} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TheoremOS.lean:57} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/TwoEnds.lean:52} & `sorry` placeholder in source\\
-{\color{highOrange}\textbf{HIGH}} & \code{V1-sorry} & \code{code/Uniformization.lean:57} & `sorry` placeholder in source\\
-{\color{medAmber}\textbf{MEDI}} & \code{V4-alias-indirect} & \code{code/DeltaRegular.lean:22} & `deltaCoveringNumberR` and `deltaCoveringNumber` are definitionally identical\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/DoubleCountingReal.lean:68} & `theorem double\_counting\_real` has a conclusion-shaped hypothesis `hLower`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/DoubleCountingRealCor.lean:38} & `theorem double\_counting\_real\_hausdorff\_dichotomy\_line683` has a conclusion-shaped hypothesis `h\_intermediate`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-exact-hyp} & \code{code/KeyLemmaBSG.lean:65} & `theorem BSG.min\_degree\_of\_dense\_subset` is proved by returning hypothesis `hA'\_deg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/KeyLemmaBSG.lean:74} & `theorem BSG.min\_degree\_of\_dense\_subset` has a conclusion-shaped hypothesis `hA'\_deg`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/LargeSieveCorollary.lean:34} & `lemma avgDeviationMod\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/LinnikLargeSieve.lean:91} & `lemma fareySet\_range` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/MainLemma2R.lean:132} & `theorem bounded\_overlap\_fourier\_pointwise` has a conclusion-shaped hypothesis `h\_support`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/MainLemma2R.lean:148} & `theorem bounded\_overlap\_fourier` has a conclusion-shaped hypothesis `h\_support`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/ProjectionSmoothing.lean:302} & `lemma sobolevNormSq\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/ProjectionSmoothing.lean:359} & `theorem sobolev\_split\_integrability` has a conclusion-shaped hypothesis `hf`\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/SelbergExpansion.lean:260} & `lemma l2NormSq\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/SelbergExpansion.lean:381} & `lemma l2NormSq\_nonneg'` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/Submultiplicative.lean:117} & `theorem R\_AD\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V3-tautology-concl} & \code{code/SubmultiplicativeProjective.lean:87} & `theorem R\_AD\_proj\_nonneg` concludes a statically-true proposition\\
-{\color{medAmber}\textbf{MEDI}} & \code{V5-assumed-thesis} & \code{code/SzemerediTrotter.lean:468} & `lemma proj\_bound\_of\_st\_ineq` has a conclusion-shaped hypothesis `hST`\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BSGVar.lean:24} & `bsg\_var`: hypothesis `A B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BorsukUlam.lean:30} & `borsuk\_ulam`: hypothesis `f` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/BorsukUlam.lean:31} & `borsuk\_ulam`: hypothesis `hf` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierBoundFF.lean:88} & `fourier\_numerical`: hypothesis `hvar` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDictionary.lean:57} & `fourier\_projection\_dictionary`: hypothesis `h$\mu$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDictionary.lean:59} & `fourier\_projection\_dictionary`: hypothesis `hf\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FourierProjectionDiscrete.lean:27} & `dft\_discreteProjection`: hypothesis `$\alpha$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/FurstenbergCorollary.lean:56} & `furstenberg\_corollary`: hypothesis `hS\_bound` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HamSandwich.lean:119} & `hyperplane\_measure\_zero`: hypothesis `v` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/HamSandwich.lean:176} & `continuousAt\_volume\_halfspace`: hypothesis `$\theta$$_0$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:49} & `BSG.eps\_bad\_pairs\_lemma`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `A` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `B` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/KeyLemmaBSG.lean:356} & `key\_lemma\_bsg`: hypothesis `X` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/L2BoundLineSum.lean:21} & `norm\_sq\_lineSumFn\_le`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:54} & `sum\_lineSumFn`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:70} & `orthogonal\_const\_highFreq`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:87} & `norm\_sq\_const\_eq`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:98} & `cross\_term\_eq`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:145} & `cross\_term\_nonpos`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:158} & `norm\_sq\_highFreq\_le`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2F.lean:230} & `main\_lemma\_2F`: hypothesis `` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:132} & `bounded\_overlap\_fourier\_pointwise`: hypothesis `h\_support` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:148} & `bounded\_overlap\_fourier`: hypothesis `h\_support` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:176} & `littlewood\_paley\_square\_function`: hypothesis `h\_support` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:270} & `per\_scale\_l2\_bound`: hypothesis `h\_fourier` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:408} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:409} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_sq\_int` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:410} & `littlewood\_paley\_tube\_amplitude`: hypothesis `h$\varphi$\_freq` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:447} & `angular\_fourier\_disjoint\_support`: hypothesis `h$\varphi$\_freq` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemma2R.lean:559} & `tube\_freq\_loc\_vanishing`: hypothesis `h$\varphi$\_disjoint\_support` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:339} & `plancherel\_bandlimited\_tube\_bound`: hypothesis `hInt` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:355} & `freqLocalized\_tube\_l2\_bound`: hypothesis `hsmooth` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:440} & `l2NormSq\_sum\_eq\_sum\_interaction`: hypothesis `hint` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:710} & `interaction\_integrable`: hypothesis `h$\varphi$\_integrable` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/MainLemmaReal.lean:754} & `l2\_orthogonality\_counting`: hypothesis `hint` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/OrthogonalityLines.lean:195} & `innerProduct\_highFreq\_eq`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/OrthogonalityLines.lean:251} & `orthogonality\_lines`: hypothesis `L$_1$ L$_2$` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ParsevalFF.lean:59} & `parseval`: hypothesis `e` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/PolynomialHamSandwich.lean:89} & `signedVol\_map\_continuous`: hypothesis `basis` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:53} & `plancherel\_Rd`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:63} & `polar\_coord\_integration`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:77} & `fubini\_fourier\_integrand`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:114} & `polar\_fourier\_slice\_identity`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:134} & `plancherel\_polar\_fourier\_slice\_homogeneous`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:169} & `fubini\_projection\_norm`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:184} & `projection\_l1\_le\_f\_l1`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:217} & `projection\_linfty\_le\_f\_l1`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:236} & `projection\_norm\_integrable`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:244} & `projection\_fourier\_l2\_le\_l1\_sq`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:274} & `fourier\_slice\_low\_freq\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:359} & `sobolev\_split\_integrability`: hypothesis `hf` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:368} & `sobolev\_split\_integral\_add`: hypothesis `hh` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:506} & `plancherel\_polar\_fourier\_slice\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:555} & `cauchy\_schwarz\_compact\_support`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:626} & `avg\_sobolev\_norm\_projection\_bound`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/ProjectionSmoothing.lean:662} & `smoothing\_by\_projection`: hypothesis `hf\_l2` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:467} & `proj\_bound\_of\_st\_ineq`: hypothesis `h2S` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:468} & `proj\_bound\_of\_st\_ineq`: hypothesis `hST` may be extra w.r.t. the source\\
-{\color{lowGray}\textbf{LOW}} & \code{V6-extra-hyp} & \code{code/SzemerediTrotter.lean:539} & `fiber\_lines\_st\_bound`: hypothesis `D` may be extra w.r.t. the source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}ABCSum\allowbreak{}Product.\allowbreak{}lean:\allowbreak{}55} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}BKT2Robust.\allowbreak{}lean:\allowbreak{}30} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}BKTTheorem.\allowbreak{}lean:\allowbreak{}32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}BSGVar.\allowbreak{}lean:\allowbreak{}33} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}BSGVariant.\allowbreak{}lean:\allowbreak{}35} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bandlimited\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Beck\allowbreak{}Lemma.\allowbreak{}lean:\allowbreak{}46} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}56} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}70} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bombieri\allowbreak{}Vinogradov.\allowbreak{}lean:\allowbreak{}39} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Borsuk\allowbreak{}Ulam.\allowbreak{}lean:\allowbreak{}32} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bourgain\allowbreak{}Corollary.\allowbreak{}lean:\allowbreak{}50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bourgain\allowbreak{}Katz\allowbreak{}Tao.\allowbreak{}lean:\allowbreak{}23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bourgain\allowbreak{}Lemma2.\allowbreak{}lean:\allowbreak{}59} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bourgain\allowbreak{}Projection.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Bourgain\allowbreak{}Projection\allowbreak{}Restated.\allowbreak{}lean:\allowbreak{}66} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}43} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Continuum\allowbreak{}Beck.\allowbreak{}lean:\allowbreak{}69} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Dilated\allowbreak{}Sumset\allowbreak{}Expansion.\allowbreak{}lean:\allowbreak{}35} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Dirichlet\allowbreak{}Primes\allowbreak{}AP.\allowbreak{}lean:\allowbreak{}50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Double\allowbreak{}Counting\allowbreak{}Real\allowbreak{}Cor.\allowbreak{}lean:\allowbreak{}84} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}26} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Euclidean\allowbreak{}Projection\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}55} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Finite\allowbreak{}Field\allowbreak{}Projection.\allowbreak{}lean:\allowbreak{}37} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Freiman\allowbreak{}Ruzsa.\allowbreak{}lean:\allowbreak{}45} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Freiman\allowbreak{}Ruzsa.\allowbreak{}lean:\allowbreak{}58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Furstenberg\allowbreak{}Corollary.\allowbreak{}lean:\allowbreak{}58} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}GGGHMW.\allowbreak{}lean:\allowbreak{}66} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}50} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}166} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Key\allowbreak{}Lemma\allowbreak{}BSG.\allowbreak{}lean:\allowbreak{}59} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}LMWY.\allowbreak{}lean:\allowbreak{}78} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Large\allowbreak{}Sieve\allowbreak{}Avg.\allowbreak{}lean:\allowbreak{}23} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Large\allowbreak{}Sieve\allowbreak{}Corollary.\allowbreak{}lean:\allowbreak{}54} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Large\allowbreak{}Sieve\allowbreak{}Mult\allowbreak{}Conv.\allowbreak{}lean:\allowbreak{}57} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Large\allowbreak{}Sieve\allowbreak{}Size.\allowbreak{}lean:\allowbreak{}40} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Linnik\allowbreak{}Large\allowbreak{}Sieve.\allowbreak{}lean:\allowbreak{}63} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Linnik\allowbreak{}Large\allowbreak{}Sieve.\allowbreak{}lean:\allowbreak{}153} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}114} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}121} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}139} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}358} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}401} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}453} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}531} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}169} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}176} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}183} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}275} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}286} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}295} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}371} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}380} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}457} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}557} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}582} & `sorry` placeholder in source\\
+{\color{highOrange}\textbf{HIGH}} & \code{V1-\allowbreak{}sorry} & \code{code/\allowbreak{}Main\allowbreak{}Lemma\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}714} & `sorry` placeholder in source\\
 \bottomrule
 \end{longtable}
+}
+\textit{\small (\,+125 further findings of lower or equal severity omitted from this table; all are in the JSON.)}
 
 \subsection*{Detailed high-severity findings}
+\textit{\small Showing the 25 highest-severity of 107; omitted: 82x V1-sorry.}
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ABCSumProduct.lean:55}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ABCSumProduct.lean:55.}
-\\{\small\textit{evidence:} \code{a $\geq$ b + c := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BKT2Robust.lean:30}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BKT2Robust.lean:30.}
-\\{\small\textit{evidence:} \code{(p : $\mathbb{R}$) \textasciicircum{} $\varepsilon$ * (X.card : $\mathbb{R}$) \textasciicircum{} ((1 : $\mathbb{R}$) / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BKTTheorem.lean:32}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BKTTheorem.lean:32.}
-\\{\small\textit{evidence:} \code{(p : $\mathbb{R}$) \textasciicircum{} $\varepsilon$ * (X.card : $\mathbb{R}$) \textasciicircum{} ((1 : $\mathbb{R}$) / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BSGVar.lean:33}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BSGVar.lean:33.}
-\\{\small\textit{evidence:} \code{(((A' + B').card : $\mathbb{R}$) $\leq$ K \textasciicircum{} C * N) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BSGVariant.lean:35}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BSGVariant.lean:35.}
-\\{\small\textit{evidence:} \code{(((A' $\times$ B').image (fun p => p.1 + t * p.2)).card : $\mathbb{R}$) $\leq$ C$_2$ * K \textasciicircum{} (c$_2$ : $\mathbb{Z}$) * (N : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BandlimitedBound.lean:56}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BandlimitedBound.lean:56.}
-\\{\small\textit{evidence:} \code{($\forall$ x, ( y, $\eta$ (x - y)) =  y, $\eta$ y) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BeckLemma.lean:46}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BeckLemma.lean:46.}
-\\{\small\textit{evidence:} \code{$\forall$ x $\in$ G', IsRegularSet ($\Delta$ \textasciicircum{} m) (s + $\varepsilon$) C' (Lx x) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BeckTheorem.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BeckTheorem.lean:45.}
-\\{\small\textit{evidence:} \code{(c * (E.card : $\mathbb{R}$) \textasciicircum{} 2 $\leq$ (Set.ncard (determinedLines E) : $\mathbb{R}$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BeckTheorem.lean:56}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BeckTheorem.lean:56.}
-\\{\small\textit{evidence:} \code{$\forall$ x $\in$ E, c' * (E.card : $\mathbb{R}$) $\leq$ (Set.ncard (linesThrough E x) : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BeckTheorem.lean:70}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BeckTheorem.lean:70.}
-\\{\small\textit{evidence:} \code{(1 : $\mathbb{R}$) / 100 * (E.card : $\mathbb{R}$) $\leq$ (Set.ncard (linesThrough E x) : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BombieriVinogradov.lean:39}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BombieriVinogradov.lean:39.}
-\\{\small\textit{evidence:} \code{$\leq$ C * (N : $\mathbb{R}$) * (Real.log (N : $\mathbb{R}$)) \textasciicircum{} (-A) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BorsukUlam.lean:32}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BorsukUlam.lean:32.}
-\\{\small\textit{evidence:} \code{$\exists$ x : (Sphere n), f x = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainCorollary.lean:50}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BourgainCorollary.lean:50.}
-\\{\small\textit{evidence:} \code{avgProjectionCovering $\delta$ X $\geq$ C * (coveringNum $\delta$ X) \textasciicircum{} (1/2 : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainKatzTao.lean:23}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BourgainKatzTao.lean:23.}
-\\{\small\textit{evidence:} \code{((max (A * A).card (A + A).card) : $\mathbb{R}$) $\geq$ (A.card : $\mathbb{R}$) \textasciicircum{} (1 + $\varepsilon$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainLemma2.lean:59}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BourgainLemma2.lean:59.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal $\eta$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainProjection.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BourgainProjection.lean:54.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (R \textasciicircum{} (t / 2 + $\varepsilon$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/BourgainProjectionRestated.lean:66}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/BourgainProjectionRestated.lean:66.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal ($\delta$ \textasciicircum{} (-t/2 - $\varepsilon$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CellDecomposition.lean:43}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CellDecomposition.lean:43.}
-\\{\small\textit{evidence:} \code{($\forall$ i, (S i |>.filter (fun x => eval x p < 0)).card $\leq$ (S i).card / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/CellDecomposition.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/CellDecomposition.lean:54.}
-\\{\small\textit{evidence:} \code{((.carrier : Set (Fin 2 $\to$ $\mathbb{R}$)) $\cap$ \{x | eval x p = 0\}).ncard $\leq$ p.totalDegree := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ContinuumBeck.lean:69}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ContinuumBeck.lean:69.}
-\\{\small\textit{evidence:} \code{ENNReal.ofReal (c * $\delta$ \textasciicircum{} $\varepsilon$ * min ($\delta$ \textasciicircum{} (-u)) ($\delta$ \textasciicircum{} (-1 : $\mathbb{R}$))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DilatedSumsetExpansion.lean:35}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DilatedSumsetExpansion.lean:35.}
-\\{\small\textit{evidence:} \code{K \textasciicircum{} c $\geq$ (p : $\mathbb{R}$) \textasciicircum{} r := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DirichletPrimesAP.lean:50}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DirichletPrimesAP.lean:50.}
-\\{\small\textit{evidence:} \code{Tendsto (fun N => delta\_q q N / ((N : $\mathbb{R}$) / (q : $\mathbb{R}$))) atTop (nhds 0) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/DoubleCountingRealCor.lean:84}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/DoubleCountingRealCor.lean:84.}
-\\{\small\textit{evidence:} \code{(setup.cardD : $\mathbb{R}$) $\leq$ C * (setup.S : $\mathbb{R}$) * setup.R / (setup.cardX : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/EpsilonImprovement.lean:26}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/EpsilonImprovement.lean:26.}
-\\{\small\textit{evidence:} \code{noncomputable def projConfigDataST : ProjConfigDataST := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/EpsilonImprovement.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/EpsilonImprovement.lean:45.}
-\\{\small\textit{evidence:} \code{(R\_AD\_proj\_st s t $\delta$ $\leq$ C * $\delta$ \textasciicircum{} $\varepsilon$ * (R\_AD\_proj\_st s t ($\delta$ \textasciicircum{} (1/2 : $\mathbb{R}$)))\textasciicircum{}2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/EuclideanProjectionBound.lean:55}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/EuclideanProjectionBound.lean:55.}
-\\{\small\textit{evidence:} \code{ r $\in$ Set.Icc 1 d.R, ((d.nX r : $\mathbb{R}$) * (d.nD (r / d.R) : $\mathbb{R}$) / (r \textasciicircum{} 2))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FiniteFieldProjection.lean:37}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/FiniteFieldProjection.lean:37.}
-\\{\small\textit{evidence:} \code{D.card * X.card $\leq$ C * S \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FreimanRuzsa.lean:45}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/FreimanRuzsa.lean:45.}
-\\{\small\textit{evidence:} \code{(P.volume : $\mathbb{R}$) $\leq$ VK * A.card := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FreimanRuzsa.lean:58}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/FreimanRuzsa.lean:58.}
-\\{\small\textit{evidence:} \code{(P.volume : $\mathbb{R}$) $\leq$ V$_0$ * A.card := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/FurstenbergCorollary.lean:58}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/FurstenbergCorollary.lean:58.}
-\\{\small\textit{evidence:} \code{(setup.D\_card : $\mathbb{R}$) $\leq$ C * setup.R \textasciicircum{} (c * $\varepsilon$) * (setup.S : $\mathbb{R}$) \textasciicircum{} 2 / setup.R := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GGGHMW.lean:66}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GGGHMW.lean:66.}
-\\{\small\textit{evidence:} \code{C\_$\varepsilon$ * $\delta$ \textasciicircum{} (-2 + $\varepsilon$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GSW.lean:50}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GSW.lean:50.}
-\\{\small\textit{evidence:} \code{(.card : $\mathbb{R}$) $\leq$ C$_0$ * $\delta$ * (E.card : $\mathbb{R}$) / R \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/GSW.lean:166}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/GSW.lean:166.}
-\\{\small\textit{evidence:} \code{(.card : $\mathbb{R}$) $\leq$ $\sum$ k : Fin K, n\_rho k * per\_rho k := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/KeyLemmaBSG.lean:59}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/KeyLemmaBSG.lean:59.}
-\\{\small\textit{evidence:} \code{10 * $\varepsilon$ * A'.card := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LMWY.lean:78}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LMWY.lean:78.}
-\\{\small\textit{evidence:} \code{IsEpsDense (orbitSegment x T) (T \textasciicircum{} (-c)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LargeSieveAvg.lean:23}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LargeSieveAvg.lean:23.}
-\\{\small\textit{evidence:} \code{c * (M : $\mathbb{R}$) $\leq$ ((primesInRange M).card : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LargeSieveCorollary.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LargeSieveCorollary.lean:54.}
-\\{\small\textit{evidence:} \code{$\leq$ C$_1$ * (Real.log N) \textasciicircum{} 2 * (N : $\mathbb{R}$) \textasciicircum{} ((1 : $\mathbb{R}$) / 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LargeSieveMultConv.lean:57}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LargeSieveMultConv.lean:57.}
-\\{\small\textit{evidence:} \code{LargeSieveMultConv.l2Norm f * LargeSieveMultConv.l2Norm g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LargeSieveSize.lean:40}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LargeSieveSize.lean:40.}
-\\{\small\textit{evidence:} \code{(M : $\mathbb{R}$) / (4 * Real.log M) $\leq$ ((LinnikLargeSieve.primesInRange M).card : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LinnikLargeSieve.lean:63}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LinnikLargeSieve.lean:63.}
-\\{\small\textit{evidence:} \code{($\sum$  $\in$ S, fourierZ N f  \textasciicircum{} 2 : $\mathbb{R}$) $\leq$ (2 * N - 1) * $\sum$ n : Fin N, f n \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/LinnikLargeSieve.lean:153}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/LinnikLargeSieve.lean:153.}
-\\{\small\textit{evidence:} \code{fourierZ N (highFreqPart N f) (($\alpha$ : $\mathbb{R}$) / (p : $\mathbb{R}$)) \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:114}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:114.}
-\\{\small\textit{evidence:} \code{ x, (f x) \textasciicircum{} 2 =  , fourierTransformR2 f  \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:121}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:121.}
-\\{\small\textit{evidence:} \code{ , (fourierTransformR2 f  * starRingEnd $\mathbb{C}$ (fourierTransformR2 g )).re := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:139}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:139.}
-\\{\small\textit{evidence:} \code{C * fourierTransformR2 f  \textasciicircum{} 2) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:358}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:358.}
-\\{\small\textit{evidence:} \code{ > 1 / r $\to$ fourierTransformR2 (fun x => $\sum$ i : S., $\eta$ r i x)  = 0) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:401}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:401.}
-\\{\small\textit{evidence:} \code{$\forall$ i,  x, ($\varphi$ i x) \textasciicircum{} 2 $\leq$ S.R / r := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:453}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:453.}
-\\{\small\textit{evidence:} \code{fourierTransformR2 ($\varphi$ j)  = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemma2R.lean:531}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemma2R.lean:531.}
-\\{\small\textit{evidence:} \code{ x, $\varphi$ i x * $\varphi$ j x = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:169}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:169.}
-\\{\small\textit{evidence:} \code{FourierTransform.fourier (FourierTransformInv.fourierInv g) = g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:176}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:176.}
-\\{\small\textit{evidence:} \code{FourierTransformInv.fourierInv (g$_1$ - g$_2$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:183}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:183.}
-\\{\small\textit{evidence:} \code{(fun x => littlewoodPaleyPieceK f K k x) = FourierTransformInv.fourierInv g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:275}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:275.}
-\\{\small\textit{evidence:} \code{ x, FourierTransformInv.fourierInv g x \textasciicircum{} 2 =  , g  \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:286}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:286.}
-\\{\small\textit{evidence:} \code{(if dist  0 $\leq$ 1 / r then (1 : $\mathbb{C}$) else 0) \textasciicircum{} 2 $\leq$ r * R := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:295}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:295.}
-\\{\small\textit{evidence:} \code{Integrable (fun x => cumulativeFreqProj $\varphi$ r x \textasciicircum{} 2) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:371}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:371.}
-\\{\small\textit{evidence:} \code{l2NormSq (cumulativeFreqProj f ((2 : $\mathbb{R}$) \textasciicircum{} k)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:380}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:380.}
-\\{\small\textit{evidence:} \code{cumulativeFreqProj (fun x => $\sum$ i $\in$ s, $\varphi$ i x) r := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:457}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:457.}
-\\{\small\textit{evidence:} \code{cumulativeFreqProj ($\varphi$ T') r x).re) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:557}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:557.}
-\\{\small\textit{evidence:} \code{tubeInteraction (cumulativeFreqProj ($\varphi$ T) r) (cumulativeFreqProj ($\varphi$ T') r) = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:582}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:582.}
-\\{\small\textit{evidence:} \code{T'.containedIn W$_0$ := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/MainLemmaReal.lean:714}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/MainLemmaReal.lean:714.}
-\\{\small\textit{evidence:} \code{$\sum$ T' $\in$ , cumulativeFreqProj ($\varphi$ T') r x).re) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Marstrand.lean:36}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Marstrand.lean:36.}
-\\{\small\textit{evidence:} \code{dimH (orthProjLine $\theta$ '' X) = min (dimH X) 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OSRW.lean:35}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OSRW.lean:35.}
-\\{\small\textit{evidence:} \code{dimH (exceptionalSetHD X s) $\leq$ 2 * s - dimH X := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OSRWSharp.lean:76}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OSRWSharp.lean:76.}
-\\{\small\textit{evidence:} \code{min (min ($\delta$ \textasciicircum{} (s + t)) ($\delta$ \textasciicircum{} (t / 2 + 3 * s / 2))) ($\delta$ \textasciicircum{} (1 + s)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Oppenheim.lean:37}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Oppenheim.lean:37.}
-\\{\small\textit{evidence:} \code{Dense (Set.range (fun v : Fin n $\to$ $\mathbb{Z}$ => Q (fun i => (v i : $\mathbb{R}$)))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrponenShmerkin2021.lean:28}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrponenShmerkin2021.lean:28.}
-\\{\small\textit{evidence:} \code{(c * cfg.$\delta$ \textasciicircum{} (-(2 * s + $\varepsilon$)) $\leq$ (cfg.totalTubes : $\mathbb{R}$)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:86}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:86.}
-\\{\small\textit{evidence:} \code{noncomputable def phiTubeFreqLoc (R r : $\mathbb{R}$) (T : Tube R) : (EuclideanSpace $\mathbb{R}$ (Fin 2) $\to$ $\mathbb{C}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:99}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:99.}
-\\{\small\textit{evidence:} \code{ $\notin$ freqAngularCap R r T $\to$ fourierTransformR2 (phiTubeFreqLoc R r T)  = 0 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:115}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:115.}
-\\{\small\textit{evidence:} \code{l2Inner f g = l2Inner (fourierTransformR2 f) (fourierTransformR2 g) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:229}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:229.}
-\\{\small\textit{evidence:} \code{phiTubeFreqLoc R r T x $\leq$ r * (1 + Metric.infDist x T.carrier / r) \textasciicircum{} (-N) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:235}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:235.}
-\\{\small\textit{evidence:} \code{Integrable (fun x => phiTubeFreqLoc R r T x) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:241}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:241.}
-\\{\small\textit{evidence:} \code{ x, phiTubeFreqLoc R r T x $\partial$volume $\leq$ R / 4 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/OrthogonalityTubes.lean:381}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/OrthogonalityTubes.lean:381.}
-\\{\small\textit{evidence:} \code{T$_1$.containedIn T\_tilde $\wedge$ T$_2$.containedIn T\_tilde := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ParsevalHighFreq.lean:68}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ParsevalHighFreq.lean:68.}
-\\{\small\textit{evidence:} \code{(p : $\mathbb{R}$) * $\sum$ a : ZMod p, g a\textasciicircum{}2 = $\sum$ $\alpha$ : ZMod p,  g $\alpha$\textasciicircum{}2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PlunneckeLemma.lean:30}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PlunneckeLemma.lean:30.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PolyKGrowth.lean:26}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PolyKGrowth.lean:26.}
-\\{\small\textit{evidence:} \code{sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PolynomialHamSandwich.lean:82}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PolynomialHamSandwich.lean:82.}
-\\{\small\textit{evidence:} \code{LinearIndependent $\mathbb{R}$ basis $\wedge$ $\forall$ i, (basis i).totalDegree $\leq$ D := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/PolynomialHamSandwich.lean:94}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/PolynomialHamSandwich.lean:94.}
-\\{\small\textit{evidence:} \code{signedVol d ($\sum$ j : Fin (n + 1), (x : EuclideanSpace $\mathbb{R}$ (Fin (n + 1))) j  basis j) (U i))) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:41}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:41.}
-\\{\small\textit{evidence:} \code{$\exists$ C : $\mathbb{R}$, C > 0 $\wedge$ $\forall$ (g : $\mathbb{R}$ $\to$ $\mathbb{C}$), (ckNorm k g) \textasciicircum{} 2 $\leq$ C * sobolevNormSq s g := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:55}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:55.}
-\\{\small\textit{evidence:} \code{  : EuclideanSpace $\mathbb{R}$ (Fin d), FourierTransform.fourier f  \textasciicircum{} 2 $\partial$volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:69}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:69.}
-\\{\small\textit{evidence:} \code{$\partial$(volume.toSphere) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:88}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:88.}
-\\{\small\textit{evidence:} \code{$\partial$Measure.addHaar) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:162}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:162.}
-\\{\small\textit{evidence:} \code{ t : $\mathbb{R}$, projectionAlongDirection $\theta$ f t \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:178}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:178.}
-\\{\small\textit{evidence:} \code{ x : EuclideanSpace $\mathbb{R}$ (Fin d), f x $\partial$volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:210}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:210.}
-\\{\small\textit{evidence:} \code{ x : EuclideanSpace $\mathbb{R}$ (Fin d), f x $\partial$volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:238}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:238.}
-\\{\small\textit{evidence:} \code{Integrable (fun t => projectionAlongDirection $\theta$ f t) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:314}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:314.}
-\\{\small\textit{evidence:} \code{volume.toSphere := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:335}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:335.}
-\\{\small\textit{evidence:} \code{(projectionAlongDirection $\theta$ f)) volume.toSphere := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:343}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:343.}
-\\{\small\textit{evidence:} \code{(projectionAlongDirection $\theta$ f)) volume.toSphere := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:362}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:362.}
-\\{\small\textit{evidence:} \code{ \textasciicircum{} (2 * s) * FourierTransform.fourier g  \textasciicircum{} 2)) volume := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:373}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:373.}
-\\{\small\textit{evidence:} \code{  : $\mathbb{R}$,  \textasciicircum{} (2 * s) * FourierTransform.fourier g  \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/ProjectionSmoothing.lean:443}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/ProjectionSmoothing.lean:443.}
-\\{\small\textit{evidence:} \code{(projectionAlongDirection $\theta$ f)) volume.toSphere := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergExpansion.lean:276}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergExpansion.lean:276.}
-\\{\small\textit{evidence:} \code{$\sum$ s $\in$ S, $\sum$ t $\in$ T, (uniformMeasure A (s * t)).re := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergExpansion.lean:376}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergExpansion.lean:376.}
-\\{\small\textit{evidence:} \code{Module.finrank $\mathbb{C}$ V $\geq$ (p - 1) / 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergExpansion.lean:441}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergExpansion.lean:441.}
-\\{\small\textit{evidence:} \code{l2NormSq (convOp $\mu$ f) $\leq$ 4 * (p : $\mathbb{R}$) \textasciicircum{} 2 * l2NormSq $\mu$ * l2NormSq f := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergExpansion.lean:491}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergExpansion.lean:491.}
-\\{\small\textit{evidence:} \code{((sl2ZBall\_finite T).toFinset.card : $\mathbb{R}$) $\leq$ C * T \textasciicircum{} 2 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergExpansion.lean:501}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergExpansion.lean:501.}
-\\{\small\textit{evidence:} \code{C / (p : $\mathbb{R}$) \textasciicircum{} 3 * ((sl2ZBall\_finite T).toFinset.card : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SelbergSpectralGap.lean:58}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SelbergSpectralGap.lean:58.}
-\\{\small\textit{evidence:} \code{l2Norm (averagingOperator (selbergGeneratingSet p) f) $\leq$ (1 - c) * l2Norm f := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SiegelWalfisz.lean:28}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SiegelWalfisz.lean:28.}
-\\{\small\textit{evidence:} \code{c\_A * (N : $\mathbb{R}$) * (Real.log (N : $\mathbb{R}$)) \textasciicircum{} (-A) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Submultiplicative.lean:57}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Submultiplicative.lean:57.}
-\\{\small\textit{evidence:} \code{noncomputable def adConfigData : ADConfigData := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SubmultiplicativeProjective.lean:54}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SubmultiplicativeProjective.lean:54.}
-\\{\small\textit{evidence:} \code{noncomputable def projConfigData : ProjectiveConfigData := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SzemerediTrotter.lean:168}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SzemerediTrotter.lean:168.}
-\\{\small\textit{evidence:} \code{(X.card : $\mathbb{R}$) / s + s * (L.card : $\mathbb{R}$) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SzemerediTrotterProjection.lean:116}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SzemerediTrotterProjection.lean:116.}
-\\{\small\textit{evidence:} \code{(n : $\mathbb{R}$) $\leq$ (S : $\mathbb{R}$) \textasciicircum{} 2 / (P : $\mathbb{R}$) + 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/SzemerediTrotterProjection.lean:173}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/SzemerediTrotterProjection.lean:173.}
-\\{\small\textit{evidence:} \code{C * min ((E.card : $\mathbb{R}$) * S) ((E.card : $\mathbb{R}$) \textasciicircum{} ((1 : $\mathbb{R}$) / 2) * (S : $\mathbb{R}$) \textasciicircum{} ((3 : $\mathbb{R}$) / 2)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TheoremOS.lean:36}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TheoremOS.lean:36.}
-\\{\small\textit{evidence:} \code{noncomputable def adConfigDataST : ADConfigDataST := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TheoremOS.lean:57}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TheoremOS.lean:57.}
-\\{\small\textit{evidence:} \code{max (max 1 ($\delta$ \textasciicircum{} ((-t + s) / 2))) ($\delta$ \textasciicircum{} (1 - t)) := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/TwoEnds.lean:52}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/TwoEnds.lean:52.}
-\\{\small\textit{evidence:} \code{(tubes.card : $\mathbb{R}$) $\leq$ 1 := by sorry}}
-\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
-\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \code{code/Uniformization.lean:57}\\
-`sorry` placeholder in source\\
-{\small `sorry` occurs at code/Uniformization.lean:57.}
-\\{\small\textit{evidence:} \code{2 * (d : $\mathbb{R}$) * Real.log (N : $\mathbb{R}$) := by sorry}}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}ABCSum\allowbreak{}Product.\allowbreak{}lean:\allowbreak{}55}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}ABCSum\allowbreak{}Product.\allowbreak{}lean:\allowbreak{}55.\allowbreak{}}
+\\{\small\textit{evidence:} \code{a $\geq$ b + c :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}BKT2Robust.\allowbreak{}lean:\allowbreak{}30}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}BKT2Robust.\allowbreak{}lean:\allowbreak{}30.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(p :\allowbreak{} $\mathbb{R}$) \textasciicircum{} $\varepsilon$ * (X.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) \textasciicircum{} ((1 :\allowbreak{} $\mathbb{R}$) /\allowbreak{} 2) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}BKTTheorem.\allowbreak{}lean:\allowbreak{}32}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}BKTTheorem.\allowbreak{}lean:\allowbreak{}32.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(p :\allowbreak{} $\mathbb{R}$) \textasciicircum{} $\varepsilon$ * (X.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) \textasciicircum{} ((1 :\allowbreak{} $\mathbb{R}$) /\allowbreak{} 2) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}BSGVar.\allowbreak{}lean:\allowbreak{}33}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}BSGVar.\allowbreak{}lean:\allowbreak{}33.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(((A' + B').\allowbreak{}card :\allowbreak{} $\mathbb{R}$) $\leq$ K \textasciicircum{} C * N) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}BSGVariant.\allowbreak{}lean:\allowbreak{}35}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}BSGVariant.\allowbreak{}lean:\allowbreak{}35.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(((A' $\times$ B').\allowbreak{}image (fun p => p.\allowbreak{}1 + t * p.\allowbreak{}2)).\allowbreak{}card :\allowbreak{} $\mathbb{R}$) $\leq$ C$_2$ * K \textasciicircum{} (c$_2$ :\allowbreak{} $\mathbb{Z}$) * (N :\allowbreak{} $\mathbb{R}$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bandlimited\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}56}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bandlimited\allowbreak{}Bound.\allowbreak{}lean:\allowbreak{}56.\allowbreak{}}
+\\{\small\textit{evidence:} \code{($\forall$ x,\allowbreak{} ( y,\allowbreak{} $\eta$ (x - y)) =  y,\allowbreak{} $\eta$ y) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Beck\allowbreak{}Lemma.\allowbreak{}lean:\allowbreak{}46}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Beck\allowbreak{}Lemma.\allowbreak{}lean:\allowbreak{}46.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ x $\in$ G',\allowbreak{} Is\allowbreak{}Regular\allowbreak{}Set ($\Delta$ \textasciicircum{} m) (s + $\varepsilon$) C' (Lx x) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}45}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}45.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(c * (E.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) \textasciicircum{} 2 $\leq$ (Set.\allowbreak{}ncard (determined\allowbreak{}Lines E) :\allowbreak{} $\mathbb{R}$)) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}56}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}56.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\forall$ x $\in$ E,\allowbreak{} c' * (E.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) $\leq$ (Set.\allowbreak{}ncard (lines\allowbreak{}Through E x) :\allowbreak{} $\mathbb{R}$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}70}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Beck\allowbreak{}Theorem.\allowbreak{}lean:\allowbreak{}70.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(1 :\allowbreak{} $\mathbb{R}$) /\allowbreak{} 100 * (E.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) $\leq$ (Set.\allowbreak{}ncard (lines\allowbreak{}Through E x) :\allowbreak{} $\mathbb{R}$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bombieri\allowbreak{}Vinogradov.\allowbreak{}lean:\allowbreak{}39}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bombieri\allowbreak{}Vinogradov.\allowbreak{}lean:\allowbreak{}39.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\leq$ C * (N :\allowbreak{} $\mathbb{R}$) * (Real.\allowbreak{}log (N :\allowbreak{} $\mathbb{R}$)) \textasciicircum{} (-A) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Borsuk\allowbreak{}Ulam.\allowbreak{}lean:\allowbreak{}32}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Borsuk\allowbreak{}Ulam.\allowbreak{}lean:\allowbreak{}32.\allowbreak{}}
+\\{\small\textit{evidence:} \code{$\exists$ x :\allowbreak{} (Sphere n),\allowbreak{} f x = 0 :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bourgain\allowbreak{}Corollary.\allowbreak{}lean:\allowbreak{}50}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bourgain\allowbreak{}Corollary.\allowbreak{}lean:\allowbreak{}50.\allowbreak{}}
+\\{\small\textit{evidence:} \code{avg\allowbreak{}Projection\allowbreak{}Covering $\delta$ X $\geq$ C * (covering\allowbreak{}Num $\delta$ X) \textasciicircum{} (1/\allowbreak{}2 :\allowbreak{} $\mathbb{R}$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bourgain\allowbreak{}Katz\allowbreak{}Tao.\allowbreak{}lean:\allowbreak{}23}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bourgain\allowbreak{}Katz\allowbreak{}Tao.\allowbreak{}lean:\allowbreak{}23.\allowbreak{}}
+\\{\small\textit{evidence:} \code{((max (A * A).\allowbreak{}card (A + A).\allowbreak{}card) :\allowbreak{} $\mathbb{R}$) $\geq$ (A.\allowbreak{}card :\allowbreak{} $\mathbb{R}$) \textasciicircum{} (1 + $\varepsilon$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bourgain\allowbreak{}Lemma2.\allowbreak{}lean:\allowbreak{}59}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bourgain\allowbreak{}Lemma2.\allowbreak{}lean:\allowbreak{}59.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real $\eta$ :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bourgain\allowbreak{}Projection.\allowbreak{}lean:\allowbreak{}54}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bourgain\allowbreak{}Projection.\allowbreak{}lean:\allowbreak{}54.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real (R \textasciicircum{} (t /\allowbreak{} 2 + $\varepsilon$)) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Bourgain\allowbreak{}Projection\allowbreak{}Restated.\allowbreak{}lean:\allowbreak{}66}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Bourgain\allowbreak{}Projection\allowbreak{}Restated.\allowbreak{}lean:\allowbreak{}66.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real ($\delta$ \textasciicircum{} (-t/\allowbreak{}2 - $\varepsilon$)) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}43}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}43.\allowbreak{}}
+\\{\small\textit{evidence:} \code{($\forall$ i,\allowbreak{} (S i |>.\allowbreak{}filter (fun x => eval x p < 0)).\allowbreak{}card $\leq$ (S i).\allowbreak{}card /\allowbreak{} 2) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}54}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Cell\allowbreak{}Decomposition.\allowbreak{}lean:\allowbreak{}54.\allowbreak{}}
+\\{\small\textit{evidence:} \code{((.\allowbreak{}carrier :\allowbreak{} Set (Fin 2 $\to$ $\mathbb{R}$)) $\cap$ \{x | eval x p = 0\}).\allowbreak{}ncard $\leq$ p.\allowbreak{}total\allowbreak{}Degree :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Continuum\allowbreak{}Beck.\allowbreak{}lean:\allowbreak{}69}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Continuum\allowbreak{}Beck.\allowbreak{}lean:\allowbreak{}69.\allowbreak{}}
+\\{\small\textit{evidence:} \code{ENNReal.\allowbreak{}of\allowbreak{}Real (c * $\delta$ \textasciicircum{} $\varepsilon$ * min ($\delta$ \textasciicircum{} (-u)) ($\delta$ \textasciicircum{} (-1 :\allowbreak{} $\mathbb{R}$))) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Dilated\allowbreak{}Sumset\allowbreak{}Expansion.\allowbreak{}lean:\allowbreak{}35}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Dilated\allowbreak{}Sumset\allowbreak{}Expansion.\allowbreak{}lean:\allowbreak{}35.\allowbreak{}}
+\\{\small\textit{evidence:} \code{K \textasciicircum{} c $\geq$ (p :\allowbreak{} $\mathbb{R}$) \textasciicircum{} r :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Dirichlet\allowbreak{}Primes\allowbreak{}AP.\allowbreak{}lean:\allowbreak{}50}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Dirichlet\allowbreak{}Primes\allowbreak{}AP.\allowbreak{}lean:\allowbreak{}50.\allowbreak{}}
+\\{\small\textit{evidence:} \code{Tendsto (fun N => delta\_\allowbreak{}q q N /\allowbreak{} ((N :\allowbreak{} $\mathbb{R}$) /\allowbreak{} (q :\allowbreak{} $\mathbb{R}$))) at\allowbreak{}Top (nhds 0) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Double\allowbreak{}Counting\allowbreak{}Real\allowbreak{}Cor.\allowbreak{}lean:\allowbreak{}84}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Double\allowbreak{}Counting\allowbreak{}Real\allowbreak{}Cor.\allowbreak{}lean:\allowbreak{}84.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(setup.\allowbreak{}card\allowbreak{}D :\allowbreak{} $\mathbb{R}$) $\leq$ C * (setup.\allowbreak{}S :\allowbreak{} $\mathbb{R}$) * setup.\allowbreak{}R /\allowbreak{} (setup.\allowbreak{}card\allowbreak{}X :\allowbreak{} $\mathbb{R}$) :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}26}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}26.\allowbreak{}}
+\\{\small\textit{evidence:} \code{noncomputable def proj\allowbreak{}Config\allowbreak{}Data\allowbreak{}ST :\allowbreak{} Proj\allowbreak{}Config\allowbreak{}Data\allowbreak{}ST :\allowbreak{}= by sorry}}
+\\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
+\item {\color{highOrange}\textbf{[HIGH] V1-sorry}} \conftag{confHigh}{conf: high}~ \code{code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}45}\\
+\textbf{`sorry` placeholder in source}\\
+{\small\itshape What this means: An unfinished proof:\allowbreak{} `sorry` is a placeholder Lean accepts but does not prove.\allowbreak{}}\\
+{\small `sorry` occurs at code/\allowbreak{}Epsilon\allowbreak{}Improvement.\allowbreak{}lean:\allowbreak{}45.\allowbreak{}}
+\\{\small\textit{evidence:} \code{(R\_\allowbreak{}AD\_\allowbreak{}proj\_\allowbreak{}st s t $\delta$ $\leq$ C * $\delta$ \textasciicircum{} $\varepsilon$ * (R\_\allowbreak{}AD\_\allowbreak{}proj\_\allowbreak{}st s t ($\delta$ \textasciicircum{} (1/\allowbreak{}2 :\allowbreak{} $\mathbb{R}$)))\textasciicircum{}2) :\allowbreak{}= by sorry}}
 \\{\small$\hookrightarrow$ An unfinished proof. Confirm whether it is in the closure of the headline theorem via the axiom audit.}
 \end{itemize}
 
@@ -780,16 +284,16 @@ The transitive axiom closure of each headline theorem, from Lean's \code{\#print
 
 \section{Faithfulness review (Layer 2)}
 Whether the statement, fully unfolded, expresses the intended claim. A clean build never establishes this --- it must be checked by reading the definitions.
-\par\smallskip\noindent The INCOMPLETE verdict is correct and well-supported: 107 V1-sorry findings across 57 of 115 source files dominate the signal, and the headline GSW theorem (ProjectionTheory.gsw\_theorem @ code/GSW.lean:302) is a faithful, non-trivial formalization whose proof does genuine algebraic and Fourier work (calc chains, log\_dominated\_by\_rpow, dyadic summation) but ultimately depends on two sorry'd lemmas, gsw\_basic\_fourier\_bound (sorry @ GSW.lean:50) and gsw\_geometric\_partition (sorry @ GSW.lean:166). This is honest unfinished work, not vacuity: the statements are mathematically substantive (the GSW conclusion |T| <= C\_e * delta\textasciicircum{}\{-e\} * |E|\textasciicircum{}2/R\textasciicircum{}3 with all the well-spacedness, separation, richness, and essential-distinctness hypotheses present and correctly quantified), and the gaps sit at named, mathematically real lemmas rather than at the top-level claim. The 16 MEDIUM findings are minor: V3-tautology-concl flags like sobolevNormSq\_nonneg @ ProjectionSmoothing.lean:302 are true positives but benign nonnegativity helpers, and V5-assumed-thesis flags such as double\_counting\_real @ DoubleCountingReal.lean:65 are only partially fair --- the hard incidence estimates are assumed as hypotheses, yet the theorem still performs the real double-counting combination (nlinarith chaining of hLower and hUpper). The V5 flag on bounded\_overlap\_fourier @ MainLemma2R.lean:143 is essentially a false positive, since that proof legitimately derives its bound from a (separately sorry'd) pointwise lemma via integral\_mono. Overall the formalizations look faithful to the underlying restriction/projection-theory mathematics, with no hollow or trivially-true headline statements; the folder is simply not yet proved.\par\smallskip
+\par\smallskip\noindent The INCOMPLETE verdict is correct and well-\allowbreak{}supported:\allowbreak{} 107 V1-\allowbreak{}sorry findings across 57 of 115 source files dominate the signal,\allowbreak{} and the headline GSW theorem (Projection\allowbreak{}Theory.\allowbreak{}gsw\_\allowbreak{}theorem @ code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}302) is a faithful,\allowbreak{} non-\allowbreak{}trivial formalization whose proof does genuine algebraic and Fourier work (calc chains,\allowbreak{} log\_\allowbreak{}dominated\_\allowbreak{}by\_\allowbreak{}rpow,\allowbreak{} dyadic summation) but ultimately depends on two sorry'd lemmas,\allowbreak{} gsw\_\allowbreak{}basic\_\allowbreak{}fourier\_\allowbreak{}bound (sorry @ GSW.\allowbreak{}lean:\allowbreak{}50) and gsw\_\allowbreak{}geometric\_\allowbreak{}partition (sorry @ GSW.\allowbreak{}lean:\allowbreak{}166).\allowbreak{} This is honest unfinished work,\allowbreak{} not vacuity:\allowbreak{} the statements are mathematically substantive (the GSW conclusion |T| <= C\_\allowbreak{}e * delta\textasciicircum{}\{-e\} * |E|\textasciicircum{}2/\allowbreak{}R\textasciicircum{}3 with all the well-\allowbreak{}spacedness,\allowbreak{} separation,\allowbreak{} richness,\allowbreak{} and essential-\allowbreak{}distinctness hypotheses present and correctly quantified),\allowbreak{} and the gaps sit at named,\allowbreak{} mathematically real lemmas rather than at the top-\allowbreak{}level claim.\allowbreak{} The 16 MEDIUM findings are minor:\allowbreak{} V3-\allowbreak{}tautology-\allowbreak{}concl flags like sobolev\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}nonneg @ Projection\allowbreak{}Smoothing.\allowbreak{}lean:\allowbreak{}302 are true positives but benign nonnegativity helpers,\allowbreak{} and V5-\allowbreak{}assumed-\allowbreak{}thesis flags such as double\_\allowbreak{}counting\_\allowbreak{}real @ Double\allowbreak{}Counting\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}65 are only partially fair --- the hard incidence estimates are assumed as hypotheses,\allowbreak{} yet the theorem still performs the real double-\allowbreak{}counting combination (nlinarith chaining of h\allowbreak{}Lower and h\allowbreak{}Upper).\allowbreak{} The V5 flag on bounded\_\allowbreak{}overlap\_\allowbreak{}fourier @ Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}143 is essentially a false positive,\allowbreak{} since that proof legitimately derives its bound from a (separately sorry'd) pointwise lemma via integral\_\allowbreak{}mono.\allowbreak{} Overall the formalizations look faithful to the underlying restriction/\allowbreak{}projection-\allowbreak{}theory mathematics,\allowbreak{} with no hollow or trivially-\allowbreak{}true headline statements; the folder is simply not yet proved.\allowbreak{}\par\smallskip
 \begin{itemize}[leftmargin=1.2em]
-\item {\color{highOrange}\textbf{[HIGH]}} \code{ProjectionTheory.gsw\_theorem} --- Faithful, non-vacuous statement of the GSW projection theorem; proof does genuine algebraic/Fourier work but depends transitively on two sorry'd lemmas (gsw\_basic\_fourier\_bound, gsw\_geometric\_partition), so it is honestly unfinished rather than vacuous.
-\\{\small\textit{evidence:} code/GSW.lean:302 statement; sorry at code/GSW.lean:50 (gsw\_basic\_fourier\_bound) and code/GSW.lean:166 (gsw\_geometric\_partition)}
-\item {\color{lowGray}\textbf{[LOW]}} \code{sobolevNormSq\_nonneg} --- True positive but benign: a mathematically trivial nonnegativity helper (integral of a square is >= 0), flagged V3-tautology-concl; it is a legitimate auxiliary lemma, not a hollow headline claim.
-\\{\small\textit{evidence:} code/ProjectionSmoothing.lean:302, proved by integral\_nonneg + positivity}
-\item {\color{medAmber}\textbf{[MEDIUM]}} \code{double\_counting\_real} --- Partial true positive for V5-assumed-thesis: the hard incidence-geometry lower/upper bounds are taken as existential hypotheses (hLower, hUpper), but the theorem still performs the real double-counting combination via nlinarith/algebra, so it is a legitimately-scoped combinator rather than a sham.
-\\{\small\textit{evidence:} code/DoubleCountingReal.lean:65-96; hypotheses hLower @ :68, hUpper @ :70 combined into the |D| bound}
-\item {\color{lowGray}\textbf{[LOW]}} \code{bounded\_overlap\_fourier} --- False-positive-leaning V5 flag: the support hypothesis is genuinely needed and the proof derives the integrated bound from the pointwise lemma via Plancherel-style integral\_mono, doing real work; only the pointwise companion (bounded\_overlap\_fourier\_pointwise) is sorry'd.
-\\{\small\textit{evidence:} code/MainLemma2R.lean:143-166 proved; bounded\_overlap\_fourier\_pointwise sorry @ code/MainLemma2R.lean:139}
+\item {\color{highOrange}\textbf{[HIGH]}} \code{Projection\allowbreak{}Theory.\allowbreak{}gsw\_\allowbreak{}theorem} --- Faithful,\allowbreak{} non-\allowbreak{}vacuous statement of the GSW projection theorem; proof does genuine algebraic/\allowbreak{}Fourier work but depends transitively on two sorry'd lemmas (gsw\_\allowbreak{}basic\_\allowbreak{}fourier\_\allowbreak{}bound,\allowbreak{} gsw\_\allowbreak{}geometric\_\allowbreak{}partition),\allowbreak{} so it is honestly unfinished rather than vacuous.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}302 statement; sorry at code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}50 (gsw\_\allowbreak{}basic\_\allowbreak{}fourier\_\allowbreak{}bound) and code/\allowbreak{}GSW.\allowbreak{}lean:\allowbreak{}166 (gsw\_\allowbreak{}geometric\_\allowbreak{}partition)}
+\item {\color{lowGray}\textbf{[LOW]}} \code{sobolev\allowbreak{}Norm\allowbreak{}Sq\_\allowbreak{}nonneg} --- True positive but benign:\allowbreak{} a mathematically trivial nonnegativity helper (integral of a square is >= 0),\allowbreak{} flagged V3-\allowbreak{}tautology-\allowbreak{}concl; it is a legitimate auxiliary lemma,\allowbreak{} not a hollow headline claim.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Projection\allowbreak{}Smoothing.\allowbreak{}lean:\allowbreak{}302,\allowbreak{} proved by integral\_\allowbreak{}nonneg + positivity}
+\item {\color{medAmber}\textbf{[MEDIUM]}} \code{double\_\allowbreak{}counting\_\allowbreak{}real} --- Partial true positive for V5-\allowbreak{}assumed-\allowbreak{}thesis:\allowbreak{} the hard incidence-\allowbreak{}geometry lower/\allowbreak{}upper bounds are taken as existential hypotheses (h\allowbreak{}Lower,\allowbreak{} h\allowbreak{}Upper),\allowbreak{} but the theorem still performs the real double-\allowbreak{}counting combination via nlinarith/\allowbreak{}algebra,\allowbreak{} so it is a legitimately-\allowbreak{}scoped combinator rather than a sham.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Double\allowbreak{}Counting\allowbreak{}Real.\allowbreak{}lean:\allowbreak{}65-\allowbreak{}96; hypotheses h\allowbreak{}Lower @ :\allowbreak{}68,\allowbreak{} h\allowbreak{}Upper @ :\allowbreak{}70 combined into the |D| bound}
+\item {\color{lowGray}\textbf{[LOW]}} \code{bounded\_\allowbreak{}overlap\_\allowbreak{}fourier} --- False-\allowbreak{}positive-\allowbreak{}leaning V5 flag:\allowbreak{} the support hypothesis is genuinely needed and the proof derives the integrated bound from the pointwise lemma via Plancherel-\allowbreak{}style integral\_\allowbreak{}mono,\allowbreak{} doing real work; only the pointwise companion (bounded\_\allowbreak{}overlap\_\allowbreak{}fourier\_\allowbreak{}pointwise) is sorry'd.\allowbreak{}
+\\{\small\textit{evidence:} code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}143-\allowbreak{}166 proved; bounded\_\allowbreak{}overlap\_\allowbreak{}fourier\_\allowbreak{}pointwise sorry @ code/\allowbreak{}Main\allowbreak{}Lemma2R.\allowbreak{}lean:\allowbreak{}139}
 \end{itemize}
 
 \section{Limitations}
