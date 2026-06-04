@@ -16,7 +16,7 @@ dev = ["pytest>=8"]
 vacuity = "vacuity.cli:main"
 
 [project.urls]
-Repository = "https://github.com/texra-ai/is-my-lean-proof-vacuous"
+Repository = "https://github.com/LionSR/is-my-lean-proof-vacuous"
 
 [build-system]
 requires = ["hatchling"]

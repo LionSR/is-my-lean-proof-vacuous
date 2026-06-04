@@ -2,7 +2,7 @@
   "name": "lean-vacuity-check",
   "description": "Point an agent at a Lean repo and find out whether its headline theorem is real or vacuous",
   "owner": {
-    "name": "texra-ai"
+    "name": "LionSR"
   },
   "plugins": [
     {

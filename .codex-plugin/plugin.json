@@ -5,7 +5,7 @@
   "author": {
     "name": "Sirui Lu"
   },
-  "repository": "https://github.com/texra-ai/is-my-lean-proof-vacuous",
+  "repository": "https://github.com/LionSR/is-my-lean-proof-vacuous",
   "license": "MIT",
   "keywords": ["lean4", "mathlib", "formal-verification", "proof-checking", "vacuity", "P=NP"],
   "skills": "./skills/",

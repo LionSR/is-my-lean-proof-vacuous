@@ -37,34 +37,40 @@ states**. A repository can compile and still be hollow:
 This tool catches all of these — and, crucially, asks the question a build never
 answers: *is the statement even the right one?*
 
-## How it works — three layers
+## How it works — facts, then an agent
 
-1. **Deterministic static scan** (`vacuity` package, no deps, no build needed):
-   forbidden tokens, custom axioms / `opaque`, definitional aliasing & trivial
-   definitions, trivial/unsatisfiable statements, and bridge / extra-hypothesis
-   smuggling. Fast, high-precision, every finding carries a severity and a rule id.
-2. **Kernel axiom audit** (`scripts/lean_axiom_probe.py`): builds the repo and runs
-   Lean's `#print axioms` on the headline theorems. This is the layer source-level
-   obfuscation cannot survive — a hidden `sorry` surfaces as `sorryAx`; an assumed
-   lemma surfaces as a named custom axiom.
-3. **Agent-driven faithfulness review** (the skill): the agent unfolds every
-   identifier in the headline statement to primitives and judges whether it means the
-   claimed theorem. Deterministic tools can't do this; a reasoning agent can.
+A fixed pattern set can't catch an open-ended space of cheats, so the deterministic layer only
+gathers **facts** and the **agent** is the detector.
 
-The result is a **professional LaTeX report** (`scripts/vacuity_report.py`).
+1. **Facts** (`vacuity` package + `scripts/lean_facts.py`, no deps, no build): token hazards
+   (`sorry`/`admit`/`native_decide`/`unsafe`/kernel-bypass `set_option`s), declared custom
+   `axiom`/`opaque`, and the *unfold chain* of every identifier in the headline — so a hidden
+   `def NP := P` or `def Conjecture := True` is laid bare.
+2. **Kernel axiom audit** (`scripts/lean_axiom_probe.py`): builds the repo and runs Lean's
+   `#print axioms` on the headline theorems — the one layer source-level obfuscation can't
+   survive (a hidden `sorry` surfaces as `sorryAx`; an assumed lemma as a named custom axiom).
+3. **The agent judges** (the skill): `scripts/make_brief.py` assembles the facts, the kernel
+   closure, and the paper↔Lean pairing into a per-theorem brief; the agent reads it and the paper
+   and decides soundness, triviality, and — the highest-value check — whether the Lean is faithful
+   to the paper or quietly **weakens** it (an added hypothesis, a narrowed conclusion). Fixed
+   tooling can't judge that; a reasoning agent can.
+
+The deterministic layer emits only a *certain-facts floor* verdict; the agent's verdict, from the
+brief and the paper, is the real one. The result is a **professional LaTeX report**
+(`scripts/vacuity_report.py`).
 
 ## Install as an agent skill
 
 ### Claude Code
 ```
-/plugin marketplace add texra-ai/is-my-lean-proof-vacuous
+/plugin marketplace add LionSR/is-my-lean-proof-vacuous
 /plugin install lean-vacuity-check@lean-vacuity-check
 ```
 Then: `/check-vacuity path/to/lean-repo`
 
 ### Codex
 ```
-codex plugin marketplace add texra-ai/is-my-lean-proof-vacuous
+codex plugin marketplace add LionSR/is-my-lean-proof-vacuous
 ```
 Enable **Lean Vacuity Check** in the plugin browser, then invoke the `check-vacuity`
 prompt with the repo path.
