@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Lean Vacuity Check",
     "shortDescription": "Detect vacuous Lean proofs (fake P=NP and friends)",
-    "longDescription": "Point the agent at a Lean 4 repository and it reports whether the headline theorem is genuinely established or vacuous: a deterministic Layer-1 scan (forbidden tokens, custom axioms, definitional aliasing, trivial/unsatisfiable statements, bridge/extra-hypothesis smells) plus a kernel `#print axioms` audit, topped by an agent-driven faithfulness review of whether the statement is even the right one. Produces a professional LaTeX report.",
+    "longDescription": "Point the agent at a Lean 4 repository and it reports whether the headline theorem is genuinely established or vacuous. Dependency-free scripts gather facts — a kernel `#print axioms` audit, token hazards, and the unfolding chain of every identifier — into a per-theorem brief; the agent then judges soundness, triviality, and (above all) faithfulness to the paper, including whether the Lean weakens it. A companion red-team skill adversarially stress-tests a formalization. Produces a professional LaTeX report.",
     "category": "Developer Tools"
   }
 }

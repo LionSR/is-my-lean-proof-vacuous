@@ -36,18 +36,15 @@ def _words(s: str) -> set[str]:
     return {w.lower() for w in _WORD.findall(s)}
 
 
-def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description=__doc__,
-                                formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("repo")
-    p.add_argument("--lean-subdir", default="", help="restrict Lean scan to this subpath")
-    p.add_argument("--json-out")
-    args = p.parse_args(argv)
+def compare(repo: Path, *, lean_subdir: str = "") -> dict:
+    """Pair each Lean headline theorem with its best-matching LaTeX statement.
 
-    repo = Path(args.repo)
+    Returns ``{"sources": [...], "pairs": [{"lean", "latex", "overlap"}]}``. The
+    alignment is cheap (word overlap); the semantic weakening verdict is the agent's.
+    """
+    repo = Path(repo)
     tex = tex_summary(repo)
-    lean_root = repo / args.lean_subdir if args.lean_subdir else repo
-
+    lean_root = repo / lean_subdir if lean_subdir else repo
     decls = []
     for f in read_lean_files(lean_root):
         decls += parse_decls(f.read_text(errors="replace"),
@@ -57,8 +54,6 @@ def main(argv: list[str] | None = None) -> int:
                   "hypotheses": [b.name + " : " + re.sub(r"\s+", " ", b.type_text)[:120]
                                  for b in d.binders if b.delimiter == "("]}
                  for d in find_headline_decls(decls)]
-
-    # cheap alignment: best LaTeX statement per Lean headline by word overlap
     pairs = []
     for lt in lean_thms:
         lw = _words(lt["name"]) | _words(lt["statement"])
@@ -68,9 +63,22 @@ def main(argv: list[str] | None = None) -> int:
             if sc > score:
                 best, score = tx, sc
         pairs.append({"lean": lt, "latex": best, "overlap": score})
+    return {"sources": tex["sources"], "pairs": pairs}
 
-    print(f"LaTeX sources: {tex['sources'] or '(none)'}")
-    print(f"LaTeX theorem environments: {len(tex['statements'])} | Lean headline theorems: {len(lean_thms)}\n")
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("repo")
+    p.add_argument("--lean-subdir", default="", help="restrict Lean scan to this subpath")
+    p.add_argument("--json-out")
+    args = p.parse_args(argv)
+
+    out = compare(Path(args.repo), lean_subdir=args.lean_subdir)
+    pairs = out["pairs"]
+
+    print(f"LaTeX sources: {out['sources'] or '(none)'}")
+    print(f"Lean headline theorems: {len(pairs)}\n")
     for pr in pairs:
         lt, tx = pr["lean"], pr["latex"]
         print("=" * 90)
@@ -83,10 +91,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("LATEX (no matching environment found)")
         print("  → REVIEW: does the Lean add hypotheses absent from the LaTeX, or weaken the conclusion?")
-    if not tex["sources"]:
+    if not out["sources"]:
         print("No LaTeX source in this repo — fall back to docstrings / targets.yaml as the source.")
 
-    out = {"sources": tex["sources"], "pairs": pairs}
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(out, indent=2))
         print(f"\nwrote {args.json_out}")

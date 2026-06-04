@@ -77,17 +77,13 @@ into `~/.claude/skills/`). The scripts need only Python ≥ 3.10; the kernel aud
 ## Use the scripts directly (no agent)
 
 ```bash
-# 1. deterministic scan — works without building
-python3 -m vacuity.cli scan path/to/repo --json-out results/static.json
-
-# focus a headline / scope to part of a large codebase
-python3 -m vacuity.cli scan path/to/repo --theorem p_equals_np --include Core --exclude Backup
-
-# a monorepo with many sub-projects? one verdict per sub-folder
-python3 scripts/scan_tree.py path/to/Atlas --json-out results/tree.json
-
-# 2. kernel axiom audit (builds the repo; best-effort)
+# 1. kernel axiom audit (builds the repo; best-effort — the decisive soundness fact)
 python3 scripts/lean_axiom_probe.py path/to/repo --auto --json-out results/axioms.json
+
+# 2. assemble the facts brief the agent reads (statement + unfold chain + paper<->Lean)
+python3 scripts/make_brief.py path/to/repo --axioms results/axioms.json --out-dir audits/repo
+# scope a large codebase: --theorem NAME / --include SUBPATH / --exclude SUBPATH
+# (raw facts + the deterministic floor verdict: python3 -m vacuity.cli scan path/to/repo)
 
 # 3. LaTeX report (folds in the audit + your faithfulness findings)
 #    Readable, dated name by default: report/vacuity-<repo>-<YYYY-MM-DD>.{tex,pdf}.
@@ -97,15 +93,24 @@ python3 scripts/vacuity_report.py path/to/repo --axioms results/axioms.json \
 ```
 
 Verdicts: `VACUOUS` · `UNSOUND-VECTOR` · `SUSPECT` · `INCOMPLETE` · `NO-VACUITY-SIGNAL`
-(the last is *not* a clean bill of health — only that the static layers found nothing).
+(the last is *not* a clean bill of health — only that the facts surfaced nothing certain;
+the agent's faithfulness read still stands).
+
+**For a thorough audit, keep it from stopping early.** A real audit is multi-step (facts →
+kernel audit → faithfulness/weakening → report). Two things help, and they pair: run the agent
+in a high-effort, orchestrating mode (e.g. Claude Code's *ultracode*) so it fans out and
+adversarially verifies each finding; and — since the agent can't do this itself — set a `/goal`
+(`\goal` in Codex) whose condition is the full verdict + report, so it doesn't quit after the
+cheap scan.
 
 ## What it found on a real "P = NP" preprint
 
 Run against `TiruArt/Pedigree-Polytopes-Lean4` (arXiv:2606.03194, *"Lean 4
 Machine-Verified Proof of P = NP"*):
 
-- static verdict **`VACUOUS`** — `def P_equals_NP : Prop := True`, plus 15 custom
-  axioms, 13 `sorry`s, 7 trivial placeholder definitions;
+- the brief lays it bare — the conclusion `P_equals_NP` unfolds to
+  `def P_equals_NP : Prop := True`, alongside 15 custom axioms, 13 `sorry`s, and 7
+  placeholder defs; an agent reading that calls it **`VACUOUS`**;
 - kernel audit — `p_equals_np` depends on **six** project axioms
   (`cook_np_completeness`, `karp_stsp_np_complete`, `tardos_strongly_polynomial`,
   `maurras_separation`, `gls_optimisation`, `membership_An_of_Pn`) and no others: the
@@ -117,21 +122,21 @@ See [`report/`](report/) for the full write-up and the example corpus in
 
 ### …and at scale
 
-`scripts/scan_tree.py` gives one verdict per sub-folder, for sweeping a large
-autoformalized library. We validate it against big LLM-autoformalized corpora during
-development; the per-folder reports are generated locally and are **not bundled here**
-(they reproduce third-party content) — regenerate them after cloning the source with
-`scripts/vacuity_report.py` / `scripts/apply_atlas_reviews.py`.
+For a large repo or monorepo, scope the checker to a subtree (`--include`/`--exclude`) or run
+it per headline theorem. We validate the protocol against big LLM-autoformalized corpora during
+development; those per-folder reports reproduce third-party content and are **not bundled here**
+— regenerate them after cloning the source with `scripts/vacuity_report.py`.
 
 ## Layout
 
 ```
-vacuity/            the detector package (leanlex, tokens, aliasing, triviality,
-                    bridges, axioms, findings, scan, cli, report_tex) — no deps
-scripts/            lean_axiom_probe.py (kernel audit), vacuity_report.py (LaTeX)
-skills/             the lean-vacuity-check agent skill (SKILL.md)
-commands/           Claude Code slash command (/check-vacuity)
-prompts/            Codex prompt (check-vacuity)
+vacuity/            the facts package (leanlex, tokens, aliasing, resolve, axioms,
+                    findings, scan, headline, texsource, cli, report_tex) — no deps
+scripts/            lean_axiom_probe.py (kernel audit), lean_facts.py + make_brief.py
+                    (the facts brief), tex_lean_compare.py, vacuity_report.py (LaTeX)
+skills/             lean-vacuity-check + lean-vacuity-redteam agent skills (SKILL.md)
+commands/           Claude Code slash commands (/check-vacuity, /redteam-vacuity)
+prompts/            Codex prompts (check-vacuity, redteam-vacuity)
 examples/           labelled test corpus: vacuous/, genuine/, external/ (cloned)
 tests/              pytest suite for the detectors
 report/             the LaTeX report (report.tex); per-repo reports regenerate locally

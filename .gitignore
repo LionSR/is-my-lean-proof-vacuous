@@ -20,7 +20,7 @@ examples/external/
 
 # Per-repo reports rendered FROM third-party repos (the P=NP case study and the
 # Meta ATLAS textbooks). Not bundled in the repo — regenerate after cloning the
-# sources via scripts/vacuity_report.py / scripts/apply_atlas_reviews.py.
+# sources via scripts/vacuity_report.py.
 report/examples/
 report/atlas/
 
@@ -49,3 +49,6 @@ results/*.log
 
 # macOS
 .DS_Store
+
+# Per-audit working dirs (transient briefs + records; regenerate via make_brief.py)
+audits/

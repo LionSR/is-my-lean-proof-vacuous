@@ -12,7 +12,6 @@ from vacuity.aliasing import analyze_declarations  # noqa: E402
 from vacuity.axioms import build_audit, classify, parse_print_axioms  # noqa: E402
 from vacuity.leanlex import parse_decls  # noqa: E402
 from vacuity.tokens import scan_tokens  # noqa: E402
-from vacuity.triviality import analyze_triviality  # noqa: E402
 
 
 def _rules(findings):
@@ -102,61 +101,13 @@ def test_point_P_not_flagged_without_complexity_context():
 
 
 # --------------------------------------------------------------------------- #
-# triviality
+# statement parsing (the shared helper kept after the triviality/bridges deciders
+# were removed — judgement of triviality/bridges/faithfulness is now the agent's)
 # --------------------------------------------------------------------------- #
-def test_false_hypothesis():
-    decls = parse_decls("theorem t (h : (0:Nat) = 1) : P = NP := by simp at h\n")
-    f = analyze_triviality(decls, {"P", "NP"})
-    assert "V3-false-hyp" in _rules(f)
-
-
-def test_exact_hypothesis_assumes_goal():
-    decls = parse_decls("theorem circular (hg : P = NP) : P = NP := hg\n")
-    f = analyze_triviality(decls, {"P", "NP"}, headline_names={"circular"})
-    eh = [x for x in f if x.rule == "V5-exact-hyp"]
-    assert eh and eh[0].severity == Severity.CRITICAL
-
-
-def test_exact_hyp_defeq_reexport_not_flagged():
-    # `:= h` where h's type differs from the conclusion (a sound definitional
-    # re-export) must NOT be flagged as circular.
-    decls = parse_decls("theorem isEven_of (n : Nat) (h : Exists fun k => n = 2 * k) : IsEvenPred n := h\n")
-    f = analyze_triviality(decls, set(), headline_names={"isEven_of"})
-    assert "V5-exact-hyp" not in {x.rule for x in f}
-
-
-def test_reflexive_conclusion():
-    decls = parse_decls("theorem t (x : Nat) : x = x := rfl\n")
-    f = analyze_triviality(decls, set())
-    assert "V3-refl-concl" in _rules(f)
-
-
-def test_conclusion_shaped_hypothesis():
-    from vacuity.bridges import analyze_bridges
-    src = ("theorem adapter (h : ∃ m p, SolvesSAT m p Foo Bar) : "
-           "∃ m p, SolvesSAT m p Foo Bar := h\n")
-    decls = parse_decls(src)
-    f = analyze_triviality(decls, set()) + analyze_bridges(decls, set())
-    assert "V5-assumed-thesis" in _rules(f) or "V5-exact-hyp" in _rules(f)
-
-
-def test_bridge_named_and_assumed_direction():
-    from vacuity.bridges import analyze_bridges
-    src = ("theorem pnp (n : Nat) (hn : 5 ≤ n) "
-           "(bridge : SatSolvable n → PolyHierarchyCollapse n) : "
-           "PolyHierarchyCollapse n := bridge (by sorry)\n")
-    decls = parse_decls(src)
-    f = analyze_bridges(decls, {"PolyHierarchyCollapse"})
-    rules = _rules(f)
-    assert "V5-bridge-named" in rules or "V5-assumed-direction" in rules
-
-
-def test_content_in_hypotheses_trivial_conclusion():
-    from vacuity.bridges import analyze_bridges
-    src = "theorem main (key : ∀ x, HardProperty x) : True := trivial\n"
-    decls = parse_decls(src)
-    f = analyze_bridges(decls, set())
-    assert "V5-content-in-hyps" in _rules(f)
+def test_conclusion_after_arrows():
+    from vacuity.leanlex import conclusion_after_arrows
+    assert conclusion_after_arrows("∀ n : Nat, 0 ≤ n → P n → Q n") == "Q n"
+    assert conclusion_after_arrows("a = b").strip() == "a = b"
 
 
 # --------------------------------------------------------------------------- #
@@ -184,14 +135,20 @@ def test_build_audit_flags_sorry_and_custom():
 # --------------------------------------------------------------------------- #
 # end-to-end verdicts
 # --------------------------------------------------------------------------- #
-def test_scan_vacuous_repo(tmp_path: Path):
+def test_scan_records_alias_as_observation(tmp_path: Path):
+    # The deterministic layer no longer DECIDES vacuity from an alias / trivial-def
+    # pattern — it records the fact as an advisory observation (INFO) for the agent,
+    # whose verdict comes from kernel + keyword facts only.
     (tmp_path / "M.lean").write_text(
         "def NP : Set Nat := Set.univ\n"
         "def P := NP\n"
         "theorem p_equals_np : P = NP := rfl\n"
     )
     v = scan_repo(tmp_path, theorem_names=["p_equals_np"])
-    assert v.label == "VACUOUS"
+    rules = {f.rule for f in v.findings}
+    assert rules & {"V4-alias", "V4-trivial-def"}                       # the fact is recorded
+    assert all(f.severity == Severity.INFO for f in v.findings if f.rule.startswith("V4"))
+    assert v.label == "NO-VACUITY-SIGNAL"  # certain-facts verdict; the agent calls VACUOUS
 
 
 def test_scan_genuine_repo_is_clean(tmp_path: Path):
@@ -219,9 +176,9 @@ def test_autoimplicit_undefined_headline(tmp_path: Path):
         "theorem p_eq_np : ComplexityP = ComplexityNP := rfl\n"
     )
     v = scan_repo(tmp_path, theorem_names=["p_eq_np"])
-    rules = {f.rule for f in v.findings}
-    assert "V6-autoimplicit-undef" in rules
-    assert v.label == "SUSPECT"
+    # surfaced as an advisory observation (INFO) for the agent, not a verdict driver
+    obs = [f for f in v.findings if f.rule == "V6-autoimplicit-undef"]
+    assert obs and obs[0].severity == Severity.INFO
 
 
 def test_tex_statement_extraction():
@@ -263,30 +220,6 @@ def test_palette_single_source():
     assert r"\definecolor" in palette.latex_color_defs()
 
 
-def test_extra_hypothesis_vs_source():
-    from vacuity.srcfaith import analyze_source_faithfulness
-    # hypothesis `Summable M` is NOT in the source docstring and shares the conclusion's
-    # vocabulary -> advisory V6-extra-hyp (LOW); but when the source DOES mention it, no flag.
-    flagged = parse_decls(
-        "/-- If the partial sums converge then the limit f is continuous. -/\n"
-        "theorem t (f : Nat -> Real) (hM : Summable f) : Continuous g := by sorry\n")
-    f1 = analyze_source_faithfulness(flagged)
-    in_source = parse_decls(
-        "/-- If f is summable and continuous then g is continuous. -/\n"
-        "theorem t (f : Nat -> Real) (hM : Summable f) : Continuous g := by sorry\n")
-    f2 = analyze_source_faithfulness(in_source)
-    # both are LOW at most (never a verdict-driver)
-    assert all(x.severity.name == "LOW" for x in f1 + f2)
-    assert "Summable" not in " ".join(x.evidence for x in f2)  # mentioned in source -> not flagged
-
-
-def test_formula_hypothesis_not_unsatisfiable():
-    # `2*g - 2 = -2*n + degR` (Riemann-Hurwitz) must NOT be read as `2 = -2`.
-    decls = parse_decls("theorem rh (g n degR : Int) (h : 2 * g - 2 = -2 * n + degR) : True := trivial\n")
-    f = analyze_triviality(decls, set())
-    assert "V3-false-hyp" not in {x.rule for x in f}
-
-
 def test_sorry_stubs_not_aliased():
     from vacuity.aliasing import analyze_declarations
     src = ("def rootNumber : Int := by sorry\n"
@@ -313,3 +246,32 @@ def test_autoimplicit_defined_headline_not_flagged(tmp_path: Path):
     )
     v = scan_repo(tmp_path, theorem_names=["t"])
     assert "V6-autoimplicit-undef" not in {f.rule for f in v.findings}
+
+
+# --------------------------------------------------------------------------- #
+# fact-gathering helpers (the agent's evidence; they judge, the scripts don't)
+# --------------------------------------------------------------------------- #
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+
+def test_lean_facts_surfaces_unfold_chain(tmp_path: Path):
+    from lean_facts import facts_for
+    (tmp_path / "M.lean").write_text(
+        "/-- The conjecture: P = NP. -/\n"
+        "def Conjecture : Prop := True\n"
+        "theorem p_equals_np : Conjecture := by trivial\n")
+    facts = facts_for(tmp_path, theorem_names=["p_equals_np"])
+    [h] = facts["headline"]
+    assert h["conclusion"] == "Conjecture"
+    assert h["unfolds"].get("Conjecture") == "True"  # the agent sees it reduces to True
+
+
+def test_make_brief_is_decision_ordered(tmp_path: Path):
+    from make_brief import build
+    (tmp_path / "M.lean").write_text(
+        "def Conjecture : Prop := True\n"
+        "theorem p_equals_np : Conjecture := by trivial\n")
+    brief, facts, cmp = build(tmp_path, theorem=["p_equals_np"])
+    assert "Conjecture := True" in brief                       # the unfold fact is laid out
+    for section in ("Soundness", "unfolded", "Paper vs Lean", "Decision", "faithful?"):
+        assert section in brief

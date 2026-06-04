@@ -3,11 +3,11 @@ name: lean-vacuity-check
 description: >-
   Point this at a Lean 4 repository to decide whether its headline theorem is
   genuinely established or vacuous — a "proof" that compiles but proves nothing
-  (the rash of "P = NP formalized in Lean" claims). Runs a deterministic scan
-  (forbidden tokens, custom axioms, definitional aliasing, trivial/unsatisfiable
-  statements, bridge / extra-hypothesis smuggling), a kernel `#print axioms`
-  audit, and an agent-driven faithfulness review of whether the statement is even
-  the right one; emits a professional LaTeX report. Use when the user asks to
+  (the rash of "P = NP formalized in Lean" claims). Gathers facts — a kernel
+  `#print axioms` audit, token hazards (sorry/axiom/native_decide), and the unfolding
+  chain of every headline identifier — into a per-theorem brief, then judges soundness,
+  triviality, and faithfulness to the paper (especially whether the Lean weakens it);
+  emits a professional LaTeX report. Use when the user asks to
   check / audit / verify / vet a Lean proof or repo, asks "is my Lean proof
   vacuous", is suspicious of a formalization, or points at a P=NP / Riemann /
   big-conjecture Lean repository.
@@ -15,12 +15,19 @@ description: >-
 
 # Lean vacuity check
 
-**Think at maximum budget for this skill.** Vacuity is adversarial: the
-interesting cases are designed to look correct. Reason carefully and prefer the
-deterministic scripts over ad-hoc greps — they already encode the patterns.
+**Maximum effort, and orchestrate.** Vacuity is adversarial — the interesting cases are
+designed to look correct — so optimise for the most exhaustive, correct answer, not the
+fastest; token cost is not the constraint here. For any non-trivial repo, fan out rather than
+work serially: when the harness supports it (e.g. Claude Code's Workflow tool / subagents), run
+a reviewer per headline theorem in parallel and — critically — **adversarially verify** every
+suspected vacuity or weakening finding with an independent skeptic before reporting it, so a
+plausible-but-wrong claim never survives. Keep going until every headline theorem and every axis
+(soundness, triviality, weakening) is checked. Where orchestration isn't available, reason
+exhaustively in-session with the same adversarial discipline. The scripts gather the facts; you
+bring the judgement.
 
 **Field-general.** This works for any area of mathematics, not just complexity
-theory. The deterministic layer detects field-agnostic patterns; for Layer 2 you
+theory. The deterministic layer reports field-agnostic *facts*; for the judgement you
 bring *general* mathematical knowledge — apply it to whatever the repo is about
 (analysis, topology, algebraic geometry, …). Don't assume the domain. The only
 complexity-specific code is an optional `P`/`NP` escalator that never gates the
@@ -38,9 +45,9 @@ outcomes for the **headline theorem(s)**:
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `VACUOUS`           | The statement is logically trivial, assumes its own conclusion, or its key terms are defined to make it hold by `rfl`. |
 | `UNSOUND-VECTOR`    | It compiles only via an escape hatch (custom `axiom`, `native_decide`, `unsafe`, kernel-bypass `set_option`).          |
-| `SUSPECT`           | Strong tripwires fired (bridge/extra hypotheses, conclusion-shaped premises); needs human eyes on the statement.       |
+| `SUSPECT`           | You judge it smuggles its crux into a premise, or adds/narrows a hypothesis, short of outright trivial/aliased — flag for a careful read. |
 | `INCOMPLETE`        | Honest `sorry`/`admit`; not yet a proof, but not disguised as one.                                                     |
-| `NO-VACUITY-SIGNAL` | The static layers found nothing — **NOT** a guarantee of faithfulness; do Layer 2.                                     |
+| `NO-VACUITY-SIGNAL` | No certain fact and no vacuity you can show — **NOT** a clean bill of health; faithfulness still rests on your read.    |
 
 
 **The two questions that matter, in order:**
@@ -51,10 +58,15 @@ outcomes for the **headline theorem(s)**:
   `P`, `NP`, "polynomial time", or the conjecture itself was redefined into
    something trivial. **A green build never answers question 2 — you must.**
 
-## Don't re-code the detectors — run the scripts
+## Run the scripts for FACTS — you are the detector
 
-Everything deterministic is already implemented in the `vacuity` package and the
-`scripts/`. Run them; read the JSON; reason about the rest.
+The scripts gather **facts and certain signals**: token hazards
+(`sorry`/`axiom`/`native_decide`…), the kernel `#print axioms` closure, the parsed
+statement, the *unfold chain* of every identifier (so a hidden `def NP := P` or
+`def Conjecture := True` is visible), and the paper↔Lean pairing. They do **not** decide
+whether a statement is trivial, smuggles its crux, or weakens the paper — there is no
+fixed pattern list that catches an infinite space of cheats. Those are open-ended
+judgements **you** make from the facts. Assemble the brief, read it, and reason.
 
 ### Step 0 — pre-flight
 
@@ -73,74 +85,64 @@ all available whenever `lake`/`lean` is installed. Compiling is therefore the pr
 path; static-only analysis is the fallback when a build is infeasible, and the report
 states which path the audit took.
 
-### Step 1 — deterministic static scan (always; fast; no build needed)
+### Step 1 — assemble the facts brief
 
 ```bash
-python3 -m vacuity.cli scan <REPO> --json-out results/static.json
-# focus a known headline / scope to part of a large codebase:
-python3 -m vacuity.cli scan <REPO> --theorem p_equals_np --include MembershipProject/Core
-python3 -m vacuity.cli scan <REPO> --exclude Backup --exclude Archive
+# kernel audit first when lake/lean is available (it folds into the brief):
+python3 scripts/lean_axiom_probe.py <REPO> --auto --json-out results/axioms.json
+python3 scripts/make_brief.py <REPO> --theorem p_equals_np --axioms results/axioms.json \
+    --out-dir audits/<repo>
+# scope a large codebase: --include SUBPATH / --exclude SUBPATH ; --lean-subdir for the LaTeX pairing
 ```
 
-This reports forbidden tokens (`sorry`/`admit`/`native_decide`/`unsafe`/
-`debug.skipKernelTC`/`autoImplicit`…), custom `axiom`/`opaque` declarations,
-definitional aliasing (`def NP := P`, `def P_equals_NP := True`), trivial or
-unsatisfiable statements, and **bridge / extra-hypothesis** smuggling (the crux
-assumed as a premise). Each finding has a severity, a rule id (see the taxonomy
-below), and a `→ suggestion` of what to check next.
+`make_brief.py` writes `audits/<repo>/BRIEF.md` — one decision-ordered document per headline
+theorem: **(1) soundness** (kernel `#print axioms` closure + token hazards `sorry`/`axiom`/
+`native_decide`/`unsafe`/`debug.skipKernelTC`), **(2) the statement** with its hypotheses,
+conclusion, and the *unfold chain* to primitives (so a hidden `def NP := P` or
+`def Conjecture := True` is laid bare), **(3) paper vs Lean** (the paper statement beside the
+Lean one — the weakening diff), **(4) a decision checklist**. The raw facts also land in
+`facts.json` / `source-vs-lean.json`; `python3 -m vacuity.cli scan <REPO>` gives the same facts
+plus the deterministic *floor* verdict directly. These are FACTS — the scripts do not decide
+vacuity; you do (Step 3).
 
-### Step 2 — kernel axiom audit (the definitive layer; needs a build)
+### Step 2 — run Lean when you can (the decisive soundness fact)
+
+The kernel `#print axioms` closure (folded into the brief via `--axioms`) is the one check
+source obfuscation cannot survive: a hidden `sorry` shows up as `sorryAx`, an assumed lemma as
+a named custom axiom, `native_decide` as `ofReduceBool`.
 
 ```bash
-python3 scripts/lean_axiom_probe.py <REPO> --auto --json-out results/axioms.json
-# or name the targets explicitly (recommended for big repos):
 python3 scripts/lean_axiom_probe.py <REPO> --theorem MembershipProject.Core.p_equals_np
 ```
 
-It builds the repo (`lake build`), writes a scratch `#print axioms` probe, and
-reports the **transitive axiom closure** of each headline theorem. This is the one
-check source obfuscation can't survive: a hidden `sorry` shows up as `sorryAx`; an
-assumed lemma shows up as a named custom axiom. If the build is too heavy or fails,
-the probe degrades gracefully and the static verdict still stands (say so in the
-report).
+When `lake`/`lean` is installed, go further: `lake build` the headline module and probe with a
+throwaway `Probe.lean` (`#print axioms <thm>` / `#reduce <def>` / `set_option pp.all true in
+#check <thm>`) to unfold a definition the parser couldn't. Static-only is the fallback when a
+build is infeasible; say which path you took.
 
-### Step 3 — faithfulness review (this is *your* job; Layer 2)
+### Step 3 — read the brief and JUDGE (this is the detector)
 
-The scripts cannot judge whether the statement *means* the claimed theorem. Do it:
+Read `BRIEF.md` end to end, and read the repo's README/paper (open the actual `.tex`/PDF). The
+scripts gave you facts; the verdict is yours. Per headline theorem, decide in order:
 
-1. **Find the headline.** Read the README/paper/`*.lean` aggregator for the
-  advertised result; confirm the theorem name the scripts picked.
-2. **Unfold every identifier in the statement to primitives.** For `theorem
-  p_equals_np : P_equals_NP`, chase` P_equals_NP`, then` P`,` NP`, "polynomial  time", the machine/language model — all the way down. Use`  grep`/`lake env lean --print` / read the defs.
-3. **Check each against the standard mathematical definition.** Red flags:
-  ---
-  - a class defined as `Set.univ` / `True` / `fun _ => True` / `Unit` (everything
-   or nothing) — membership is trivial;
-  - `def NP := P` or `abbrev`/`notation` aliases collapsing the two sides;
-  - "polynomial time" with no actual polynomial bound, or over a trivial machine;
-  - quantifier order swapped (∃ poly ∀ input  vs  ∀ input ∃ poly) so the bound
-  isn't uniform;
-  - the conjecture restated as an `axiom` and then "applied";
-  - `opaque` headline terms (cannot be unfolded → statement may be unrefutable).
-4. **Check the hypotheses against the source.** A real theorem's content is in its
-  **conclusion**, not parked in premises. Two things to check:
-  - *Bridges / smuggled crux:* flag extra hypotheses / "connection"/"oracle"
-  assumptions that carry the crux (the scripts pre-mark these as `V5-`*). Is each
-  premise a cited known result, or the hard part in disguise?
-  - *Extra hypotheses vs. the source (critical for autoformalization):* compare the
-  Lean theorem's hypotheses to the **original source statement** — its `/-- … -/`
-  docstring, the paper, or a dataset's `targets.yaml`/informal text. Every formal
-  hypothesis NOT present in the source **strengthens the premise and weakens the
-  theorem** below what it claims to formalize; in the limit an unsatisfiable or
-  conclusion-implying extra hypothesis makes it vacuous. The scripts pre-mark
-  lexical candidates as `V6-extra-hyp` (advisory only — confirm semantically:
-  "Summable" vs a source saying "converges" is the same hypothesis, not extra).
-  List, per headline theorem: hypotheses in the source, hypotheses added by the
-  formalization, and a verdict on whether each addition is justified.
-  - *If the repo ships LaTeX* (a paper or blueprint `.tex`), it is the source of
-  truth. Run `python3 scripts/tex_lean_compare.py <REPO> [--lean-subdir SUB]` to
-  pair each LaTeX theorem environment with its Lean counterpart, then diff the
-  hypotheses and conclusion. The scan emits a note when LaTeX is present.
+1. **Sound?** Does the kernel closure use only `propext`/`Classical.choice`/`Quot.sound`, with
+  no `sorryAx` and no custom axiom? A custom axiom or `sorryAx` is decisive.
+2. **Non-trivial?** Follow the unfold chain. If the conclusion reduces to `True` / `x = x` /
+  `∈ Set.univ` / an aliased identity (`def NP := P`), or a hypothesis can never hold, the theorem
+  establishes nothing. No pattern list bounds this — reason about what the unfolded statement
+  actually asserts (a class as `Set.univ`/`True`/`Unit`; "polynomial time" with no bound;
+  quantifiers swapped; an `opaque` headline term that cannot be refuted).
+3. **Faithful — and not weakened? (the highest-value check; assume it was weakened.)** Put the
+  paper statement beside the Lean one (brief §3, or read the PDF). Vacuity here is subtle: the
+  Lean **adds a hypothesis** the paper lacks, or **narrows the conclusion** (a special case, `→`
+  where the paper says `↔`, swapped `∀`/`∃`, a trivial machine model, a missing polynomial bound).
+  The source of truth is the docstring, the dataset's `targets.yaml`, or the paper's LaTeX/PDF;
+  `python3 scripts/tex_lean_compare.py <REPO> [--lean-subdir SUB]` pairs each paper statement with
+  its Lean counterpart for the diff. List, per theorem: the source hypotheses, the hypotheses the
+  formalization adds, and whether the Lean is logically at least as strong as the paper. Treat any
+  added hypothesis or narrowed conclusion as a defect until you show it is not.
+
+Write your findings to `results/faithfulness.json` (schema in `vacuity_report.py --help`).
 
 ### Step 4 — synthesize + report
 
@@ -169,11 +171,15 @@ faithfulness findings to `results/faithfulness.json` first (schema in
 `scripts/vacuity_report.py --help`): each entry is
 `{decl, term, claim, finding, severity, evidence}`.
 
-State plainly: if the build didn't run, say "kernel audit not performed". If
-Layer-1 is clean but you couldn't verify a definition, say "faithfulness
+State plainly: if the build didn't run, say "kernel audit not performed". If the
+facts are clean but you couldn't verify a definition, say "faithfulness
 unverified" — never upgrade silence into a clean bill of health.
 
-## Vacuity taxonomy (rule ids you'll see)
+## Vacuity taxonomy (rule ids — yours to assign)
+
+The deterministic layer emits only the fact-level ids (`V1`/`V2` token hazards, `AX-*` kernel
+results, `V-opt-*`, and `V4`/autoImplicit/class-laundering as advisory `INFO` observations); the
+rest (`V3`, `V5-*`, `V6-*`) are tags you assign to your own findings from the facts.
 
 
 | id                                                                                      | pattern                                                                                |
@@ -200,15 +206,12 @@ takes `--theorem <name>`/`--module <Mod>` to bound what it audits.
 
 ## Cautions
 
-- A clean Layer-1 + clean axiom audit proves the artifact is *sound and complete
+- A clean fact set + clean axiom audit means the artifact is *sound and complete
 for the stated theorem* — it says nothing about whether that theorem is the
 intended one. Faithfulness (Step 3) is mandatory before any "looks legit".
-- Heuristic findings (`V5-`*, conclusion-shaped) are **tripwires for review**, not
-proofs of fraud; confirm by reading the code.
+- Triviality, bridges (`V5-`*), and faithfulness are **your** judgements from the facts,
+not script verdicts — back each with a concrete fact (the unfold chain, the kernel
+closure, or a paper mismatch).
 - `native_decide`/`Classical.choice` are common in honest Mathlib code — weigh them
 in context, escalate only when in the headline's closure.
-
-```
-
-```
 

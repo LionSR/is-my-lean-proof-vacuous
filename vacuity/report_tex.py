@@ -401,10 +401,7 @@ def _cite(findings, rules, n=3):
     sel = [f for f in findings if f.get("rule") in rules]
     out = []
     for f in sel[:n]:
-        loc = f.get("file", "")
-        if f.get("line"):
-            loc += f":{f['line']}"
-        out.append(leanid(f.get("decl") or f.get("rule")) + r" (" + filename(loc) + ")")
+        out.append(leanid(f.get("decl") or f.get("rule")) + r" (" + filename(_loc(f)) + ")")
     # ``extra`` is safe ASCII and starts with a space; do not latex_escape it (that
     # strips the leading space and glues it to the preceding ``)``).
     extra = f" and {len(sel) - n} more" if len(sel) > n else ""
@@ -460,10 +457,12 @@ def _assessment(v: dict, axiom_audit: dict | None) -> str:
             bits.append(f"{cats[c]} findings of {_CAT_PHRASE.get(c, c)}")
         if bits:
             lines.append(r"\par\smallskip The scan also surfaced: " + prose("; ".join(bits)) + r". "
-                         r"Heuristic (\code{V5-*}, tautology) findings are review tripwires, not proofs of fraud.")
+                         r"The deterministic layer reports facts and certain signals only; "
+                         r"triviality, bridge / assumed-goal, and faithfulness are judged in the "
+                         r"Layer-2 review below.")
 
     # 3. what was checked / what was not (controlled LaTeX, so no escaping)
-    checks = [r"static layers (tokens, aliasing, triviality, bridges) ran"]
+    checks = [r"static layers (tokens, aliasing, autoImplicit, class-laundering) ran"]
     if axiom_audit and axiom_audit.get("ran"):
         checks.append(r"the kernel \code{\#print axioms} audit ran")
     else:

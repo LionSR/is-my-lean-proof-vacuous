@@ -4,22 +4,35 @@ from __future__ import annotations
 
 import fnmatch
 import re
+from dataclasses import replace
 from pathlib import Path
 
 from .aliasing import analyze_declarations
 from .axioms import findings_from_audit
-from .bridges import analyze_bridges
 from .findings import Finding, Severity, Verdict, aggregate
 from .headline import claim_identifiers, complexity_context, find_headline_decls, qualified_name
-from .leanlex import Decl, mask_noncode, parse_decls, read_lean_files
-from .resolve import collect_def_bodies, collect_notation
-from .srcfaith import analyze_source_faithfulness
+from .leanlex import Decl, conclusion_after_arrows, mask_noncode, parse_decls, read_lean_files
+from .resolve import collect_def_bodies
 from .texsource import tex_summary
 from .tokens import scan_tokens
-from .triviality import _conclusion_after_arrows, analyze_triviality
 
 _AUTOIMPL_RE = re.compile(r"set_option\s+(?:relaxedAutoImplicit|autoImplicit)\s+true")
 _EQ_CORE_RE = re.compile(r"^([A-Za-z_][\w.']*)\s*(=|↔|⊆|⊂)\s*([A-Za-z_][\w.']*)$")
+
+# Structural *observations* (a def unfolds to True/an alias; an undefined headline name;
+# an unconstructed laundered class). These are leads for the agent, not verdicts: the
+# deterministic verdict asserts only kernel + keyword facts. They are surfaced as facts
+# in the brief (scripts/lean_facts.py / make_brief.py) and recorded here at INFO.
+_ADVISORY_RULES = frozenset({
+    "V4-alias", "V4-trivial-def", "V4-alias-indirect", "V4-opaque",
+    "V6-autoimplicit-undef", "V2-class-laundering",
+})
+
+
+def _demote_observations(findings: list[Finding]) -> list[Finding]:
+    return [replace(f, severity=Severity.INFO, category="observation")
+            if f.rule in _ADVISORY_RULES else f
+            for f in findings]
 
 
 def autoimplicit_findings(headline_decls, all_decls, file_texts) -> list[Finding]:
@@ -38,7 +51,7 @@ def autoimplicit_findings(headline_decls, all_decls, file_texts) -> list[Finding
     for d in headline_decls:
         if d.file not in ai_files:
             continue
-        concl = _conclusion_after_arrows(d.type_text).strip().strip("()").strip()
+        concl = conclusion_after_arrows(d.type_text).strip().strip("()").strip()
         m = _EQ_CORE_RE.match(concl)
         if not m:
             continue
@@ -98,7 +111,7 @@ def class_laundering_findings(headline_decls, all_decls, file_texts) -> list[Fin
             inst_names = set(b.names) or {cls}
             body = d.value_text
             projects = any(re.search(rf"\b{re.escape(n)}\.", body) for n in inst_names) \
-                or any(f"{cls}." in body for _ in [0])
+                or f"{cls}." in body
             if projects or not d.value_text.strip():
                 out.append(Finding(
                     rule="V2-class-laundering", severity=Severity.HIGH, category="unsoundness",
@@ -158,19 +171,18 @@ def scan_repo(
     headline_decls = find_headline_decls(all_decls, names=theorem_names)
     claim_idents = claim_identifiers(headline_decls)
     cplx = complexity_context(headline_decls)
-    headline_names = {d.name for d in headline_decls if d.name}
     def_bodies = collect_def_bodies(all_decls)
-    notation = collect_notation(file_texts)
 
+    # The deterministic layer reports only FACTS and CERTAIN signals: token hazards
+    # (sorry/axiom/native_decide), literal aliasing (def X := True / def NP := P),
+    # the autoImplicit trap, an unconstructed laundered typeclass, and the kernel
+    # axiom closure. Triviality, bridge/assumed-goal, and source-faithfulness are
+    # judgement calls — the agent decides those (Layer 2/3) from the facts brief
+    # (scripts/lean_facts.py), not from regex/lexical heuristics here.
     findings.extend(analyze_declarations(all_decls, claim_idents, complexity_context=cplx,
                                          def_bodies=def_bodies))
-    findings.extend(analyze_triviality(all_decls, claim_idents, headline_names=headline_names,
-                                       def_bodies=def_bodies, notation=notation))
-    findings.extend(analyze_bridges(all_decls, claim_idents, complexity_context=cplx,
-                                    headline_names=headline_names, def_bodies=def_bodies))
     findings.extend(autoimplicit_findings(headline_decls, all_decls, file_texts))
     findings.extend(class_laundering_findings(headline_decls, all_decls, file_texts))
-    findings.extend(analyze_source_faithfulness(all_decls))
 
     notes: list[str] = []
     if axiom_audit is not None:
@@ -201,7 +213,7 @@ def scan_repo(
             hl_names.append(d.name)
 
     return aggregate(
-        findings,
+        _demote_observations(findings),
         scanned_files=len(files),
         scanned_decls=len(all_decls),
         headline_decls=hl_names,

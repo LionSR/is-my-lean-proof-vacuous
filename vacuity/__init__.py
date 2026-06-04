@@ -1,9 +1,11 @@
 """vacuity — deterministic detectors for vacuous Lean proofs.
 
-Layer 1 (this package) is source/kernel analysis with no LLM in the loop:
-forbidden-token scan, definitional-aliasing & triviality checks, conclusion-shaped
-hypothesis detection, and a classifier for ``#print axioms`` output. The agentic
-faithfulness review (Layer 2) lives in the skill, not here.
+Layer 1 (this package) reports only FACTS and certain signals, with no LLM in the
+loop: a forbidden-token scan, literal definitional aliasing (``def NP := P`` /
+``def X := True``), the autoImplicit trap, an unconstructed laundered typeclass, and
+a classifier for ``#print axioms`` output. Judgement calls — triviality, bridge /
+assumed-goal, and faithfulness — are left to the agent (Layer 2/3) over the facts
+brief (``scripts/lean_facts.py``), not decided by heuristics here.
 """
 
 from __future__ import annotations

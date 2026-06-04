@@ -1,10 +1,12 @@
 {
   "name": "lean-vacuity-check",
+  "displayName": "Lean Vacuity Check",
   "description": "Detect vacuous Lean 4 proofs — formalizations that compile but don't establish what they claim (fake P=NP and friends)",
   "version": "0.1.0",
   "author": {
     "name": "Sirui Lu"
   },
+  "homepage": "https://github.com/texra-ai/is-my-lean-proof-vacuous",
   "repository": "https://github.com/texra-ai/is-my-lean-proof-vacuous",
   "license": "MIT",
   "keywords": ["lean4", "mathlib", "formal-verification", "proof-checking", "vacuity", "P=NP"]

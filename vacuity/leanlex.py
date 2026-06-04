@@ -301,6 +301,44 @@ def find_top_level_token(text: str, token: str, start: int = 0) -> int | None:
     return None
 
 
+_FORALL_RE = re.compile(r"^forall\b")
+
+
+def _strip_foralls(text: str) -> str:
+    """Strip leading ∀/`forall` binder prefixes from a conclusion."""
+    s = text.strip()
+    for _ in range(12):
+        s = s.strip()
+        if s.startswith("∀") or _FORALL_RE.match(s):
+            comma = find_top_level_char(s, ",")
+            if comma is None:
+                break
+            s = s[comma + 1:]
+            continue
+        break
+    return s.strip()
+
+
+def conclusion_after_arrows(text: str) -> str:
+    """Return the final codomain after stripping leading ∀-binders and hypothesis arrows.
+
+    A generic statement-parsing helper (used to split a theorem type into its
+    conclusion). Comment/string aware via ``find_top_level_token``.
+    """
+    s = _strip_foralls(text)
+    for _ in range(20):
+        s = s.strip()
+        arrow = find_top_level_token(s, "→")
+        if arrow is None:
+            arrow2 = find_top_level_token(s, "->")
+            if arrow2 is None:
+                break
+            s = s[arrow2 + 2:]
+            continue
+        s = s[arrow + len("→"):]
+    return s.strip()
+
+
 def find_matching_group(text: str, start: int) -> int | None:
     """Closing offset for the bracket group opened at ``start`` (comment/string aware)."""
     opener = text[start]
@@ -361,10 +399,6 @@ class Binder:
     def name(self) -> str:
         return " ".join(self.names)
 
-    @property
-    def is_instance_implicit(self) -> bool:
-        return self.delimiter == "["
-
 
 @dataclass(frozen=True)
 class Decl:
@@ -376,7 +410,6 @@ class Decl:
     value_text: str           # text after the top-level ':=' (proof term / def body); "" if none
     file: str
     line: int
-    raw_header: str           # everything from the keyword up to ':=' or decl end
     doc: str = ""             # the `/-- … -/` docstring immediately preceding the decl
 
     @property
@@ -522,7 +555,6 @@ def parse_decls(text: str, *, file: str = "<memory>") -> list[Decl]:
                 name_end = nm.end()
 
         header_end, end_kind = _find_header_end(text, name_end, region_end)
-        raw_header = text[after_kw:header_end]
         # Split header into binders + type using top-level ':' located in the part
         # *after* the name. We slice from the MASKED text so trailing comments and
         # string literals never leak into the type/value passed to the analyzers.
@@ -553,7 +585,6 @@ def parse_decls(text: str, *, file: str = "<memory>") -> list[Decl]:
             value_text=value_text,
             file=file,
             line=line_number(text, m.start()),
-            raw_header=raw_header,
             doc=_preceding_doc(text, doc_spans, m.start()),
         ))
     return out

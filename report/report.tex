@@ -26,18 +26,17 @@ guarantee: the kernel accepted a term of the stated type, modulo the axioms it u
 It says nothing about \emph{which} axioms, nor about whether the stated type is the
 theorem anyone meant. The recent ``$\Pc=\NPc$ machine-verified in Lean~4'' preprints exploit this
 gap: they compile, and they are \emph{vacuous}. We
-give a taxonomy of vacuity, build a three-layer detector --- a dependency-free static
-scanner, a kernel \code{\#print axioms} audit, and an agent-driven faithfulness
-review --- and package it as a Claude Code / Codex skill that emits a LaTeX report.
-On a labelled, agent-authored adversarial corpus of twenty Lean repositories the static
-layer alone recovers the exact intended verdict on all twenty (recall $1.0$, specificity
-$1.0$ --- no false positives on the genuine controls); simulating the protocol with
-in-session subagents over the same corpus (two passes each), the agents get the direction
-right on every case with zero false positives. As a headline case study we audit a real arXiv preprint claiming
-a Lean proof of $\Pc=\NPc$: the conjecture is \emph{defined to be} \code{True}, and the kernel
-audit shows the headline depends on six invented axioms and nothing else. Finally we red-team
-the detector with a second agent workflow --- it found thirteen confirmed issues (seven
-evasions, four false positives, two bugs), all of which we then patched.
+give a taxonomy of vacuity and a checker built on one principle: an open-ended space of
+cheats cannot be caught by a fixed set of patterns, so dependency-free scripts gather
+\emph{facts} --- a kernel \code{\#print axioms} audit, token hazards, and the unfolding
+chain of every identifier in the headline --- assembled into a per-theorem brief, and an
+agent reads the brief and the source to \emph{judge} soundness, triviality, and, above all,
+faithfulness to the paper. It is packaged as a Claude Code / Codex skill that emits a LaTeX
+report. Simulating the protocol with in-session subagents over a labelled, agent-authored
+corpus (21 cases, two passes each), the agents get the direction right on every case with
+zero false positives. As a headline case study we audit a real arXiv preprint claiming a
+Lean proof of $\Pc=\NPc$: the conjecture is \emph{defined to be} \code{True}, and the kernel
+audit shows the headline depends on six invented axioms and nothing else.
 \end{abstract}
 
 \tableofcontents
@@ -60,9 +59,10 @@ only part of the first:
 \end{enumerate}
 
 \section{A taxonomy of vacuity}\label{sec:taxonomy}
-We classify the ways a compiling Lean artifact can fail to establish its claim. Each row
-is a rule family in the detector (\cref{sec:detector}). Writing $\varphi$ for the headline
-goal and $\Gamma$ for its hypotheses, the four substantive failures have compact shapes:
+We classify the ways a compiling Lean artifact can fail to establish its claim. Each names a
+way a compiling artifact can be hollow; the deterministic layer surfaces \emph{facts} that
+bear on them, and the agent (\cref{sec:detector}) makes the call. Writing $\varphi$ for the
+headline goal and $\Gamma$ for its hypotheses, the four substantive failures have compact shapes:
 \[
   \underbrace{\;\vdash\top\;}_{\text{\vlink{V3} trivial}}\qquad
   \underbrace{\;\NPc:\equiv\Pc\;}_{\text{\vlink{V4} aliased}}\qquad
@@ -100,38 +100,35 @@ $(\text{crux})\to(\text{crux})$ is true and useless.
 \item[\hypertarget{vac:V6}{}\textbf{V6 --- Faithfulness gap.}] No technical defect --- but the
 statement, fully unfolded, is not the intended one ($[\![\text{stmt}]\!]\neq\text{claim}$: wrong machine
 model, missing polynomial bound, swapped quantifiers, narrowed scope, or an \emph{extra hypothesis}
-$\psi$ absent from the source --- formal $\psi\to\varphi$ versus source $\varphi$). Two narrow
-sub-cases are caught deterministically by Layer~1 --- an undefined headline term silently
-generalised under \code{autoImplicit} (\code{V6-autoimplicit-undef}), and a formal hypothesis
-not present in the declaration's source statement (\code{V6-extra-hyp}) --- but the general
-case is decided only by human/agent reading.
+$\psi$ absent from the source --- formal $\psi\to\varphi$ versus source $\varphi$). The
+deterministic layer surfaces one structural fact here --- an undefined headline term that
+\code{autoImplicit} would silently generalise (\code{V6-autoimplicit-undef}) --- but
+faithfulness itself is decided by the agent reading the statement against the paper.
 \end{description}
 
 \section{The detector}\label{sec:detector}
-The detector is three layers, ordered by cost and by strength of guarantee.
+The checker is three layers: the first two gather \emph{facts}, the third --- the agent ---
+\emph{decides}. The design principle is that an open-ended space of cheats cannot be caught by
+a fixed set of patterns, so the deterministic layers never enumerate cheat shapes; they report
+what is certainly true, and the agent reasons over it.
 
-\subsection{Layer 1 --- deterministic static scan}
+\subsection{Layer 1 --- deterministic facts}
 A dependency-free Python package (\filename{vacuity}) parses Lean source with a
 comment/string-aware lexer (ported and extended from the author's MIPStar/TN audit tooling)
-and runs seven analyzers, each emitting findings with a severity and a stable rule id:
-\code{tokens} (\vlink{V1} \code{sorry}/\code{admit}; \vlink{V2} \code{native\_decide}/\code{unsafe};
-kernel-bypassing \code{set\_option}s incl.\ \code{debug.skipKernelTC} and \code{autoImplicit});
-\code{aliasing} (\vlink{V2} custom axioms / \code{opaque}; \vlink{V4} trivial/aliased defs, incl.\
-\code{V4-alias-indirect} for hidden aliases); \code{triviality} (\vlink{V3} trivial / reflexive /
-tautological goals and unsatisfiable hypotheses); \code{bridges} (\vlink{V5} bridge / assumed-thesis /
-content parked in hypotheses); \code{autoimplicit} (\code{V6-autoimplicit-undef}: a headline
-equality whose capitalised sides are defined nowhere and so are silently generalised under
-\code{autoImplicit}); \code{class-laundering} (\code{V2-class-laundering}: a crux hidden in an
-unconstructed typeclass field); and \code{srcfaith} (\code{V6-extra-hyp}: a formal hypothesis
-absent from the declaration's source docstring). A \code{resolve} helper performs bounded
-definitional unfolding (of \code{def}/\code{abbrev} bodies and \code{notation}) so the
-aliasing, triviality and bridge analyzers see through indirection. It needs no build, runs in
-milliseconds, and is intentionally \emph{conservative}: heuristic rules are tripwires for
-review, calibrated so genuine code is not flagged (see \cref{sec:eval}). Complexity-class
-heuristics for \code{P}/\code{NP} fire only in a genuine complexity context, so an ordinary
-point or polynomial named \code{P} does not trigger them. Every finding also carries a
-calibrated \emph{confidence band} (high $\ge 0.8$, medium $\ge 0.5$, else low;
-\filename{vacuity/palette.py}), colour-coded identically in the terminal and the report.
+and reports \emph{facts and certain signals}, never a vacuity verdict: token hazards
+(\vlink{V1} \code{sorry}/\code{admit}; \vlink{V2} \code{native\_decide}/\code{unsafe};
+kernel-bypassing \code{set\_option}s incl.\ \code{debug.skipKernelTC} and \code{autoImplicit}),
+the declaration of a custom \code{axiom}/\code{constant} or an \code{opaque} term, and --- its
+most useful output --- the \emph{unfolding chain} of every identifier in the headline (via
+bounded \code{def}/\code{abbrev}/\code{notation} resolution), so a hidden \code{def NP := P} or
+\code{def Conjecture := True} is laid bare; \filename{scripts/lean\_facts.py} gathers these per
+headline theorem and \filename{scripts/make\_brief.py} assembles them --- with the kernel audit
+and the paper pairing --- into a per-theorem \filename{BRIEF.md}. The layer needs no build and
+runs in milliseconds. It deliberately does \emph{not} decide whether a goal is trivial or a
+premise smuggles the crux --- there is no finite pattern set for an infinite space of cheats,
+so those are the agent's call. A few structural observations (a def that unfolds to \code{True},
+an undefined headline name, an unconstructed laundered class) are recorded as advisory leads at
+\code{INFO}, not as a verdict.
 
 \subsection{Layer 2 --- kernel axiom audit}
 \filename{scripts/lean\_axiom\_probe.py} builds the repository, imports the module that defines
@@ -139,18 +136,22 @@ each headline theorem, and runs Lean's \code{\#print axioms}. This reports the
 \emph{transitive axiom closure} the kernel actually used --- the one check that source-level
 obfuscation cannot survive. A hidden \code{sorry} appears as \code{sorryAx}; an assumed
 lemma appears as a named custom axiom; \code{native\_decide} appears as \code{ofReduceBool}.
-If the build is too heavy or fails, the probe degrades gracefully and the static verdict
-stands (and a non-building ``machine-verified'' artifact is itself a red flag).
+If the build is too heavy or fails, the probe degrades gracefully and the facts still stand
+(and a non-building ``machine-verified'' artifact is itself a red flag).
 
-\subsection{Layer 3 --- agent-driven faithfulness review}
-Layers 1--2 certify soundness and completeness \emph{for the stated theorem}; they cannot
-judge \vlink{V6}. The skill instructs the agent to unfold every identifier in the headline to
-primitives and check it \emph{against the source} --- redefined classes, aliases, the
-conjecture-as-axiom, content parked in hypotheses, and any hypothesis the formalization adds
-that the source statement lacks. The source of truth is taken three-tiered: the declaration's
-own \code{/--\,\dots\,-/} docstring, a dataset's \filename{targets.yaml}, or --- when the repo
-ships a paper or blueprint --- its LaTeX. This is the one step that needs reasoning rather
-than parsing.
+\subsection{Layer 3 --- the agent judges (this is the detector)}
+Layers 1--2 supply facts; the verdict is the agent's. It reads the \filename{BRIEF.md} ---
+soundness facts, the unfolded statement, the paper-vs-Lean pairing --- together with the repo's
+README/paper, and decides, per headline theorem: is the kernel closure clean; does the
+conclusion reduce to something trivial once the unfold chain is followed; and --- the
+highest-value check --- is the formal statement \emph{faithful} to the paper, or has it been
+\emph{weakened}? Weakening is the likely failure and the subtle one: an extra hypothesis the
+paper lacks, or a narrowed conclusion (a special case, $\to$ where the paper says
+$\leftrightarrow$, swapped $\forall$/$\exists$, a missing polynomial bound). The agent treats
+any added hypothesis or narrowed conclusion as a defect until shown otherwise. The source of
+truth is three-tiered: the declaration's own \code{/--\,\dots\,-/} docstring, a dataset's
+\filename{targets.yaml}, or --- when the repo ships a paper or blueprint --- its LaTeX/PDF, read
+directly. No fixed pattern bounds this; it is reasoning, not parsing.
 
 \paragraph{LaTeX paper versus Lean.} When a repo ships a paper/blueprint \filename{.tex}, that
 LaTeX is the authority on what each theorem claims; \filename{vacuity.texsource} extracts every
@@ -161,43 +162,45 @@ the hypotheses and conclusion can be diffed --- the Lean must not add hypotheses
 lacks, nor weaken the conclusion. (For the flagship, \filename{ArXiv\_v3\_Main.tex} is detected
 and laid beside \leanid{p\_equals\_np}.)
 
-\subsection{Verdict aggregation}
-Findings collapse to one verdict, worst-first:
-\code{VACUOUS} (trivial / aliased / assumes-its-conclusion, or \code{sorryAx} in the
-headline closure) $\succ$ \code{UNSOUND-VECTOR} (custom axiom / \code{native\_decide} /
-\code{unsafe} / kernel bypass) $\succ$ \code{SUSPECT} (strong heuristic tripwires) $\succ$
-\code{INCOMPLETE} (honest \code{sorry}) $\succ$ \code{NO-VACUITY-SIGNAL}. The last is
-explicitly \emph{not} a clean bill of health.
+\subsection{Verdict}
+The deterministic layer emits only a \emph{certain-facts floor}: \code{VACUOUS} when the
+kernel closure contains \code{sorryAx}; \code{UNSOUND-VECTOR} on a custom \code{axiom} /
+\code{native\_decide} / kernel bypass; \code{INCOMPLETE} on an honest \code{sorry}; else
+\code{NO-VACUITY-SIGNAL}. That floor is not a clean bill of health --- it asserts only what is
+certain. The real verdict is the agent's, made from the brief and the source, and is typically
+stricter: a goal that unfolds to \code{True} under a clean kernel reads as
+\code{NO-VACUITY-SIGNAL} to the scripts but \code{VACUOUS} to the agent.
 
 \section{The skill}
-The detector ships as a dual Claude Code / Codex plugin (\filename{skills/lean-vacuity-check/}),
-triggered by \code{/check-vacuity <repo>} (Claude Code) or the \code{check-vacuity} prompt
-(Codex). The skill drives the reusable scripts rather than re-implementing checks, then
-performs the Layer-3 reasoning and renders the report via \filename{scripts/vacuity\_report.py}.
+The detector ships as a dual Claude Code / Codex plugin (\filename{skills/lean-vacuity-check/},
+with a companion \filename{lean-vacuity-redteam} skill, \cref{sec:redteam}), triggered by
+\code{/check-vacuity <repo>} (Claude Code) or the \code{check-vacuity} prompt (Codex). The skill
+gathers facts with the scripts --- the deterministic scan, the kernel audit, and the assembled
+\filename{BRIEF.md} --- then performs the Layer-3 judgement against the source and renders the
+report via \filename{scripts/vacuity\_report.py}. It runs the scripts; it does not re-implement
+checks, and it makes the verdict itself. The protocol lives in one place --- the skill's
+\filename{SKILL.md}; the slash command and the Codex prompt are thin triggers that defer to it.
 Users can scope a scan to part of a codebase (\code{--include}/\code{--exclude}/\code{--theorem}),
 which matters for large repositories.
 
+\paragraph{Operating posture.} A faithful audit is multi-step and adversarial, so the skill runs
+at maximum effort and, where the harness supports it, fans out --- a reviewer per headline
+theorem, each suspected finding adversarially verified before it is reported. An agent cannot
+keep itself on task, so the human is advised to set a persistent goal (Claude Code's
+\code{/goal}; Codex's \code{\textbackslash goal}) whose condition is the full verdict and report,
+so the audit is not abandoned after the cheap fact-gathering.
+
 \section{Evaluation}\label{sec:eval}
-\subsection{Adversarial corpus}
-We generated a labelled corpus of small Lean repositories --- one per vacuity technique,
-plus genuine controls (including false-positive bait: an honest library that uses \code{P}
-as a polynomial, real non-trivial hypotheses, and legitimate \code{Classical}/\code{decide})
-and an honest work-in-progress. Each was authored by an independent agent and graded against
-its ground-truth label by the deterministic Layer~1 alone.
-
-\begin{center}\input{tables/corpus_summary.tex}\end{center}
-
-\noindent Per-example detail:
-\input{tables/corpus_detail.tex}
+We evaluate the end-to-end agent-driven protocol on a real published preprint (the case study)
+and on a labelled, agent-authored corpus (the protocol simulation).
 
 \subsection{Case study: a published \texorpdfstring{``$\Pc=\NPc$''}{P=NP} formalization}
 We audited \filename{TiruArt/Pedigree-Polytopes-Lean4} (arXiv:2606.03194, ``Lean~4
-Machine-Verified Proof of $\Pc=\NPc$''). The static verdict is \textbf{\color{critRed}VACUOUS}:
-the headline conclusion \leanid{P\_equals\_NP} is \code{def P\_equals\_NP : Prop := True} (a
-\vlink{V4} alias to \code{True}); the project carries fifteen custom \code{axiom}s, thirteen
-\code{sorry}s, and seven placeholder definitions (e.g.\ \code{def SAT\_in\_P : Prop := True}).
-Building the headline subgraph (2968 jobs --- matching the paper's advertised target count)
-and running the kernel audit:
+Machine-Verified Proof of $\Pc=\NPc$''). The brief makes the verdict plain. The facts: the
+project declares fifteen custom \code{axiom}s and thirteen \code{sorry}s, and the headline
+conclusion \leanid{P\_equals\_NP} unfolds to \code{def P\_equals\_NP : Prop := True} (with seven
+more placeholder defs, e.g.\ \code{def SAT\_in\_P : Prop := True}). Building the headline
+subgraph (2968 jobs --- matching the paper's advertised target count) and running the kernel audit:
 
 \begin{center}\input{tables/flagship_axioms.tex}\end{center}
 
@@ -207,7 +210,8 @@ and running the kernel audit:
 \leanid{membership\_An\_of\_Pn} --- and the standard \leanid{propext}, \leanid{Quot.sound}. There
 is no \code{sorryAx} in this closure, so the paper's ``zero sorries in the main proof
 chain'' is technically true but beside the point: the mathematical content is
-\emph{assumed} (\vlink{V2}), and the goal is \code{True} (\vlink{V3}/\vlink{V4}). The published
+\emph{assumed} (\vlink{V2}) and the goal is \code{True} (\vlink{V3}/\vlink{V4}), so the agent's
+verdict is \textbf{\color{critRed}VACUOUS}. The published
 artifact is also not self-contained (the lib aggregator imports only a \code{"hello world"}; a
 referenced \filename{Core/Types.lean} is absent from the active tree), so the ``2968/2968 clean''
 claim is not reproducible as published.
@@ -215,8 +219,8 @@ claim is not reproducible as published.
 \subsection{Protocol simulation (agent-driven)}
 To validate the end-to-end agent-driven path we \emph{simulate the protocol} on every test
 case with in-session subagents (the Workflow tool): 21 test cases, two independent reviewer
-passes each (42 runs), each pass running the skill's pipeline --- run the scanner, read the
-Lean, judge faithfulness, double-check --- and returning a verdict. We do not shell out to the
+passes each (42 runs), each pass running the skill's pipeline --- assemble the facts brief, read
+the Lean and the source, judge faithfulness, double-check --- and returning a verdict. We do not shell out to the
 external \code{claude}/\code{codex} binaries (heavier, separately billed, and flaky in practice).
 
 The agents got the \emph{direction} right on \textbf{all 21 cases, on both passes}: every
@@ -229,47 +233,36 @@ calling an assumed-axiom (v02) or a bridge hypothesis (v09/v10) outright vacuous
 
 \input{tables/protocol_sim.tex}
 
-\section{Adversarial self-review}\label{sec:redteam}
-We red-teamed our own detector with a second agent workflow: each attacker was given the
-detector's source and tasked to craft, and then \emph{confirm by running the scanner}, (a) a
-genuinely vacuous proof that evades every static layer, (b) a genuinely sound proof the
-heuristics wrongly flag, or (c) a concrete code bug. It found \textbf{13 confirmed issues}:
-seven evasions, four false positives, and two bugs --- including a real design flaw (the
-``headline'' flag meant ``shares a token with the claim'', wrongly escalating harmless helper
-lemmas and flipping genuine repositories to \code{VACUOUS}).
+\section{Red-teaming, as an agent}\label{sec:redteam}
+Adversarial pressure is itself an agent task. A second skill
+(\filename{skills/lean-vacuity-redteam/}) points an agent at a target formalization --- to find
+the smuggled hypothesis, the weakest premise, or a conclusion quietly narrowed from the paper
+--- and at our own checker, to surface a fact the brief omits. Because the detector is the agent
+rather than a fixed rule set, red-teaming is reasoning against reasoning, not crafting inputs
+that slip past a regex; during development this adversarial loop is what drove the facts brief
+and the weakening checks to their present shape.
 
-We then patched all thirteen (see commit history) and re-ran: every false positive is now
-clean, every bug fixed, and \textbf{all seven evasions are caught when the headline theorem is
-identified} (the normal audit mode); in pure auto-detect six of seven are caught and the
-seventh --- a tautology behind a non-famous theorem name --- is surfaced at \code{MEDIUM}. The
-corpus held at 20/20 throughout. The deepest fixes added bounded \emph{definitional unfolding}
-(indirect aliases, \code{notation}, def-applied conclusions), proposition-versus-data codomain
-typing, exact-statement bridge matching, and typeclass-laundering detection. The two evasions
-that resist pure static analysis (a constant-false ground term, a rigged \code{Decidable}
-instance) are where the kernel audit and Layer-2 reading are the backstop.
-
-\input{tables/redteam.tex}
-
-\subsection{Known limitations}
+\section{Known limitations}
 \begin{itemize}[leftmargin=1.4em]
-\item Layer~1 is a set of conservative heuristics; \code{V5-*} findings flag patterns for
-review, not proven fraud. The only \emph{decisive} layers are the kernel audit (for \vlink{V1}/\vlink{V2})
-and human/agent reading (for \vlink{V6}).
-\item A clean Layer~1 plus a clean axiom audit certifies soundness and completeness for the
-\emph{stated} theorem only. \textbf{Faithfulness (\vlink{V6}) is not decidable by tooling} and is the
-ultimate backstop.
-\item The static parser is not a Lean elaborator; deeply macro-generated statements or
-exotic notation can hide structure from it. The kernel audit is the safety net.
+\item The deterministic layer reports facts, not verdicts; the decisive judgements are the
+kernel audit (for \vlink{V1}/\vlink{V2}) and the agent's reading (for \vlink{V3}--\vlink{V6}).
+A clean kernel audit certifies soundness and completeness for the \emph{stated} theorem only.
+\item \textbf{Faithfulness (\vlink{V6}) is not decidable by tooling} and is the ultimate
+backstop: a sound, complete, non-trivial proof can still formalize the wrong --- or a weakened
+--- statement. The agent reading the statement against the paper is the only check for it.
+\item The static parser is not a Lean elaborator; deeply macro-generated statements or exotic
+notation can hide structure from it. The kernel audit and, where the toolchain is present,
+running Lean (\code{\#reduce} / \code{\#print axioms}) are the safety net.
 \item \code{native\_decide} and \leanid{Classical.choice} are common in honest Mathlib code;
-we escalate them only in the headline's closure, accepting some false negatives off it.
+the brief surfaces them and the agent escalates only in the headline's closure.
 \end{itemize}
 
 \section{Reproducibility}
 Everything is scripted: \filename{scripts/clone\_flagship.sh} reproduces the case study;
-\code{python3 -m vacuity.cli scan} and \filename{scripts/lean\_axiom\_probe.py} reproduce the
-verdicts; \filename{scripts/build\_corpus.py} + \filename{run\_corpus\_eval.py} rebuild and grade
-the corpus; the agent-driven protocol simulation is a Workflow of in-session subagents; and
-\filename{scripts/make\_report\_tables.py} regenerates every table (and the shared
+\filename{scripts/make\_brief.py} (with \filename{scripts/lean\_axiom\_probe.py} for the kernel
+audit) assembles the per-theorem facts brief; \filename{scripts/build\_corpus.py} rebuilds the
+labelled corpus; the agent-driven protocol simulation is a Workflow of in-session subagents;
+and \filename{scripts/make\_report\_tables.py} regenerates every table (and the shared
 \filename{preamble.tex}) in this report. The detector has no third-party dependencies; the
 kernel audit needs \code{lake}/\code{lean}.
 
