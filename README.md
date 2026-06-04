@@ -69,11 +69,16 @@ brief and the paper, is the real one. The result is a **professional LaTeX repor
 Then: `/check-vacuity path/to/lean-repo`
 
 ### Codex
-```
+
+Run these in your **terminal** (not inside Codex). Register the marketplace, then install:
+```bash
 codex plugin marketplace add LionSR/is-my-lean-proof-vacuous
+codex plugin add lean-vacuity-check@lean-vacuity-check
 ```
-Enable **Lean Vacuity Check** in the plugin browser, then invoke the `check-vacuity`
-prompt with the repo path.
+(`lean-vacuity-check@lean-vacuity-check` is `plugin-name@marketplace-name`, not a typo;
+`codex plugin add` may prompt you to authenticate on install.) Once enabled, run the
+`$lean-vacuity-check` skill with the repo path — or `$lean-vacuity-redteam` to
+adversarially stress-test a formalization.
 
 ### Manual
 Clone this repo and point your agent at `skills/lean-vacuity-check/` (or symlink it

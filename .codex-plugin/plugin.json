@@ -1,6 +1,5 @@
 {
   "name": "lean-vacuity-check",
-  "version": "0.1.0",
   "description": "Detect vacuous Lean 4 proofs — formalizations that compile but don't establish what they claim (fake P=NP and friends)",
   "author": {
     "name": "Sirui Lu"
@@ -9,7 +8,6 @@
   "license": "MIT",
   "keywords": ["lean4", "mathlib", "formal-verification", "proof-checking", "vacuity", "P=NP"],
   "skills": "./skills/",
-  "prompts": "./prompts/",
   "interface": {
     "displayName": "Lean Vacuity Check",
     "shortDescription": "Detect vacuous Lean proofs (fake P=NP and friends)",
