@@ -120,10 +120,10 @@ def findings_from_audit(audit: dict) -> list[Finding]:
         if info["custom"]:
             findings.append(Finding(
                 rule="AX-custom", severity=Severity.CRITICAL, category="unsoundness",
-                title=f"`{name}` depends on custom axiom(s): {', '.join(info['custom'])}",
-                detail=(f"`{name}` was accepted only because of project-declared axiom(s) "
-                        f"{info['custom']}. The result is *assumed*, not derived. If one of these "
-                        "axioms restates the claim, the theorem is circular."),
+                title=f"`{name}` depends on custom axioms: {', '.join(info['custom'])}",
+                detail=(f"`{name}` was accepted only because of project-declared axioms: "
+                        f"{', '.join(info['custom'])}. The result is *assumed*, not derived. If one "
+                        "of these axioms restates the claim, the theorem is circular."),
                 decl=name, evidence=", ".join(info["axioms"]), confidence=1.0,
                 suggestion="Inspect each custom axiom's statement; a sound formalization uses only propext/Classical.choice/Quot.sound.",
             ))
@@ -131,8 +131,9 @@ def findings_from_audit(audit: dict) -> list[Finding]:
             findings.append(Finding(
                 rule="AX-compiler", severity=Severity.HIGH, category="unsoundness",
                 title=f"`{name}` trusts compiled code ({', '.join(info['compiler_trust'])})",
-                detail=(f"`{name}` depends on {info['compiler_trust']} (from `native_decide`/`decide`-by-compilation). "
-                        "Correctness rests on the compiler, not the kernel."),
+                detail=(f"`{name}` depends on {', '.join(info['compiler_trust'])} (from "
+                        "`native_decide`/`decide`-by-compilation). Correctness rests on the "
+                        "compiler, not the kernel."),
                 decl=name, evidence=", ".join(info["axioms"]),
                 suggestion="Verify the decidability instance is faithful; a wrong @[implemented_by] could make this prove falsehoods.",
             ))
@@ -140,7 +141,7 @@ def findings_from_audit(audit: dict) -> list[Finding]:
             findings.append(Finding(
                 rule="AX-clean", severity=Severity.INFO, category="hygiene",
                 title=f"`{name}` axiom closure is clean",
-                detail=f"`{name}` depends only on standard axioms: {info['axioms'] or 'none'}. "
+                detail=f"`{name}` depends only on standard axioms: {', '.join(info['axioms']) or 'none'}. "
                        "(Soundness OK — this does NOT certify the statement is the intended one.)",
                 decl=name, evidence=", ".join(info["axioms"]) or "none",
             ))

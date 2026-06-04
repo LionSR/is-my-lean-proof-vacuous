@@ -1,0 +1,24 @@
+% Minimal Lean-vacuity report skeleton. Copy this file and fill it in;
+% it \input's the modular preamble/commands/colours in this directory.
+\documentclass[11pt]{article}
+\input{vacuity-preamble.tex}
+
+% --- optional helpers for a methodology paper (cross-links + class notation) ---
+\newcommand{\Pc}{\mathsf{P}}
+\newcommand{\NPc}{\mathsf{NP}}
+\newcommand{\vlink}[1]{\hyperlink{vac:#1}{#1}} % \vlink{V4} -> a \hypertarget{vac:V4}{}
+
+\title{Lean Proof Vacuity Report}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Verdict}
+Example findings, showing the three code macros and inline math:
+\leanid{p\_equals\_np} in \filename{Core/NPEqualsNP.lean} is
+\code{def P\_equals\_NP : Prop := True} --- a definitional alias to \code{True}, so the
+advertised $\Pc = \NPc$ holds by \code{rfl} and the theorem establishes nothing.
+
+\end{document}

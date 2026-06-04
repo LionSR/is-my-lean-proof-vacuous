@@ -14,9 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from vacuity.report_tex import latex_escape, prose  # noqa: E402
+from vacuity.report_tex import PREAMBLE_BODY, latex_escape, leanid, prose  # noqa: E402
 
-TABLES = ROOT / "report" / "tables"
+REPORT = ROOT / "report"
+TABLES = REPORT / "tables"
 
 
 def _load(p: Path):
@@ -67,7 +68,7 @@ def corpus_detail_table() -> str:
     out = [r"{\footnotesize", r"\begin{longtable}{@{}>{\RaggedRight}p{0.30\textwidth} l l l c@{}}",
            r"\toprule",
            r"\textbf{Example} & \textbf{Cat} & \textbf{Expected} & \textbf{Detected} & \textbf{OK}\\",
-           r"\midrule\endhead"]
+           r"\midrule\endhead % chktex 1"]
     for r in d["rows"]:
         ok = (r["detected_verdict"] == r["expected_verdict"]) or (r["category"] == "genuine" and not r["flagged"])
         mark = r"\checkmark" if ok else r"$\times$"
@@ -83,12 +84,13 @@ def flagship_axioms_table() -> str:
     d = _load(ROOT / "results" / "flagship_axioms.json")
     if not d or not d.get("ran"):
         return na("Flagship kernel audit not available.")
-    out = [r"\begin{tabular}{@{}l l@{}}", r"\toprule",
+    # Wrapping second column: the axiom list is long and must not overflow the margin.
+    out = [r"\begin{tabular}{@{}l >{\RaggedRight}p{0.62\textwidth}@{}}", r"\toprule",
            r"\textbf{Headline theorem} & \textbf{Custom axioms in its closure}\\", r"\midrule"]
     for name, info in d.get("targets", {}).items():
         custom = info.get("custom", [])
-        short = ", ".join(c.split(".")[-1] for c in custom) or "none"
-        out.append(latex_escape(name.split(".")[-1]) + " & " + latex_escape(short) + r"\\")
+        closure = ", ".join(leanid(c.split(".")[-1]) for c in custom) or "none"
+        out.append(leanid(name.split(".")[-1]) + " & " + closure + r"\\")
     out += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(out) + "\n"
 
@@ -100,11 +102,18 @@ def redteam_table() -> str:
     out = [r"{\footnotesize",
            r"\begin{longtable}{@{}>{\RaggedRight}p{0.20\textwidth} l "
            r">{\RaggedRight}p{0.18\textwidth} >{\RaggedRight}p{0.36\textwidth}@{}}", r"\toprule",
-           r"\textbf{Attack} & \textbf{Kind} & \textbf{Outcome} & \textbf{Note}\\", r"\midrule\endhead"]
+           r"\textbf{Attack} & \textbf{Kind} & \textbf{Outcome} & \textbf{Note}\\", r"\midrule\endhead % chktex 1"]
     for r in d.get("findings", []):
+        note = r.get("note", "")[:160]
+        for q in ("`", '"'):               # balance a quote/backtick left open by truncation
+            if note.count(q) % 2:
+                note = note.rsplit(q, 1)[0]
+        note = note.rstrip(" ,;:-")
+        # "->" reads as an arrow; route through the unicode map so it sets as $\to$.
+        outcome = r.get("outcome", "").replace("->", "→")
         out.append(" & ".join([
             prose(r.get("slug", "")), latex_escape(r.get("kind", "").replace("_", " ")),
-            latex_escape(r.get("outcome", "")), latex_escape(r.get("note", "")[:160])]) + r"\\")
+            latex_escape(outcome), prose(note)]) + r"\\")
     out += [r"\bottomrule", r"\end{longtable}", r"}"]
     return "\n".join(out) + "\n"
 
@@ -117,7 +126,7 @@ def protocol_sim_table() -> str:
     out = [r"{\footnotesize",
            r"\begin{longtable}{@{}>{\RaggedRight}p{0.26\textwidth} l l l l@{}}", r"\toprule",
            r"\textbf{Test case} & \textbf{Expected} & \textbf{Static} & \textbf{Pass 1} & \textbf{Pass 2}\\",
-           r"\midrule\endhead"]
+           r"\midrule\endhead % chktex 1"]
     for r in d["rows"]:
         p = (r.get("passes") or []) + ["--", "--"]
         out.append(prose(r["slug"]) + " & " + vshort(r["expected"]) + " & " + vshort(r["deterministic"])
@@ -132,37 +141,25 @@ def protocol_sim_table() -> str:
     return summ + "\n" + "\n".join(out) + "\n"
 
 
-def atlas_table() -> str:
-    d = _load(ROOT / "results" / "atlas_tree.json")
-    if not d:
-        return na("ATLAS tree scan not available.")
-    order = {"VACUOUS": 0, "UNSOUND-VECTOR": 1, "SUSPECT": 2, "INCOMPLETE": 3, "NO-VACUITY-SIGNAL": 4}
-    rows = sorted(d["folders"], key=lambda r: (order.get(r["verdict"], 9), -r.get("score", 0)))
-    out = [r"{\footnotesize",
-           r"\begin{longtable}{@{}>{\RaggedRight}p{0.30\textwidth} l r >{\RaggedRight}p{0.34\textwidth}@{}}",
-           r"\toprule",
-           r"\textbf{Textbook} & \textbf{Verdict} & \textbf{decls} & \textbf{vacuity-class drivers (V3/V4/V5/V6)}\\",
-           r"\midrule\endhead"]
-    for r in rows:
-        rules = r.get("top_vacuity_rules", {})
-        drivers = ", ".join(f"{k}:{v}" for k, v in list(rules.items())[:4]) or "--"
-        out.append(prose(r["folder"]) + " & " + vshort(r["verdict"]) + " & "
-                   + str(r["decls"]) + " & " + prose(drivers) + r"\\")
-    out += [r"\bottomrule", r"\end{longtable}", r"}"]
-    summ = ", ".join(f"{k}: {v}" for k, v in d.get("summary", {}).items())
-    return (r"\textit{Verdict summary: " + latex_escape(summ) + r".}\par\smallskip" + "\n"
-            + "\n".join(out) + "\n")
+def write_preamble() -> None:
+    """Emit report/preamble.tex: the shared style the paper \\input's, so the paper
+    and the per-repo reports draw their look (colours, \\leanid/\\filename, links)
+    from the one source of truth in vacuity/report_tex.py."""
+    banner = ("% Generated by scripts/make_report_tables.py from vacuity/report_tex.py\n"
+              "% (single source of truth for colours + code/identifier/file macros).\n"
+              "% Do not edit by hand; edit PREAMBLE_BODY / palette.py and re-run.\n")
+    (REPORT / "preamble.tex").write_text(banner + PREAMBLE_BODY)
 
 
 def main() -> int:
     TABLES.mkdir(parents=True, exist_ok=True)
-    (TABLES / "atlas.tex").write_text(atlas_table())
+    write_preamble()
     (TABLES / "corpus_summary.tex").write_text(corpus_summary_table())
     (TABLES / "corpus_detail.tex").write_text(corpus_detail_table())
     (TABLES / "flagship_axioms.tex").write_text(flagship_axioms_table())
     (TABLES / "protocol_sim.tex").write_text(protocol_sim_table())
     (TABLES / "redteam.tex").write_text(redteam_table())
-    print("wrote report/tables/*.tex")
+    print("wrote report/preamble.tex and report/tables/*.tex")
     return 0
 
 

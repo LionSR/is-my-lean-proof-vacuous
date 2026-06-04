@@ -18,6 +18,12 @@ VacuityProbe.lean
 # Cloned third-party repos (large; reproduce via scripts/clone_flagship.sh)
 examples/external/
 
+# Per-repo reports rendered FROM third-party repos (the P=NP case study and the
+# Meta ATLAS textbooks). Not bundled in the repo — regenerate after cloning the
+# sources via scripts/vacuity_report.py / scripts/apply_atlas_reviews.py.
+report/examples/
+report/atlas/
+
 # LaTeX build artifacts (keep .tex and .pdf)
 report/**/*.aux
 report/**/*.log
@@ -29,6 +35,13 @@ report/**/*.synctex.gz
 report/**/_minted*/
 report/**/*.bbl
 report/**/*.blg
+# templates/ build artifacts (keep the .tex templates, .chktexrc, README)
+templates/*.aux
+templates/*.log
+templates/*.out
+templates/*.pdf
+templates/*.fls
+templates/*.fdb_latexmk
 
 # Results scratch (keep the curated result JSONs; drop logs + raw intermediates)
 results/*.tmp.json

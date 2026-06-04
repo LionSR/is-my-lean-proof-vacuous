@@ -25,8 +25,14 @@ CONFIDENCE = {
     "low":    ("888888", "confLow"),
 }
 
-# --- report accent colours -------------------------------------------------------
-ACCENT = {"okGreen": "1B7F3B", "panelbg": "F4F4F6"}
+# --- report accent + typography colours ------------------------------------------
+# leanink/fileink colour the \leanid and \filename macros; linknavy/linkurl colour
+# hyperref links so cross-references and the table of contents are visibly clickable.
+ACCENT = {
+    "okGreen": "1B7F3B", "panelbg": "F4F4F6",
+    "leanink": "263A8C", "fileink": "2C6E72",
+    "linknavy": "1A3D7C", "linkurl": "7A2E8A",
+}
 
 
 def confidence_band(c: float | None) -> str:

@@ -187,8 +187,8 @@ def scan_repo(
         tex = tex_summary(root)
         if tex["sources"]:
             notes.append(
-                f"LaTeX source detected ({len(tex['sources'])} file(s), {len(tex['statements'])} "
-                "theorem environment(s)) — this is the source of truth for what each theorem "
+                f"LaTeX source detected ({len(tex['sources'])} files, {len(tex['statements'])} "
+                "theorem environments) — this is the source of truth for what each theorem "
                 "claims. Compare every Lean statement's hypotheses against the LaTeX (run "
                 "`scripts/tex_lean_compare.py`): the Lean must not add hypotheses the paper lacks "
                 "nor weaken the conclusion.")

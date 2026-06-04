@@ -90,8 +90,10 @@ python3 scripts/scan_tree.py path/to/Atlas --json-out results/tree.json
 python3 scripts/lean_axiom_probe.py path/to/repo --auto --json-out results/axioms.json
 
 # 3. LaTeX report (folds in the audit + your faithfulness findings)
+#    Readable, dated name by default: report/vacuity-<repo>-<YYYY-MM-DD>.{tex,pdf}.
 python3 scripts/vacuity_report.py path/to/repo --axioms results/axioms.json \
-    --faithfulness results/faithfulness.json --out report/report.tex --pdf
+    --faithfulness results/faithfulness.json --pdf
+#    (override with --name "<title>" and --out report/vacuity-<repo>-<date>.tex)
 ```
 
 Verdicts: `VACUOUS` · `UNSOUND-VECTOR` · `SUSPECT` · `INCOMPLETE` · `NO-VACUITY-SIGNAL`
@@ -113,18 +115,13 @@ Machine-Verified Proof of P = NP"*):
 See [`report/`](report/) for the full write-up and the example corpus in
 [`examples/`](examples/).
 
-### …and on a real autoformalized library
+### …and at scale
 
-Pointed at Meta's [ATLAS](https://github.com/facebookresearch/atlas-lean) (26
-LLM-autoformalized textbooks, 2,653 files) with `scripts/scan_tree.py` — one verdict
-per textbook. The honest result: **no fraudulent fake-claims**; 15/26 textbooks are
-`INCOMPLETE` (honest `sorry`, matching the project's 92.7%-proved figure); 7 carry real
-soundness vectors the percentage hides — locally invented `axiom`s, `native_decide`
-(compiler-trust), and *assumed typeclasses* (a `class` whose field is the crux, projected
-out with no instance ever built). Running at that scale is also what surfaced — and let us
-fix — three of our own false positives (a Riemann–Hurwitz hypothesis misread as `2 = -2`,
-two `:= by sorry` stubs called "identical", a `.choose` witness extraction flagged as an
-alias). Per-textbook reports are in [`report/atlas/`](report/atlas/).
+`scripts/scan_tree.py` gives one verdict per sub-folder, for sweeping a large
+autoformalized library. We validate it against big LLM-autoformalized corpora during
+development; the per-folder reports are generated locally and are **not bundled here**
+(they reproduce third-party content) — regenerate them after cloning the source with
+`scripts/vacuity_report.py` / `scripts/apply_atlas_reviews.py`.
 
 ## Layout
 
@@ -137,7 +134,8 @@ commands/           Claude Code slash command (/check-vacuity)
 prompts/            Codex prompt (check-vacuity)
 examples/           labelled test corpus: vacuous/, genuine/, external/ (cloned)
 tests/              pytest suite for the detectors
-report/             the LaTeX report + per-repo reports
+report/             the LaTeX report (report.tex); per-repo reports regenerate locally
+templates/          reusable report LaTeX: \leanid/\filename macros, preamble, skeleton
 .claude-plugin/ .codex-plugin/ .agents/   dual-publish manifests
 ```
 

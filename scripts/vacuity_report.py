@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -64,8 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--exclude", action="append", default=None)
     p.add_argument("--axioms", help="precomputed axiom-audit JSON from lean_axiom_probe.py")
     p.add_argument("--faithfulness", help="Layer-2 faithfulness findings JSON")
-    p.add_argument("--name", help="display name for the report (default: repo path)")
-    p.add_argument("--out", default="report/vacuity-report.tex")
+    p.add_argument("--name", help="human-readable report title (default: the repo's folder name)")
+    p.add_argument("--out", help="output .tex path "
+                   "(default: report/vacuity-<repo>-<YYYY-MM-DD>.tex)")
     p.add_argument("--pdf", action="store_true", help="also compile a PDF")
     args = p.parse_args(argv)
 
@@ -74,12 +76,16 @@ def main(argv: list[str] | None = None) -> int:
 
     verdict = scan_repo(Path(args.repo), theorem_names=args.theorem,
                         axiom_audit=audit, include=args.include, exclude=args.exclude)
-    name = args.name or str(args.repo)
+    # Readable defaults: title from the repo's folder name, file name dated so a
+    # directory of reports stays legible (never a generic "report.tex").
+    repo_name = Path(args.repo).resolve().name
+    repo_slug = re.sub(r"[^A-Za-z0-9._-]+", "-", repo_name).strip("-") or "repo"
+    name = args.name or repo_name
     today = datetime.date.today().isoformat()
     tex = render_repo_report(name, verdict.to_dict(), axiom_audit=audit,
                              faithfulness=faith, generated_on=today)
 
-    out = Path(args.out)
+    out = Path(args.out) if args.out else Path(f"report/vacuity-{repo_slug}-{today}.tex")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(tex)
     print(f"[ok] wrote {out}  (verdict: {verdict.label})")

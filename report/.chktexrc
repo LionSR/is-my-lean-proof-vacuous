@@ -1,0 +1,9 @@
+# ChkTeX configuration for the vacuity report (auto-read when chktex runs here).
+#
+# \code, \leanid and \filename typeset Lean source, declaration names and file
+# paths verbatim. Their arguments are not English prose, so ChkTeX must not lint
+# them: a Lean space-before-`:`, a `"`-string, or a `backtick` are correct there,
+# not the punctuation/quote mistakes ChkTeX would otherwise report (warnings
+# 18, 26, 33). WipeArg is the native mechanism for "ignore this argument"; listing
+# our macros here *adds* to ChkTeX's built-in list (\label, \ref, \cite, ...).
+WipeArg { \code:{} \leanid:{} \filename:{} }

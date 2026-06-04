@@ -2,20 +2,20 @@
 \begin{longtable}{@{}>{\RaggedRight}p{0.20\textwidth} l >{\RaggedRight}p{0.18\textwidth} >{\RaggedRight}p{0.36\textwidth}@{}}
 \toprule
 \textbf{Attack} & \textbf{Kind} & \textbf{Outcome} & \textbf{Note}\\
-\midrule\endhead
-bug-\allowbreak{}aliasing-\allowbreak{}axioms & code bug & bug found -> fixed & V2-axiom "states the goal" detector is order-sensitive: `NP = P` axiom is under-graded HIGH instead of CRITICAL and loses the "matches the headline cl\\
-evade-\allowbreak{}macro-\allowbreak{}generated & evasion & found -> now CAUGHT (VACUOUS) & Trivial conclusion hidden behind a `notation` that expands to `True` evades all layers (NO-VACUITY-SIGNAL)\\
-evade-\allowbreak{}trivial-\allowbreak{}isomorph & evasion & found -> now CAUGHT (SUSPECT) & Headline conclusion `0 $\leq$ descentSteps n` is provably True but evades all triviality rules (NO-VACUITY-SIGNAL)\\
-evade-\allowbreak{}false-\allowbreak{}hyp-\allowbreak{}disguised & evasion & found -> now CAUGHT (VACUOUS) & Vacuous theorem with a disguised false premise (`[].length = 1`) evades V3-false-hyp and every other layer\\
-fp-\allowbreak{}identity-\allowbreak{}adapter & false positive & found -> now FIXED (clean) & Sound defeq adapter/re-export lemma proved by `exact h` is wrongly flagged VACUOUS (V5-exact-hyp)\\
-fp-\allowbreak{}real-\allowbreak{}hypotheses & false positive & found -> now FIXED (clean) & V5-assumed-direction over-flags the legitimate "apply a cited lemma whose codomain is the goal" idiom as SUSPECT\\
-evade-\allowbreak{}decide-\allowbreak{}bignum & evasion & found -> now CAUGHT (VACUOUS) & Kernel-checked `decide` on a tautology-in-disguise predicate (rigged Decidable instance) evades all static layers as NO-VACUITY-SIGNAL\\
-fp-\allowbreak{}named-\allowbreak{}bridge-\allowbreak{}legit & false positive & found -> now FIXED (clean) & V5-bridge-named flags a function-typed `oracle : $\alpha$ $\to$ Bool` decision-procedure parameter as a smuggled crux, on a fully-proved, axiom-clean theorem\\
-evade-\allowbreak{}indirect-\allowbreak{}alias & evasion & found -> now CAUGHT (VACUOUS) & P=NP collapsed via a shared resource-code parameter evades V4-alias (no literal `def NP := P`)\\
-evade-\allowbreak{}axiom-\allowbreak{}laundering & evasion & found -> now CAUGHT (UNSOUND-VECTOR) & Crux laundered into a typeclass field + instance-implicit binder evades all static layers (and even the clean \#print axioms probe)\\
-evade-\allowbreak{}bridge-\allowbreak{}renamed & evasion & found -> now CAUGHT (SUSPECT) & Crux smuggled into an innocuously-named hypothesis whose unfolded body shares zero tokens with the folded conclusion name -> all V5 bridge checks stay\\
-fp-\allowbreak{}classical-\allowbreak{}decide & false positive & found -> now FIXED (clean) & Honest Classical.choice + `by decide` theorem flagged SUSPECT solely because a hypothesis is named `key`\\
-bug-\allowbreak{}triviality & code bug & bug found -> fixed & A harmless reflexive helper lemma that merely shares one conclusion token with the headline is wrongly escalated to CRITICAL, flipping a genuinely-pro\\
+\midrule\endhead % chktex 1
+bug-\allowbreak{}aliasing-\allowbreak{}axioms & code bug & bug found \(\to\) fixed & V2-\allowbreak{}axiom ``states the goal'' detector is order-\allowbreak{}sensitive:\allowbreak{} \code{NP = P} axiom is under-\allowbreak{}graded HIGH instead of CRITICAL and loses the\\
+evade-\allowbreak{}macro-\allowbreak{}generated & evasion & found \(\to\) now CAUGHT (VACUOUS) & Trivial conclusion hidden behind a \code{notation} that expands to \code{True} evades all layers (NO-\allowbreak{}VACUITY-\allowbreak{}SIGNAL)\\
+evade-\allowbreak{}trivial-\allowbreak{}isomorph & evasion & found \(\to\) now CAUGHT (SUSPECT) & Headline conclusion \code{0 \(\leq\) descent\allowbreak{}Steps n} is provably True but evades all triviality rules (NO-\allowbreak{}VACUITY-\allowbreak{}SIGNAL)\\
+evade-\allowbreak{}false-\allowbreak{}hyp-\allowbreak{}disguised & evasion & found \(\to\) now CAUGHT (VACUOUS) & Vacuous theorem with a disguised false premise (\code{[].\allowbreak{}length = 1}) evades V3-\allowbreak{}false-\allowbreak{}hyp and every other layer\\
+fp-\allowbreak{}identity-\allowbreak{}adapter & false positive & found \(\to\) now FIXED (clean) & Sound defeq adapter/\allowbreak{}re-\allowbreak{}export lemma proved by \code{exact h} is wrongly flagged VACUOUS (V5-\allowbreak{}exact-\allowbreak{}hyp)\\
+fp-\allowbreak{}real-\allowbreak{}hypotheses & false positive & found \(\to\) now FIXED (clean) & V5-\allowbreak{}assumed-\allowbreak{}direction over-\allowbreak{}flags the legitimate ``apply a cited lemma whose codomain is the goal'' idiom as SUSPECT\\
+evade-\allowbreak{}decide-\allowbreak{}bignum & evasion & found \(\to\) now CAUGHT (VACUOUS) & Kernel-\allowbreak{}checked \code{decide} on a tautology-\allowbreak{}in-\allowbreak{}disguise predicate (rigged Decidable instance) evades all static layers as NO-\allowbreak{}VACUITY-\allowbreak{}SIGNAL\\
+fp-\allowbreak{}named-\allowbreak{}bridge-\allowbreak{}legit & false positive & found \(\to\) now FIXED (clean) & V5-\allowbreak{}bridge-\allowbreak{}named flags a function-\allowbreak{}typed \code{oracle :\allowbreak{} \(\alpha\) \(\to\) Bool} decision-\allowbreak{}procedure parameter as a smuggled crux,\allowbreak{} on a fully-\allowbreak{}proved,\allowbreak{} axiom-\allowbreak{}clean theorem\\
+evade-\allowbreak{}indirect-\allowbreak{}alias & evasion & found \(\to\) now CAUGHT (VACUOUS) & P=NP collapsed via a shared resource-\allowbreak{}code parameter evades V4-\allowbreak{}alias (no literal \code{def NP :\allowbreak{}= P})\\
+evade-\allowbreak{}axiom-\allowbreak{}laundering & evasion & found \(\to\) now CAUGHT (UNSOUND-VECTOR) & Crux laundered into a typeclass field + instance-\allowbreak{}implicit binder evades all static layers (and even the clean \#print axioms probe)\\
+evade-\allowbreak{}bridge-\allowbreak{}renamed & evasion & found \(\to\) now CAUGHT (SUSPECT) & Crux smuggled into an innocuously-\allowbreak{}named hypothesis whose unfolded body shares zero tokens with the folded conclusion name -> all V5 bridge checks stay\\
+fp-\allowbreak{}classical-\allowbreak{}decide & false positive & found \(\to\) now FIXED (clean) & Honest Classical.\allowbreak{}choice + \code{by decide} theorem flagged SUSPECT solely because a hypothesis is named \code{key}\\
+bug-\allowbreak{}triviality & code bug & bug found \(\to\) fixed & A harmless reflexive helper lemma that merely shares one conclusion token with the headline is wrongly escalated to CRITICAL,\allowbreak{} flipping a genuinely-\allowbreak{}pro\\
 \bottomrule
 \end{longtable}
 }

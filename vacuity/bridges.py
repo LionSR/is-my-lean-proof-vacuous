@@ -230,7 +230,7 @@ def analyze_bridges(
                 rule="V5-content-in-hyps",
                 severity=Severity.CRITICAL if (headline and concl_core in _TRIVIAL_CONCL) else sev_hi,
                 category="assumed-goal",
-                title=f"`{d.kind} {d.name}` has a trivial conclusion but {len(subst_props)} substantive hypothesis(es)",
+                title=f"`{d.kind} {d.name}` has a trivial conclusion but {len(subst_props)} substantive hypotheses",
                 detail=(f"The conclusion is `{concl_core[:50]}` (trivial), while the real content sits in assumed "
                         f"hypotheses ({names}). The statement asserts almost nothing on its own."),
                 file=d.file, line=d.line, decl=d.name, evidence=d.type_text[:140], confidence=0.6,

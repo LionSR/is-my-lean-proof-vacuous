@@ -1,0 +1,5 @@
+# Strict ChkTeX config for the reusable report templates (auto-read from this dir).
+# The code-typesetting macros take verbatim content (Lean source, paths), so their
+# arguments must not be linted as English prose; WipeArg adds them to ChkTeX's
+# built-in ignore list (\label, \ref, \cite, ...).
+WipeArg { \code:{} \leanid:{} \filename:{} }
