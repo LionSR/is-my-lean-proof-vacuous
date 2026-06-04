@@ -49,8 +49,8 @@
 \noindent A Lean~4 proof that passes \code{lake build} carries a strong but narrow
 guarantee: the kernel accepted a term of the stated type, modulo the axioms it used.
 It says nothing about \emph{which} axioms, nor about whether the stated type is the
-theorem anyone meant. The recent stream of ``$P=NP$ machine-verified in Lean~4''
-preprints exploits exactly this gap: they compile, and they are \emph{vacuous}. We
+theorem anyone meant. The recent ``$P=NP$ machine-verified in Lean~4'' preprints exploit this
+gap: they compile, and they are \emph{vacuous}. We
 give a taxonomy of vacuity, build a three-layer detector --- a dependency-free static
 scanner, a kernel \code{\#print axioms} audit, and an agent-driven faithfulness
 review --- and package it as a Claude Code / Codex skill that emits a LaTeX report.
@@ -66,12 +66,11 @@ evasions, four false positives, two bugs), all of which we then patched.
 \end{abstract}
 
 \section{Motivation: a green check is not a theorem}
-Formal proof assistants are marketed --- correctly --- as the gold standard of
-mathematical certainty. This has produced a perverse incentive: attach ``machine-verified
-in Lean'' to a famous claim and the social proof is enormous, even when the artifact is
-hollow. The failure is rarely a kernel bug. It is that \emph{a build checks the wrong
-thing for the reader's purpose}. Two questions decide whether a Lean repository means
-what it advertises, and a build answers only a fragment of the first:
+Attaching ``machine-verified in Lean'' to a famous claim is persuasive even when the
+artifact is hollow, and the failure is rarely a kernel bug: a build checks that a term has
+the stated type, which is not the same as checking the claim a reader has in mind. Two
+questions decide whether a Lean repository means what it advertises, and a build answers
+only part of the first:
 \begin{enumerate}[leftmargin=1.4em]
   \item \textbf{Is the proof real?} Did the kernel derive the statement using only the
   standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), with no
@@ -81,7 +80,6 @@ what it advertises, and a build answers only a fragment of the first:
   \code{P}, \code{NP}, ``polynomial time'', or the conjecture itself was redefined into
   something trivial. \emph{No build ever answers this.}
 \end{enumerate}
-This report operationalizes both questions.
 
 \section{A taxonomy of vacuity}\label{sec:taxonomy}
 We classify the ways a compiling Lean artifact can fail to establish its claim. Each row
@@ -219,14 +217,14 @@ definitions (e.g.\ \code{def SAT\_in\_P : Prop := True}). Building the headline 
 \code{tardos\_strongly\_polynomial}, \code{maurras\_separation}, \code{gls\_optimisation},
 \code{membership\_An\_of\_Pn} --- and the standard \code{propext}, \code{Quot.sound}. There
 is no \code{sorryAx} in this closure, so the paper's ``zero sorries in the main proof
-chain'' is technically true and entirely beside the point: the mathematical content is
-\emph{assumed}, and the goal is \code{True}. We also note the published artifact is not
+chain'' is technically true but beside the point: the mathematical content is
+\emph{assumed}, and the goal is \code{True}. The published artifact is also not
 self-contained (the lib aggregator imports only a \code{"hello world"}; a referenced
 \code{Core/Types.lean} is absent from the active tree), so the ``2968/2968 clean'' claim is
 not reproducible as published.
 
 \subsection{Application at scale: Meta's ATLAS autoformalized library}
-As a second, very different real-world test we ran the per-folder scanner
+We also ran the per-folder scanner
 (\code{scripts/scan\_tree.py}) over \code{facebookresearch/atlas-lean} (ATLAS) ---
 26 undergraduate/graduate textbooks autoformalized by LLMs, 2{,}653 Lean files,
 $\sim$37k declarations, advertised as 92.7\% proved. One verdict per textbook
@@ -235,27 +233,22 @@ $\sim$37k declarations, advertised as 92.7\% proved. One verdict per textbook
 
 \input{tables/atlas.tex}
 
-\noindent The result is what an honest tool should say about an honest
-work-in-progress. \textbf{No textbook is \code{VACUOUS}} --- there is no
-fake-claim fraud here. The dominant verdict is \code{INCOMPLETE} (the majority of
-folders), exactly matching the project's own ``not yet finished'' framing: the
-\code{HIGH} counts are overwhelmingly honest \code{sorry}s. The tool additionally
-isolates concrete, verifiable soundness vectors the percentages hide: locally
-declared \code{axiom}s the model invented (e.g.\ \code{edmonds\_polytope\_perturbation\_local}
-in CombinatorialOptimization, \code{singularChainsLift\_…\_of} in AlgebraicTopologyI),
-\code{native\_decide} (compiler-trust, e.g.\ \code{fin\_cases i <;> native\_decide}),
-and \emph{assumed typeclasses} --- a locally declared \code{class} (\code{HasHodgeNumbers},
-\code{CompactlySupportedMeasureAlgebra}) whose field is the crux, projected out via an
-instance binder with no instance ever constructed. This last pattern
-(\code{V2-class-laundering}) is precisely the bridge/assumption anti-pattern,
-laundered through the typeclass system.
+\noindent \textbf{No textbook is \code{VACUOUS}}: there is no fake-claim fraud. The dominant
+verdict is \code{INCOMPLETE}, matching the project's ``not yet finished'' status --- the
+\code{HIGH} counts are mostly honest \code{sorry}s. The tool also isolates soundness vectors
+the percentages hide: locally declared \code{axiom}s the model invented (e.g.\
+\code{edmonds\_polytope\_perturbation\_local} in CombinatorialOptimization,
+\code{singularChainsLift\_\dots\_of} in AlgebraicTopologyI), \code{native\_decide}
+(compiler-trust, e.g.\ \code{fin\_cases i <;> native\_decide}), and \emph{assumed typeclasses}
+--- a locally declared \code{class} (\code{HasHodgeNumbers}, \code{CompactlySupportedMeasureAlgebra})
+whose field is the crux, projected out via an instance binder with no instance ever
+constructed (\code{V2-class-laundering}: the bridge/assumption anti-pattern, laundered through
+the typeclass system).
 
-Crucially, running at this scale (2{,}653 files) is what \emph{found three of our own
-false positives}, now fixed and regression-tested: reading the Riemann--Hurwitz
-hypothesis $2g-2 = -2n + \deg R$ as an unsatisfiable $2 = -2$; calling two
-\code{:= by sorry} stubs ``definitionally identical''; and flagging a
-\code{def x := \_.choose} witness extraction as an alias. A detector that is run only
-on adversarial toys never meets these; a real library is the real test.
+Running at this scale also surfaced three false positives in our own detector, now fixed and
+regression-tested: reading the Riemann--Hurwitz hypothesis $2g-2 = -2n + \deg R$ as an
+unsatisfiable $2 = -2$; calling two \code{:= by sorry} stubs ``definitionally identical''; and
+flagging a \code{def x := \_.choose} witness extraction as an alias.
 
 \paragraph{Per-folder expert reviews.} Each textbook also gets its own report
 (\code{report/atlas/}) whose ``Why this verdict'' section is written by a reviewer
@@ -268,17 +261,14 @@ the right description is ``one laundered-typeclass assumption amid hundreds of h
 \code{sorry}s'' (LieGroups); and (ii) \code{V5-assumed-thesis} has a false-positive mode
 when a hypothesis and the goal share a predicate but apply it to \emph{different}
 subjects (RealAnalysis's \code{squeeze\_theorem}, whose bounding hypotheses share vocabulary
-with the goal but are genuinely distinct). These are
-exactly the calls a static layer cannot make and Layer 2 can --- the division of labour
-the architecture intends.
+with the goal but are distinct). Both are calls the static layer leaves to Layer~2.
 
 \subsection{Protocol simulation (agent-driven)}
 To validate the end-to-end agent-driven path we \emph{simulate the protocol} on every test
 case with in-session subagents (the Workflow tool): 21 test cases, two independent reviewer
 passes each (42 runs), each pass running the skill's pipeline --- run the scanner, read the
-Lean, judge faithfulness, double-check --- and returning a verdict. Subagents are the right
-mechanism: we deliberately do \emph{not} shell out to the external \code{claude}/\code{codex}
-binaries (that is heavier, bills separately, and was flaky in practice).
+Lean, judge faithfulness, double-check --- and returning a verdict. We do not shell out to the
+external \code{claude}/\code{codex} binaries (heavier, separately billed, and flaky in practice).
 
 The agents got the \emph{direction} right on \textbf{all 21 cases, on both passes}: every
 vacuous / unsound / incomplete case was flagged, every genuine control was clean, and the
@@ -286,7 +276,7 @@ real-world flagship came back \code{VACUOUS} --- \textbf{zero false positives}. 
 agreed on 18/21 and reproduced the exact conservative label on 15/21. Every disagreement is the
 agent grading a case \emph{stricter} (\code{VACUOUS}) than the conservative taxonomy --- e.g.\
 calling an assumed-axiom (v02) or a bridge hypothesis (v09/v10) outright vacuous rather than
-\code{UNSOUND-VECTOR}/\code{SUSPECT} --- never a miss and never a false alarm.
+\code{UNSOUND-VECTOR}/\code{SUSPECT} --- never a miss or a false alarm.
 
 \input{tables/protocol_sim.tex}
 
@@ -307,7 +297,7 @@ corpus held at 20/20 throughout. The deepest fixes added bounded \emph{definitio
 (indirect aliases, \code{notation}, def-applied conclusions), proposition-vs-data codomain
 typing, exact-statement bridge matching, and typeclass-laundering detection. The two evasions
 that resist pure static analysis (a constant-false ground term, a rigged \code{Decidable}
-instance) are exactly where the kernel audit and the Layer-2 reading are the intended backstop.
+instance) are where the kernel audit and Layer-2 reading are the backstop.
 
 \input{tables/redteam.tex}
 
@@ -335,10 +325,11 @@ has no third-party dependencies; the kernel audit needs \code{lake}/\code{lean}.
 
 \section{Conclusion}
 ``Machine-verified'' is a claim about a proof \emph{object}, not about a \emph{statement}.
-The vacuous ``$P=NP$'' formalizations are not kernel exploits; they are ordinary social
-engineering wearing a green check. The defenses are unglamorous and effective: read the
-axiom closure, read the definitions, and distrust a conclusion whose content lives in its
-premises. This tool automates the first, scaffolds the second, and refuses to upgrade
-silence into certainty.
+The vacuous ``$P=NP$'' formalizations are not kernel exploits; they are unchecked statements
+--- a redefined goal, an assumed axiom, a premise that can never hold. The checks that catch
+them are simple: read the axiom closure (\code{\#print axioms}), read the definitions, and
+distrust a conclusion whose content sits in its premises. This tool automates the first,
+scaffolds the second, and reports what it could not verify rather than treating the absence
+of a finding as a pass.
 
 \end{document}
