@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "is-my-lean-proof-vacuous: Vacuity and Soundness Auditing for Lean 4 Proofs"
+message: "If you use is-my-lean-proof-vacuous in your verification pipeline or audit, please cite this repository."
+type: software
+authors:
+  - family-names: Lu
+    given-names: Sirui
+    affiliation: "Max-Planck-Institut für Quantenoptik and Munich Center for Quantum Science and Technology"
+repository-code: "https://github.com/LionSR/is-my-lean-proof-vacuous"
+license: MIT
+date-released: "2026-12-17"
+keywords:
+  - Lean 4
+  - formal verification
+  - proof auditing
+  - statement faithfulness
